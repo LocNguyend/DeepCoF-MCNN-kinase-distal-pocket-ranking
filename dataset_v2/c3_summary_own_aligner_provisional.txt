@@ -1,0 +1,10 @@
+C3 remove train proteins similar to a test protein; hits: own_aligner_hits.tsv (own_aligner_provisional); 2026-11-24
+proteins 117; test 39 (840 positive residues); train pool 96; pairs with a hit 6786
+rule        T  removed  train  val  train pos  val pos   test proteins with a relative in the pool (before removal)
+domain   0.30       93      2    1         25       42                                                           38
+domain   0.40       51     36    9        434      112                                                           29
+domain   0.50       33     50   13        647      147                                                           18
+full     0.30       33     50   13        661      123                                                           21
+full     0.40       32     51   13        668      131                                                           18
+full     0.50       31     52   13        636      167                                                           16
+test tiers: {'new': 6, 'known': 18, 'pocket': 15}; 18 proteins that are in both windows are always removed from train (same protein)

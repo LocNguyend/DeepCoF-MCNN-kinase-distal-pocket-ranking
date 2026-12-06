@@ -1,0 +1,11 @@
+Noise floor from 100 pairs of independent random rankings over the 117 proteins (seed 2026); difference arm A minus arm B.
+Not the noise of trained models; a floor taken from the data. Values are measurements, not model results.
+
+| protein set | metric | mean difference | standard deviation | 2.5% | 97.5% |
+|---|---|---|---|---|---|
+| all | micro AUPR | -0.0001 | 0.0008 | -0.0016 | +0.0015 |
+| all | macro AUPR | +0.0001 | 0.0027 | -0.0059 | +0.0052 |
+| AlloSet subset | micro AUPR | +0.0000 | 0.0018 | -0.0032 | +0.0036 |
+| AlloSet subset | macro AUPR | +0.0004 | 0.0046 | -0.0065 | +0.0083 |
+| all except fold 0 | micro AUPR | -0.0000 | 0.0007 | -0.0013 | +0.0011 |
+| all except fold 0 | macro AUPR | +0.0002 | 0.0027 | -0.0048 | +0.0055 |

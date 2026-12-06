@@ -1,0 +1,47 @@
+<section id="concept">
+<p class="eyebrow">Part 2 · Why we change</p>
+<h2>From residue scores to ranked pockets</h2>
+<div class="flow3">
+<div class="step">
+<p class="label">Step 1</p>
+<h3>Residue scores</h3>
+<div class="viz"><div class="sbars">
+<div class="sb" style="height:30px"></div><div class="sb" style="height:22px"></div><div class="sb" style="height:40px"></div><div class="sb" style="height:26px"></div>
+<div class="sb-atp" style="height:150px"></div><div class="sb-atp" style="height:190px"></div><div class="sb-atp" style="height:140px"></div><div class="sb-atp" style="height:170px"></div>
+<div class="sb" style="height:34px"></div><div class="sb" style="height:28px"></div><div class="sb" style="height:36px"></div>
+<div class="sb-hit" style="height:160px"></div><div class="sb-hit" style="height:130px"></div><div class="sb-hit" style="height:150px"></div>
+<div class="sb" style="height:30px"></div><div class="sb" style="height:26px"></div><div class="sb" style="height:38px"></div>
+<div class="sb-hit" style="height:110px"></div><div class="sb-hit" style="height:120px"></div><div class="sb-hit" style="height:90px"></div>
+<div class="sb" style="height:28px"></div><div class="sb" style="height:34px"></div>
+<div class="sb-hit" style="height:70px"></div><div class="sb-hit" style="height:60px"></div>
+</div></div>
+<p class="body">Each residue gets a score from a model, from P2Rank or from probe contacts. Slate: the known ATP pocket.</p>
+</div>
+<x-shape kind="arrow-right" style="width:48px; height:32px; background:#9FB3B8; margin-top:225px"></x-shape>
+<div class="step">
+<p class="label">Step 2</p>
+<h3>3D pockets</h3>
+<div class="viz"><div class="scene">
+<div class="pk-atp" style="left:20px; top:78px; width:130px; height:130px"><p class="pk-txt">ATP</p></div>
+<div class="pk-hit" style="left:250px; top:8px; width:112px; height:112px"><p class="pk-txt">A</p></div>
+<div class="pk-hit" style="left:330px; top:130px; width:96px; height:96px"><p class="pk-txt">B</p></div>
+<div class="pk-hit" style="left:170px; top:160px; width:76px; height:76px"><p class="pk-txt">C</p></div>
+</div></div>
+<p class="body">High-scoring residues within 8 Å on the Boltz-2 apo structure join into one pocket.</p>
+</div>
+<x-shape kind="arrow-right" style="width:48px; height:32px; background:#9FB3B8; margin-top:225px"></x-shape>
+<div class="step">
+<p class="label">Step 3</p>
+<h3>Ranked candidates</h3>
+<div class="viz"><div class="rk">
+<div class="rk-row"><p class="rk-n">1</p><p class="rk-name">Pocket A</p><div class="rk-bar" style="width:240px"></div></div>
+<div class="rk-row"><p class="rk-n">2</p><p class="rk-name">Pocket B</p><div class="rk-bar" style="width:190px"></div></div>
+<div class="rk-row"><p class="rk-n">3</p><p class="rk-name">Pocket C</p><div class="rk-bar" style="width:120px"></div></div>
+<div class="rk-atp"><p class="rk-atp-txt">ATP pocket: known, removed</p></div>
+</div></div>
+<p class="body">Rank the pockets, remove the ATP pocket, and match the top three to reference pockets.</p>
+</div>
+</div>
+<p class="source">Schematic, not data. Residue-score methods link top residues within 8 Å; P2Rank keeps its own pockets.</p>
+<aside>A schematic of the new evaluation. Step 1: every method gives residue scores. Step 2: the highest-scoring residues are linked when they lie within 8 angstrom on the Boltz-2 apo structure, and each connected group is a pocket. P2Rank keeps its own pockets and its own ranking. Step 3: pockets are ranked, the known ATP pocket is removed, and a kinase counts as a hit when one of the top three matches a reference distal pocket. The drawing is a schematic, not data.</aside>
+</section>

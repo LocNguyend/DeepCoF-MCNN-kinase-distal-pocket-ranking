@@ -1,0 +1,103 @@
+D1 kiem split o muc kinase domain, 2026-12-01 (quy tac: pocket_ranking/06_rules_split_2026-12-01.md)
+Doan domain: kinase_domain_ranges_2026-11-24.tsv; chuoi: c3_sequences.fasta; ham can: sw() cua tools/b5_clusters.py
+Tap curate: 44 protein tu a1_label_states_2026-12-01_pdbfull_res3.tsv
+
+## 44 protein tap curate
+
+| Ngung | Luat phu | Cum domain | Cum chuoi day du (cua split) | Canh noi | CAP RO RI (khac fold) |
+|---|---|---:|---:|---:|---:|
+| 0.30 | loose (>=150 cot) | 2 | 35 | 301 | **219** |
+| 0.30 | strict | 8 | 35 | 123 | **74** |
+| 0.40 | loose (>=150 cot) | 22 | 35 | 40 | **21** |
+| 0.40 | strict | 26 | 35 | 28 | **12** |
+| 0.50 | loose (>=150 cot) | 35 | 35 | 11 | **2** |
+| 0.50 | strict | 36 | 35 | 10 | **1** |
+
+Cap ro ri o nguong 0.50, luat loose: 2
+  ABL1       (P00519, fold 4, cum H015)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.510 tren 253 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.528 tren 176 cot
+
+Cap ro ri o nguong 0.40, luat loose: 21
+  MAP2K7     (O14733, fold 4, cum H008)  <->  MAP2K1     (Q02750, fold 1, cum H029)   identity 0.431 tren 202 cot
+  PDPK1      (O15530, fold 3, cum H011)  <->  PRKACA     (P17612, fold 2, cum H021)   identity 0.401 tren 257 cot
+  ULK1       (O75385, fold 2, cum H013)  <->  ULK3       (Q6PHR2, fold 3, cum H039)   identity 0.419 tren 267 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.510 tren 253 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.412 tren 274 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  BTK        (Q06187, fold 3, cum H031)   identity 0.490 tren 245 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  KIT        (P10721, fold 4, cum H003)   identity 0.420 tren 157 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  DDR1       (Q08345, fold 4, cum H032)   identity 0.490 tren 253 cot
+  FES        (P07332, fold 4, cum H017)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.440 tren 257 cot
+  FES        (P07332, fold 4, cum H017)  <->  BTK        (Q06187, fold 3, cum H031)   identity 0.406 tren 254 cot
+  KIT        (P10721, fold 4, cum H003)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.414 tren 162 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.528 tren 176 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  AKT1       (P31749, fold 3, cum H005)   identity 0.449 tren 301 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  AKT2       (P31751, fold 3, cum H005)   identity 0.430 tren 300 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  PRKG1      (Q13976, fold 4, cum H038)   identity 0.466 tren 296 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  PRKAA2     (P54646, fold 2, cum H006)   identity 0.402 tren 239 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  PRKAA1     (Q13131, fold 2, cum H006)   identity 0.404 tren 240 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  RPS6KA6-1  (Q9UK32, fold 4, cum H002)   identity 0.455 tren 299 cot
+  AKT2       (P31751, fold 3, cum H005)  <->  PRKAA1     (Q13131, fold 2, cum H006)   identity 0.402 tren 239 cot
+  AKT2       (P31751, fold 3, cum H005)  <->  RPS6KA6-1  (Q9UK32, fold 4, cum H002)   identity 0.438 tren 304 cot
+  STK4       (Q13043, fold 3, cum H033)  <->  MAP4K1     (Q92918, fold 2, cum H041)   identity 0.467 tren 259 cot
+
+Cum domain lon nhat: 8 (PDPK1, PRKACA, AKT1, AKT2, PRKAA2, PRKAA1...); 8 (ABL1, NTRK1, FES, KIT, SRC, FGFR2...); 5 (MAPK3, MAPK1, MAPK8, MAPK10, MAPK14); 2 (MAP2K7, MAP2K1); 2 (ULK1, ULK3)
+
+## 58 protein cua bai
+
+| Ngung | Luat phu | Cum domain | Cum chuoi day du (cua split) | Canh noi | CAP RO RI (khac fold) |
+|---|---|---:|---:|---:|---:|
+| 0.30 | loose (>=150 cot) | 1 | 45 | 520 | **389** |
+| 0.30 | strict | 9 | 45 | 216 | **143** |
+| 0.40 | loose (>=150 cot) | 29 | 45 | 64 | **37** |
+| 0.40 | strict | 33 | 45 | 43 | **21** |
+| 0.50 | loose (>=150 cot) | 47 | 45 | 16 | **5** |
+| 0.50 | strict | 48 | 45 | 12 | **1** |
+
+Cap ro ri o nguong 0.50, luat loose: 5
+  ABL1       (P00519, fold 4, cum H015)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.510 tren 253 cot
+  CSF1R      (P07333, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.533 tren 167 cot
+  CSF1R      (P07333, fold 4, cum H003)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.557 tren 167 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.528 tren 176 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.537 tren 177 cot
+
+Cap ro ri o nguong 0.40, luat loose: 37
+  MAP2K7     (O14733, fold 4, cum H008)  <->  MAP2K1     (Q02750, fold 1, cum H029)   identity 0.431 tren 202 cot
+  PDPK1      (O15530, fold 3, cum H011)  <->  PRKACA     (P17612, fold 2, cum H021)   identity 0.401 tren 257 cot
+  ULK1       (O75385, fold 2, cum H013)  <->  ULK3       (Q6PHR2, fold 3, cum H039)   identity 0.419 tren 267 cot
+  RPS6KA5-2  (O75582, fold 4, cum H002)  <->  PRKACA     (P17612, fold 2, cum H021)   identity 0.408 tren 306 cot
+  RPS6KA5-2  (O75582, fold 4, cum H002)  <->  AKT1       (P31749, fold 3, cum H005)   identity 0.461 tren 323 cot
+  RPS6KA5-2  (O75582, fold 4, cum H002)  <->  AKT2       (P31751, fold 3, cum H005)   identity 0.484 tren 314 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.510 tren 253 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.412 tren 274 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.409 tren 274 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  EPHA3      (P29320, fold 1, cum H023)   identity 0.412 tren 255 cot
+  ABL1       (P00519, fold 4, cum H015)  <->  BTK        (Q06187, fold 3, cum H031)   identity 0.490 tren 245 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  CSF1R      (P07333, fold 4, cum H003)   identity 0.433 tren 164 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  KIT        (P10721, fold 4, cum H003)   identity 0.420 tren 157 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.401 tren 267 cot
+  NTRK1      (P04629, fold 3, cum H016)  <->  DDR1       (Q08345, fold 4, cum H032)   identity 0.490 tren 253 cot
+  FES        (P07332, fold 4, cum H017)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.440 tren 257 cot
+  FES        (P07332, fold 4, cum H017)  <->  EPHA3      (P29320, fold 1, cum H023)   identity 0.424 tren 257 cot
+  FES        (P07332, fold 4, cum H017)  <->  BTK        (Q06187, fold 3, cum H031)   identity 0.406 tren 254 cot
+  CSF1R      (P07333, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.533 tren 167 cot
+  CSF1R      (P07333, fold 4, cum H003)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.557 tren 167 cot
+  KIT        (P10721, fold 4, cum H003)  <->  SRC        (P12931, fold 3, cum H019)   identity 0.414 tren 162 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR2      (P21802, fold 1, cum H004)   identity 0.528 tren 176 cot
+  KIT        (P10721, fold 4, cum H003)  <->  FGFR3      (P22607, fold 1, cum H004)   identity 0.537 tren 177 cot
+  SRC        (P12931, fold 3, cum H019)  <->  EPHA3      (P29320, fold 1, cum H023)   identity 0.464 tren 252 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  AKT1       (P31749, fold 3, cum H005)   identity 0.449 tren 301 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  AKT2       (P31751, fold 3, cum H005)   identity 0.430 tren 300 cot
+  PRKACA     (P17612, fold 2, cum H021)  <->  PRKG1      (Q13976, fold 4, cum H038)   identity 0.466 tren 296 cot
+  EPHA3      (P29320, fold 1, cum H023)  <->  BTK        (Q06187, fold 3, cum H031)   identity 0.405 tren 257 cot
+  EPHA3      (P29320, fold 1, cum H023)  <->  DDR1       (Q08345, fold 4, cum H032)   identity 0.409 tren 252 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  PRKAA2     (P54646, fold 2, cum H006)   identity 0.402 tren 239 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  PRKAA1     (Q13131, fold 2, cum H006)   identity 0.404 tren 240 cot
+  AKT1       (P31749, fold 3, cum H005)  <->  RPS6KA6-1  (Q9UK32, fold 4, cum H002)   identity 0.455 tren 299 cot
+  AKT2       (P31751, fold 3, cum H005)  <->  PRKAA1     (Q13131, fold 2, cum H006)   identity 0.402 tren 239 cot
+  AKT2       (P31751, fold 3, cum H005)  <->  RPS6KA6-1  (Q9UK32, fold 4, cum H002)   identity 0.438 tren 304 cot
+  STK4       (Q13043, fold 3, cum H033)  <->  PAK2       (Q13177, fold 4, cum H034)   identity 0.446 tren 249 cot
+  STK4       (Q13043, fold 3, cum H033)  <->  MAP4K1     (Q92918, fold 2, cum H041)   identity 0.467 tren 259 cot
+  PAK2       (Q13177, fold 4, cum H034)  <->  MAP4K1     (Q92918, fold 2, cum H041)   identity 0.412 tren 255 cot
+
+Cum domain lon nhat: 11 (ABL1, NTRK1, FES, CSF1R, KIT, SRC...); 10 (PDPK1, RPS6KA5-2, PRKACA, MARK3, AKT1, AKT2...); 5 (MAPK3, MAPK1, MAPK8, MAPK10, MAPK14); 3 (STK4, PAK2, MAP4K1); 2 (MAP2K7, MAP2K1)
+

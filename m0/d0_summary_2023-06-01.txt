@@ -1,0 +1,13 @@
+D0 old-dataset structure of Type III and IV labels; cutoff 2023-06-01
+
+[Kinase_Type_III] chains 293, entries 201, proteins 30
+  top proteins by chains: EGFR_HUMAN 69, MP2K1_HUMAN 52, RIPK1_HUMAN 25, MK14_HUMAN 19, MK14_MOUSE 17  (top5 share 0.62)
+  proteins with entries on or before cutoff 27; after cutoff 6; after-cutoff proteins that also have an earlier entry (known protein, new structure) 3; after-cutoff proteins with no earlier entry (new protein) 3
+  proteins by kinase group: TYR 11, CMGC 6, STE 5, TKL 4, OTHER 2, CAMK 1, AGC 1
+  chains by kinase group:   TYR 113, STE 73, CMGC 60, TKL 36, OTHER 9, CAMK 1, AGC 1
+
+[Kinase_Type_ALLO] chains 621, entries 477, proteins 87
+  top proteins by chains: CSK21_HUMAN 102, ACVR1_HUMAN 76, AURKA_HUMAN 48, MK14_MOUSE 43, MK14_HUMAN 27  (top5 share 0.48)
+  proteins with entries on or before cutoff 81; after cutoff 14; after-cutoff proteins that also have an earlier entry (known protein, new structure) 8; after-cutoff proteins with no earlier entry (new protein) 6
+  proteins by kinase group: OTHER 20, TYR 20, CMGC 13, CAMK 12, AGC 10, TKL 6, STE 4, CK1 2
+  chains by kinase group:   CMGC 232, CAMK 104, TKL 84, TYR 82, AGC 75, OTHER 37, STE 4, CK1 3

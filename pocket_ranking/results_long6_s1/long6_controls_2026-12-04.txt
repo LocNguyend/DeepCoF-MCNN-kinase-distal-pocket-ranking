@@ -1,0 +1,5 @@
+Server: C:/jupyter/Luck/ATPbinding-botlz/boltz_e0, 2026-12-04. Trainer s1_train_single_label_h6.py (sinh tu s1_train_single_label.py boi s1_long6_make_trainer.py), 6 arm huong -long6, --extra-all-folds.
+Selftest cua generator, cua trainer h6, cua s1_long6_scores.py va cua s1_long6_eval.py: ok.
+(a) File out-of-fold chay lai (-long6) so voi file da luu cua cung seed, 25.673 residue, 6 arm: max |diff| = 0.000000 o ca sau arm.
+(b) O14965_WT chay lai qua toan chuoi, fold 2, so voi diem out-of-fold da luu cua AURKA, 6 arm: max |diff| = 0.000000, Jaccard top-k 10, 20, 50 = 1.000.
+Mau so (assert trong s1_long6_eval.py): 6 kinase, 9 pocket (T1 4, T2 2, T3 3).

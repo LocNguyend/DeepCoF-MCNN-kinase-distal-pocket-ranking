@@ -1,0 +1,26 @@
+A1 nhan nam trang thai (R1-R10 cua pocket_ranking/02_rules_label_2026-12-01.md), 2026-12-01
+nguon entry cho do phu: structures/ + structures_mut/ (toan bo entry PDB cua 44 accession)
+R10 chat luong: do phan giai <= 3.5 A, 4304 / 4444 entry dat (a4_quality_2026-12-01.tsv)
+entry co it nhat mot accession cua 58 protein: 3588; bang: pocket_ranking/results/a1_label_states_2026-12-01_pdbfull_res3.5.tsv
+
+Table 1 moi (chi cac protein cua tap curate theo R7)
+
+| Nhan | Entry | Dong ligand | Protein | Positive | unknown-A | unknown-B | unknown-C | Negative | Residue dung duoc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Moi ligand (sau R10) | 443 | 860 | 58 | 1295 | - | - | - | - | 35188 |
+| Da curate (R2, chi drug-like) | 401 | 657 | 44 | 985 | 222 | 6402 | 214 | 17850 | 18835 |
+
+SO PROTEIN CON LAI sau R7: 44 / 58 (bo 14: O00311, O75582, P07333, P22607, P27448, P29320, P33981, P49336, P49841, P50613, Q13177, Q13546, Q99558, Q99986)
+So cum chuoi cua tap curate: 35
+Residue cua tap curate: 25673; duoc resolve o >=1 chuoi: 19271 (75.1%)
+Positive: 985 (5.23% cua residue dung duoc; 3.84% cua toan chuoi)
+unknown-A (co phan tu khong drug-like ngoi do): 222
+unknown-B (chua resolve o entry co san): 6402
+unknown-C (R9: ligand drug-like khong co nhan lop, ngoai khe ATP): 214 (tu 198 ban sao khac T0 cua a3_newlig_site_2026-12-01.tsv)
+Negative: 17850
+Bi loai khoi moi thuoc do theo R6: 6838 residue (26.6%)
+
+Duong map chuoi khi tinh do phu: alignment 20; deposited 4929; skipped (chuoi khong co ligand row, identity < 0,9) 1713
+
+Nhan hien tai cua bai (1.295 positive tren 58 protein) khong bi sua; dataset_v2/ khong bi ghi.
+unknown-B la chan tren: do phu chi tinh tren entry co san trong folder (xem shortcut cua 02_rules_label).

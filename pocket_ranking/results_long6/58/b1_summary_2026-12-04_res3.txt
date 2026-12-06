@@ -1,0 +1,36 @@
+B1 reference pocket, ATP pocket va phan tang (P1-P3 + phu luc A cua pocket_ranking/04_rules_pocket_2026-12-01.md), 2026-12-04
+ban sao ligand: 5302 vao tui, tu 3095 entry; nhan giai doan A: a1_label_states_2026-12-01_pdbfull_res3.tsv
+tu kiem 1 (vi tri Allosteric trung khop c1): 839 ban sao khop, 0 lech, 0 ban sao c1 khong co; c1 co 899 dong
+
+Tui theo loai: ref_distal 119, unknown_pocket 72, atp 44, atp_site_other 16, proximal 5
+Protein co ATP pocket xac dinh: 44 / 44
+Protein co >=1 ref_distal pocket: 44 / 44
+Protein co >=2 ref_distal pocket: 21
+
+Phan tang cua ref_distal pocket (phu luc A3, do tren cau truc dai dien, nguong dong thuan 25%):
+
+| Tang | Nghia | So ref_distal pocket | So protein |
+|---|---|---:|---:|
+| T0 | f_ov >= 0,5 — ve co ban la khe ATP | 3 | 3 |
+| T1 | f_ov > 0 hoac d_min < 5 A — ke khe ATP | 58 | 31 |
+| T2 | 5 <= d_min < 10 A | 23 | 17 |
+| T3 | d_min >= 10 A | 33 | 14 |
+| khong do duoc | khong do duoc | 2 | 2 |
+
+MAU SO CUA ENDPOINT CHINH (A4: ref_distal khong thuoc T0): 114 pocket tren 43 kinase. Rieng T2+T3: 56 pocket tren 28 kinase. Con so gop khong bao gio dung mot minh.
+
+Do ben nguong gom tui (P1): o 0,5 co 256 tui / 119 ref_distal; o 0.3 co 210 tui / 106 ref_distal, ATP pocket giong het o 37/44 protein; o 0.6 co 330 tui / 146 ref_distal, ATP pocket giong het o 32/44 protein
+Do ben nguong dong thuan khe ATP (A2): o 25% tong residue nen 880, phan tang ref_distal T0=3 T1=58 T2=23 T3=33; o 50% tong residue nen 781, phan tang T0=3 T1=56 T2=24 T3=34; o 75% tong residue nen 633, phan tang T0=1 T1=53 T2=24 T3=39
+
+AURKA (O14965) de doi chieu voi §2.8 (ATP pocket 56 residue; tui dich 14 residue 166-206):
+  O14965_p1 atp: 56 residue (137-291), 227 ban sao, chung voi nen khe ATP 19 (f_ov 1.000), d_min 0.00, tang ATP, ma 0BX,0BY,0BZ,0C0,0C3,0C4,0C5,0C6,0C7,0C8,0C9,0FY
+  O14965_p2 ref_distal: 14 residue (166-206), 41 ban sao, chung voi nen khe ATP 0 (f_ov 0.000), d_min 3.61, tang T1, ma 5DN,5E1,5E2,9QK,9QT,A5Q,A5W,A5Z,A65,A6E,A6H,A6W
+  O14965_p3 ref_distal: 11 residue (143-277), 9 ban sao, chung voi nen khe ATP 4 (f_ov 0.364), d_min 0.00, tang T1, ma BCN,T5L
+  O14965_p7 ref_distal: 11 residue (286-338), 1 ban sao, chung voi nen khe ATP 0 (f_ov 0.000), d_min 2.88, tang T1, ma A1JQV
+  O14965_p5 ref_distal: 9 residue (289-306), 4 ban sao, chung voi nen khe ATP 0 (f_ov 0.000), d_min 2.88, tang T1, ma R74,R7D
+  O14965_p6 ref_distal: 9 residue (183-280), 1 ban sao, chung voi nen khe ATP 0 (f_ov 0.000), d_min 5.85, tang T2, ma A4W
+
+
+bang: pocket_ranking/results/b1_pockets_2026-12-04_res3.tsv va b1_copies_2026-12-04_res3.tsv
+dataset_v2/ khong bi ghi. Entry cua structures_mut/ chi gop vao ATP pocket (assert da kiem: khong entry nao mang Type3/Allosteric).
+Chua lam: buoc 2 cua giai doan A (doc tay publication) se chi THU HEP tap ref_distal.

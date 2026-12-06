@@ -1,0 +1,46 @@
+M0 cutoff 2021-09-30: val and test (chain, class) pairs by stratum; counts of pairs / chains / proteins
+
+[val] pairs 594, chains 580, proteins 39
+  T0: pairs   482  chains   477  proteins   32
+  T1: pairs    71  chains    71  proteins   10
+  T2: pairs    10  chains    10  proteins    4
+  T3: pairs    31  chains    31  proteins    7
+  by class (pairs T0/T1/T2/T3):
+    Kinase_Type_ALLO    18     0    10     1
+    Kinase_Type_I      435    67     0    18
+    Kinase_Type_I.5     28     4     0     0
+    Kinase_Type_II       1     0     0    12
+
+[test] pairs 684, chains 580, proteins 46
+  T0: pairs   630  chains   528  proteins   44
+  T1: pairs    47  chains    46  proteins   10
+  T2: pairs     3  chains     3  proteins    3
+  T3: pairs     4  chains     4  proteins    2
+  by class (pairs T0/T1/T2/T3):
+    Kinase_Type_ALLO   115     1     1     2
+    Kinase_Type_I      434    42     2     2
+    Kinase_Type_I.5     68     4     0     0
+    Kinase_Type_II       1     0     0     0
+    Kinase_Type_III     12     0     0     0
+
+[val+test] pairs 1278, chains 1160, proteins 85
+  T0: pairs  1112  chains  1005  proteins   76
+  T1: pairs   118  chains   117  proteins   20
+  T2: pairs    13  chains    13  proteins    7
+  T3: pairs    35  chains    35  proteins    9
+  by class (pairs T0/T1/T2/T3):
+    Kinase_Type_ALLO   133     1    11     3
+    Kinase_Type_I      869   109     2    20
+    Kinase_Type_I.5     96     8     0     0
+    Kinase_Type_II       2     0     0    12
+    Kinase_Type_III     12     0     0     0
+
+release year of val/test entries (chains): test-1995:2, test-1996:1, test-2001:2, test-2004:2, test-2005:5, test-2006:6, test-2007:3, test-2008:22, test-2009:15, test-2010:44, test-2011:23, test-2012:22, test-2013:41, test-2014:18, test-2015:11, test-2016:31, test-2017:51, test-2018:51, test-2019:36, test-2020:35, test-2021:111, test-2022:21, test-2023:21, test-2024:6, val-2003:2, val-2005:3, val-2007:1, val-2008:9, val-2009:5, val-2010:16, val-2012:13, val-2013:31, val-2014:19, val-2015:45, val-2016:56, val-2017:27, val-2018:73, val-2019:43, val-2020:70, val-2021:83, val-2022:32, val-2023:32, val-2024:20
+latest release in the dataset: 2024-04-03; entries parsed: 5476
+
+all splits: chains / proteins per class, and those whose entry was released after 2021-09-30
+  Kinase_Type_ALLO all: chains   621 proteins  87 (test proteins 13) | after cutoff: chains  92 (train 77, val 11, test 4) entries  77 proteins  27
+  Kinase_Type_I    all: chains  6160 proteins 310 (test proteins 38) | after cutoff: chains 887 (train 756, val 85, test 46) entries 558 proteins 131
+  Kinase_Type_I.5  all: chains   757 proteins 115 (test proteins 12) | after cutoff: chains 124 (train 116, val 4, test 4) entries  81 proteins  37
+  Kinase_Type_II   all: chains   549 proteins  65 (test proteins  1) | after cutoff: chains  82 (train 70, val 12, test 0) entries  58 proteins  19
+  Kinase_Type_III  all: chains   293 proteins  30 (test proteins  3) | after cutoff: chains  48 (train 48, val 0, test 0) entries  34 proteins  10

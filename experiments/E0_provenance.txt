@@ -1,0 +1,22 @@
+E0 run provenance (2026-11-24)
+
+Where: JupyterLab server http://140.138.155.233:1614, folder Luck/ATPbinding-botlz/boltz_e0/ (new folder; package unzipped from Luck/ATPbinding-botlz/mmseqs_out/boltz_e0_2026-11-24.zip,
+       uploaded by the user into mmseqs_out; the zip was checked after upload: 73843 bytes, FNV-1a b159a24e = local file, SHA-256 f504d5c8205b9f01b7e65147eb801eedc2e53b20d7884f8c9651430996b4d808).
+Environment: conda env esm_env, torch 2.5.1+cu121, transformers 4.48.1, numpy 2.3.4, scikit-learn 1.7.2, GPU NVIDIA GeForce RTX 4060 Ti; HF_HUB_OFFLINE=1.
+Model: facebook/esm2_t33_650M_UR50D (from the server's Hugging Face cache), last_hidden_state (final layer norm applied), float16, windows 1022/511 mean over covering windows.
+Features: 117 files, dimension 1280, 0 non-finite values, max abs 9.2, mean -0.0008; embedding of 117 proteins took 11 s.
+         manifest.tsv 9306 bytes, FNV-1a 60f4714a (sha256 per file inside); manifest_meta.txt says model, torch, transformers, date.
+Selftests on the server: e0_embed.py windows ok; e0_train.py planted 0.882 / label-permuted 0.65 (true test labels), validation AUPR 0.859 / 0.047, ok (same numbers as on the local machine).
+Seed: 2026 at the start of every fold; one seed. Time per fold 1 to 3 seconds.
+
+Prediction files (stay on the server in boltz_e0/experiments/pred/; 90570 residues, 2088800 bytes each):
+  BL-AA.tsv                FNV-1a bfc9314f  (identical to the local file experiments/pred/BL-AA.tsv: same bytes, same FNV-1a)
+  Main-noSGQ.tsv           FNV-1a 68faf13d
+  Main-noSGQ-LabelPerm.tsv FNV-1a 143dbc9
+Logs on the server: boltz_e0/experiments/logs/*.json; report: boltz_e0/experiments/report_E0.md (copied here as report_E0.md).
+Extra file written on the server by the assistant: boltz_e0/tools/check_features.py (feature sanity check).
+Not copied locally: features (232 MB) and the two ESM-2-based prediction files (about 2 MB each); they can be regenerated from the package in minutes.
+
+Run order: the randomized order of run_schedule.csv was NOT applied to E0. BL-AA was run locally and on the server first, then Main-noSGQ, then Main-noSGQ-LabelPerm (one process per arm, folds 0 to 4 inside it). Seeds are fixed, so the order does not change the numbers, but the schedule's random order was not used for E0.
+Main-noSGQ-LabelPerm was removed from the plan on 2026-11-24 (user decision); its prediction file stays on the server.
+BL-AA was removed from the plan on 2026-11-24 (user decision); tools/e0_blaa.py and experiments/pred/BL-AA.tsv were deleted from the project the same day; the lines above about BL-AA are kept as a record only.

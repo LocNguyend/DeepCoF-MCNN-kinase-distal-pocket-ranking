@@ -1,0 +1,28 @@
+Files changed by manuscript/checks/rename_in_project.py (lines changed)
+experiments/results/e1_scores_typeIV58_2026-11-27.md  4
+experiments/results/e1_scores_typeIV58_2026-11-27_all_models.md  12
+experiments/results/e1_scores_typeIV58_2026-11-28_seed2027.md  12
+experiments/results/e1_scores_typeIV58_2026-11-28_seed2028.md  12
+experiments/results/e2_seed_summary_2026-11-28.md  12
+experiments/results/e3_mcnn_selection_2026-11-28.md  1
+experiments/results/e3_valid_and_test_2026-11-28.md  7
+tools/e2_summary.py  5
+tools/case_score.py  2
+manuscript/checks/fill_slot1.py  8
+manuscript/checks/fill_slot2.py  14
+manuscript/checks/model_design_counts.py  5
+manuscript/checks/model_design_counts_2026-11-26.txt  4
+manuscript/checks/model_design_counts_B_2026-11-26.txt  4
+manuscript/checks/fill_aurka_case.py  4
+manuscript/checks/fill_aurka_methods.py  1
+README.md  8
+07_model_design.md  2
+11_experimental_design.md  1
+15_application_story.md  2
+16_model_design_mcnn.md  31
+17_mutation_pocket_test.md  3
+18_ke_hoach_chay_tat_ca_model.md  19
+19_ke_hoach_3_seed_va_mcnn.md  4
+tools/e2_run_all.py (lines [1, 2, 3, 4, 5, 6])  3
+tools/e0_train_typeIV.py (lines [51, 295, 303])  3
+tools/e1_score_typeIV58.py (line 5)  1

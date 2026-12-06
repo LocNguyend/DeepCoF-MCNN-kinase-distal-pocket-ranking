@@ -1,0 +1,48 @@
+AURKA (O14965) structural mutants, 2026-11-28, tools/c7_aurka_mutants.py (b10 chain mapping, identity >= 0.9 on >= 30 residues)
+structure files read: 1513; entries of AURKA kept: 200; chains dropped for low identity: 0
+entries without a mutation field (WT): 119; entries with a mutation field that gives no mutation in UniProt numbering ('?'): 16; entries with at least one resolved mutation: 65
+distinct mutation forms (resolved): 18; distinct single substitutions: 21
+mutations written in the entry but not mappable to the UniProt sequence (not run): {'S93R': 1, 'N85K': 1}
+
+form (UniProt numbering) | entries
+C290A | 9
+D274N | 1
+H254R | 1
+H254Y | 1
+T287A | 3
+T287D | 15
+T288D | 7
+C290A+C393A | 8
+C290A+C393S | 2
+T287A+T288A | 2
+T287D+T288D | 3
+C290A+K339C+C393A | 1
+D274N+C290A+C393A | 2
+K124A+T287A+T288A | 4
+L210C+C290A+C393A | 2
+V279C+C290S+C393S | 1
+C290A+N332A+Q335A+C393A | 1
+K124A+Q154N+A203S+R251K+T287A+T288A+E336D | 2
+
+single substitutions | entries carrying it
+K124A | 6
+Q154N | 2
+A203S | 2
+L210C | 2
+R251K | 2
+H254R | 1
+H254Y | 1
+D274N | 3
+V279C | 1
+T287A | 11
+T287D | 18
+T288A | 8
+T288D | 10
+C290S | 1
+C290A | 25
+N332A | 1
+Q335A | 1
+E336D | 2
+K339C | 1
+C393S | 3
+C393A | 14

@@ -1,0 +1,45 @@
+<section id="step4" data-transition="fade">
+<p class="eyebrow">STEP 4 · DESIGN AGENT</p>
+<h2>Model and runs on paper, before any compute is spent</h2>
+<div class="row">
+<div class="card card-teal" style="flex:24">
+<p class="k">THE AGENT</p>
+<p class="t">Design agent</p>
+<p class="d">Given the hypotheses and the data split.</p>
+<p class="d">Specifies the model and the experiment together, because each constrains the other.</p>
+</div>
+<div class="card" style="flex:48">
+<p class="k">WHAT IT RUNS, IN ORDER</p>
+<div class="sub">
+<p class="sk2">1 · dl-model-design — evidence pass</p>
+<p class="st">Searches the architecture family, not just the task; per paper records features, fusion, head, loss, unit count and leakage controls</p>
+</div>
+<div class="sub">
+<p class="sk2">2 · dl-model-design — capacity budget</p>
+<p class="st">Counts trainable parameters against positive units, then builds a ladder from a linear probe up</p>
+</div>
+<div class="sub">
+<p class="sk2">3 · dl-model-design — frozen interface</p>
+<p class="st">Exact tensors, shapes, cache key, version, licence, length limit, and a leakage statement</p>
+</div>
+<div class="sub">
+<p class="sk2">4 · dl-model-design — controls</p>
+<p class="st">Every added input gets a negative control: random features of the same statistics, shuffled positions, label permutation</p>
+</div>
+<div class="sub">
+<p class="sk2">5 · experimental-design</p>
+<p class="st">The unit of true replication, nuisance factors blocked, a seeded layout, randomised run order, and the analysis matched to the design</p>
+</div>
+</div>
+<div class="card card-stop" style="flex:28">
+<p class="k">THEN I HAVE TO</p>
+<p class="t">Approve, then stop touching it</p>
+<p class="d"><b>Read:</b> the capacity budget — is the design bigger than the data can support</p>
+<p class="d"><b>Confirm:</b> the unit of independence is the real one, not the convenient one</p>
+<p class="d"><b>Decide:</b> which rung runs first, how many seeds, and sign off the schedule</p>
+<p class="d">Every result table is written empty, so a skipped experiment stays visible.</p>
+</div>
+</div>
+<p class="source">A whole working session can be nothing but hypothesis and experimental design alternating, with no runs at all</p>
+<aside>Say plainly that a session with no runs is not a wasted session. Making the question and the test fit each other is the work that saves the compute, and it is the last cheap point at which a bad plan can still be stopped.</aside>
+</section>

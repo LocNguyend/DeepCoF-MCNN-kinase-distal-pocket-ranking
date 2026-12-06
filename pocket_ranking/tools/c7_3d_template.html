@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distal pocket ranking in human kinases, 3D</title>
+<style>
+  :root { --bg:#101317; --panel:rgba(22,26,32,.9); --line:rgba(190,200,215,.17); --ink:#F2F4F7; --soft:#BCC3CE; --dim:#858E9B;
+          --teal:#8AB4F8; --amber:#F2B45A; --green:#3CC795; --blue:#6AA8F7; --slate:#9AA3AF;
+          --guess:#3987E5; --counted:#199E70; --key:#D95926; --atp:#E9ECF1; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  button, select { font:inherit; color:inherit; cursor:pointer; }
+  button { transition: background .2s, border-color .2s, color .2s, transform .12s; }
+  button:active { transform: scale(.97); }
+  :focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .layout { display:grid; grid-template-columns:372px 1fr; height:100%; }
+  body.cinema .layout { grid-template-columns:1fr; }
+  body.cinema .sidebar, body.cinema #drawer, body.cinema #legend, body.cinema .bar { display:none; }
+
+  .sidebar { padding:20px 20px 16px; overflow-y:auto; background:linear-gradient(180deg,#171B21,#13161B); border-right:1px solid var(--line);
+    display:flex; flex-direction:column; gap:12px; scrollbar-width:thin; scrollbar-color:#333B47 transparent; }
+  .sidebar > * { flex-shrink:0; }
+  .eyebrow { font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:var(--teal); text-transform:uppercase; }
+  h1 { margin:0; font-size:21px; line-height:1.22; font-weight:700; letter-spacing:-.3px;
+    background:linear-gradient(92deg,#FFFFFF 30%,#C7DAFF); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sect { font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--dim); font-weight:700; margin-top:4px; }
+  .picker { display:grid; grid-template-columns:34px 1fr 34px; gap:6px; }
+  .picker button, .picker select { background:#1C2128; border:1px solid var(--line); border-radius:10px; height:38px; }
+  .picker select { padding:0 10px; font-weight:600; font-size:13.5px; min-width:0; }
+  .wide { width:100%; padding:9px 12px; border-radius:10px; border:1px solid rgba(138,180,248,.4); background:rgba(138,180,248,.08);
+    color:var(--teal); font-weight:650; font-size:13px; }
+  .wide:hover { background:rgba(138,180,248,.18); }
+  .meta { font-size:12px; color:var(--soft); line-height:1.5; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-height:68px; }
+  .kpi .v { font-size:17px; font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .kpi .l { font-size:11px; color:var(--dim); margin-top:3px; line-height:1.3; }
+  .kpi.good { border-color:rgba(74,222,156,.45); } .kpi.good .v { color:var(--green); }
+  .kpi.warn .v { color:var(--amber); }
+  .mgroup { font-size:11px; color:var(--dim); margin:6px 0 4px; }
+  .mrow { display:flex; gap:6px; flex-wrap:wrap; }
+  .mbtn { padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:#1C2128; font-size:12px; color:var(--soft); }
+  .mbtn:hover { border-color:#6B7688; color:#fff; }
+  .mbtn.on { background:linear-gradient(135deg,#2F6FC4,#2A5C9E); border-color:transparent; color:#fff; font-weight:650; }
+  .steps { display:flex; flex-direction:column; gap:6px; }
+  .sbtn { position:relative; overflow:hidden; text-align:left; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#191D23; font-size:12.8px; line-height:1.3; color:var(--soft); }
+  .sbtn b { color:var(--teal); margin-right:7px; }
+  .sbtn.on { background:#222D3F; border-color:rgba(138,180,248,.7); color:#fff; }
+  .sbtn .prog { position:absolute; left:0; bottom:0; height:2px; background:var(--amber); width:0; }
+  .reel { padding:10px 12px; border-radius:10px; border:1px solid var(--amber); background:rgba(251,191,85,.1); color:#FFDFA3; font-weight:700; font-size:13px; }
+  .reel.on { background:var(--amber); color:#1A1306; }
+  .foot { font-size:10.8px; line-height:1.55; color:var(--dim); margin-top:auto; padding-top:6px; }
+
+  #stage { position:relative; overflow:hidden; min-width:0; background:radial-gradient(ellipse at 50% 48%, #1A1F26 0%, #101317 70%); }
+  #gl { position:absolute; inset:0; } #gl canvas { display:block; cursor:grab; } #gl canvas:active { cursor:grabbing; }
+  #leaders, #labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  #leaders { width:100%; height:100%; }
+  .tag { position:absolute; left:0; top:0; white-space:nowrap; font-size:12px; font-weight:650; padding:4px 10px; border-radius:999px;
+    background:rgba(14,17,21,.82); border:1px solid; backdrop-filter:blur(6px); box-shadow:0 4px 18px rgba(0,0,0,.4); }
+  .hud { position:absolute; left:16px; top:14px; width:282px; max-width:calc(100% - 40px); pointer-events:none;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 16px; backdrop-filter:blur(10px); }
+  .hud.fade { animation:fadeup .45s ease both; }
+  @keyframes fadeup { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .hud .cat { font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); font-weight:700; }
+  .hud h2 { margin:5px 0 6px; font-size:18px; line-height:1.25; font-weight:700; }
+  .hud p { margin:0; font-size:12.8px; line-height:1.55; color:var(--soft); }
+  #drawer { position:absolute; right:14px; top:14px; width:296px; max-height:calc(100% - 84px); overflow-y:auto; background:var(--panel);
+    border:1px solid var(--line); border-radius:14px; padding:10px; backdrop-filter:blur(10px); scrollbar-width:thin; scrollbar-color:#333B47 transparent; }
+  #drawer h3 { margin:4px 4px 7px; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--dim); font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:0 2px 8px; }
+  .chip { font-size:11.5px; padding:4px 9px; border-radius:999px; border:1px solid rgba(217,89,38,.65); background:transparent; color:#F6B79B; }
+  .chip.on { background:var(--key); border-color:var(--key); color:#fff; font-weight:700; }
+  .chip.hit::after { content:" ✓"; }
+  .prow { display:grid; grid-template-columns:36px 1fr; gap:9px; width:100%; text-align:left; padding:8px; border-radius:10px; border:1px solid transparent; background:transparent; }
+  .prow:hover { background:rgba(138,180,248,.08); }
+  .prow.on { background:rgba(138,180,248,.14); border-color:rgba(138,180,248,.65); }
+  .prow.hit { border-color:rgba(25,158,112,.9); }
+  .badge { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#04171A; }
+  .prow .t { display:block; font-size:12.8px; font-weight:650; } .prow .s { display:block; font-size:11.3px; color:var(--soft); line-height:1.4; margin-top:2px; }
+  #legend { position:absolute; left:16px; bottom:58px; width:282px; max-height:calc(100% - 275px); overflow-y:auto; background:var(--panel);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; font-size:11.6px; line-height:1.42; color:var(--soft); scrollbar-width:thin; scrollbar-color:#333B47 transparent; }
+  #legend summary { cursor:pointer; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--ink); font-weight:700; }
+  .lg { display:grid; grid-template-columns:24px 1fr; gap:9px; margin-top:8px; align-items:start; }
+  .lg b { display:block; color:var(--ink); font-size:12px; }
+  .sw { justify-self:center; margin-top:3px; width:13px; height:13px; border-radius:50%; background:var(--c); }
+  .sw.ring { background:none; border:3px solid var(--c); width:18px; height:18px; margin-top:1px; }
+  .sw.faint { background:none; border:2px solid var(--c); width:11px; height:11px; opacity:.6; }
+  .sw.both { background:radial-gradient(circle, var(--dot) 0 4px, transparent 4.5px); border:2.5px solid var(--key); width:19px; height:19px; margin-top:1px; }
+  .sw.line { height:5px; width:20px; border-radius:3px; margin-top:6px; }
+  .lg.note { grid-template-columns:1fr; border-top:1px solid var(--line); padding-top:7px; }
+  #ramp { display:block; height:9px; border-radius:5px; margin:6px 0 2px; background:linear-gradient(90deg,#5A606C,#566C94 55%,#3780D8 80%,#6CB4FF 90%,#E2F2FF); }
+  .ends { display:flex; justify-content:space-between; font-size:10.5px; color:var(--dim); }
+  .hint { margin:0 4px 8px; font-size:11.2px; line-height:1.45; color:var(--dim); }
+  .bar { position:absolute; left:20px; right:20px; bottom:14px; display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+  .cbtn { padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel); font-size:12.3px; color:var(--soft); backdrop-filter:blur(8px); }
+  .cbtn:hover { border-color:#6B7688; color:#fff; } .cbtn.on { border-color:rgba(138,180,248,.7); color:#fff; background:rgba(52,84,132,.6); }
+  .bar label { font-size:12px; color:var(--soft); display:flex; align-items:center; gap:6px; }
+  .bar input[type=range] { width:80px; accent-color:var(--teal); }
+  #tip { position:absolute; pointer-events:none; display:none; background:rgba(14,17,21,.95); border:1px solid #47505E; border-radius:9px; padding:7px 11px; font-size:12px; line-height:1.5; z-index:5; white-space:nowrap; }
+  #exit { display:none; position:absolute; right:16px; top:14px; z-index:6; padding:7px 14px; border-radius:999px; border:1px solid var(--amber); background:rgba(14,17,21,.9); color:#FFDFA3; font-size:12px; font-weight:700; }
+  body.cinema #exit { display:block; }
+
+  #over { position:absolute; inset:0; z-index:8; display:none; overflow-y:auto; padding:24px clamp(16px,3vw,40px) 40px; background:rgba(13,16,20,.96); backdrop-filter:blur(8px); }
+  #over.on { display:block; animation:fadeup .35s ease both; }
+  #over h2 { margin:0 0 4px; font-size:21px; } #over p { margin:0 0 14px; color:var(--soft); font-size:12.8px; line-height:1.55; max-width:880px; }
+  #over .close { float:right; }
+  .scroll { overflow-x:auto; margin-bottom:22px; }
+  table { border-collapse:collapse; font-size:12.8px; font-variant-numeric:tabular-nums; min-width:680px; }
+  th, td { padding:7px 14px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--dim); }
+  tbody tr { cursor:pointer; } tbody tr:hover { background:rgba(138,180,248,.07); } tbody tr.on { background:rgba(138,180,248,.14); }
+  .cellbar { display:inline-block; height:5px; border-radius:3px; background:var(--teal); margin-right:7px; vertical-align:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; }
+  .tile { text-align:left; padding:10px 11px; border-radius:11px; border:1px solid var(--line); background:#181C22; }
+  .tile:hover { transform:translateY(-2px); border-color:var(--teal); }
+  .tile b { display:block; font-size:13.5px; } .tile span { display:block; font-size:11px; color:var(--dim); margin-top:3px; }
+  .tile.h3 { background:rgba(74,222,156,.17); border-color:rgba(74,222,156,.6); } .tile.h3 span { color:var(--green); }
+  .tile.h10 { background:rgba(57,135,229,.16); border-color:rgba(57,135,229,.65); } .tile.h10 span { color:var(--blue); }
+  .tile.hx { background:rgba(154,163,175,.12); border-color:rgba(154,163,175,.5); } .tile.hx span { color:var(--slate); }
+  .tile.cur { box-shadow:0 0 0 2px var(--teal); }
+  .key { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--soft); margin:0 0 10px; }
+  .key i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+
+  @media (max-width:1100px) { .layout { grid-template-columns:300px 1fr; } #drawer { width:224px; } .hud, #legend { width:250px; } }
+  @media (max-width:900px) {
+    html, body { overflow:auto; } .layout { grid-template-columns:1fr; height:auto; } #stage { height:82vh; }
+    #drawer { display:none; } .hud { width:auto; } #legend { display:none; }
+  }
+  body.calm * { animation:none !important; transition:none !important; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Human kinases · Boltz-2 apo structures</div>
+    <h1>Beyond the known ATP site: where do the ranked pockets fall?</h1>
+    <div class="sect">Kinase (1 of 43 in the endpoint)</div>
+    <div class="picker">
+      <button id="prev" aria-label="Previous kinase">‹</button>
+      <select id="ksel" aria-label="Kinase"></select>
+      <button id="next" aria-label="Next kinase">›</button>
+    </div>
+    <div class="meta" id="kmeta"></div>
+    <button class="wide" id="bover">▦ Results on all 43 kinases</button>
+    <div class="sect">This kinase, selected method</div>
+    <div class="kpis" id="kpis"></div>
+    <div id="methods"></div>
+    <div class="sect">Story</div>
+    <div class="steps" id="steps"></div>
+    <button class="reel" id="reel">▶ Play the 4 steps</button>
+    <div class="foot" id="foot"></div>
+  </aside>
+  <main id="stage">
+    <div id="gl"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <div class="hud" id="hud" aria-live="polite"><div class="cat" id="hcat"></div><h2 id="htitle"></h2><p id="hdesc"></p></div>
+    <aside id="drawer">
+      <h3>Answer key: known distal pockets</h3><p class="hint">Real sites seen in lab structures. Click one to compare. ✓ = this method found it.<br>T1: next to the ATP site · T2: 5–10 Å away · T3: 10 Å or more.</p><div class="chips" id="chips"></div>
+      <h3 id="dtitle">Ranked candidates</h3><p class="hint">The guesses of this method, best first. Click one to zoom to it.</p><div id="plist"></div>
+    </aside>
+    <details id="legend" open><summary>How to read this view</summary><div id="lgbody"></div></details>
+    <div class="bar">
+      <button class="cbtn" id="bmot">Motion</button>
+      <button class="cbtn" id="brot">⏸ Rotation</button>
+      <label>Speed <input type="range" id="rspd" min="0.2" max="3" step="0.1" value="1"></label>
+      <button class="cbtn" id="bsurf">Surface</button>
+      <button class="cbtn on" id="blab">Labels</button>
+      <button class="cbtn" id="bfull">Full chain</button>
+      <button class="cbtn" id="brst">Reset view</button>
+      <button class="cbtn" id="bcin">Cinema</button>
+    </div>
+    <div id="tip"></div>
+    <button id="exit">Exit cinema (Esc)</button>
+    <section id="over" aria-label="Results on all kinases"></section>
+  </main>
+</div>
+<script>
+/*__THREE__*/
+</script>
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const T = window.THREE;
+const KIN = DATA.K;
+const ORDER = Object.keys(KIN).sort((a, b) => KIN[a].gene.localeCompare(KIN[b].gene, 'en', { numeric: true }));
+const NK = ORDER.length;
+const GROUPS = [['DeepCoF-MCNN (main model)', ['DeepCoF-MCNN s2026', 'DeepCoF-MCNN s2027', 'DeepCoF-MCNN s2028'], ['seed 2026', 'seed 2027', 'seed 2028'], 'mcnn'],
+  ['ESM2+Probe+MCNN', ['ESM2+Probe+MCNN s2026', 'ESM2+Probe+MCNN s2027', 'ESM2+Probe+MCNN s2028'], ['seed 2026', 'seed 2027', 'seed 2028'], 'mcnn'],
+  ['Probe-only (no network)', ['Probe-only c0', 'Probe-only c1'], ['no blocker', 'with ADP'], 'probe'],
+  ['P2Rank', ['P2Rank'], ['own pockets'], 'p2rank']];
+const METHODS = [].concat(...GROUPS.map(g => g[1].map((key, i) => ({ key, group: g[0], label: g[2][i], kind: g[3], full: g[3] === 'p2rank' ? 'P2Rank' : g[0].split(' (')[0] + ' · ' + g[2][i] }))));
+const JAC = 0.25;
+
+// ---------- sets
+const jaccard = (a, b, unk) => { let i = 0, na = 0, nb = 0; a.forEach(r => { if (!unk.has(r)) { na++; if (b.has(r)) i++; } }); b.forEach(r => { if (!unk.has(r)) nb++; }); const u = na + nb - i; return u ? i / u : 0; };
+const shared = (a, b, unk) => { let n = 0; a.forEach(r => { if (b.has(r) && !unk.has(r)) n++; }); return n; };
+const refShort = id => 'pocket ' + id.split('_p')[1];
+
+const cache = {};
+function kinase(u) {
+  if (cache[u]) return cache[u];
+  const d = KIN[u], k = { u, gene: d.gene, n: d.n, d, atp: new Set(d.atp), unk: new Set(d.unk) };
+  k.refs = d.refs.map(r => ({ id: r[0], stratum: r[1], res: new Set(r[2]) }));
+  k.m = {};
+  return cache[u] = k;
+}
+function method(k, key) {
+  if (k.m[key]) return k.m[key];
+  const src = k.d.m[key], bin = atob(src.sc[1]), sc = new Float32Array(k.n);
+  for (let i = 0; i < k.n; i++) sc[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) / 65535 * src.sc[0];
+  const pk = src.pk.map(p => ({ raw: p[0], rank: p[1], score: p[2], ref: p[3] || null, j: p[4] ? +p[4] : null, res: new Set(p[5]) }));
+  const atpPk = pk.find(p => p.rank === 0) || null;
+  const cand = pk.filter(p => p.rank > 0).sort((a, b) => a.rank - b.rank);
+  const hits = cand.filter(p => p.ref).sort((a, b) => a.rank - b.rank);
+  return k.m[key] = { sc, cand, atpPk, hits, best: hits[0] || null };
+}
+
+// ---------- aggregate over all kinases (same denominator as stage C)
+const AGG = METHODS.map(m => {
+  const out = { m, hit: {}, cands: 0, t3: 0, t3n: 0 };
+  [1, 3, 5, 10].forEach(k => out.hit[k] = 0);
+  ORDER.forEach(u => {
+    const kin = kinase(u), src = kin.d.m[m.key].pk;
+    [1, 3, 5, 10].forEach(k => { if (src.some(p => p[3] && p[1] > 0 && p[1] <= k)) out.hit[k]++; });
+    out.cands += src.filter(p => p[1] > 0).length;
+    const t3 = new Set(kin.refs.filter(r => r.stratum === 'T3').map(r => r.id));
+    if (t3.size) { out.t3n++; if (src.some(p => t3.has(p[3]) && p[1] > 0 && p[1] <= 3)) out.t3++; }
+  });
+  return out;
+});
+
+// =============================== 3D scene ===============================
+const stage = $('stage'), holder = $('gl');
+let renderer;
+try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { holder.innerHTML = '<p style="padding:40px">This page needs WebGL. Open it in a current browser with hardware acceleration on.</p>'; return; }
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = T.SRGBColorSpace;
+holder.appendChild(renderer.domElement);
+const scene = new T.Scene();
+scene.fog = new T.Fog(0x101317, 100, 260);
+const pmrem = new T.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new T.RoomEnvironment(), 0.04).texture;
+const camera = new T.PerspectiveCamera(32, 1, 1, 2000);
+camera.position.set(0, 0, 160);
+const controls = new T.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.07; controls.enablePan = false;
+controls.minDistance = 30; controls.maxDistance = 600; controls.rotateSpeed = 0.75;
+let calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotate = !calm; controls.autoRotateSpeed = 0.6;
+const key1 = new T.DirectionalLight(0xfff4e8, 1.6); key1.position.set(60, 90, 80);
+const rim = new T.DirectionalLight(0xffffff, 0.7); rim.position.set(-80, 40, -70);
+const fill = new T.DirectionalLight(0xffffff, 0.35); fill.position.set(10, -80, 40);
+scene.add(new T.AmbientLight(0xffffff, 0.25), key1, rim, fill);
+
+function ringTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.strokeStyle = '#fff'; x.lineWidth = 15; x.beginPath(); x.arc(64, 64, 52, 0, 6.2832); x.stroke();
+  return new T.CanvasTexture(c);
+}
+const RING = ringTexture();
+const BALL = new T.SphereGeometry(1, 24, 18);
+
+// ---------- secondary structure from C-alpha distances (display only)
+function assignSS(P) {
+  const n = P.length, ss = new Array(n).fill('C');
+  const near = (v, t, tol) => Math.abs(v - t) <= tol;
+  for (let i = 1; i + 3 < n; i++) {
+    const d2 = P[i - 1].distanceTo(P[i + 1]), d3 = P[i - 1].distanceTo(P[i + 2]), d4 = P[i - 1].distanceTo(P[i + 3]);
+    if (near(d2, 5.5, .55) && near(d3, 5.3, .65) && near(d4, 6.4, .8)) ss[i] = ss[i + 1] = ss[i + 2] = 'H';
+    else if (near(d2, 6.7, .6) && near(d3, 9.9, .9) && near(d4, 12.4, 1.2)) for (let j = i; j < i + 3; j++) if (ss[j] !== 'H') ss[j] = 'E';
+  }
+  for (let i = 0; i < n;) { let j = i; while (j < n && ss[j] === ss[i]) j++; if ((ss[i] === 'H' && j - i < 4) || (ss[i] === 'E' && j - i < 3)) ss.fill('C', i, j); i = j; }
+  return ss;
+}
+
+// ---------- view frame: ATP site left, first reference pocket right, largest remaining spread up
+function frameFor(k) {
+  const xyz = k.d.xyz, raw = i => new T.Vector3(xyz[3 * i - 3], xyz[3 * i - 2], xyz[3 * i - 1]);
+  const mean = ids => { const v = new T.Vector3(); let n = 0; ids.forEach(r => { v.add(raw(r)); n++; }); return v.divideScalar(n || 1); };
+  const cA = mean(k.atp), cR = mean(k.refs[0].res);
+  const X = cR.clone().sub(cA).normalize();
+  const dom = []; for (let r = 1; r <= k.n; r++) if (k.d.plddt[r - 1] >= 70 && raw(r).distanceTo(cA) < 30) dom.push(raw(r));
+  const mu = dom.reduce((s, p) => s.add(p), new T.Vector3()).divideScalar(dom.length);
+  const q = dom.map(p => { const v = p.clone().sub(mu); return v.addScaledVector(X, -v.dot(X)); });
+  let Y = new T.Vector3().crossVectors(X, new T.Vector3(.3, .5, .8)).normalize();
+  for (let it = 0; it < 60; it++) { const w = new T.Vector3(); q.forEach(v => w.addScaledVector(v, v.dot(Y))); w.addScaledVector(X, -w.dot(X)); Y = w.normalize(); }
+  const Z = new T.Vector3().crossVectors(X, Y), mid = mu.clone().lerp(cA.clone().add(cR).multiplyScalar(.5), .35);
+  const P = [null]; for (let r = 1; r <= k.n; r++) { const v = raw(r).sub(mid); P.push(new T.Vector3(v.dot(X), v.dot(Y), v.dot(Z))); }
+  const cAt = new T.Vector3(); let na = 0; k.atp.forEach(r => { cAt.add(P[r]); na++; }); cAt.divideScalar(na);
+  const inRef = new Set(); k.refs.forEach(f => f.res.forEach(r => inRef.add(r)));
+  const core = [false]; for (let r = 1; r <= k.n; r++) core.push(inRef.has(r) || k.atp.has(r) || (k.d.plddt[r - 1] >= 50 && P[r].distanceTo(cAt) <= 36));
+  let R = 20; for (let r = 1; r <= k.n; r++) if (core[r] && P[r].length() > R) R = P[r].length();
+  const nCore = core.filter(Boolean).length;
+  return { P, core, R, ss: assignSS(P.slice(1)), nCore };
+}
+
+// ---------- cartoon ribbon
+const lin = (r, g, b) => new T.Color().setRGB(r / 255, g / 255, b / 255, T.SRGBColorSpace);
+const SSCOL = { H: lin(156, 163, 174), E: lin(184, 190, 199), C: lin(116, 124, 136) };
+const RAMP = [[0, [90, 96, 108]], [.55, [86, 108, 148]], [.80, [55, 128, 216]], [.90, [108, 180, 255]], [1, [226, 242, 255]]];   // one hue, dark to light
+function ramp(t) { for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) { const a = RAMP[i - 1], b = RAMP[i], u = (t - a[0]) / (b[0] - a[0]); return lin(a[1][0] + (b[1][0] - a[1][0]) * u, a[1][1] + (b[1][1] - a[1][1]) * u, a[1][2] + (b[1][2] - a[1][2]) * u); } return lin(226, 242, 255); }
+
+function ribbon(F, ids, plain, mat) {
+  const P = F.P, ss = ids.map(r => plain ? 'C' : F.ss[r - 1]), m = ids.length;
+  const ctrl = ids.map((r, i) => {
+    if (i === 0 || i === m - 1) return P[r].clone();
+    const w = ss[i] === 'E' ? .5 : ss[i] === 'C' ? .66 : 1;
+    return P[r].clone().multiplyScalar(w).addScaledVector(P[ids[i - 1]], (1 - w) / 2).addScaledVector(P[ids[i + 1]], (1 - w) / 2);
+  });
+  // wide axis per residue: helix = local axis, strand = peptide-plane normal; sign kept continuous
+  let prevW = new T.Vector3(0, 1, 0);
+  const wide = ids.map((r, i) => {
+    let w;
+    if (ss[i] === 'H') w = ctrl[Math.min(m - 1, i + 2)].clone().sub(ctrl[Math.max(0, i - 2)]);
+    else if (i > 0 && i < m - 1) w = new T.Vector3().crossVectors(P[r].clone().sub(P[ids[i - 1]]), P[ids[i + 1]].clone().sub(P[r]));
+    else w = prevW.clone();
+    if (w.lengthSq() < 1e-6) w.copy(prevW);
+    w.normalize(); if (w.dot(prevW) < 0) w.negate(); prevW = w; return w;
+  });
+  const curve = new T.CatmullRomCurve3(ctrl, false, 'centripetal');
+  const SUB = plain ? 3 : 7, SIDES = plain ? 5 : 12, ns = (m - 1) * SUB;
+  const pos = new Float32Array((ns + 1) * SIDES * 3), nor = new Float32Array(pos.length), col = new Float32Array(pos.length), who = new Int32Array((ns + 1) * SIDES);
+  const dim = s => plain ? [.2, .2] : s === 'H' ? [1.3, .3] : s === 'E' ? [1.05, .22] : [.28, .28];
+  const tg = new T.Vector3(), w = new T.Vector3(), th = new T.Vector3(), p = new T.Vector3(), n = new T.Vector3();
+  for (let s = 0; s <= ns; s++) {
+    const u = s / ns, f = u * (m - 1), i = Math.min(m - 2, Math.floor(f)), a = f - i, near = a < .5 ? i : i + 1;
+    // getPoint(u) walks control points uniformly, so residue i sits at u = i / (m - 1)
+    curve.getPoint(u, p); curve.getTangent(u, tg);
+    w.copy(wide[i]).lerp(wide[i + 1], a); w.addScaledVector(tg, -w.dot(tg)).normalize(); th.crossVectors(tg, w).normalize();
+    let hw = dim(ss[i])[0] + (dim(ss[i + 1])[0] - dim(ss[i])[0]) * a, ht = dim(ss[i])[1] + (dim(ss[i + 1])[1] - dim(ss[i])[1]) * a;
+    if (ss[i] === 'E' && ss[i + 1] !== 'E') hw = 1.85 + (.25 - 1.85) * a;   // arrow head
+    if (s === 0 || s === ns) { hw *= .3; ht *= .3; }
+    for (let k = 0; k < SIDES; k++) {
+      const phi = k / SIDES * 6.2831853, c = Math.cos(phi), si = Math.sin(phi), o = (s * SIDES + k) * 3;
+      pos[o] = p.x + w.x * c * hw + th.x * si * ht; pos[o + 1] = p.y + w.y * c * hw + th.y * si * ht; pos[o + 2] = p.z + w.z * c * hw + th.z * si * ht;
+      n.set(w.x * c * ht + th.x * si * hw, w.y * c * ht + th.y * si * hw, w.z * c * ht + th.z * si * hw).normalize();
+      nor[o] = n.x; nor[o + 1] = n.y; nor[o + 2] = n.z;
+      who[s * SIDES + k] = ids[near];
+    }
+  }
+  const idx = [];
+  for (let s = 0; s < ns; s++) for (let k = 0; k < SIDES; k++) { const a = s * SIDES + k, b = s * SIDES + (k + 1) % SIDES, c = a + SIDES, d = b + SIDES; idx.push(a, c, b, b, c, d); }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(idx);
+  const mesh = new T.Mesh(g, mat); mesh.userData = { who, SIDES }; return mesh;
+}
+function segments(F, want) {
+  const out = []; let cur = [];
+  for (let r = 1; r < F.P.length; r++) {
+    const ok = want(r), gap = cur.length && (cur[cur.length - 1] !== r - 1 || F.P[r].distanceTo(F.P[r - 1]) > 4.8);
+    if (!ok || gap) { if (cur.length > 2) out.push(cur); cur = []; }
+    if (ok) cur.push(r);
+  }
+  if (cur.length > 2) out.push(cur);
+  return out;
+}
+
+// ---------- smooth molecular blobs (marching cubes over C-alpha positions)
+function blob(points, radius, res, mat) {
+  const box = new T.Box3().setFromPoints(points), c = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3());
+  const half = Math.max(size.x, size.y, size.z) / 2 + radius * 2.4;
+  const mc = new T.MarchingCubes(res, mat, false, false, 150000);
+  mc.isolation = 80; mc.reset();
+  const sub = 12, strength = Math.pow(radius / (2 * half), 2) * (80 + sub);
+  points.forEach(p => mc.addBall((p.x - c.x) / (2 * half) + .5, (p.y - c.y) / (2 * half) + .5, (p.z - c.z) / (2 * half) + .5, strength, sub));
+  mc.update();
+  // keep only the generated triangles so the preallocated field and buffers can be released
+  const used = mc.geometry.drawRange.count, g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(mc.geometry.attributes.position.array.slice(0, used * 3), 3));
+  g.setAttribute('normal', new T.BufferAttribute(mc.geometry.attributes.normal.array.slice(0, used * 3), 3));
+  mc.geometry.dispose();
+  const mesh = new T.Mesh(g, mat); mesh.position.copy(c); mesh.scale.setScalar(half); return mesh;
+}
+// fresnel shell: transparent facing the viewer, bright at the silhouette
+function shellMaterial(color, base, edge) {
+  return new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { col: { value: new T.Color(color) }, base: { value: base }, edge: { value: edge } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 col; uniform float base; uniform float edge; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.4); gl_FragColor = vec4(col * (0.75 + 0.6 * f), base + edge * f); \n#include <colorspace_fragment>\n }'
+  });
+}
+const std = (color, extra) => new T.MeshStandardMaterial(Object.assign({ color, roughness: .55, metalness: 0, envMapIntensity: .35 }, extra || {}));
+function sprite(tex, color, size, opacity, onTop) {
+  const s = new T.Sprite(new T.SpriteMaterial({ map: tex, color, transparent: true, opacity, depthWrite: false, depthTest: !onTop, toneMapped: false }));
+  s.scale.set(size, size, 1); if (onTop) s.renderOrder = 5; return s;
+}
+function dispose(group) {
+  group.traverse(o => { if (o.geometry && o.geometry !== BALL) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  group.clear();
+}
+
+// =============================== state ===============================
+let K, F, cur = METHODS[0], M, step = 1, target = 0, sel = null, labelsOn = true, surfOn = false, fullOn = false, reel = null, reelStart = 0;
+const gProtein = new T.Group(), gMarks = new T.Group();
+scene.add(gProtein, gMarks);
+let ribbons = [], ribbonMat = null, fullMeshes = [], surface = null, beads = [], tags = [], heatGoal = 0, heatNow = 0, heatDirty = true;
+const goal = { target: new T.Vector3(), dist: null, dir: null };
+const GUESS = '#3987E5', GUESS_LOW = '#2B4A70', COUNTED = '#199E70', KEY = '#D95926', ATPC = '#E9ECF1';
+const rankColor = r => r > 10 ? GUESS_LOW : GUESS;
+const centre = set => { const v = new T.Vector3(); let n = 0; set.forEach(r => { if (F.P[r]) { v.add(F.P[r]); n++; } }); return v.divideScalar(n || 1); };
+const sidePanels = () => document.body.classList.contains('cinema') || getComputedStyle($('drawer')).display === 'none' ? [0, 0] : [$('hud').offsetWidth + 16, $('drawer').offsetWidth + 14];
+const homeDist = () => {
+  const [l, r] = sidePanels(), free = Math.max(280, stage.clientWidth - l - r);
+  return F.R / Math.sin(camera.fov * Math.PI / 360) * (camera.aspect < 1.15 ? 1.12 / Math.max(.6, camera.aspect) : 1.04) * Math.max(1, Math.min(1.35, stage.clientHeight * .78 / free));
+};
+
+function buildProtein() {
+  dispose(gProtein); ribbons = []; fullMeshes = [];
+  F = frameFor(K);
+  const mat = std(0xffffff, { vertexColors: true, roughness: .62, side: T.DoubleSide });
+  ribbonMat = mat;
+  segments(F, r => F.core[r]).forEach(ids => { const m = ribbon(F, ids, false, mat); ribbons.push(m); gProtein.add(m); });
+  const faint = new T.MeshStandardMaterial({ color: 0x555c66, transparent: true, opacity: .25, depthWrite: false });
+  // extend each outside run by one residue so it visually joins the domain
+  segments(F, r => !F.core[r] || (r > 1 && !F.core[r - 1]) || (r < K.n && !F.core[r + 1])).forEach(ids => { const m = ribbon(F, ids, true, faint); m.geometry.deleteAttribute('color'); m.visible = fullOn; fullMeshes.push(m); gProtein.add(m); });
+  const pts = []; for (let r = 1; r <= K.n; r++) if (F.core[r]) pts.push(F.P[r]);
+  surface = blob(pts, 3.3, 72, shellMaterial(0x8b95a5, .008, .16));
+  surface.visible = surfOn; surface.renderOrder = 2; gProtein.add(surface);
+}
+
+function colourRibbons() {
+  const vals = Array.from(M.sc), sorted = vals.slice().sort((a, b) => a - b);
+  const heat = vals.map(x => { let lo = 0, hi = sorted.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid] < x) lo = mid + 1; else hi = mid; } return ramp(lo / (sorted.length - 1)); });
+  ribbons.forEach(m => {
+    const who = m.userData.who, n = who.length, base = new Float32Array(n * 3), hot = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const r = who[i], a = SSCOL[F.ss[r - 1]], b = heat[r - 1]; base.set([a.r, a.g, a.b], i * 3); hot.set([b.r, b.g, b.b], i * 3); }
+    m.userData.base = base; m.userData.hot = hot;
+  });
+  heatDirty = true;
+}
+function paint(t) {
+  ribbons.forEach(m => { const a = m.geometry.attributes.color, x = a.array, b = m.userData.base, h = m.userData.hot; for (let i = 0; i < x.length; i++) x[i] = b[i] + (h[i] - b[i]) * t; a.needsUpdate = true; });
+}
+
+let drawn = new Map();   // residue -> the ball that is visible there (the largest one); the legend is built from this
+function addBeads(res, color, radius, delay, opts) {
+  // toneMapped off keeps a ball close to the colour of its legend swatch
+  const mat = std(color, Object.assign({ emissive: new T.Color(color), emissiveIntensity: .25, toneMapped: false }, opts || {}));
+  const kind = { [ATPC]: 'atp', [COUNTED]: 'green', [GUESS]: 'blue', [GUESS_LOW]: 'dark' }[color];
+  res.forEach(r => { if (!F.P[r]) return; const b = new T.Mesh(BALL, mat); b.position.copy(F.P[r]); b.scale.setScalar(.001); gMarks.add(b); beads.push({ b, radius, at: performance.now() + delay });
+    if (!drawn.has(r) || drawn.get(r).radius < radius) drawn.set(r, { kind, radius }); });
+}
+function addTag(text, color, point, prio) {
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; el.style.borderColor = color; el.style.color = '#F2F4F7'; el.style.borderWidth = '2px';
+  $('labels').appendChild(el);
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.setAttribute('stroke', color); line.setAttribute('stroke-opacity', '.6'); $('leaders').appendChild(line);
+  tags.push({ el, line, point, prio, w: el.offsetWidth, h: el.offsetHeight });
+}
+
+function buildMarks() {
+  dispose(gMarks); beads = []; drawn = new Map(); tags = []; $('labels').innerHTML = ''; $('leaders').innerHTML = '';
+  const ref = K.refs[target];
+  // ATP site
+  if (step !== 2) {
+    addBeads(K.atp, ATPC, step === 1 ? 1.25 : .95, 0, { emissiveIntensity: .55, color: new T.Color('#FFFFFF') });
+    addTag('Known ATP site', ATPC, centre(K.atp), 2);
+  } else K.atp.forEach(r => { const s = sprite(RING, 0xffffff, 2.6, .75); s.position.copy(F.P[r]); gMarks.add(s); });
+  // candidates
+  if (step >= 3) {
+    const done = new Set();
+    M.cand.forEach((p, i) => {
+      const picked = sel === p.rank, isHit = step === 4 && p.ref, small = p.rank > 10 && !picked && !isHit;
+      const mine = [...p.res].filter(r => !done.has(r)); mine.forEach(r => done.add(r));
+      const color = isHit ? COUNTED : rankColor(p.rank);
+      const r0 = small ? .7 : picked ? 1.65 : 1.25, wait = calm ? 0 : Math.min(i, 12) * 90;
+      addBeads(mine.filter(r => F.core[r]), color, r0, wait);
+      addBeads(mine.filter(r => !F.core[r]), color, r0 * .6, wait, { transparent: true, opacity: .45 });   // no ribbon under these
+      if (picked) { const sh = blob([...p.res].map(r => F.P[r]), 2.7, 40, shellMaterial(new T.Color(color), .03, .5)); gMarks.add(sh); }
+      if (p.rank <= 5 || picked || isHit) addTag('#' + p.rank + (isHit ? '  ✓ ' + refShort(p.ref) : ''), color, centre(p.res), picked || isHit ? 3 : 1);
+    });
+  }
+  // reference pockets
+  if (step === 4) {
+    K.refs.forEach((f, i) => {
+      if (i === target) return;
+      f.res.forEach(r => { if (!K.unk.has(r)) { const s = sprite(RING, new T.Color(KEY), 1.8, .38); s.position.copy(F.P[r]); gMarks.add(s); } });
+    });
+    [...ref.res].filter(r => !K.unk.has(r)).forEach(r => { const s = sprite(RING, new T.Color(KEY), 4.8, 1, true); s.position.copy(F.P[r]); gMarks.add(s); });
+    addTag('Answer key: ' + refShort(ref.id) + ' · ' + ref.stratum, '#F4906A', centre(ref.res), 4);
+    const geo = new T.BufferGeometry().setFromPoints([centre(K.atp), centre(ref.res)]);
+    const line = new T.Line(geo, new T.LineDashedMaterial({ color: 0xd95926, dashSize: 1.4, gapSize: 1, transparent: true, opacity: .75 })); line.computeLineDistances(); gMarks.add(line);
+  }
+  // dim the protein while pocket markers are shown, so they stand out
+  ribbonMat.color.setScalar(step >= 3 ? .6 : 1);
+}
+
+function aim() {
+  const mid = (a, b) => a.clone().add(b).multiplyScalar(.5);
+  const t = new T.Vector3(); let z = 1;
+  if (step === 1) { t.copy(centre(K.atp)).multiplyScalar(.4); z = .98; }
+  else if (step === 3 && M.cand.length) { t.copy(centre(M.cand[0].res)).multiplyScalar(.6); z = .76; }
+  else if (step === 4) { t.copy(mid(centre(K.atp), centre(K.refs[target].res))).multiplyScalar(.7); z = .93; }
+  if (sel !== null) { const p = M.cand.find(c => c.rank === sel); if (p) { t.copy(centre(p.res)); z = .62; } }
+  goal.target.copy(t); goal.dist = homeDist() * z;
+}
+
+// ---------- text
+const STEPS = [
+  { cat: '01 · Known ATP site', title: 'The ATP site is already known: this is the starting point',
+    desc: () => `The ATP site of ${K.gene} is already known. Its ${K.atp.size} core residues (seen in at least 25% of nucleotide-bound structures) anchor the view; a candidate that matches them is taken out of the ranking.` },
+  { cat: '02 · Scores', title: 'Every residue gets a score',
+    desc: () => ({ mcnn: 'The network scores each residue from frozen ESM-2 and Boltz-2 features. Colour is the rank percentile of the score within this protein.',
+      probe: 'No network here: the score is the largest contact frequency that the Boltz-2 probe fragments reach on the residue' + (cur.key.endsWith('c1') ? ', with ADP placed in the ATP pocket.' : ', without a blocker.'),
+      p2rank: 'P2Rank scores residues from the predicted structure. Colour is the rank percentile of its residue score.' })[cur.kind] },
+  { cat: '03 · Pockets', title: 'Scored residues become ranked 3D pockets',
+    desc: () => (cur.kind === 'p2rank' ? 'P2Rank keeps its own pockets and ranking. ' : 'The 60 top-scoring residues are linked within 8 Å; each group of at least 4 residues is a pocket of at most 10, ranked by the mean of its 5 best scores. ') +
+      `${M.cand.length} candidate${M.cand.length === 1 ? '' : 's'} remain after the ATP match is removed.` },
+  { cat: '04 · Answer key', title: 'Does a candidate fall on a known distal pocket?',
+    desc: () => {
+      const ref = K.refs[target], name = refShort(ref.id), size = shared(ref.res, ref.res, K.unk);
+      const mine = M.cand.find(p => p.ref === ref.id);
+      if (mine) return `Candidate #${mine.rank} of ${M.cand.length} matches known distal ${name}: ${shared(mine.res, ref.res, K.unk)} of its ${size} residues, Jaccard ${mine.j.toFixed(2)}.`;
+      let best = null, bj = 0; M.cand.forEach(p => { const j = jaccard(p.res, ref.res, K.unk); if (j > bj) { bj = j; best = p; } });
+      if (best && bj >= JAC && best.ref) return `Candidate #${best.rank} reaches known distal ${name} (orange rings): ${shared(best.res, ref.res, K.unk)} of ${size} residues, Jaccard ${bj.toFixed(2)}. Each candidate counts once, and its better match is ${refShort(best.ref)} (Jaccard ${best.j.toFixed(2)}), so it is counted there and not for ${name}.`;
+      return `No candidate is counted for known distal ${name} (orange rings). ` + (best ? `The closest is #${best.rank}: ${shared(best.res, ref.res, K.unk)} of ${size} residues, Jaccard ${bj.toFixed(2)}.` : 'No candidate shares a residue with it.') +
+        (M.best ? ` This method does recover ${refShort(M.best.ref)} at rank ${M.best.rank}.` : ''); } }
+];
+
+function renderSide() {
+  const d = K.d, i = ORDER.indexOf(K.u);
+  $('ksel').value = K.u;
+  $('kmeta').innerHTML = `<b>${K.gene}</b> · UniProt ${K.u} · ${K.n} residues (${F.nCore} drawn as ribbon)<br>${d.fold === null ? '' : 'Test fold ' + d.fold + ' · '}homology cluster ${d.cluster} · ${K.refs.length} known distal pocket${K.refs.length > 1 ? 's' : ''} · ${i + 1} / ${NK}`;
+  const box = (v, l, c) => `<div class="kpi ${c || ''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const aj = M.atpPk ? jaccard(M.atpPk.res, K.atp, K.unk) : 0;
+  $('kpis').innerHTML = box(M.cand.length, 'predicted pockets in the ranking') +
+    box(M.atpPk ? 'yes' : 'no', M.atpPk ? `a guess matched the ATP site (was rank ${M.atpPk.raw}, J ${aj.toFixed(2)}) and was taken out` : 'did a guess match the known ATP site?', '') +
+    box(M.best ? 'rank ' + M.best.rank : 'none', M.best ? 'rank of the first counted guess' : 'no guess is counted for a known distal pocket', M.best ? (M.best.rank <= 3 ? 'good' : 'warn') : 'warn') +
+    box(`${M.hits.length} / ${K.refs.length}`, 'known distal pockets found, at any rank', M.hits.length ? 'good' : '');
+  let h = '';
+  GROUPS.forEach(g => { h += `<div class="mgroup">${g[0]}</div><div class="mrow">` + g[1].map((key, j) => `<button class="mbtn ${key === cur.key ? 'on' : ''}" aria-pressed="${key === cur.key}" data-k="${key}">${g[2][j]}</button>`).join('') + '</div>'; });
+  $('methods').innerHTML = h;
+  $('methods').querySelectorAll('.mbtn').forEach(b => b.onclick = () => setMethod(b.dataset.k));
+  $('steps').innerHTML = STEPS.map((s, n) => `<button class="sbtn ${step === n + 1 ? 'on' : ''}" data-s="${n + 1}"><b>${s.cat.split(' · ')[0]}</b>${s.title}${reel && step === n + 1 ? '<span class="prog" id="prog"></span>' : ''}</button>`).join('');
+  $('steps').querySelectorAll('.sbtn').forEach(b => b.onclick = () => { stopReel(); setStep(+b.dataset.s); });
+}
+function renderDrawer() {
+  $('chips').innerHTML = K.refs.map((f, i) => `<button class="chip ${i === target ? 'on' : ''} ${M.cand.some(p => p.ref === f.id) ? 'hit' : ''}" data-i="${i}" title="${f.res.size} residues, tier ${f.stratum}">${refShort(f.id)} · ${f.stratum}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { stopReel(); target = +b.dataset.i; sel = null; setStep(4); });
+  $('dtitle').textContent = cur.full;
+  let h = M.atpPk ? `<div class="prow"><span class="badge" style="background:var(--atp)">ATP</span><span><span class="t">Matches the ATP pocket</span><span class="s">removed from the ranking (was rank ${M.atpPk.raw})</span></span></div>` : '';
+  const ref = K.refs[target];
+  M.cand.forEach(p => {
+    const s = shared(p.res, ref.res, K.unk), off = [...p.res].filter(r => !F.core[r]).length;
+    h += `<button class="prow ${sel === p.rank ? 'on' : ''} ${p.ref && step === 4 ? 'hit' : ''}" data-r="${p.rank}"><span class="badge" style="color:#fff;background:${p.ref && step === 4 ? COUNTED : rankColor(p.rank)}">#${p.rank}</span><span><span class="t">Score ${p.score.toFixed(3)} · ${p.res.size} residues</span><span class="s">${p.ref ? `✓ counted for ${refShort(p.ref)} (overlap J = ${p.j.toFixed(2)})` : s ? `shares ${s} residue${s > 1 ? 's' : ''} with ${refShort(ref.id)}` : 'on no known distal pocket'}${off ? `<br>${off} residue${off > 1 ? 's' : ''} outside the drawn domain` : ''}</span></span></button>`;
+  });
+  $('plist').innerHTML = h || '<div class="prow"><span></span><span class="s">No candidate pocket left.</span></div>';
+  $('plist').querySelectorAll('.prow[data-r]').forEach(el => el.onclick = () => { stopReel(); const r = +el.dataset.r; sel = sel === r ? null : r; if (step < 3) step = 3; refresh(); });
+}
+// every legend entry is shown only if that mark is on screen right now
+function renderLegend() {
+  const row = (key, sw, name, text) => `<div class="lg" data-k="${key}">${sw}<div><b>${name}</b>${text}</div></div>`;
+  const sw = (cls, c, dot) => `<span class="sw ${cls}" style="--c:${c}${dot ? ';--dot:' + dot : ''}"></span>`;
+  const note = (t, key) => `<div class="lg note" data-k="${key || 'note'}"><div>${t}</div></div>`;
+  const has = new Set([...drawn.values()].map(d => d.kind));
+  const atp = has.has('atp') ? row('atp', sw('', 'var(--atp)'), 'White balls: known ATP site', 'Where ATP binds. It is given in advance, so no method gets credit for it.') : '';
+  const ball = 'Each ball is one residue, one building block of the protein.';
+  let h;
+  if (step === 1) h = atp + row('ribbon', sw('line', '#7A818C'), 'Grey ribbon: the protein', 'It only shows the shape of the kinase.') + note(ball);
+  else if (step === 2) h = note('<b>Ribbon colour: the score of each residue</b>How strongly the method points at a residue, compared with the others in this kinase.<span id="ramp"></span><span class="ends"><span>low score</span><span>high score</span></span>') +
+    row('atp-ring', sw('ring', 'var(--atp)'), 'White rings: known ATP site', 'Shown for orientation only.');
+  else if (step === 3) h = (has.has('blue') ? row('blue', sw('', 'var(--guess)'), 'Blue balls: predicted pockets', 'The guesses of the method. #1 is its first choice.') : '') +
+    (has.has('dark') ? row('dark', sw('', GUESS_LOW), 'Dark blue balls: lower guesses', 'Predicted pockets ranked below 10.') : '') +
+    (has.has('blue') || has.has('dark') ? '' : note('This method has no predicted pocket left in the ranking.', 'noguess')) + atp + note(ball);
+  else {
+    const ref = K.refs[target], inside = new Set([...ref.res].filter(r => !K.unk.has(r) && drawn.has(r)).map(r => drawn.get(r).kind));
+    const guesses = [['green', 'green', 'var(--counted)'], ['blue', 'blue', 'var(--guess)'], ['dark', 'dark blue', GUESS_LOW]].filter(g => inside.has(g[0]));
+    h = row('big', sw('ring', 'var(--key)'), 'Large orange rings: selected answer', 'A site away from the ATP site where lab structures show a bound ligand. Used only to check the guesses.') +
+      (K.refs.length > 1 ? row('faint', sw('faint', 'var(--key)'), 'Small orange rings: other answers', 'Click an orange button at the top right to select one.') : '') +
+      (has.has('green') ? row('green', sw('', 'var(--counted)'), 'Green balls ✓: counted guess', 'A predicted pocket that gets credit for one known distal pocket.') : '') +
+      (has.has('blue') ? row('blue', sw('', 'var(--guess)'), 'Blue balls: guess not counted', 'It gets no credit, although it may still touch an answer.') : '') +
+      (has.has('dark') ? row('dark', sw('', GUESS_LOW), 'Dark blue balls: lower guesses', 'Not counted and ranked below 10.') : '') +
+      (guesses.length ? row('in-' + guesses.map(g => g[0]).join('-'), sw('both', 'var(--key)', guesses[0][2]), `${guesses.map(g => g[1]).join(' or ').replace(/^./, c => c.toUpperCase())} ball inside a large ring`, 'A residue that is in a guess and in the selected answer.') : '') +
+      (inside.has('atp') ? row('in-atp', sw('both', 'var(--key)', 'var(--atp)'), 'White ball inside a large ring', 'A residue of the ATP site that is also in the selected answer.') : '') +
+      atp +
+      (guesses.length ? '' : note('<b>No guess touches the selected answer</b>so no green or blue ball sits inside a large ring.', 'untouched')) +
+      note('A guess is counted when J ≥ 0.25. J = residues in both, divided by residues in either one (unknown residues left out). Each guess counts once.');
+  }
+  $('lgbody').innerHTML = h;
+}
+function renderHud() {
+  const s = STEPS[step - 1], h = $('hud');
+  $('hcat').textContent = K.gene + ' · ' + s.cat; $('htitle').textContent = s.title; $('hdesc').textContent = s.desc();
+  h.classList.remove('fade'); void h.offsetWidth; h.classList.add('fade');
+}
+
+function refresh() { buildMarks(); aim(); renderSide(); renderDrawer(); renderHud(); renderLegend(); heatGoal = step === 2 ? 1 : 0; }
+function setStep(s) { step = s; sel = null; refresh(); }
+// AURKA is the case study built around pocket 2, so it stays on pocket 2 whether or not a method recovers it
+function defaultTarget() { if (K.u === 'O14965') return 0; const i = M.best ? K.refs.findIndex(f => f.id === M.best.ref) : 0; return Math.max(0, i); }
+function setMethod(key) { cur = METHODS.find(m => m.key === key); M = method(K, key); target = defaultTarget(); sel = null; colourRibbons(); fillPicker(); refresh(); }
+function setKinase(u, keepStep) {
+  K = kinase(u); M = method(K, cur.key); target = defaultTarget(); sel = null; if (!keepStep) step = 1;
+  buildProtein(); colourRibbons(); heatNow = step === 2 ? 1 : 0; paint(heatNow); heatDirty = false;
+  const h = homeDist(); camera.position.set(0, h * .16, h * 1.5); controls.target.set(0, 0, 0); goal.dir = null;
+  refresh();
+  try { history.replaceState(null, '', '#' + K.gene); } catch (e) { /* file:// may refuse */ }
+}
+
+// ---------- overview of all kinases
+function outcome(u) { const b = method(kinase(u), cur.key).best; return !b ? ['', 'not recovered'] : b.rank <= 3 ? ['h3', 'rank ' + b.rank] : b.rank <= 10 ? ['h10', 'rank ' + b.rank] : ['hx', 'rank ' + b.rank]; }
+function renderOver() {
+  const rate = n => `<span class="cellbar" style="width:${Math.round(n / NK * 90)}px"></span>${(n / NK).toFixed(3)}`;
+  const me = AGG.find(a => a.m.key === cur.key);
+  $('over').innerHTML = `<button class="cbtn close" id="oclose">Close (Esc)</button><h2>Tested on all ${NK} kinases of the endpoint</h2>
+    <p>A kinase counts as a hit at Top-k when one of its first k candidates (ATP match removed) is matched one-to-one to a known distal pocket (the answer key) with Jaccard ≥ ${JAC} after unknown residues are dropped. Every kinase with at least one T1–T3 answer-key pocket is included; none is hand-picked. Click a row to change the method.</p>
+    <div class="scroll"><table><thead><tr><th>Method</th><th>Top-1</th><th>Top-3</th><th>Top-5</th><th>Top-10</th><th>Candidates / kinase</th><th>Top-3, ≥10 Å tier</th></tr></thead><tbody>
+    ${AGG.map(a => `<tr data-k="${a.m.key}" class="${a.m.key === cur.key ? 'on' : ''}"><td>${a.m.full}</td><td>${(a.hit[1] / NK).toFixed(3)}</td><td>${rate(a.hit[3])}</td><td>${(a.hit[5] / NK).toFixed(3)}</td><td>${(a.hit[10] / NK).toFixed(3)}</td><td>${(a.cands / NK).toFixed(1)}</td><td>${a.t3} / ${a.t3n}</td></tr>`).join('')}
+    </tbody></table></div>
+    <h2>${cur.full}: kinase by kinase</h2>
+    <div class="key"><span><i style="background:#199E70"></i>Top-3: ${me.hit[3]}</span><span><i style="background:#3987E5"></i>rank 4–10: ${me.hit[10] - me.hit[3]}</span><span><i style="background:#9AA3AF"></i>rank above 10: ${ORDER.filter(u => outcome(u)[0] === 'hx').length}</span><span><i style="background:#2A313B"></i>not recovered: ${ORDER.filter(u => !outcome(u)[0]).length}</span></div>
+    <div class="grid">${ORDER.map(u => { const o = outcome(u); return `<button class="tile ${o[0]} ${u === K.u ? 'cur' : ''}" data-u="${u}"><b>${KIN[u].gene}</b><span>${o[1]}</span></button>`; }).join('')}</div>`;
+  $('oclose').onclick = () => toggleOver(false);
+  $('over').querySelectorAll('tbody tr').forEach(r => r.onclick = () => { const y = $('over').scrollTop; setMethod(r.dataset.k); renderOver(); $('over').scrollTop = y; });
+  $('over').querySelectorAll('.tile').forEach(b => b.onclick = () => { toggleOver(false); stopReel(); setKinase(b.dataset.u, false); setStep(4); });
+}
+function toggleOver(on) { const o = $('over'); if (on === undefined) on = !o.classList.contains('on'); if (on) { stopReel(); renderOver(); } o.classList.toggle('on', on); }
+function fillPicker() {
+  $('ksel').innerHTML = ORDER.map(u => { const o = outcome(u); return `<option value="${u}">${o[0] === 'h3' ? '● ' : o[0] ? '○ ' : '· '}${KIN[u].gene} (${o[1]})</option>`; }).join('');
+  if (K) $('ksel').value = K.u;
+}
+
+// ---------- animation
+const labelsBox = () => ({ w: stage.clientWidth, h: stage.clientHeight });
+function resize() {
+  const { w, h } = labelsBox(); if (!w || !h) return;
+  renderer.setSize(w, h); camera.aspect = w / h;
+  // keep the structure centred in the space left of the candidate list
+  const [l, r] = sidePanels();
+  camera.setViewOffset(w, h, (r - l) * .5, 0, w, h); camera.updateProjectionMatrix();
+  if (F) aim();
+}
+new ResizeObserver(resize).observe(stage);
+const v3 = new T.Vector3();
+function layoutTags() {
+  const { w, h } = labelsBox(), placed = [];
+  const centreX = w / 2, centreY = h / 2;
+  tags.slice().sort((a, b) => b.prio - a.prio).forEach(t => {
+    v3.copy(t.point).project(camera);
+    const show = labelsOn && v3.z < 1;
+    t.el.style.display = show ? '' : 'none'; t.line.style.display = show ? '' : 'none';
+    if (!show) return;
+    const ax = (v3.x + 1) / 2 * w, ay = (1 - v3.y) / 2 * h;
+    let dx = ax - centreX, dy = ay - centreY; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    let x = ax + dx * 62 - t.w / 2, y = ay + dy * 52 - t.h / 2;
+    for (let it = 0; it < 14; it++) { const hit = placed.find(q => x < q.x + q.w + 4 && x + t.w + 4 > q.x && y < q.y + q.h + 4 && y + t.h + 4 > q.y); if (!hit) break; y = dy >= 0 ? hit.y + hit.h + 5 : hit.y - t.h - 5; }
+    x = Math.max(6, Math.min(w - t.w - 6, x)); y = Math.max(6, Math.min(h - t.h - 6, y));
+    placed.push({ x, y, w: t.w, h: t.h });
+    t.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    t.line.setAttribute('x1', ax); t.line.setAttribute('y1', ay); t.line.setAttribute('x2', x + t.w / 2); t.line.setAttribute('y2', y + t.h / 2);
+  });
+}
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const ease = calm ? 1 : 1 - Math.exp(-dt * 3.6);
+  if (goal.dist !== null) {
+    const off = camera.position.clone().sub(controls.target), d = off.length();
+    controls.target.lerp(goal.target, ease);
+    if (goal.dir) { off.normalize().lerp(goal.dir, ease).normalize(); if (off.angleTo(goal.dir) < .02) goal.dir = null; } else off.normalize();
+    const nd = d + (goal.dist - d) * ease;
+    camera.position.copy(controls.target).addScaledVector(off, nd);
+    if (!goal.dir && Math.abs(goal.dist - nd) < .15 && controls.target.distanceTo(goal.target) < .1) goal.dist = null;
+  }
+  controls.update(dt);
+  const dist = camera.position.distanceTo(controls.target);
+  scene.fog.near = dist - F.R * .35; scene.fog.far = dist + F.R * 2.4;
+  if (heatDirty || Math.abs(heatNow - heatGoal) > .002) { heatNow += (heatGoal - heatNow) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (Math.abs(heatNow - heatGoal) <= .002) heatNow = heatGoal; paint(heatNow); heatDirty = false; }
+  beads.forEach(o => { const u = Math.max(0, Math.min(1, (now - o.at) / 420)), s = u === 1 ? 1 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2); o.b.scale.setScalar(Math.max(.001, o.radius * s)); });
+  if (reel) { const f = (now - reelStart) / 6500; const bar = $('prog'); if (bar) bar.style.width = Math.min(100, f * 100) + '%'; if (f >= 1) { reelStart = now; setStep(step % 4 + 1); } }
+  renderer.render(scene, camera);
+  layoutTags();
+  requestAnimationFrame(tick);
+}
+
+// ---------- interaction
+const tip = $('tip'); let down = false;
+controls.addEventListener('start', () => { goal.dist = null; goal.dir = null; down = true; tip.style.display = 'none'; });
+controls.addEventListener('end', () => down = false);
+renderer.domElement.addEventListener('pointermove', e => {
+  if (down) return;
+  const box = renderer.domElement.getBoundingClientRect(), mx = e.clientX - box.left, my = e.clientY - box.top;
+  let best = null, bd = 13, bz = 2;
+  for (let r = 1; r <= K.n; r++) {
+    if (!F.core[r] && !fullOn) continue;
+    v3.copy(F.P[r]).project(camera);
+    const d = Math.hypot((v3.x + 1) / 2 * box.width - mx, (1 - v3.y) / 2 * box.height - my);
+    if (d < bd && (d < bd - 3 || v3.z < bz)) { bd = d; bz = v3.z; best = r; }
+  }
+  if (!best) { tip.style.display = 'none'; return; }
+  const t = []; if (K.atp.has(best)) t.push('ATP pocket'); K.refs.forEach(f => { if (f.res.has(best)) t.push('known distal ' + refShort(f.id)); });
+  M.cand.forEach(p => { if (p.res.has(best)) t.push('candidate #' + p.rank); });
+  tip.style.display = 'block'; tip.style.left = Math.min(mx + 16, box.width - 250) + 'px'; tip.style.top = (my + 14) + 'px';
+  tip.innerHTML = `<b>Residue ${best}</b> · pLDDT ${K.d.plddt[best - 1]}<br>score ${M.sc[best - 1].toFixed(3)}${K.unk.has(best) ? ' · unknown label' : ''}${t.length ? '<br>' + t.join(' · ') : ''}`;
+});
+renderer.domElement.addEventListener('pointerleave', () => tip.style.display = 'none');
+function resetView() { sel = null; refresh(); goal.dir = new T.Vector3(0, .08, 1).normalize(); }
+renderer.domElement.addEventListener('dblclick', resetView);
+$('brst').onclick = resetView;
+const rotLabel = () => { $('brot').textContent = (controls.autoRotate ? '⏸' : '▶') + ' Rotation'; $('brot').classList.toggle('on', controls.autoRotate); };
+$('brot').onclick = () => { controls.autoRotate = !controls.autoRotate; rotLabel(); };
+$('rspd').oninput = e => controls.autoRotateSpeed = .6 * +e.target.value;
+const motionUI = () => { document.body.classList.toggle('calm', calm); $('bmot').classList.toggle('on', !calm); $('bmot').setAttribute('aria-pressed', !calm); };
+$('bmot').onclick = () => { calm = !calm; controls.autoRotate = !calm; motionUI(); rotLabel(); };
+$('bsurf').onclick = () => { surfOn = !surfOn; surface.visible = surfOn; $('bsurf').classList.toggle('on', surfOn); };
+$('blab').onclick = () => { labelsOn = !labelsOn; $('blab').classList.toggle('on', labelsOn); };
+$('bfull').onclick = () => { fullOn = !fullOn; fullMeshes.forEach(m => m.visible = fullOn); $('bfull').classList.toggle('on', fullOn); };
+const cinema = on => { document.body.classList.toggle('cinema', on); requestAnimationFrame(resize); };
+$('bcin').onclick = () => cinema(true); $('exit').onclick = () => cinema(false);
+const hop = d => { setKinase(ORDER[(ORDER.indexOf(K.u) + d + NK) % NK], true); };
+$('prev').onclick = () => hop(-1); $('next').onclick = () => hop(1);
+$('ksel').onchange = e => { setKinase(e.target.value, true); e.target.blur(); };
+$('bover').onclick = () => toggleOver(true);
+function stopReel() { if (!reel) return; reel = null; $('reel').classList.remove('on'); $('reel').textContent = '▶ Play the 4 steps'; if (K) renderSide(); }
+$('reel').onclick = () => { if (reel) return stopReel(); reel = true; reelStart = performance.now(); $('reel').classList.add('on'); $('reel').textContent = '⏹ Stop'; setStep(1); };
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleOver(false); cinema(false); return; }
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key >= '1' && e.key <= '4') { stopReel(); setStep(+e.key); }
+  else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('brot').click(); }
+  else if (e.key === 'r' || e.key === 'R') resetView();
+  else if (e.key === 'g' || e.key === 'G') toggleOver();
+  else if (e.key === 'ArrowLeft') hop(-1);
+  else if (e.key === 'ArrowRight') hop(1);
+});
+
+$('foot').innerHTML = 'Data: stage C of 2026-12-01, out-of-fold scores on the prespecified split, 43 kinases. That split keeps two homologous pairs in different folds (ABL1–SRC, KIT–FGFR2). The ribbon shape is estimated from C-alpha distances, and it hides residues with pLDDT below 50 or farther than 36 Å from the ATP site (see Full chain).<br>Drag to rotate · wheel to zoom · keys 1–4 steps, ← → kinase, G overview, Space rotation, R reset.';
+
+const fromHash = ORDER.find(u => '#' + KIN[u].gene === decodeURIComponent(location.hash));
+const first = fromHash || (KIN.O14965 ? 'O14965' : ORDER[0]);
+K = kinase(first); M = method(K, cur.key); fillPicker(); K = null;
+resize(); motionUI(); rotLabel(); setKinase(first, false); resize();
+requestAnimationFrame(tick);
+// for testing: what is really in the 3D scene, read from the meshes and sprites themselves (not from `drawn`)
+function sceneMarks() {
+  const top = new Map(), big = [], key = v => v.toArray().map(n => n.toFixed(3)).join();
+  let faint = 0;
+  beads.forEach(o => { const k = key(o.b.position); if (!top.has(k) || top.get(k).r < o.radius) top.set(k, { r: o.radius, c: '#' + o.b.material.emissive.getHexString().toUpperCase() }); });
+  gMarks.children.forEach(o => { if (!o.isSprite) return; if (o.scale.x > 4) big.push(key(o.position)); else if (o.scale.x < 2) faint++; });
+  return { balls: [...new Set([...top.values()].map(v => v.c))], inRing: [...new Set(big.filter(k => top.has(k)).map(k => top.get(k).c))], big: big.length, faint, colors: { atp: ATPC, green: COUNTED, blue: GUESS, dark: GUESS_LOW } };
+}
+window.__app = { sceneMarks, setKinase, setStep, setMethod, toggleOver, ORDER, METHODS, AGG, state: () => ({ gene: K.gene, step, cand: M.cand.length, best: M.best && M.best.rank }) };
+})();
+</script>
+</body>
+</html>

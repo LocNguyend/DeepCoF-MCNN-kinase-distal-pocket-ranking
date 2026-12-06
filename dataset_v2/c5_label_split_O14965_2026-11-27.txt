@@ -1,0 +1,28 @@
+C5 tach nhan Type IV theo tui: O14965 (AURKA), nguong Jaccard 0.5, 2026-11-27.
+gom tui tren TOAN BO cau truc (194 entry, 284 ban sao ligand >= 15 nguyen tu), khong phai tren bang Type IV.
+nucleotide khai bao: ACP,AD9,ADN,ADP,AGS,AMP,ANP,APC,APR,ATP,ATR,GDP,GNP,GSP,GTP
+
+tui khe_ATP  copy entry ligand nucl n_res       dai  ligand nhieu nhat
+  1      CO   235   194     98  102    56   137-291  ADPx71, ATPx10, ANPx8, ACPx7, MPYx6, ZZLx6
+  2       -    36    36     32    1    14   166-206  5DNx4, 5E1x2, 5E2x1, 9QKx1, 9QTx1, A5Qx1
+  3       -     4     4      4    0     8   128-209  A5Hx1, A5Kx1, A9Bx1, A9Ex1
+  4       -     4     2      2    0     9   289-306  R7Dx2, R74x2
+
+nhan c1 phan theo TUNG tui (mot residue co the thuoc nhieu tui):
+tui khe_ATP n_res_tui trong_nhan ngoai_nhan  residue cua tui NAM TRONG nhan
+  1      CO        56         16         40  143,144,162,164,169,174,177,178,181,182,195,274,276,277,280,290
+  2       -        14         14          0  166,169,170,175,178,179,182,183,199,200,201,202,203,206
+  3       -         8          8          0  128,133,152,157,159,195,197,209
+  4       -         9          9          0  289,290,293,296,300,301,302,303,306
+
+nhan c1 cua AURKA: 61 residue duong (54 tu ligand giong thuoc)
+       nhom  pos pos_drug
+     nonatp   39       37
+        atp   10       10
+       both    6        6
+ unassigned    6        1
+
+ngoai khe ATP (nhan moi): 128,133,152,157,159,166,170,175,179,183,184,187,188,197,199,200,201,202,203,206,209,246,250,252,286,287,288,289,293,296,300,301,302,303,306,334,338,365,366
+khe ATP (bo khoi nhan)  : 143,144,162,164,174,177,181,274,276,277
+ca hai tui              : 169,178,182,195,280,290
+khong tui nao cham      : 247,248,308,373,374,375

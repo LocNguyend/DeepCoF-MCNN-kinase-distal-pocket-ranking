@@ -1,0 +1,28 @@
+727 ban sao ligand (Kincore) cua 6 protein trong 394 entry co file; nhan giai doan A: a1_label_states_2026-12-02_pdbfull.tsv
+200 / 394 entry
+B1 reference pocket, ATP pocket va phan tang (P1-P3 + phu luc A cua pocket_ranking/04_rules_pocket_2026-12-01.md), 2026-12-04
+ban sao ligand: 727 vao tui, tu 394 entry; nhan giai doan A: a1_label_states_2026-12-02_pdbfull.tsv
+tu kiem 1 (vi tri Allosteric trung khop c1): 27 ban sao khop, 0 lech, 0 ban sao c1 khong co; c1 co 899 dong
+
+Tui theo loai: ref_distal 9, atp 6, unknown_pocket 5, atp_site_other 2, proximal 1
+Protein co ATP pocket xac dinh: 6 / 6
+Protein co >=1 ref_distal pocket: 6 / 6
+Protein co >=2 ref_distal pocket: 2
+
+Phan tang cua ref_distal pocket (phu luc A3, do tren cau truc dai dien, nguong dong thuan 25%):
+
+| Tang | Nghia | So ref_distal pocket | So protein |
+|---|---|---:|---:|
+| T1 | f_ov > 0 hoac d_min < 5 A — ke khe ATP | 4 | 4 |
+| T2 | 5 <= d_min < 10 A | 2 | 2 |
+| T3 | d_min >= 10 A | 3 | 3 |
+
+MAU SO CUA ENDPOINT CHINH (A4: ref_distal khong thuoc T0): 9 pocket tren 6 kinase. Rieng T2+T3: 5 pocket tren 4 kinase. Con so gop khong bao gio dung mot minh.
+
+Do ben nguong gom tui (P1): o 0,5 co 23 tui / 9 ref_distal; o 0.3 co 20 tui / 10 ref_distal, ATP pocket giong het o 4/6 protein; o 0.6 co 25 tui / 10 ref_distal, ATP pocket giong het o 5/6 protein
+Do ben nguong dong thuan khe ATP (A2): o 25% tong residue nen 105, phan tang ref_distal T1=4 T2=2 T3=3; o 50% tong residue nen 91, phan tang T1=3 T2=3 T3=3; o 75% tong residue nen 86, phan tang T1=3 T2=3 T3=3
+
+
+bang: pocket_ranking/results/b1_pockets_2026-12-04.tsv va b1_copies_2026-12-04.tsv
+dataset_v2/ khong bi ghi. Entry cua structures_mut/ chi gop vao ATP pocket (assert da kiem: khong entry nao mang Type3/Allosteric).
+Chua lam: buoc 2 cua giai doan A (doc tay publication) se chi THU HEP tap ref_distal.

@@ -1,0 +1,40 @@
+split	method	rank	rank_raw	matched_ref	jaccard	residues
+stored	P2Rank (hang goc)	1	1			147,162,258,260,261,263,273,275,277,290
+stored	P2Rank (hang goc)	2	2			3,27,29,50,51,97,98,102,124,127
+stored	P2Rank (hang goc)	3	3			177,180,181,184,253,280,306
+stored	P2Rank (hang goc)	4	4			219,223,260,290,291,294,321,325,327,330
+stored	P2Rank (hang goc)	5	5			245,248,249,308,309,312,373,374,394
+stored	P2Rank (hang goc)	6	6			70,190,191,192,239,242,389,390,392,402
+stored	P2Rank (hang goc)	7	7	O14965_p6	0.300	38,41,43,187,189,246,250,396,400
+stored	P2Rank (hang goc)	8	8			62,65,66,189,190,193,195,211,403
+stored	P2Rank (hang goc)	9	9			15,17,18,21,84,133,134,153
+stored	P2Rank (hang goc)	ATP		atp_core		
+stored	Probe-only c0 (max)	1	1			139,147,160,174,175,178,181,199,206,211
+stored	Probe-only c0 (max)	ATP		atp_core		
+stored	Probe-only c1 (max)	1	1	O14965_p3	0.400	144,162,169,174,177,178,179,181,199,206
+stored	Probe-only c1 (max)	ATP		atp_core		
+stored	ESM2+Probe+MCNN [s2026]	1	1	O14965_p2	0.333	162,174,175,177,178,179,199,201,206,274
+stored	ESM2+Probe+MCNN [s2026]	ATP		atp_core		
+stored	ESM2+Probe+MCNN [s2027]	1	1	O14965_p2	0.412	144,169,174,175,177,178,179,199,201,206
+stored	ESM2+Probe+MCNN [s2027]	ATP		atp_core		
+stored	ESM2+Probe+MCNN [s2028]	1	1	O14965_p3	0.400	144,174,175,177,178,179,199,206,274,277
+stored	ESM2+Probe+MCNN [s2028]	2	2			346,347,348,351
+stored	ESM2+Probe+MCNN [s2028]	ATP		atp_core		
+stored	DeepCoF-MCNN [s2026]	1	1	O14965_p3	0.400	144,162,174,177,178,179,181,199,201,206
+stored	DeepCoF-MCNN [s2026]	ATP		atp_core		
+stored	DeepCoF-MCNN [s2027]	1	1	O14965_p3	0.400	144,169,174,177,178,189,199,206,274,277
+stored	DeepCoF-MCNN [s2027]	ATP		atp_core		
+stored	DeepCoF-MCNN [s2028]	1	1	O14965_p3	0.400	144,162,174,177,178,199,204,251,255,277
+stored	DeepCoF-MCNN [s2028]	ATP		atp_core		
+domain	ESM2+Probe+MCNN [s2026]	1	1			144,174,175,177,178,179,201,289,296,334
+domain	ESM2+Probe+MCNN [s2026]	ATP		atp_core		
+domain	ESM2+Probe+MCNN [s2027]	1	1	O14965_p2	0.263	144,166,174,175,177,178,179,201,289,293
+domain	ESM2+Probe+MCNN [s2027]	ATP		atp_core		
+domain	ESM2+Probe+MCNN [s2028]	1	1	O14965_p3	0.250	144,174,175,177,178,179,206,288,294,296
+domain	ESM2+Probe+MCNN [s2028]	ATP		atp_core		
+domain	DeepCoF-MCNN [s2026]	1	1			144,165,174,178,251,289,306,334,338,346
+domain	DeepCoF-MCNN [s2026]	ATP		atp_core		
+domain	DeepCoF-MCNN [s2027]	1	1			144,152,186,242,276,277,290,306,322,338
+domain	DeepCoF-MCNN [s2027]	ATP		atp_core		
+domain	DeepCoF-MCNN [s2028]	1	1	O14965_p3	0.312	144,162,177,178,236,251,276,301,334,338
+domain	DeepCoF-MCNN [s2028]	ATP		atp_core		

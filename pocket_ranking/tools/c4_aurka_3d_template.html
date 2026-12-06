@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURKA distal pocket ranking, 3D</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #08141A; color: #E6EFEE;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 390px 1fr; height: 100%; }
+  body.cinema .layout { grid-template-columns: 1fr; }
+  body.cinema .sidebar, body.cinema #drawer, body.cinema #legend { display: none; }
+
+  .sidebar { padding: 22px 22px 18px; overflow-y: auto; background: #0B1B22; border-right: 1px solid #17303A;
+    display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { font-size: 11px; letter-spacing: 2.2px; font-weight: 600; color: #6FD6C3; text-transform: uppercase; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.22; font-weight: 650; letter-spacing: -0.2px; }
+  .thesis { font-size: 13px; line-height: 1.5; color: #B9CBCB; background: #0F2630; border: 1px solid #1B3743;
+    border-radius: 10px; padding: 11px 13px; }
+  .thesis b { color: #E6EFEE; font-weight: 600; }
+  .sect { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #7F969C; font-weight: 600; margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { background: #0F2630; border: 1px solid #1B3743; border-radius: 10px; padding: 9px 11px; min-height: 66px; }
+  .kpi .v { font-size: 17px; font-weight: 650; line-height: 1.2; }
+  .kpi .l { font-size: 11px; color: #7F969C; margin-top: 3px; line-height: 1.3; }
+  .kpi.good .v { color: #6FD6C3; } .kpi.warn .v { color: #F0B25E; }
+  .mgroup { font-size: 11px; color: #7F969C; margin: 6px 0 4px; }
+  .mrow { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mbtn { padding: 6px 10px; border-radius: 8px; border: 1px solid #234452; background: #0F2630; font-size: 12.5px; color: #C9D8D8; }
+  .mbtn:hover { border-color: #3E7385; }
+  .mbtn.on { background: #14424A; border-color: #6FD6C3; color: #fff; }
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .sbtn { text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid #1B3743; background: #0F2630;
+    font-size: 13px; line-height: 1.3; color: #C9D8D8; }
+  .sbtn b { color: #6FD6C3; margin-right: 6px; }
+  .sbtn.on { background: #14424A; border-color: #6FD6C3; color: #fff; }
+  .reel { padding: 10px 12px; border-radius: 10px; border: 1px solid #F0B25E; background: #2A2210; color: #F6D79B; font-weight: 600; font-size: 13px; }
+  .reel.on { background: #F0B25E; color: #1A1306; }
+  .foot { font-size: 11px; line-height: 1.5; color: #6F868C; margin-top: auto; padding-top: 6px; }
+
+  #stage { position: relative; overflow: hidden; background: radial-gradient(ellipse at 55% 45%, #12303A 0%, #08141A 70%); }
+  canvas { display: block; cursor: grab; }
+  canvas.drag { cursor: grabbing; }
+  .hud { position: absolute; left: 22px; top: 18px; max-width: min(470px, calc(100% - 370px)); pointer-events: none; }
+  body.cinema .hud { max-width: 560px; }
+  .hud .cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6FD6C3; font-weight: 600; }
+  .hud h2 { margin: 6px 0 8px; font-size: 21px; line-height: 1.22; font-weight: 650; }
+  .hud p { margin: 0; font-size: 13px; line-height: 1.55; color: #B9CBCB; text-shadow: 0 1px 8px #08141A; }
+  #drawer { position: absolute; right: 16px; top: 16px; width: 300px; max-height: calc(100% - 120px); overflow-y: auto;
+    background: rgba(11, 27, 34, 0.92); border: 1px solid #1F3F4B; border-radius: 12px; padding: 10px; }
+  #drawer h3 { margin: 2px 4px 8px; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #7F969C; font-weight: 600; }
+  .prow { display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 8px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+  .prow:hover { background: #12303A; }
+  .prow.on { background: #14424A; border-color: #6FD6C3; }
+  .badge { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #06151A; }
+  .prow .t { font-size: 13px; font-weight: 600; } .prow .s { font-size: 11.5px; color: #9FB3B8; line-height: 1.4; margin-top: 2px; }
+  .prow.atp .badge { background: #3A4F58; color: #C9D8D8; }
+  #legend { position: absolute; left: 22px; bottom: 58px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #B9CBCB; max-width: 760px; pointer-events: none; }
+  #legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  #legend i.ring { background: none; border: 2.5px solid; }
+  #ramp { display: inline-block; width: 86px; height: 9px; border-radius: 5px; vertical-align: 0; margin: 0 6px;
+    background: linear-gradient(90deg, #13293A, #1E5A6E 55%, #F0B25E 80%, #3DDC97 88%, #A8F5CE); }
+  .bar { position: absolute; left: 22px; right: 22px; bottom: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .cbtn { padding: 6px 11px; border-radius: 8px; border: 1px solid #234452; background: rgba(15, 38, 48, 0.9); font-size: 12.5px; color: #C9D8D8; }
+  .cbtn:hover { border-color: #3E7385; } .cbtn.on { border-color: #6FD6C3; color: #fff; }
+  .bar label { font-size: 12px; color: #9FB3B8; display: flex; align-items: center; gap: 6px; }
+  .bar input[type=range] { width: 90px; accent-color: #6FD6C3; }
+  #tip { position: absolute; pointer-events: none; display: none; background: rgba(8, 20, 26, 0.96); border: 1px solid #2A5361;
+    border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45; color: #E6EFEE; z-index: 5; white-space: nowrap; }
+  #exit { display: none; position: absolute; right: 16px; top: 14px; z-index: 6; padding: 7px 13px; border-radius: 999px;
+    border: 1px solid #F0B25E; background: rgba(8, 20, 26, 0.92); color: #F6D79B; font-size: 12px; font-weight: 600; }
+  body.cinema #exit { display: block; }
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .layout { grid-template-columns: 1fr; height: auto; }
+    #stage { height: 78vh; }
+    #drawer { position: static; width: auto; max-height: none; margin: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Aurora kinase A · O14965 · Boltz-2 apo structure</div>
+    <h1>Where do the ranked pockets fall, given the known ATP site?</h1>
+    <div class="thesis"><b>Question.</b> For a kinase whose ATP pocket is known, does a method place a structurally supported
+      distal pocket among its top candidates? Here: <b>pocket 2</b> of AURKA (14 residues, 166–206) against the pockets that
+      each method predicts, with the ATP pocket included in the ranking.</div>
+    <div class="sect">Selected method</div>
+    <div class="kpis" id="kpis"></div>
+    <div id="methods"></div>
+    <div class="sect">Story</div>
+    <div class="steps" id="steps"></div>
+    <button class="reel" id="reel">▶ Play the 4 steps</button>
+    <div class="foot">Data: stage C run of 2026-12-01 (out-of-fold scores, fold 2 for AURKA). Pockets from 60 top residues linked within 8 Å,
+      4 to 10 residues each, scored by the mean of the 5 best residues; P2Rank keeps its own pockets. A pocket matches a reference pocket
+      when Jaccard ≥ 0.25 after unknown residues are removed. One kinase only. Drag to rotate, wheel to zoom, double-click to reset.</div>
+  </aside>
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div class="hud"><div class="cat" id="hcat"></div><h2 id="htitle"></h2><p id="hdesc"></p></div>
+    <aside id="drawer"><h3 id="dtitle">Ranked pockets</h3><div id="plist"></div></aside>
+    <div id="legend"></div>
+    <div class="bar">
+      <button class="cbtn on" id="brot">⏸ Rotation</button>
+      <label>Speed <input type="range" id="rspd" min="0" max="3" step="0.1" value="1"></label>
+      <button class="cbtn on" id="blab">Labels: on</button>
+      <button class="cbtn" id="brst">Reset view</button>
+      <button class="cbtn" id="bcin">Cinema</button>
+    </div>
+    <div id="tip"></div>
+    <button id="exit">Exit cinema (Esc)</button>
+  </main>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const N = 403;
+  const CA = {};
+  DATA.ca_raw.split(';').forEach(r => { const a = r.split(',').map(Number); CA[a[0]] = { x: a[1], y: a[2], z: a[3], pl: a[4] }; });
+  const ATP = new Set(DATA.atp), UNK = new Set(DATA.unknown);
+  const REF = {}; Object.keys(DATA.refs).forEach(k => REF[k] = new Set(DATA.refs[k]));
+  const REFNAME = { pocket2: 'Pocket 2', pocket3: 'Pocket 3', pocket4: 'Pocket 4', pocket5: 'Pocket 5', pocket6: 'Pocket 6', pocket7: 'Pocket 7' };
+
+  // ---------- geometry: same view as the static figure (ATP left, pocket 2 right)
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const nrm = a => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+  const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  function centroid(set) { let s = [0, 0, 0], n = 0; set.forEach(r => { const c = CA[r]; if (c) { s[0] += c.x; s[1] += c.y; s[2] += c.z; n++; } }); return [s[0] / n, s[1] / n, s[2] / n]; }
+  const cATP = centroid(ATP), cP2 = centroid(REF.pocket2);
+  const BX = nrm(sub(cP2, cATP));
+  const dom = []; for (let r = 126; r <= 390; r++) dom.push([CA[r].x, CA[r].y, CA[r].z]);
+  const mu = [0, 1, 2].map(i => dom.reduce((s, p) => s + p[i], 0) / dom.length);
+  const q = dom.map(p => { const v = sub(p, mu), c = dot(v, BX); return [v[0] - c * BX[0], v[1] - c * BX[1], v[2] - c * BX[2]]; });
+  const cov = [0, 1, 2].map(i => [0, 1, 2].map(j => q.reduce((s, v) => s + v[i] * v[j], 0)));
+  let BY = nrm(crs(BX, [0.3, 0.5, 0.8]));
+  for (let it = 0; it < 60; it++) {
+    BY = nrm([0, 1, 2].map(i => cov[i][0] * BY[0] + cov[i][1] * BY[1] + cov[i][2] * BY[2]));
+    const c = dot(BY, BX); BY = nrm([BY[0] - c * BX[0], BY[1] - c * BX[1], BY[2] - c * BX[2]]);
+  }
+  const BZ = crs(BX, BY);
+  const MID = [0, 1, 2].map(i => (cATP[i] + cP2[i]) / 2);
+  const P = {};   // model coordinates: x right, y up, z toward the viewer (angstrom)
+  for (let r = 1; r <= N; r++) { const v = sub([CA[r].x, CA[r].y, CA[r].z], MID); P[r] = [dot(v, BX), dot(v, BY), dot(v, BZ)]; }
+  const mc = set => { let s = [0, 0, 0], n = 0; set.forEach(r => { if (P[r]) { s[0] += P[r][0]; s[1] += P[r][1]; s[2] += P[r][2]; n++; } }); return [s[0] / n, s[1] / n, s[2] / n]; };
+
+  // ---------- sets and matching
+  const jac = (a, b) => { let i = 0, ua = 0, ub = 0; a.forEach(r => { if (!UNK.has(r)) { ua++; if (b.has(r) && !UNK.has(r)) i++; } }); b.forEach(r => { if (!UNK.has(r)) ub++; }); const u = ua + ub - i; return u ? i / u : 0; };
+  const inter = (a, b) => { let n = 0; a.forEach(r => { if (b.has(r) && !UNK.has(r)) n++; }); return n; };
+  const POCKETS = {}; DATA.pockets.forEach(p => { (POCKETS[p.method] = POCKETS[p.method] || []).push({ rank: p.rank, score: p.score, ref: p.ref, j: p.j, res: new Set(p.res) }); });
+  const METHODS = [
+    { key: 'DeepCoF-MCNN s2026', label: 'seed 2026', g: 'DeepCoF-MCNN (main model)', kind: 'mcnn' },
+    { key: 'DeepCoF-MCNN s2027', label: 'seed 2027', g: 'DeepCoF-MCNN (main model)', kind: 'mcnn' },
+    { key: 'DeepCoF-MCNN s2028', label: 'seed 2028', g: 'DeepCoF-MCNN (main model)', kind: 'mcnn' },
+    { key: 'ESM2+Probe+MCNN s2026', label: 'seed 2026', g: 'ESM2+Probe+MCNN', kind: 'mcnn' },
+    { key: 'ESM2+Probe+MCNN s2027', label: 'seed 2027', g: 'ESM2+Probe+MCNN', kind: 'mcnn' },
+    { key: 'ESM2+Probe+MCNN s2028', label: 'seed 2028', g: 'ESM2+Probe+MCNN', kind: 'mcnn' },
+    { key: 'Probe-only c0', label: 'no blocker', g: 'Probe-only (no network)', kind: 'probe' },
+    { key: 'Probe-only c1', label: 'with ADP', g: 'Probe-only (no network)', kind: 'probe' },
+    { key: 'P2Rank', label: 'own pockets', g: 'P2Rank', kind: 'p2rank' }
+  ];
+  // heat colour from the rank percentile of a residue score within the protein
+  const RAMP = [[0, [19, 41, 58]], [0.55, [30, 90, 110]], [0.80, [240, 178, 94]], [0.85, [61, 220, 151]], [1, [168, 245, 206]]];
+  function ramp(t) { for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) { const a = RAMP[i - 1], b = RAMP[i], u = (t - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(k => a[1][k] + (b[1][k] - a[1][k]) * u); } return RAMP[RAMP.length - 1][1]; }
+  METHODS.forEach(m => {
+    const v = DATA.scores[m.key].map(x => x === null ? 0 : x), sorted = v.slice().sort((a, b) => a - b);
+    m.heat = v.map(x => { let lo = 0; while (lo < sorted.length && sorted[lo] < x) lo++; return ramp(lo / (sorted.length - 1)); });
+    m.sc = v;
+    m.pk = (POCKETS[m.key] || []).slice().sort((a, b) => a.rank - b.rank);
+    m.pk.forEach(p => { p.jAtp = jac(p.res, ATP); p.jP2 = jac(p.res, REF.pocket2); p.shared2 = inter(p.res, REF.pocket2); p.jP3 = jac(p.res, REF.pocket3); });
+    const bestP2 = m.pk.reduce((b, p) => (!b || p.jP2 > b.jP2) ? p : b, null), bestAtp = m.pk.reduce((b, p) => (!b || p.jAtp > b.jAtp) ? p : b, null);
+    m.info = { n: m.pk.length, atpFound: bestAtp && bestAtp.jAtp >= 0.25, atpBest: bestAtp ? bestAtp.jAtp : 0, atpRank: bestAtp ? bestAtp.rank : null, p2: bestP2, p2ok: bestP2 && bestP2.jP2 >= 0.25 };
+  });
+
+  // ---------- palette
+  const RANKC = ['#8FF0DB', '#6FD6C3', '#58C0AE', '#47A899', '#3B9084', '#32786E', '#2A6359', '#235048', '#1D403A'];
+  const rc = k => RANKC[Math.min(k, 9) - 1];
+  const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  const mix = (c, w, f) => c.map((x, i) => x + (w[i] - x) * f);
+
+  // ---------- state
+  let cur = METHODS[0], step = 1, yaw = 0, pitch = 0, zoom = 1, zoomT = 1, panX = 0, panY = 0, focus = null, rotating = true, speed = 1,
+      labels = true, selPocket = null, reelTimer = null, dragging = false, lx = 0, ly = 0, t0 = performance.now();
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0;
+  function resize() { const r = $('stage').getBoundingClientRect(); const d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  window.addEventListener('resize', resize);
+
+  // ---------- steps
+  const STEPS = [
+    { cat: '01 · Reference', title: 'The ATP pocket is known, so it is the reference',
+      desc: () => 'Experimentalists already know where the ATP site is. Its 19 residues (seen in at least 25% of the nucleotide-bound structures) are the reference: they are removed from the candidate list and drawn here only for orientation.' },
+    { cat: '02 · Scores', title: 'Every residue gets a score',
+      desc: m => ({ mcnn: 'The network scores each residue from frozen ESM-2 and Boltz-2 features. Colour is the rank percentile of the score within the protein; the top 15% are the seed residues for pocket building.',
+                    probe: 'No network here: the score is the largest contact frequency that three Boltz-2 probe fragments reach on the residue' + (m.key.endsWith('c1') ? ', with ADP placed in the ATP pocket.' : ', without a blocker.'),
+                    p2rank: 'P2Rank scores residues from the predicted structure. Colour is the rank percentile of its residue score.' })[m.kind] },
+    { cat: '03 · Pockets', title: 'Scored residues become ranked 3D pockets',
+      desc: m => m.kind === 'p2rank' ? 'P2Rank keeps its own pockets and its own ranking. Numbers are ranks among all its predicted pockets.' :
+        'The 60 top-scoring residues are linked when within 8 Å on the Boltz-2 apo structure; each group of at least 4 residues is a pocket of at most 10 residues, ranked by the mean of its 5 best scores. Numbers are ranks.' },
+    { cat: '04 · Reference pockets', title: 'Where does pocket 2 fall?',
+      desc: m => { const i = m.info; return i.n === 0 ? 'No pocket was predicted.' :
+        (i.p2ok ? `Pocket 2 (amber) is covered by the pocket of rank ${i.p2.rank} of ${i.n}: ${i.p2.shared2} of its 14 residues, Jaccard ${i.p2.jP2.toFixed(2)}.` :
+                  `No predicted pocket reaches Jaccard 0.25 with pocket 2 (amber); the closest has ${i.p2.shared2} of its 14 residues.`) +
+        (i.atpFound ? ` The ATP pocket is found at rank ${i.atpRank}.` : ` The ATP pocket is not found as a pocket (best Jaccard ${i.atpBest.toFixed(2)}).`); } }
+  ];
+
+  function setStep(s) {
+    step = s;
+    const f = { 1: [cATP, 1.5], 2: [null, 1], 3: [null, 1.6], 4: [null, 1.3] }[s];
+    if (s === 1) { focus = mc(ATP); zoomT = 1.5; }
+    else if (s === 3) { focus = cur.pk.length ? mc(cur.pk[0].res) : null; zoomT = cur.pk.length ? 1.7 : 1; }
+    else if (s === 4) { focus = [(mc(ATP)[0] + mc(REF.pocket2)[0]) / 2, (mc(ATP)[1] + mc(REF.pocket2)[1]) / 2, 0]; zoomT = 1.25; }
+    else { focus = null; zoomT = 1; }
+    selPocket = null;
+    renderSide(); renderHud(); renderDrawer(); renderLegend();
+  }
+  function setMethod(m) { cur = m; setStep(step); }
+
+  function renderSide() {
+    const i = cur.info, p2 = i.p2, ref = p2 && p2.ref ? p2.ref.split('_p')[1] : null;
+    const box = (v, l, c) => `<div class="kpi ${c || ''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+    $('kpis').innerHTML =
+      box(i.n, i.n === 1 ? 'predicted pocket' : 'predicted pockets') +
+      box(i.atpFound ? `rank ${i.atpRank}` : 'not found', `ATP pocket (best Jaccard ${i.atpBest.toFixed(2)})`, i.atpFound ? 'good' : 'warn') +
+      box(i.p2ok ? `rank ${p2.rank} of ${i.n}` : 'not recovered', i.p2ok ? `pocket 2, Jaccard ${p2.jP2.toFixed(2)}, ${p2.shared2} of 14 residues` : `pocket 2, best Jaccard ${p2 ? p2.jP2.toFixed(2) : '0.00'}`, i.p2ok ? 'good' : 'warn') +
+      box(i.p2ok && ref ? `pocket ${ref}` : '—', i.p2ok && ref ? `counted for it (Jaccard ${p2.j})` : 'the pocket is counted for', '');
+    let h = '', g = '';
+    METHODS.forEach(m => { if (m.g !== g) { if (g) h += '</div>'; g = m.g; h += `<div class="mgroup">${m.g}</div><div class="mrow">`; }
+      h += `<button class="mbtn ${m === cur ? 'on' : ''}" data-k="${m.key}">${m.label}</button>`; });
+    $('methods').innerHTML = h + '</div>';
+    $('methods').querySelectorAll('.mbtn').forEach(b => b.onclick = () => setMethod(METHODS.find(m => m.key === b.dataset.k)));
+    $('steps').innerHTML = STEPS.map((s, k) => `<button class="sbtn ${step === k + 1 ? 'on' : ''}" data-s="${k + 1}"><b>${s.cat.split(' · ')[0]}</b>${s.title}</button>`).join('');
+    $('steps').querySelectorAll('.sbtn').forEach(b => b.onclick = () => { stopReel(); setStep(+b.dataset.s); });
+  }
+  function renderHud() { const s = STEPS[step - 1]; $('hcat').textContent = s.cat; $('htitle').textContent = s.title; $('hdesc').textContent = s.desc(cur); }
+  function renderDrawer() {
+    $('dtitle').textContent = `${cur.g.split(' (')[0]} · ${cur.label}`;
+    let h = `<div class="prow atp"><div class="badge">ATP</div><div><div class="t">ATP pocket (known)</div><div class="s">19 residues, reference. ${cur.info.atpFound ? 'Found at rank ' + cur.info.atpRank + '.' : 'Not found as a pocket.'}</div></div></div>`;
+    cur.pk.forEach((p, k) => {
+      const m = p.ref ? `counted for pocket ${p.ref.split('_p')[1]} (J ${p.j})` : (p.jP2 > 0 ? `shares ${p.shared2} of 14 pocket-2 residues` : 'no reference pocket');
+      h += `<div class="prow ${selPocket === k ? 'on' : ''}" data-k="${k}"><div class="badge" style="background:${rc(p.rank)}">#${p.rank}</div><div><div class="t">Score ${p.score.toFixed(3)} · ${p.res.size} residues</div><div class="s">${m}<br>pocket 2: ${p.shared2}/14, Jaccard ${p.jP2.toFixed(2)}</div></div></div>`; });
+    $('plist').innerHTML = h;
+    $('plist').querySelectorAll('.prow[data-k]').forEach(el => el.onclick = () => { const k = +el.dataset.k; selPocket = selPocket === k ? null : k; if (selPocket !== null) { focus = mc(cur.pk[k].res); zoomT = 1.9; } renderDrawer(); });
+  }
+  function renderLegend() {
+    $('legend').innerHTML = step === 2 ? '<span>low<span id="ramp"></span>high score (rank percentile)</span><span><i style="background:#9FB3B8"></i>ATP pocket residues</span>' :
+      `<span><i style="background:#9FB3B8"></i>ATP pocket (known)</span><span><i style="background:#6FD6C3"></i>Predicted pocket, number = rank</span>` +
+      (step === 4 ? '<span><i class="ring" style="border-color:#F0B25E"></i>Pocket 2 (reference)</span><span><i class="ring" style="border-color:#8FA3AA"></i>Pocket 3 (reference, next to ATP)</span><span><i class="ring" style="border-color:#4C646C"></i>Other reference pockets</span>' : '');
+  }
+
+  // ---------- camera
+  const D = 190;
+  function project(p, out) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    let x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1];
+    const y2 = y * cp - z * sp, z2 = y * sp + z * cp;
+    const f = D / (D - z2), S = Math.min(W, H) * 0.0105 * zoom;
+    out[0] = W / 2 + panX + x * S * f; out[1] = H / 2 + panY - y2 * S * f; out[2] = z2; out[3] = f * S;
+    return out;
+  }
+  const SC = {}; for (let r = 1; r <= N; r++) SC[r] = [0, 0, 0, 1];
+
+  // ---------- drawing
+  function sphere(x, y, r, col, a) {
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.5), a)); g.addColorStop(1, rgba(col, a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  }
+  function label(t, x, y, col, size) {
+    ctx.font = `650 ${size}px Inter, "Segoe UI", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,16,20,0.92)'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y);
+  }
+  function frame(now) {
+    const dt = Math.min(50, now - t0) / 16.7; t0 = now;
+    if (rotating && !dragging) yaw += 0.0035 * speed * dt;
+    zoom += (zoomT - zoom) * 0.07 * dt;
+    for (let r = 1; r <= N; r++) project(P[r], SC[r]);
+    // pan eases so that the focus point sits at the centre
+    let tx = 0, ty = 0;
+    if (focus) { const keep = [panX, panY]; panX = 0; panY = 0; const o = project(focus, [0, 0, 0, 0]); tx = W / 2 - o[0]; ty = H / 2 - o[1]; panX = keep[0]; panY = keep[1]; }
+    panX += (tx - panX) * 0.07 * dt; panY += (ty - panY) * 0.07 * dt;
+    for (let r = 1; r <= N; r++) project(P[r], SC[r]);
+    ctx.clearRect(0, 0, W, H);
+    let zmin = 1e9, zmax = -1e9; for (let r = 1; r <= N; r++) { zmin = Math.min(zmin, SC[r][2]); zmax = Math.max(zmax, SC[r][2]); }
+    const dn = z => 0.28 + 0.72 * (z - zmin) / (zmax - zmin);
+    const items = [];
+    for (let r = 1; r < N; r++) items.push({ t: 0, r, z: (SC[r][2] + SC[r + 1][2]) / 2 });
+    const pocketOf = {}; // residue -> rank of the predicted pocket that holds it (lowest rank wins)
+    if (step >= 3) cur.pk.forEach(p => p.res.forEach(r => { if (!(r in pocketOf) || p.rank < pocketOf[r]) pocketOf[r] = p.rank; }));
+    const atpBig = step === 1;
+    ATP.forEach(r => items.push({ t: 1, r, z: SC[r][2] + 0.4 }));
+    if (step >= 3) Object.keys(pocketOf).forEach(r => items.push({ t: 2, r: +r, z: SC[r][2] + 0.8, k: pocketOf[r] }));
+    if (step === 4) Object.keys(REF).forEach(k => REF[k].forEach(r => { if (!UNK.has(r)) items.push({ t: 3, r, z: SC[r][2] + 0.2, k }); }));
+    items.sort((a, b) => a.z - b.z);
+    const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+    for (const it of items) {
+      const s = SC[it.r], d = dn(it.z);
+      if (it.t === 0) {
+        const s2 = SC[it.r + 1], low = Math.min(CA[it.r].pl, CA[it.r + 1].pl) < 50;
+        const base = step === 2 ? cur.heat[it.r - 1] : (low ? [58, 82, 92] : [92, 122, 134]);
+        const col = mix(base, [8, 20, 26], 1 - d), w = (step === 2 ? 1.0 : 0.75) * (s[3] + s2[3]) * 0.5 * (low ? 0.7 : 1);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = rgba(mix(col, [0, 0, 0], 0.4), 0.95); ctx.lineWidth = w * 1.55; ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke();
+        ctx.strokeStyle = rgba(mix(col, [255, 255, 255], 0.12), 1); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke();
+      } else if (it.t === 1) {
+        sphere(s[0], s[1], (atpBig ? 2.2 : 1.45) * s[3], mix([159, 179, 184], [8, 20, 26], 1 - d), 1);
+      } else if (it.t === 2) {
+        const hit = selPocket !== null && cur.pk[selPocket] && cur.pk[selPocket].res.has(it.r);
+        sphere(s[0], s[1], (hit ? 2.3 : 1.8) * s[3], mix(hexRgb(rc(it.k)), [8, 20, 26], 1 - d), 1);
+        if (hit) { ctx.strokeStyle = rgba([255, 255, 255], 0.5 + 0.4 * pulse); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s[0], s[1], (3.3 + 0.6 * pulse) * s[3], 0, 6.2832); ctx.stroke(); }
+      } else {
+        const col = it.k === 'pocket2' ? [240, 178, 94] : it.k === 'pocket3' ? [143, 163, 170] : [76, 100, 108];
+        ctx.strokeStyle = rgba(col, it.k === 'pocket2' ? 1 : (it.k === 'pocket3' ? 0.9 : 0.55)); ctx.lineWidth = (it.k === 'pocket2' ? 0.45 : 0.28) * s[3];
+        ctx.beginPath(); ctx.arc(s[0], s[1], 2.9 * s[3], 0, 6.2832); ctx.stroke();
+      }
+    }
+    // pocket halos and labels
+    if (labels) {
+      const lab = (set, text, col, dy, size) => { let x = 0, y = 0, n = 0; set.forEach(r => { if (SC[r]) { x += SC[r][0]; y += SC[r][1]; n++; } }); if (n) label(text, x / n, y / n + dy, col, size); };
+      if (step === 1 || step >= 3) lab(ATP, 'ATP pocket (known)', '#C9D8D8', -34, 13);
+      if (step === 4) { lab(REF.pocket2, 'Pocket 2', '#F0B25E', 40, 14); lab(REF.pocket3, 'Pocket 3', '#B7C6CB', -26, 12); }
+      if (step >= 3) cur.pk.forEach(p => { let x = 0, y = 0, n = 0; p.res.forEach(r => { x += SC[r][0]; y += SC[r][1]; n++; }); label('#' + p.rank, x / n, y / n - 3.4 * SC[1][3] - 6, rc(p.rank), 17); });
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- interaction
+  cv.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.classList.add('drag'); });
+  window.addEventListener('mouseup', () => { dragging = false; cv.classList.remove('drag'); });
+  window.addEventListener('mousemove', e => {
+    if (dragging) { yaw += (e.clientX - lx) * 0.008; pitch = Math.max(-1.3, Math.min(1.3, pitch + (e.clientY - ly) * 0.008)); lx = e.clientX; ly = e.clientY; hideTip(); return; }
+    const r = cv.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return hideTip();
+    const mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 14;
+    for (let i = 1; i <= N; i++) { const d = Math.hypot(SC[i][0] - mx, SC[i][1] - my); if (d < bd) { bd = d; best = i; } }
+    if (!best) return hideTip();
+    const tags = []; if (ATP.has(best)) tags.push('ATP pocket'); Object.keys(REF).forEach(k => { if (REF[k].has(best)) tags.push(REFNAME[k]); });
+    cur.pk.forEach(p => { if (p.res.has(best)) tags.push('predicted #' + p.rank); });
+    const tip = $('tip'); tip.style.display = 'block'; tip.style.left = Math.min(mx + 16, W - 230) + 'px'; tip.style.top = (my + 14) + 'px';
+    tip.innerHTML = `<b>Residue ${best}</b> · pLDDT ${CA[best].pl.toFixed(0)}<br>score ${cur.sc[best - 1].toFixed(3)}${tags.length ? '<br>' + tags.join(' · ') : ''}`;
+  });
+  function hideTip() { $('tip').style.display = 'none'; }
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoomT = Math.max(0.6, Math.min(4, zoomT * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); }, { passive: false });
+  function reset() { yaw = 0; pitch = 0; setStep(step); }
+  cv.addEventListener('dblclick', reset);
+  $('brst').onclick = reset;
+  $('brot').onclick = () => { rotating = !rotating; $('brot').textContent = (rotating ? '⏸' : '▶') + ' Rotation'; $('brot').classList.toggle('on', rotating); };
+  $('rspd').oninput = e => speed = +e.target.value;
+  $('blab').onclick = () => { labels = !labels; $('blab').textContent = 'Labels: ' + (labels ? 'on' : 'off'); $('blab').classList.toggle('on', labels); };
+  $('bcin').onclick = () => { document.body.classList.add('cinema'); resize(); };
+  $('exit').onclick = () => { document.body.classList.remove('cinema'); resize(); };
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { document.body.classList.remove('cinema'); resize(); }
+    else if (e.key >= '1' && e.key <= '4') { stopReel(); setStep(+e.key); }
+    else if (e.key === ' ') { e.preventDefault(); $('brot').click(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  });
+  function stopReel() { if (reelTimer) { clearInterval(reelTimer); reelTimer = null; } $('reel').classList.remove('on'); $('reel').textContent = '▶ Play the 4 steps'; }
+  $('reel').onclick = () => {
+    if (reelTimer) return stopReel();
+    $('reel').classList.add('on'); $('reel').textContent = '⏹ Stop (6 s per step)'; setStep(1);
+    reelTimer = setInterval(() => setStep(step % 4 + 1), 6000);
+  };
+
+  resize(); setStep(1); yaw = 0.0; requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

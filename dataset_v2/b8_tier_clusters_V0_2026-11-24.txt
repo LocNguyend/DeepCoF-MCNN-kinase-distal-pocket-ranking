@@ -1,0 +1,22 @@
+V0 temporal tiers, cutoff 2023-06-01; approximate 30% clusters (lower bounds, not MMseqs2); 2026-11-24; 1471 ligand rows kept
+
+[III or IV merged]
+  pocket (new pocket on a known kinase)    proteins  15  clusters strict  13  loose   2
+  known (class seen before the cutoff)     proteins  18  clusters strict  11  loose   1
+  new kinase                               proteins   6  clusters strict   6  loose   6   CK2024380, DSOR1, PAK2, RIPK, RTKC8, TCUR0376
+  pocket + known                           proteins  33  clusters strict  21  loose   2
+  all three                                proteins  39  clusters strict  26  loose   4
+
+[Type III]
+  pocket (new pocket on a known kinase)    proteins   3  clusters strict   3  loose   3   AKT2, MAP4K1, MET
+  known (class seen before the cutoff)     proteins   4  clusters strict   4  loose   4   EGFR, MAP2K1, MAPK14, RIPK1
+  new kinase                               proteins   1  clusters strict   1  loose   1   DSOR1
+  pocket + known                           proteins   7  clusters strict   7  loose   2   AKT2, EGFR, MAP2K1, MAP4K1, MAPK14, MET, RIPK1
+  all three                                proteins   8  clusters strict   7  loose   1   AKT2, DSOR1, EGFR, MAP2K1, MAP4K1, MAPK14, MET, RIPK1
+
+[Type IV]
+  pocket (new pocket on a known kinase)    proteins  16  clusters strict  14  loose   2
+  known (class seen before the cutoff)     proteins  16  clusters strict   9  loose   1
+  new kinase                               proteins   5  clusters strict   5  loose   5   CK2024380, PAK2, RIPK, RTKC8, TCUR0376
+  pocket + known                           proteins  32  clusters strict  20  loose   2
+  all three                                proteins  37  clusters strict  25  loose   4

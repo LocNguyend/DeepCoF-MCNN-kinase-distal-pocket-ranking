@@ -1,0 +1,6 @@
+S1 nhan duy nhat: 44 protein, 35 cum, duong 984, am 17699, residue duoc giu 18683 (ty le duong 0.0527)
+fold 0: test 8 protein / 451 duong, validation 7 protein / 107 duong, train 29 protein / 426 duong
+fold 1: test 4 protein / 31 duong, validation 8 protein / 143 duong, train 32 protein / 810 duong
+fold 2: test 9 protein / 151 duong, validation 7 protein / 96 duong, train 28 protein / 737 duong
+fold 3: test 13 protein / 182 duong, validation 6 protein / 93 duong, train 25 protein / 709 duong
+fold 4: test 10 protein / 169 duong, validation 7 protein / 93 duong, train 27 protein / 722 duong

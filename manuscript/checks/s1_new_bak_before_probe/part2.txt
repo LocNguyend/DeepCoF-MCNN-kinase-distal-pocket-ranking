@@ -1,0 +1,56 @@
+@@SECTION PERM@@
+As a control of the pipeline, the main model was also trained once (seed 2026) with the labels of the training and validation proteins permuted among the scored residues of each protein, and scored against the true labels of the test proteins, which no training step reads. {E083,E086}
+
+@@SECTION CHAIN@@
+The block and its windows were set before the single label was built; on the 984 positives of this label, 92.0% have another positive within 4 residues on either side, against 55.1% expected when each positive keeps its place and the other positives of its protein are placed at random among its scored residues (mean of 200 draws, seed 2026), and 97.9% within 16 residues, against 83.4%, and 60.5% of the 552 runs of consecutive positives hold one residue. {E082!}
+
+@@SECTION DESIGN@@
+The 19 settings are four sets of windows (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64), each at the four block widths 64, 128, 256 and 1,280, which makes 16 settings, and three further sets of windows (2,4,8; 8,16,32; 16,32,64) at the width of 1,280 only; the main model is the set 4,8,16 at the width of 1,280. {E083,E038}
+A width below 1,280 adds a linear map from the 1,280 numbers of the embedding to the width of the block, so the number of parameters does not follow the width: the windows 4,8 have 119,619 parameters at the width 64, 211,651 at 128, 395,715 at 256 and 228,547 at 1,280. {E083,E038}
+Every setting is trained on the same five folds, with the same three seeds (2026, 2027, 2028), the same recipe and the three Boltz-2 groups of the main model, which makes 57 trained runs of five folds, three of them those of the main model. {E083,E038}
+The measure of the comparison is the validation AUPR, the average precision of the validation proteins of a fold averaged over the five folds, so that each setting has one number per seed and is summarised by their mean and standard deviation; the five test measures of Section 2.6 are given beside it and are not used for the choice. {E083,E038}
+The grid does not hold a setting without the block, so it measures how the windows and the width of the block change the score and not what the block adds. {E083,E038}
+
+@@SECTION GRID@@
+The default had a mean validation AUPR of 0.1161 with a standard deviation of 0.0043 over the seeds, the highest mean was 0.1224 for the windows 4,8 with the width 1280, a gain of 0.0062, and 1 of the 19 settings passed the rule, so the rule selects the windows 4,8. {E083,E038}
+The main model was fixed in the design before any model was trained and keeps the windows 4, 8 and 16; the test scores of the setting that the rule selects are given beside those of the default in Supplementary Tables S16A and S16B, and the main model is not chosen from them. {E083,E038}
+
+@@SECTION S26@@
+Unknown residues are left out of every measure, of the random level and of the figures. {E082}
+
+@@SECTION S27A@@
+The repository lists the training and validation proteins of its data sets but does not say which file trained the released weights: of the 44 proteins, 10 are in the training list and 5 in the validation list of the filtered LIGYSIS data set and 30 are in the training list of the unfiltered one, 30 in the union, and AURKA is in none of the lists, so the scores of LBS-pLM are not out of fold for these proteins. {E044,E083}
+To remove this overlap from the comparison, the measures are also computed on the proteins of the 44 whose UniProt accession is in none of the three lists (the training and validation lists of the filtered data set and the training list of the unfiltered one), which are 14 proteins in 12 clusters, with 5,521 scored residues and 292 positive residues; only the accession is compared, so a relative of a listed protein is not removed. {E044,E083}
+
+@@SECTION S28A@@
+The 145 unknown residues of AURKA are not ranked and not counted: the ranking of the evaluation holds the 258 scored residues, the 14 residues of the target pocket and the 56 residues of the ATP pocket are all among them, and the average precision, the numbers expected by chance and the ranks below refer to these 258 residues. {E085,E082}
+
+@@SECTION S29A@@
+The rules for reference pockets and for matching were written in dated files before the reference pockets were built, the rules for predicted pockets before any score file was read for them, and the definitions of the ATP pocket and of the distance strata were corrected once after a check on the labels of AURKA, before any model score was used; these rules were run unchanged on the scores of the models trained on the single label. {E070,E071,E082}
+
+@@SECTION S29B@@
+These checks are given in Supplementary Tables S10 to S14. {E074}
+
+@@SECTION S29C@@
+The scores of the two models trained on the domain-cluster folds go through the same pocket rules as those of the sequence-cluster folds. {E072,E082}
+
+@@SECTION S29D@@
+A candidate that holds only unknown residues cannot match a reference pocket, and such candidates are removed from the list in the same step as the ATP candidate, before the ranks are counted. {E071}
+
+@@SECTION S210@@
+The ESM-2 embedding of 117 proteins, which include the 44, took 11 s, and the training of one fold of one run took 1 to 10 s. {E083,E086}
+
+@@SECTION S211@@
+Six human kinases that Kincore lists with a drug-like ligand of the class Allosteric, and that were left out of the 44 because their sequences are longer than 1,132 residues (1,161 to 1,711), form a separate independent test: EGFR (P00533), ALK (Q9UM73), IGF1R (P08069), GAK (O14976), BMP2K (Q9NSY1) and CDC42BPB (Q9Y5S2). {E087}
+They were chosen by two rules written before any model was run on them: none of them has a hit with a sequence identity of at least 0.30 and a coverage of at least 0.8 on both sequences to any of the 44 proteins in the MMseqs2 search of section 2.2, the only hit of any of the six, that of CDC42BPB, being a mouse protein that is not among the 44, and each has at least one drug-like positive residue. {E087}
+No residue of these proteins and of no protein linked to them was used for training, early stopping or the choice of any setting, so the models of every fold meet them for the first time. {E087}
+Four further kinases left out of the 44 were not used, two because they are linked to kinases of the Boltz-2 set of 58 and two because they have no drug-like ligand. {E087}
+Boltz-2 cannot be run on a 16 GB GPU for these lengths, so each protein was cut to a window of 560 consecutive residues of its UniProt sequence, centred on the middle of the smallest segment that holds the protein kinase domain of UniProt and every positive residue of the Kincore table: residues 584 to 1143 for EGFR, 964 to 1523 for ALK, 808 to 1367 for IGF1R and 1 to 560 for GAK, BMP2K and CDC42BPB. {E087}
+The input of the models is the cut sequence (ESM-2 embedding, Boltz-2 apo structure, groups G and Q, with positions written in the numbering of UniProt), so the two ends of a window lack the context of the whole chain, and a window may cut a larger structure. {E087}
+The reference pockets and their strata were built by the rules of section 2.9 from every ligand copy of the structures that Kincore lists for the six accessions, including 102 entries added for this purpose, a pocket counting only when all its residues lie in the window, and the denominators were fixed before any score was read: 6 kinases and 9 reference pockets, 4 in the stratum T1, 2 in T2 and 3 in T3. {E087}
+Seven of the nine pockets rest on one ligand copy, and the pocket of CDC42BPB has 2 residues, so that a match with a candidate of at least 4 residues is hard for it. {E087}
+DeepCoF-MCNN and ESM2+Probe+MCNN were trained again on the single label with the settings and the three seeds of the main study, which are not changed, and each cut sequence is scored by the mean of the sigmoid scores of the five models of the five folds, because no checkpoint is stored; these scores are therefore not out-of-fold scores and their values are not set beside Table 4. {E087,E088}
+P2Rank and the probe-only baselines are those of section 2.9, run on the cut sequences. {E087}
+Candidates are built by density peaks at 8 Å, declared as the main construction of this set because single linkage gave about one candidate per kinase in the main study, and by single linkage at 8 Å, and both are reported; the Top-1, Top-3 and Top-10 hit rates are shares of the six kinases and no test and no interval is computed. {E087}
+Two controls were declared: the out-of-fold scores of the runs made again must equal those stored for the same seeds, and the wild-type sequence of AURKA, run again through the whole chain, must give the stored scores of fold 2. {E087}
+Declared before the run: about one candidate per kinase by single linkage and 3 to 6 by density peaks; no conclusion on the order of the models; and no residue among the 10 highest scores in the 25 positions at either end of a window. {E087}

@@ -1,0 +1,24 @@
+C4: clusters of the 117 proteins from the server's MMseqs2 all-vs-all (2026-11-24). Measurements, not results of any model.
+
+Source (read only through the JupyterLab contents API; nothing on the server was written or deleted):
+  server file  Luck/ATPbinding-botlz/mmseqs_out/hits.tsv   551282 bytes, 11182 lines, FNV-1a 50f88e2e (same value as the earlier copy), 117 sequences, 117 self rows
+  columns      query target fident alnlen qcov tcov evalue bits   (easy-search -s 7.5 -e 1e-3 --max-seqs 1000, mmseqs 8cc5ce367b56)
+Copied to this folder (only what clustering needs; the other columns and rows stay on the server):
+  mmseqs_hits_fullrule_117.tsv   126 rows, 4550 bytes, FNV-1a c4a67950 (checked after the copy by tools/c4_clusters.py)
+  rows kept: query != target, fident >= 0.30, qcov >= 0.8 and tcov >= 0.8 (the full rule), columns query target fident alnlen qcov tcov, sorted.
+  rows with fident >= 0.30, not self, on the server file: 2630; with alnlen >= 150 (domain rule): 2238 (not copied).
+
+Clusters under the full rule (single linkage), tools/c4_clusters.py -> c4_clusters_full30.tsv:
+  117 proteins, 81 clusters, 63 singletons; sizes of the largest clusters 11, 4, 4, 3, 3, 3, 3, 3.
+  Positives (labels merged over all dates, 2597 in total): the largest cluster C001 (11 proteins incl. CDK2, CSNK2A2, P38A) holds 690 (26.6%);
+  the next four clusters hold 176, 167, 111, 96.
+  Example packing into K=5 folds (greedy by positives; NOT a frozen split, K not chosen): (positives, proteins, clusters)
+  (690, 11, 1) (478, 23, 20) (477, 26, 20) (476, 26, 20) (476, 31, 20); the fold with the largest cluster is that cluster alone.
+
+Kinase-domain relatives left across clusters (domain rule: fident >= 0.30 and alnlen >= 150), computed on the server page from hits.tsv:
+  109 of 117 proteins have at least one domain-level relative in a different full-rule cluster (median 15 other clusters, maximum 32).
+  Under the domain rule 109 of the 117 proteins form one connected component (8 components in all).
+  Meaning: whichever K-fold split by full-rule cluster is chosen, about 93% of the proteins keep a kinase-domain relative in another fold.
+  The split separates full-length sequences (the rule fixed on 2026-11-21), not kinase domains.
+
+Not measured: relatives between the folds of a frozen split (no split frozen); validation part inside each training part.

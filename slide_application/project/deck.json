@@ -1,0 +1,44 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-25T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Starting a new research topic: six steps, six agents",
+  "order": [
+    "cover",
+    "map",
+    "step1",
+    "step2",
+    "step3",
+    "step4",
+    "step5",
+    "step6",
+    "loopback",
+    "summary"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The six steps, and the split between what an agent does and what I decide.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "One slide per step: the agent, how it runs on a new topic, and where I must stop and confirm.",
+      "start": "step1"
+    },
+    "s3": {
+      "description": "The loops, and the one-page summary.",
+      "start": "loopback"
+    }
+  },
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

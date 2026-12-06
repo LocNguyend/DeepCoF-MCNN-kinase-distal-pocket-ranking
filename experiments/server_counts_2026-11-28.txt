@@ -1,0 +1,36 @@
+Counts read from the server (JupyterLab http://140.138.155.233:1614, folder Luck/ATPbinding-botlz/boltz_e0/) on 2026-11-28 through the Jupyter contents API (read only), with values computed in the browser from the files named below. Transcribed here by the assistant; no server file was changed.
+Boltz-2 (version 2.2.1, environment boltz_venv) and the ESM-2 embedding and training run on this one server (the author, 2026-11-28).
+Boltz-2 command line defaults, read from `boltz predict --help` in a terminal of the server: recycling_steps = 3, sampling_steps = 200 (the runs of s_run.py and q_run.py pass neither flag).
+
+Group S (experiments/apo/s_qc.tsv, FNV-1a 29790b24, 2290 bytes)
+s_proteins = 58
+s_status_ok = 58
+s_seconds_total = 13191.9
+s_seconds_min = 91.6 (P24941, 298 residues)
+s_seconds_max = 817.0 (O60674, 1132 residues)
+s_files = 58 (experiments/features/s)
+
+Group G (experiments/logs/g_features_58_2026-11-27.log, FNV-1a 5487cee9, 10163 bytes; experiments/features/g)
+g_files = 55
+g_no_anchor = P49759, Q13873, Q8NB16 (log line: "NO ANCHOR: flag G missing")
+g_asp_only = 6 (proteins for which only the aspartate anchor was found)
+
+Group Q (experiments/q/q_qc.tsv, FNV-1a 920ff85e, 36760 bytes; latest row of every key; the 58 proteins)
+q_proteins = 58
+q_inputs = 348
+q_inputs_ok = 348
+q_failed_rows = 1 (O60674_F3_c1: timeout, repeated later and ok)
+q_seconds_total = 168157.7 (sum of the distinct batch times of the 58 proteins, retry included)
+q_seconds_max = 21601.8 (O60674, 1132 residues, limit of 360 minutes reached; P00519 took 21043.1)
+q_files = 58 (experiments/features/q)
+
+Training of seed 2026 (experiments/logs/<arm>-p0.3.json: seconds of the five folds added; parameters; p_off; dropout; missing_boltz)
+train_ESM2-MLP = 5.6 s, 86337 parameters, FNV-1a 08212692
+train_ESM2-MCNN = 10.7 s, 124289 parameters, FNV-1a 3c24ba04
+train_ESM2-MCNN+S = 22.1 s, 236227 parameters, p_off 0.2, dropout 0.3, FNV-1a 34520cc0
+train_ESM2-MCNN+G = 13.5 s, 131969 parameters, p_off 0.2, missing_boltz P49759 Q13873 Q8NB16, FNV-1a a5e523dd
+train_ESM2-MCNN+Q = 162.7 s, 130689 parameters, p_off 0.2, FNV-1a 867ea3fc
+train_ESM2-MCNN+SGQ = 24.3 s, 250307 parameters, p_off 0.2, missing_boltz P49759 Q13873 Q8NB16, FNV-1a f0c32cea
+(model names in the files are the older ones; see the README for the mapping)
+
+ESM-2 embedding (experiments/features/esm2_650m/manifest_meta.txt, 2026-11-24): model facebook/esm2_t33_650M_UR50D, torch 2.5.1+cu121, transformers 4.48.1; the embedding of the 117 proteins took 11 s (E0_provenance.txt).

@@ -1,0 +1,31 @@
+AURKA (O14965) case, main model DeepCoF-MCNN, seeds (2026, 2027, 2028): the residues of the second pocket among the k highest scores against three reference numbers
+The label of the study has 61 positive residues of the 403 residues of AURKA; the second pocket has 14 residues, all of them positive.
+hits = residues of the second pocket among the k highest scores; labelled = positive residues of the label among the k highest scores
+uncond = k x 14 / 403 (Table 10); cond = k x 14 / 61; cond(obs) = labelled x 14 / 61
+
+  seed 2026
+      k  hits  labelled  uncond   cond  cond(obs)
+     10     5        10    0.35   2.30       2.30
+     15     6        13    0.52   3.44       2.98
+     20     6        14    0.69   4.59       3.21
+     30     7        20    1.04   6.89       4.59
+     50     7        25    1.74  11.48       5.74
+
+  seed 2027
+      k  hits  labelled  uncond   cond  cond(obs)
+     10     4         9    0.35   2.30       2.07
+     15     4        12    0.52   3.44       2.75
+     20     5        13    0.69   4.59       2.98
+     30     8        20    1.04   6.89       4.59
+     50     9        26    1.74  11.48       5.97
+
+  seed 2028
+      k  hits  labelled  uncond   cond  cond(obs)
+     10     2         7    0.35   2.30       1.61
+     15     5        11    0.52   3.44       2.52
+     20     5        14    0.69   4.59       3.21
+     30     7        20    1.04   6.89       4.59
+     50     8        26    1.74  11.48       5.97
+
+Source: tools/m5_null_aurka.py on the server (C:/jupyter/Luck/ATPbinding-botlz/boltz_e0) on 2026-11-30, from the stored out-of-fold scores
+experiments/pred/caseSGQ-s{2026,2027,2028}.tsv, the same files that tools/case_score.py reads for Table 10. No model was run.

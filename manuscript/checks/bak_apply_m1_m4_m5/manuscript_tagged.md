@@ -1,0 +1,701 @@
+# DRAFT — NOT FOR SUBMISSION
+
+This scaffold is intentionally incomplete. Remove this banner only after every local
+validator passes and accountable human authors approve the final document.
+
+# DeepCoF-MCNN: ranking allosteric ligand-contacting residues of protein kinases from frozen protein language model and co-folding features, evaluated on the cancer drug target Aurora kinase A
+
+## Abstract
+
+We rank the residues of human protein kinases that contact a ligand far from the ATP pocket, which Kincore labels Allosteric. [claim:C001] [evidence:E007]
+The data are 58 kinases with 35,188 residues, 1,295 of them positive, divided by sequence cluster into five folds. [claim:C002] [evidence:E022,E023,E007,E025,E003]
+The main model, DeepCoF-MCNN, combines frozen ESM-2 embeddings, a multi-scale convolutional network and three groups of frozen Boltz-2 features, and is compared with five simpler models and two published predictors, LBS-pLM and P2Rank. [claim:C004] [evidence:E005,E028,E044]
+On the 58 proteins the macro AUPR over clusters was 0.1176 ± 0.0053 for DeepCoF-MCNN, 0.0873 ± 0.0034 for ESM2+MCNN, 0.0785 for LBS-pLM, 0.0759 for P2Rank and 0.0434 for random scores. [claim:C256] [evidence:E029,E044]
+In Aurora kinase A (AURKA), a kinase with a second ligand pocket of 14 residues, the 10 highest scores of three training seeds held 5, 4 and 2 of these residues, against 0.35 expected by chance. [claim:C227] [evidence:E042]
+For its 16 mutant forms the median Jaccard index between the 20 highest scores of a form and of the wild type was 0.861, against 0.603 between the wild types of different seeds. [claim:C229] [evidence:E042]
+In a check with Boltz-2, 3 of the 5 ligands of the second pocket were placed in it when each was given alone, and all 5 when ADP was added, but so was a decoy, ibuprofen. [claim:C231] [evidence:E042]
+Boltz-2 and our labels both come from the Protein Data Bank, so memorisation cannot be excluded. [claim:C010] [evidence:E006]
+AURKA is one protein, so its scores are not an estimate for kinases in general. [claim:C151] [evidence:E035]
+Frozen Boltz-2 features raised the scores of ESM2+MCNN, but the data do not show that the information in a group is the cause. [claim:C310] [evidence:E029,E028,E005]
+
+## 1 Introduction
+
+### 1.1 Kinase ligand classes and prediction of their contact residues
+
+Kincore assigns each protein kinase chain in the Protein Data Bank a conformational state and an inhibitor type, which is Type 1, 1.5, 2, 3 or allosteric [1]. [claim:C011] [evidence:E007]
+In this study the Kincore label Allosteric is used, and a residue is positive when a heavy atom lies within 4 Å of a heavy atom of such a ligand in at least one structure. [claim:C012] [evidence:E007,E022]
+Kincore gives the label Type 3 to a ligand that lies in the back pocket without displacing ATP, with a distance of more than 6 Å from the hinge and at least three contacts in the back pocket, and the label Allosteric to any small molecule in the asymmetric unit whose minimum distances from the hinge and from the Glu(+4) residue of the C-helix are both more than 6.5 Å [1]. [claim:C029] [evidence:E007]
+The names of the types are older than these two studies: type I inhibitors bind the active conformation of the kinase, type I.5 and type II inactive conformations, type III inhibitors bind next to the ATP pocket, and type IV inhibitors bind neither the ATP pocket nor the site of the peptide substrate, the last two being the allosteric types [2]. [claim:C401] [evidence:E046]
+The reason given for looking outside the ATP pocket is that the ATP pockets of kinases are similar in sequence and in structure, which makes a selective inhibitor of that pocket hard to obtain, so allosteric pockets have been proposed as a way around poor selectivity and drug resistance [3]. [claim:C402] [evidence:E047]
+
+Two studies rename these two labels: the Kincore label Type 3 becomes type III, a proximal allosteric type next to the ATP site, and the Kincore label Allosteric becomes type IV, a distal allosteric type [4,5]. [claim:C014] [evidence:E008,E009]
+Both studies take 453 human kinases from Kincore and apply the protein language model ESM-2 (650 million parameters) fine-tuned on ligand-binding residues of the LIGYSIS data set; they report that it ranks residues of ATP-competitive ligands well and residues of allosteric ligands worse, and the first study reports the same contrast for the structure-based method P2Rank [4,5]. [claim:C013] [evidence:E008,E009]
+LIGYSIS is a resource of protein–ligand binding sites of proteins of every family, in which a site is defined by aggregating the protein–ligand interfaces of the biological assemblies of one protein, and its web version holds 65,000 sites across 25,000 proteins [6]. [claim:C403] [evidence:E049]
+In the first study the AUROC is 0.968, 0.975 and 0.941 for types I, I.5 and II, 0.910 for type III and 0.676 for type IV, and the AUPR is 0.629 to 0.749 for types I, I.5 and II, 0.363 for type III and 0.077 for type IV, with 5.40% positive residues for type III and 3.22% for type IV [4]. [claim:C030] [evidence:E008]
+The second study reports the same ordering, with per-structure medians of the AUPR of about 0.36 for type III and about 0.08 for type IV, and of the AUROC of about 0.91 and about 0.68 [5]. [claim:C031] [evidence:E009]
+The two studies come from the same group, sharing five of the first six authors [4,5]. [claim:C036] [evidence:E008,E009]
+Both studies relate the difference to local energy-landscape frustration, with orthosteric pockets in minimally frustrated regions and allosteric pockets in neutrally frustrated zones, and state that neutral frustration erodes the signals that language models use [4,5]. [claim:C015] [evidence:E008,E009]
+The first study states that the link between frustration and prediction performance is a correlation and that the study does not establish causation [4]. [claim:C032] [evidence:E008]
+
+### 1.2 Co-folding models and their frozen features
+
+Co-folding models show a gap of the same direction: a study of AlphaFold3, Protenix, Boltz-2, Chai-1 and DynamicBind on stratified sets of orthosteric and allosteric complexes reports a consistent and substantial performance gap for the allosteric complexes across the architectures [7]. [claim:C016] [evidence:E010]
+The authors of CAFE report that co-folding models still show memorisation in which chemically simpler fragments default to canonical orthosteric sites, and they introduce a protocol, illustrated with Boltz-2, that adds a competitive orthosteric blocker (ADP for the kinase family) to divert fragments to non-canonical sites [8]. [claim:C017] [evidence:E011]
+An evaluation of four cofolding methods on 2,600 protein–ligand systems released after their training cutoff concludes that these methods largely memorise ligand poses from their training data [9]. [claim:C018] [evidence:E012]
+
+Features of a co-folding model can be used without training it again. [claim:C019] [evidence:E013]
+The zPocket study trains pocket-prediction heads on frozen features of co-folding models and reports, on its PocketWatch test set of unseen pockets, an overall per-target area under the precision–recall curve (AUPR) of 0.745, against 0.598 and 0.595 for the strongest baselines retrained on the same split and 0.477 for P2Rank [10]. [claim:C020] [evidence:E013]
+Boltz-2 is a co-folding model whose weights, inference code and training code are released under a permissive open licence [11], and ESM-2 is a family of protein language models, scaled up to 15 billion parameters, whose learned representations contain an atomic-resolution picture of protein structure [12]. [claim:C021] [evidence:E006,E014]
+AF2BIND trains a logistic regression on the pair representation of AlphaFold2 to predict the residues of a target protein that contact a small-molecule ligand, with the target structure and 20 bait amino acids, which stand in for the ligand, as input [13,14]. [claim:C037] [evidence:E017,E065]
+A pocket that is not open in a single structure is the subject of other methods: PocketMiner is a graph neural network that predicts from one structure where a pocket is likely to open in a molecular dynamics simulation, and it reports an AUROC of 0.87 on a set of 39 experimentally confirmed cryptic pockets [15]. [claim:C404] [evidence:E050]
+That is a different question from the one asked here, because a positive residue of this study touched a molecule in a deposited structure, so its pocket was observed and is not predicted to open. [claim:C405] [evidence:E050,E022]
+The models of references 2 and 3 were trained on LIGYSIS and tested on the Kincore kinases, whereas ours are trained and tested on the kinase residues of the Kincore class Allosteric, from 58 human proteins, on clusters that do not overlap. [claim:C033] [evidence:E008,E009,E005,E023]
+
+### 1.3 Aurora kinase A
+
+Aurora kinase A (AURKA) is a serine/threonine protein kinase that regulates centrosome maturation, entry into mitosis, formation of the bipolar spindle and cytokinesis [16,17]. [claim:C152] [evidence:E031,E032]
+Aurora A also has functions outside mitosis: it takes part in the elongation of neurites during interphase and in the resorption of the cilium. [claim:C311] [evidence:E031]
+Many substrates of AURKA are known, and some of them are regulators of mitosis, tumour suppressors or oncogenes. [claim:C312] [evidence:E032]
+
+Amplification and overexpression of AURKA are common in many types of solid tumour [16], and AURKA inhibitors have been tested in preclinical studies and in clinical trials, alone and with chemotherapy or other targeted therapies [17]. [claim:C153] [evidence:E031,E032]
+These alterations of AURKA in tumours are associated with aneuploidy, supernumerary centrosomes, defective mitotic spindles and resistance to apoptosis. [claim:C313] [evidence:E031]
+Of the 33 tumour types of the TCGA database, most express AURKA more strongly in tumour tissue than in normal tissue, the exceptions reported being pancreatic adenocarcinoma, pheochromocytoma and paraganglioma, skin cutaneous melanoma and thymoma [17]. [claim:C360] [evidence:E032]
+High expression of AURKA may be a prognostic marker in eleven tumour types of that database, among them liver hepatocellular carcinoma, lung adenocarcinoma, clear-cell renal cell carcinoma and uveal melanoma [17]. [claim:C361] [evidence:E032]
+The proteins that interact with AURKA are enriched in classic oncogenic pathways, which is one of the reasons to consider AURKA a target of cancer therapy. [claim:C314] [evidence:E032]
+
+Alisertib (MLN8237), a selective inhibitor of AURKA with a half-maximal inhibitory concentration of 1 nM, has finished a phase III clinical assessment, and it induces the proteasomal degradation of N-Myc in childhood neuroblastoma [17]. [claim:C362] [evidence:E032]
+AURKA also has a function that does not need its kinase activity: the degradation of the MYCN protein is regulated in part by a kinase-independent function of AURKA, and a class of inhibitors that disrupts the native conformation of AURKA drives the degradation of MYCN across MYCN-driven cancers [18]. [claim:C154] [evidence:E033]
+
+AURKA is also activated allosterically on the mitotic spindle by binding to the protein TPX2, and the small molecule AurkinA binds a hydrophobic pocket, the Y pocket, that normally holds a Tyr-Ser-Tyr motif of TPX2, blocks the AURKA–TPX2 interaction and inhibits the catalytic activity without affecting ATP binding to the active site [19]. [claim:C155] [evidence:E034]
+The crystal structures of phosphorylated Aurora A with and without a 43-residue domain of TPX2 show that TPX2 causes no global change of conformation but pulls the activation segment of the kinase, which swings the phosphothreonine into a buried position and locks the active conformation [20]. [claim:C406] [evidence:E051]
+
+AURKA is one of the 58 kinases of this study (UniProt O14965, 403 residues, 61 positive residues); its cluster holds no other protein and it lies in the test part of fold 2. [claim:C156] [evidence:E035,E025,E023]
+Grouping the ligand copies of the 200 usable structures of AURKA by the residues they touch gives an ATP pocket of 56 residues and a second pocket of 14 residues, 166 to 206, with 36 ligand copies. [claim:C157] [evidence:E035]
+The 36 entries of the second pocket cite 6 primary publications in their headers, and the titles of 4 of these publications name the interaction between AURKA and TPX2 (30 of the 36 entries). [claim:C158] [evidence:E035]
+The label of AURKA mixes the two pockets: 10 of its 61 positive residues (143, 144, 162, 164, 174, 177, 181, 274, 276, 277) touch only ligands of the ATP pocket, and all 14 residues of the second pocket are positive. [claim:C159] [evidence:E035]
+The residues of the second pocket are therefore scored by a rule that was written before the scores were made and that fixes the values of k in advance. [claim:C160] [evidence:E035]
+
+### 1.4 Aims and study design
+
+We ask three questions about the residues that contact a ligand of the Kincore class Allosteric on kinases from sequence clusters held out of training. [claim:C023] [evidence:E005,E028,E035]
+First, how well do frozen ESM-2 embeddings with a small trained head rank these residues? [claim:C206] [evidence:E005,E028,E035]
+Second, how does the ranking change when a network that also reads the neighbouring residues, ESM2+MCNN, receives frozen Boltz-2 features, namely S, summaries of its single and pair representations computed without a ligand, G, geometry of its predicted apo structure, and Q, contact frequencies of probe ligand fragments, each group alone and all three together? [claim:C207] [evidence:E005,E028,E035]
+Third, for AURKA, a kinase of the 58 that lies in the test part of fold 2 and whose structures hold ligands in a second pocket besides the ATP pocket, does DeepCoF-MCNN give high scores to the residues of the second pocket, and do ligands that Boltz-2 places on AURKA contact these residues? [claim:C208] [evidence:E005,E028,E035]
+
+To answer them we use the crystal structures that Kincore lists with an Allosteric ligand on a human kinase, 445 of which give contact residues, merged by protein into 58 kinases with 35,188 residues, of which 1,295 (3.7%) are positive. [claim:C024] [evidence:E022,E023]
+The 58 proteins fall into 45 sequence clusters, the clusters are assigned to five folds, every protein is scored once by a model trained on other clusters, and three training seeds are run. [claim:C025] [evidence:E025,E005,E029]
+Four comparisons that answer the second question are declared in the Methods and reported first. [claim:C035] [evidence:E005]
+The rule for the third question concerns AURKA only and is declared in the Methods; its result is reported after the four comparisons. [claim:C161] [evidence:E035]
+We also place the scores of two published predictors of ligand-binding residues, the fine-tuned ESM-2 of the two studies above (LBS-pLM) and P2Rank, next to those of the six models, as an exploratory comparison. [claim:C271] [evidence:E044,E005]
+
+Boltz-2 was trained on structures from the Protein Data Bank, and our labels come from the same kind of complex, so a change that its features cause cannot be separated from memorisation; we therefore report the scores of the models side by side and test no difference between them. [claim:C026] [evidence:E006,E005]
+
+## 2 Materials and Methods
+
+### 2.1 Data sources and ligand selection
+
+Kincore assigns each ligand in each kinase chain of the Protein Data Bank to a ligand type [1]; we used its tables of human and non-human kinase chains, kept the chains that carry a ligand labelled Allosteric, and kept the proteins whose UniProt accession is listed in the table of human kinases. [claim:C038] [evidence:E007,E021,E019]
+A ligand that Kincore labels Type 3, which binds next to the ATP site, is not used, so a residue that touches only a Type 3 ligand is negative. [claim:C116] [evidence:E019,E022]
+The 835 entries of the chains that carry a Type 3 or Allosteric ligand in the two tables were downloaded as mmCIF files from the file server of the Protein Data Bank [21], each file was checked for a valid compressed stream and recorded with its SHA-256, and 447 of these entries hold an Allosteric ligand of one of the 58 proteins. [claim:C039] [evidence:E004,E019,E023]
+For each chain the ligand and its type are read from the Ligand and Ligand type columns of the Kincore table, and the atoms of the ligand are the HETATM atoms with the listed component code and residue number in the same chain. [claim:C040] [evidence:E019]
+No ligand is excluded, so ions and crystallisation additives are kept, and because Kincore labels as Allosteric any small molecule outside the ATP site, a positive residue means that some molecule sat there in the crystal, and a negative residue means only that none was seen. [claim:C041] [evidence:E007,E019]
+Of the 862 ligand rows with a contact residue, 659 are drug-like, which here means a ligand of 10 to 50 heavy atoms that is neither an ion nor a crystallisation additive (judged by a fixed list of component codes and by the chemical name), and 14 of the 58 proteins have no such ligand, so their positive residues come only from ions, additives or molecules of other sizes. [claim:C117] [evidence:E023]
+Of the 68 human proteins of the Kincore table, the 58 of at most 1,132 residues are used, because the run time of the Boltz-2 probe runs on a 16 GB GPU rose steeply with the length of the protein; the 10 proteins of 1,161 to 1,711 residues (13,569 residues, 178 positive residues) are not run. [claim:C122] [evidence:E026,E023]
+The cut was made after the lengths and the run times were seen and before any result of a model, and by length and not by label. [claim:C217] [evidence:E026,E023]
+
+### 2.2 Dataset construction and sequence-cluster cross-validation
+
+A residue of the protein chain is positive for a ligand when any heavy atom of the residue lies within 4.0 Å of any heavy atom of the ligand, taking the first model of the file, removing hydrogens, keeping for atoms with alternative locations the location of highest occupancy, and numbering residues as the file does. [claim:C042] [evidence:E019]
+Of the 447 entries, 445 give at least one contact residue, with 862 ligand rows in all; in one entry the listed ligand was not found and in one entry no residue lay within 4.0 Å. [claim:C043] [evidence:E023,E019]
+Each contact residue is mapped to its position in the UniProt sequence of the protein by the alignment that the depositors give in the file, or by a local alignment of the Smith–Waterman kind with the BLOSUM62 substitution matrix and a linear gap penalty of 6 when the identity of the structure with UniProt at the mapped positions is below 0.9 [22,23]. [claim:C044] [evidence:E015,E019,E055,E056]
+Of 6,502 contact residues, 8 (0.12%) could not be mapped and no chain was dropped, the alignment in the file was used for 563 of the 583 chains and a local alignment for the other 20, and every protein has a UniProt sequence, which is the sequence that is scored. [claim:C045] [evidence:E022,E023]
+A position of a protein is positive when it is a contact residue of an Allosteric ligand in at least one chain of at least one entry. [claim:C046] [evidence:E022,E019]
+Table 1 gives the entries, ligand rows, proteins and positive residues of all ligands, of the drug-like ligands and of the other ligands. [claim:C047] [evidence:E023]
+
+**Table 1. Composition of the labelled data by kind of ligand**
+
+| Ligands | Entries | Ligand rows | Proteins | Positive residues |
+|---|---:|---:|---:|---:|
+| All ligands (the label) | 445 | 862 | 58 | 1,295 |
+| Drug-like ligands | 403 | 659 | 44 | 985 |
+| Other ligands | 81 | 203 | 21 | 310 |
+
+An entry can carry ligands of both kinds, which is why the entries of the two kinds add up to more than 445, and 310 of the 1,295 positive residues touch only ligands that are not drug-like. [claim:C048] [evidence:E023]
+The 58 proteins are all human according to the organism recorded in UniProt [24] (checked for the 68 human proteins of the Kincore table, of which these are 58), 4 of them are longer than 1,022 residues, and the sequence of each is its UniProt sequence. [claim:C049] [evidence:E024,E023]
+The 35,188 residues of the 58 proteins are the units that are scored. [claim:C050] [evidence:E022,E023]
+
+
+The 117 sequences of the proteins that Kincore lists with a Type 3 or Allosteric ligand, human and non-human, were searched against each other with MMseqs2 [25] (easy-search, sensitivity 7.5, E-value 1e-3, at most 1,000 target sequences, program version 8cc5ce367b56), and two of the 58 proteins of this study were linked when a hit between them had a sequence identity of at least 0.30 and a coverage of at least 0.8 on both sequences. [claim:C051] [evidence:E003,E019,E025]
+Linked proteins were joined by single linkage into 45 clusters, of which 39 hold one protein; the largest holds 9 proteins and 524 (40.5%) of the 1,295 positives. [claim:C052] [evidence:E025,E003,E023]
+A link through a protein that is not among the 58 is not used, so two proteins lie in one cluster only when a chain of hits among the 58 joins them. [claim:C119] [evidence:E025,E019]
+The clusters were packed into five folds without random numbers: clusters were taken in order of decreasing positives and proteins, and each went to the fold with the fewest positives so far, then the fewest proteins. [claim:C053] [evidence:E025,E019]
+The cluster of 9 proteins stays whole and forms fold 0 alone, and the other four folds hold 6, 12, 13 and 13 clusters in their test parts (Table 2). [claim:C054] [evidence:E025,E023]
+For each fold used as the test part, the clusters of the other four folds were packed into five bins that balance the number of proteins, the bin whose numbers of proteins and of positives deviate least from 20% of those of the four folds (the sum of the two relative deviations) is the validation part, and the rest is the training part (Table 2). [claim:C055] [evidence:E019,E025,E023]
+The validation part of a fold holds 8 to 10 proteins and 140 to 284 positives, so the early stopping rests on a small number of proteins. [claim:C121] [evidence:E025,E023]
+In every fold no cluster lies in two parts. [claim:C056] [evidence:E025,E023]
+
+**Table 2. Composition of the five folds by clusters, proteins, residues and positive residues (positive rate is the positive residues divided by the residues)**
+
+| Fold | Clusters | Proteins | Residues | Positive residues | Positive rate | Validation proteins | Training proteins |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 9 | 3,375 | 524 | 0.155 | 10 | 39 |
+| 1 | 6 | 7 | 4,946 | 193 | 0.039 | 10 | 41 |
+| 2 | 12 | 13 | 7,517 | 193 | 0.026 | 9 | 36 |
+| 3 | 13 | 14 | 7,967 | 193 | 0.024 | 8 | 36 |
+| 4 | 13 | 15 | 11,383 | 192 | 0.017 | 8 | 35 |
+| All | 45 | 58 | 35,188 | 1,295 | 0.037 | | |
+
+The proteins, residues and positive residues of a row are those of its test part, and the validation and training proteins are those used when that fold is the test part. [claim:C057] [evidence:E025,E023]
+The rule separates full-length sequences and not kinase domains: among the 117 proteins, 109 had a relative over a kinase domain (identity of at least 0.30 over an alignment of at least 150 residues) in a different cluster, this was not recounted for the 58 proteins, and the folds therefore do not separate kinase families. [claim:C058] [evidence:E003]
+
+### 2.3 Protein language model embeddings and the sequence-only baseline
+
+The protein language model ESM-2 with 650 million parameters (esm2_t33_650M_UR50D) [12] read each sequence once, and its output after the last layer and the final layer normalisation, 1,280 numbers per residue, was stored in 16-bit floating point; the model sees the sequence only, with no label, structure or ligand. [claim:C059] [evidence:E014,E016]
+A sequence longer than 1,022 residues was read in windows of 1,022 residues with a stride of 511 residues, and the embedding of a residue is the mean over the windows that cover it. [claim:C060] [evidence:E019]
+The sequence-only model, called ESM2+MLP, is a multilayer perceptron that scores each residue alone, so the score of a residue depends neither on the other residues nor on the proteins in the same batch. [claim:C061] [evidence:E019]
+Its steps are a linear layer from 1,280 to 64 numbers (81,984 parameters), a layer normalisation of the 64 numbers (128 parameters), a linear layer from 64 to 64 numbers (4,160 parameters) followed by a GELU activation, and a linear layer from 64 to one number (65 parameters), 86,337 parameters in all (Equations 1 to 3). [claim:C062] [evidence:E019,E016]
+
+<p align="center"><i>e</i><sub><i>i</i></sub> = LayerNorm(<i>W</i><sub>0</sub> <i>x</i><sub><i>i</i></sub> + <i>b</i><sub>0</sub>) &emsp;&emsp; (1)</p>
+
+<p align="center"><i>ℓ</i><sub><i>i</i></sub> = <i>w</i><sub>2</sub><sup>T</sup> GELU(<i>W</i><sub>1</sub> <i>h</i><sub><i>i</i></sub> + <i>b</i><sub>1</sub>) + <i>b</i><sub>2</sub> &emsp;&emsp; (2)</p>
+
+<p align="center"><i>p</i><sub><i>i</i></sub> = 1 / (1 + exp(−<i>ℓ</i><sub><i>i</i></sub>)) &emsp;&emsp; (3)</p>
+
+In Equations 1 to 3, <i>x</i><sub><i>i</i></sub> is the embedding of residue <i>i</i> (1,280 numbers), <i>W</i><sub>0</sub> (64 × 1,280), <i>W</i><sub>1</sub> (64 × 64), <i>w</i><sub>2</sub> (64 numbers) and the biases <i>b</i><sub>0</sub>, <i>b</i><sub>1</sub> and <i>b</i><sub>2</sub> are learned, the layer normalisation has a learned scale and shift, <i>h</i><sub><i>i</i></sub> equals <i>e</i><sub><i>i</i></sub> for ESM2+MLP, and <i>p</i><sub><i>i</i></sub> is the score of residue <i>i</i>. [claim:C063] [evidence:E019]
+The last layer followed by the sigmoid is a logistic regression trained together with the other layers. [claim:C214] [evidence:E019]
+The loss is the binary cross-entropy of Equation 4, averaged over the <i>n</i> residues of a batch of eight proteins, which are padded to the length of the longest protein of the batch, the padded positions not being scored. [claim:C064] [evidence:E019]
+
+<p align="center"><i>L</i> = −(1 / <i>n</i>) Σ<sub><i>i</i></sub> [ <i>w</i><sub>+</sub> <i>y</i><sub><i>i</i></sub> ln <i>p</i><sub><i>i</i></sub> + (1 − <i>y</i><sub><i>i</i></sub>) ln(1 − <i>p</i><sub><i>i</i></sub>) ] &emsp;&emsp; (4)</p>
+
+In Equation 4, <i>y</i><sub><i>i</i></sub> is 1 for a positive residue and 0 otherwise, and <i>w</i><sub>+</sub> is the number of negative residues divided by the number of positive residues in the training part of the fold. [claim:C065] [evidence:E019]
+The weights were trained with AdamW [26] (learning rate 1e-3, weight decay 1e-2) for at most 100 epochs, the order of the training proteins was shuffled in every epoch, and training stopped when the AUPR on the validation proteins had not improved for 10 epochs. [claim:C066] [evidence:E019]
+The weights of the epoch with the best validation AUPR scored the test proteins of the fold, so every protein is scored once, by a model that saw neither its cluster in training nor its cluster in validation. [claim:C067] [evidence:E019]
+A training seed was set at the start of each fold, and every model was trained with three seeds (2026, 2027 and 2028), so the spread between training runs is measured by the standard deviation of a score over the three seeds. [claim:C068] [evidence:E019,E016,E029]
+
+### 2.4 Frozen Boltz-2 features and their combination with ESM-2
+
+Boltz-2 [11] is an open co-folding model: from the sequence of a protein, and optionally of ligands, it predicts the three-dimensional structure of the complex and, for a ligand, a binding affinity. [claim:C106] [evidence:E006]
+Inside it, a trunk called the Pairformer reads the sequence and updates a single representation <i>s</i>, one vector for each residue, and a pair representation <i>z</i>, one vector for each pair of residues, over several passes, and structure samples are drawn from them; we read <i>s</i> and <i>z</i> at the end of the Pairformer. [claim:C107] [evidence:E005,E020]
+We use Boltz-2 only as a frozen feature extractor: none of its weights is trained, its affinity output is not used, and no ligand of the labelled structures is given to it. [claim:C108] [evidence:E005]
+ESM-2 and Boltz-2 are not joined inside either model: each reads the sequence once, and the two sets of numbers meet only for each residue, in the network that is trained, which receives the ESM-2 embedding and the Boltz-2 numbers of the same residue. [claim:C109] [evidence:E005]
+The work has three stages: the features of every protein are computed once and stored, one file per protein; the network is trained on the stored features of the training proteins of a fold; and the trained network scores the test proteins of that fold. [claim:C110] [evidence:E005,E019]
+The pair representation of a protein holds <i>N</i> × <i>N</i> × 128 numbers, so it is summarised as soon as it is computed and the large file is deleted, and the structure files of the probe fragments are deleted after their contact frequencies are taken; the pair representations of the 58 proteins would need about 5.8 GiB in 16-bit floating point. [claim:C111] [evidence:E005,E023]
+The features of a protein are stored in one file for each group, named by its UniProt accession, and a feature that is missing is recorded as a flag and not filled. [claim:C112] [evidence:E005,E037]
+A protein that does not fit in the 16 GB of GPU memory receives the flag of missing Boltz-2 features; in a pilot, a protein of 972 residues used 16,018 of 16,380 MiB with ten samples, and one of 1,911 residues had not finished its apo run after 37 minutes. [claim:C113] [evidence:E020]
+
+Boltz-2 is run without a ligand on each full UniProt sequence, and three groups of per-residue features are taken from it. [claim:C072] [evidence:E005,E006]
+Group S holds the single representation <i>s</i> of Boltz-2 (384 numbers per residue) and a summary of its pair representation <i>z</i> (128 numbers per pair of residues): for residue <i>i</i> the mean of <i>z</i> over row <i>i</i>, the mean over column <i>i</i> and the diagonal entry, 384 numbers in all. [claim:C073] [evidence:E005,E020]
+Both sizes were read from a run on one kinase of 298 residues, in which the number of tokens equals the number of residues. [claim:C074] [evidence:E020]
+Groups S and G come from the same run without a ligand: S reads the numbers inside Boltz-2 and G reads the structure that it predicts. [claim:C114] [evidence:E005]
+Group G holds five numbers for each residue, taken from the apo structure that Boltz-2 predicts: the confidence that Boltz-2 gives to the residue, the number of residues whose C-beta lies within 10 Å of its own C-beta (C-alpha for glycine) divided by 40, its relative solvent accessibility (Shrake–Rupley, probe radius 1.4 Å [27]), the distance of its C-beta to the centre of the anchors of the ATP pocket divided by 50, and its position in the chain divided by the length of the chain. [claim:C075] [evidence:E037,E005]
+The anchors are the glycine-rich loop, the lysine of the VAIK motif and the aspartate of the DFG motif, three elements of the conserved subdomains of the kinase catalytic domain [28], found from the sequence and not from any ligand. [claim:C215] [evidence:E037,E005]
+Group Q holds contact frequencies of probe ligand fragments: Boltz-2 builds the kinase together with one fragment in two conditions, with the fragment alone and with ADP added as a second ligand, which Boltz-2 places without any constraint, and for each condition three structure samples are drawn. [claim:C076] [evidence:E005]
+For each residue, condition and fragment the frequency is the share of the three samples in which a heavy atom of the residue lies within 4.0 Å of a heavy atom of the fragment, and the frequencies are summarised over three fragments by their mean and their maximum, which gives four numbers per residue, two conditions times two summaries. [claim:C077] [evidence:E005]
+The fragments are the same for every protein and are not cut from any ligand of the labelled structures, the samples are not selected by the confidence of Boltz-2, and no pocket or contact constraint built from labelled residues is used. [claim:C078] [evidence:E005]
+Adding ADP as a blocker of the ATP pocket, to divert a fragment to other sites, follows CAFE [8], and no constraint forces the ADP into the ATP pocket. [claim:C079] [evidence:E011]
+A protein for which Boltz-2 gives no features receives a flag that sets the Boltz-2 terms of the network to zero. [claim:C080] [evidence:E005]
+
+The three probe fragments are indole (c1ccc2[nH]ccc2c1, 9 heavy atoms), 3-hydroxypyridine (Oc1cccnc1, 7 heavy atoms) and 4-methylpiperidine (CC1CCNCC1, 7 heavy atoms), fixed before any protein was run. [claim:C140] [evidence:E005,E030]
+They differ in the contacts they can make: indole is aromatic and hydrophobic with one hydrogen-bond donor, 3-hydroxypyridine is small and polar with a hydrogen-bond donor and an acceptor, and 4-methylpiperidine is a saturated amine that carries a positive charge. [claim:C141] [evidence:E005,E030]
+They were chosen from general chemical knowledge, not from a fragment library by a diversity rule, not from a ligand of any labelled structure and not from the result of any protein. [claim:C142] [evidence:E005,E030]
+The second fragment was benzamide at first and was replaced by 3-hydroxypyridine, because the check below showed that benzamide is itself a ligand of a labelled structure (code UNU, PRKACA, entry 6SNX, Tanimoto similarity 1.000). [claim:C143] [evidence:E030]
+The check compared each fragment with the 626 distinct ligand codes of the labels of the earlier version of the study (Type 3 and Allosteric ligands of 117 proteins, which include the ligands of the present label) that have a structure, with Morgan fingerprints of radius 2 and 2,048 bits [29]: the largest Tanimoto similarity was 0.462 for indole, 0.364 for 3-hydroxypyridine and 0.240 for 4-methylpiperidine, and the fragment is contained as a substructure in 45, 1 and 17 of the 626 ligands. [claim:C144] [evidence:E030]
+43 of the 669 ligand codes have no structure in the folder used and were not checked, no threshold of similarity was set, no other set of fragments was tried, and the effect of the choice of fragments on group Q was not measured. [claim:C145] [evidence:E030]
+
+Boltz-2 version 2.2.1 was run in its own environment (Python 3.11.7, torch 2.5.1 with CUDA 12.1, numpy 1.26.4) on one GPU with 16 GB, with the weights read from a local copy and the optimised kernels switched off. [claim:C187] [evidence:E037,E020]
+Every input holds the full UniProt sequence of one protein as a single chain with an empty multiple sequence alignment, so that Boltz-2 reads the sequence only, and the numbers of recycling and of sampling steps are the defaults of the program, 3 and 200, and were not set. [claim:C188] [evidence:E041,E037]
+For groups S and G one structure sample was drawn with seed 2026 and the representations of the Pairformer were written, and for group Q three samples were drawn with seed 2026 for each of the three fragments in each of the two conditions. [claim:C189] [evidence:E037]
+The apo runs gave group S for all 58 proteins and took 3.7 hours in total, from 92 s for 298 residues to 817 s for 1,132 residues. [claim:C202] [evidence:E041]
+Group G has no value for three proteins (P49759, Q13873 and Q8NB16), because no anchor of the ATP pocket was found in their sequences, and for 6 of the other 55 only the aspartate anchor was found; the three carry the missing-feature flag. [claim:C203] [evidence:E041]
+The probe runs gave group Q for all 58 proteins (348 inputs) and took 46.7 hours in total; the calls for the two longest proteins took 5.8 and 6.0 hours, the second at the limit of six hours, and its input with the fragment 4-methylpiperidine and ADP was repeated. [claim:C204] [evidence:E041]
+
+### 2.5 Network architecture and model variants
+
+In the second network, ESM2+MCNN, a residue also uses its neighbours along the chain, and there is no projection to 64 numbers. [claim:C123] [evidence:E028]
+The 1,280 numbers of the embedding go through a layer normalisation and a multi-scale convolutional block (MCNN), and the layers of Equation 2 then map the 1,280 numbers of each residue to a score. [claim:C212] [evidence:E028]
+The block applies three depthwise one-dimensional convolutions to the 1,280-number vectors of the residues, with windows of 4, 8 and 16 consecutive residues, one filter per channel and a GELU activation (Equation 5); their three outputs are averaged (Equation 6) and added to the input of the block (Equation 7). [claim:C124] [evidence:E028,E027]
+
+<p align="center"><i>u</i><sub><i>i</i></sub><sup>(<i>k</i>)</sup> = GELU( Σ<sub><i>j</i> = −⌊(<i>k</i>−1)/2⌋</sub><sup>⌊<i>k</i>/2⌋</sup> <i>K</i><sub><i>j</i></sub><sup>(<i>k</i>)</sup> ⊙ <i>h</i><sub><i>i</i>+<i>j</i></sub> + <i>c</i><sup>(<i>k</i>)</sup> ), &emsp; <i>k</i> ∈ {4, 8, 16} &emsp;&emsp; (5)</p>
+
+<p align="center"><i>m</i><sub><i>i</i></sub> = ( <i>u</i><sub><i>i</i></sub><sup>(4)</sup> + <i>u</i><sub><i>i</i></sub><sup>(8)</sup> + <i>u</i><sub><i>i</i></sub><sup>(16)</sup> ) / 3 &emsp;&emsp; (6)</p>
+
+<p align="center"><i>z</i><sub><i>i</i></sub> = <i>h</i><sub><i>i</i></sub> + <i>m</i><sub><i>i</i></sub> &emsp;&emsp; (7)</p>
+
+In Equations 5 to 7, <i>h</i><sub><i>i</i></sub> is the vector of 1,280 numbers of residue <i>i</i> before the block, which is <i>a</i><sub><i>i</i></sub> = LayerNorm(<i>x</i><sub><i>i</i></sub>) for ESM2+MCNN (the embedding after a layer normalisation with a learned scale and shift, without the projection of Equation 1) and the vector of Equation 8 for the models with Boltz-2 groups. [claim:C125] [evidence:E028]
+The positions before the first and after the last residue of a protein hold zeros, <i>K</i><sub><i>j</i></sub><sup>(<i>k</i>)</sup> (1,280 numbers, one per channel) and <i>c</i><sup>(<i>k</i>)</sup> (1,280 numbers) are the filter taps and the bias of the convolution of window <i>k</i>, ⊙ is the product channel by channel, and <i>z</i><sub><i>i</i></sub>, also of 1,280 numbers, takes the place of <i>h</i><sub><i>i</i></sub> in Equation 2, whose matrix <i>W</i><sub>1</sub> is then 64 × 1,280 for the models with MCNN. [claim:C216] [evidence:E028]
+A convolution never reads the positions of another protein, because the padding holds zeros, so the score of a residue does not depend on the other proteins of the batch; it depends on the residues of its own protein from 7 positions before it to 8 positions after it. [claim:C126] [evidence:E028]
+Dropout with probability 0.3 is applied in every model, after the GELU of Equation 2 and after the GELU of each convolution of Equation 5, while the network is trained and not when it scores, and it adds no parameter. [claim:C127] [evidence:E028]
+ESM2+MCNN has 124,289 parameters, of which 2,560 belong to the layer normalisation of the embedding, 39,680 to the block (depthwise convolutions of 6,400, 11,520 and 21,760 parameters) and 82,049 to Equation 2 (a linear layer from 1,280 to 64 numbers of 81,984 parameters and a linear layer from 64 to one number of 65), about 1.4 times the 86,337 parameters of ESM2+MLP. [claim:C128] [evidence:E027,E028]
+The block and its windows were chosen after the positive residues had been counted along the chain: 92.6% of the 1,295 positives have another positive within 4 residues on either side, against 57.5% when the positives of each protein are placed at random, and 97.8% within 16 residues, against 80.1%; 60.5% of the 699 runs of consecutive positives hold one residue, and the groups of positives that lie less than 5 residues apart have a median width of 3 residues and a 90th percentile of 11 residues. [claim:C129] [evidence:E027]
+This count does not show that reading the neighbours improves the score; it is the reason for trying the block. [claim:C130] [evidence:E027]
+The windows 4, 8 and 16 with no projection were set before any model was trained. [claim:C190] [evidence:E038]
+Nineteen settings of DeepCoF-MCNN (two to five windows and a block width of 64, 128, 256 or 1,280) were compared on the validation AUPR over the three seeds, by a rule fixed before the comparison: a setting replaces the default only when its mean validation AUPR exceeds that of the default by more than the standard deviation of the default over the seeds, and no test score is read for this choice. [claim:C226] [evidence:E038]
+The default had a mean validation AUPR of 0.1466 with a standard deviation of 0.0153 over the seeds, the highest mean was 0.1477 for the windows 4,8 with the width 1280, a gain of 0.0011, and 0 of the 19 settings passed the rule, so the default was kept. [claim:C191] [evidence:E038]
+
+ESM2+Pairformer+MCNN, ESM2+Geometry+MCNN and ESM2+Probe+MCNN add one Boltz-2 group to ESM2+MCNN, and DeepCoF-MCNN adds all three; ESM2+MCNN is the same network without any Boltz-2 term, so these four models differ from it only in the groups that are switched on. [claim:C081] [evidence:E005,E028]
+The groups enter through Equation 8, whose terms of a switched-off group are zero, and the vector <i>h</i><sub><i>i</i></sub> then goes through Equations 5 to 7, 2 and 3. [claim:C082] [evidence:E005]
+
+<p align="center"><i>h</i><sub><i>i</i></sub> = <i>a</i><sub><i>i</i></sub> + <i>g</i><sub>1,<i>i</i></sub> <i>U</i><sub>1</sub> <i>s̃</i><sub><i>i</i></sub> + <i>g</i><sub>2,<i>i</i></sub> <i>U</i><sub>2</sub> <i>z̃</i><sub><i>i</i></sub> + <i>W</i><sub>G</sub> <i>γ</i><sub><i>i</i></sub> + <i>W</i><sub>Q</sub> <i>q</i><sub><i>i</i></sub> &emsp;&emsp; (8)</p>
+
+In Equation 8, <i>a</i><sub><i>i</i></sub> = LayerNorm(<i>x</i><sub><i>i</i></sub>) has 1,280 numbers, <i>s̃</i><sub><i>i</i></sub> = LayerNorm(<i>V</i><sub>1</sub> <i>s</i><sub><i>i</i></sub>) and <i>z̃</i><sub><i>i</i></sub> = LayerNorm(<i>V</i><sub>2</sub> <i>ζ</i><sub><i>i</i></sub>) are 32 numbers each, where <i>s</i><sub><i>i</i></sub> is the single representation and <i>ζ</i><sub><i>i</i></sub> the summary of the pair representation of group S, <i>U</i><sub>1</sub> and <i>U</i><sub>2</sub> (1,280 × 32) lift them to 1,280 numbers, and the two gates (<i>g</i><sub>1,<i>i</i></sub>, <i>g</i><sub>2,<i>i</i></sub>) are the sigmoid of a linear map of the concatenation of <i>a</i><sub><i>i</i></sub>, <i>s̃</i><sub><i>i</i></sub> and <i>z̃</i><sub><i>i</i></sub>. [claim:C083] [evidence:E005]
+S enters through two gated terms, one for <i>s</i> and one for the summary of <i>z</i>, because Boltz-2 gives these two kinds of output, one for residues and one for pairs of residues. [claim:C115] [evidence:E005]
+The geometry vector <i>γ</i><sub><i>i</i></sub> of group G (five numbers) and the four numbers <i>q</i><sub><i>i</i></sub> of group Q each pass through one linear map to 1,280 numbers, <i>W</i><sub>G</sub> and <i>W</i><sub>Q</sub>, without a gate, and all maps are learned together with the layers of ESM2+MCNN. [claim:C084] [evidence:E005,E038]
+During training the Boltz-2 terms of a whole protein are set to zero with probability 0.2, so that the network does not depend on them for every protein. [claim:C086] [evidence:E005,E019]
+
+Table 3 lists the six models; the main model, which has the network over neighbouring residues and all three Boltz-2 groups, is called DeepCoF-MCNN (DeepCoF stands for deep learning combined with a co-folding model, here Boltz-2), and each other model is named by its inputs in the order in which they enter: the ESM-2 embedding, the Boltz-2 group (Pairformer for group S, Geometry for G and Probe for Q) and the network over neighbouring residues (MCNN). [claim:C091] [evidence:E005,E028]
+
+**Table 3. Configuration of the six models compared in this study**
+
+| Model | Input from ESM-2 | Network over neighbouring residues | Boltz-2 groups | Treatment of the groups | Parameters |
+|---|---|---|---|---|---:|
+| ESM2+MLP | frozen embedding, 1,280 numbers | none, each residue alone | none | not applicable | 86,337 |
+| ESM2+MCNN | frozen embedding, 1,280 numbers | multi-scale depthwise convolutions, windows 4, 8 and 16 | none | not applicable | 124,289 |
+| ESM2+Pairformer+MCNN | frozen embedding, 1,280 numbers | multi-scale depthwise convolutions, windows 4, 8 and 16 | S | the numbers of the group, two gated terms | 236,227 |
+| ESM2+Geometry+MCNN | frozen embedding, 1,280 numbers | multi-scale depthwise convolutions, windows 4, 8 and 16 | G | the numbers of the group, one linear map | 131,969 |
+| ESM2+Probe+MCNN | frozen embedding, 1,280 numbers | multi-scale depthwise convolutions, windows 4, 8 and 16 | Q | the numbers of the group, one linear map | 130,689 |
+| DeepCoF-MCNN | frozen embedding, 1,280 numbers | multi-scale depthwise convolutions, windows 4, 8 and 16 | S, G and Q | the numbers of the groups, two gated terms (S) and one linear map each (G and Q) | 250,307 |
+
+In Table 3 the column of the Boltz-2 groups lists the groups that are switched on in a model, and the number of parameters, which grows from 86,337 for ESM2+MLP to 250,307 for DeepCoF-MCNN, is the number of weights that are trained. [claim:C316] [evidence:E028,E005]
+
+No control replaces a group by noise or shuffles it, and no model enlarges ESM2+MCNN to the size of ESM2+Pairformer+MCNN without Boltz-2 information, so a difference between two models could come from the added inputs and parameters and not from the information in a group. [claim:C092] [evidence:E005]
+The Boltz-2 groups are added to the network with MCNN only, so the models with a group and without MCNN were not trained and the effect of a group is not measured in the network that scores each residue alone. [claim:C131] [evidence:E028]
+
+### 2.6 Evaluation metrics and declared comparisons
+
+Every model gives a score to each of the 35,188 residues, out of fold, and no threshold is chosen, so all measures are threshold-free. [claim:C093] [evidence:E019,E023]
+Macro AUPR over proteins is the mean over the 58 proteins of the average precision of the residues of one protein, and macro AUPR over clusters is the mean over the 45 clusters of the mean over the proteins of a cluster. [claim:C094] [evidence:E019,E023]
+Micro AUPR is the average precision of all residues pooled, and AUROC is the area under the receiver-operating-characteristic curve of all residues pooled, with tied scores given their average rank. [claim:C095] [evidence:E019]
+Average precision is the step-form area under the precision–recall curve, as in scikit-learn [30], with tied scores treated as one threshold. [claim:C096] [evidence:E019,E062]
+The precision–recall curve and the average precision are read before the AUROC because 3.7% of the residues are positive: on such a label the visual reading of a ROC plot can be too favourable, while a precision–recall plot shows the share of true positives among the positive predictions [31]. [claim:C407] [evidence:E063,E023]
+The unit of a pooled measure is one residue and not one protein, so every residue of every protein counts once and a model can be right about one residue of a protein and wrong about another. [claim:C097] [evidence:E019]
+A pooled score is dominated by the proteins with many residues, which is why the macro scores come first. [claim:C098] [evidence:E019]
+Three of the five measures are computed on pooled residues, the micro AUPR, the micro AUPR without fold 0 and the AUROC, the second of them on a subset of the same residues, and two are averages over proteins or clusters, so a model that is above another in all five measures is not above it in five independent measures. [claim:C412] [evidence:E019,E023]
+The micro scores pool the scores of five models, one per fold, whose scales may differ, so micro AUPR is also given without fold 0. [claim:C099] [evidence:E019,E016]
+The random level of a measure is its mean over 200 draws, in each of which every residue of the 58 proteins receives a score drawn uniformly at random, with seed 2026. [claim:C192] [evidence:E019,E029]
+The figures show the ROC curve and the precision–recall curve of the pooled out-of-fold scores, written at fixed false-positive rates and fixed recall levels, and the curve of a model with three seeds is the mean of its three curves at the same points. [claim:C315] [evidence:E045]
+No interval is computed and no test is run: models are compared by placing their scores side by side, and the spread between training runs is shown as the standard deviation over three seeds, which are too few to give an interval. [claim:C100] [evidence:E005,E029]
+Four comparisons answer the second question and are reported first, in this order: DeepCoF-MCNN against ESM2+MCNN (C1), and ESM2+Pairformer+MCNN, ESM2+Geometry+MCNN and ESM2+Probe+MCNN each against ESM2+MCNN (C2 to C4). [claim:C101] [evidence:E005,E028]
+The first question is answered by the scores of ESM2+MLP next to the random level of each measure, and no comparison is declared for it. [claim:C102] [evidence:E005,E035]
+The third question is answered by the rule for AURKA, which was written before the scores of AURKA were read. [claim:C209] [evidence:E005,E035]
+Every other comparison is exploratory, and no adjustment for the number of comparisons is made because no test is run. [claim:C210] [evidence:E005,E035]
+The comparison of ESM2+MCNN with ESM2+MLP changes the network only, and the comparison of DeepCoF-MCNN with ESM2+MLP changes the network and adds the Boltz-2 groups, so the difference of the second is not assigned to either change; both are exploratory. [claim:C132] [evidence:E028]
+
+### 2.7 Published models used for comparison
+
+Two published predictors of ligand-binding residues were scored on the same 58 proteins and with the same measures as the six models, and they were run as they are, so no model of this subsection is trained, tuned or chosen here. [claim:C264] [evidence:E044]
+LBS-pLM is the ESM-2 model with 650 million parameters that the two studies of the Introduction fine-tuned on ligand-binding residues of the LIGYSIS data set, and we ran the code and the released weights of its repository with the full UniProt sequence of each protein as input. [claim:C265] [evidence:E008,E009,E044]
+A sequence longer than 1,022 residues was read in windows of 1,022 residues with a stride of 511 residues and the score of a residue is the mean over the windows that cover it, because the repository does not say what to do with a longer chain and four of the 58 proteins are longer. [claim:C266] [evidence:E044]
+The repository lists the training and validation proteins of its data sets but does not say which file trained the released weights: 22 of the 58 proteins are in the training or validation list of the filtered LIGYSIS data set and 39 are in the training list of the unfiltered one, and AURKA is in none of the lists, so the scores of LBS-pLM are not out of fold for these proteins. [claim:C267] [evidence:E044]
+To remove this overlap from the comparison, the measures are also computed on the proteins of the 58 whose UniProt accession is in none of the three lists (the training and validation lists of the filtered data set and the training list of the unfiltered one), which are 19 proteins in 16 clusters, with 516 positive residues; only the accession is compared, so a relative of a listed protein is not removed. [claim:C282] [evidence:E044]
+
+P2Rank is a machine-learning tool that predicts ligand-binding sites from a protein structure; version 2.5.1 with the profile alphafold was run on the apo structures that Boltz-2 predicted for the 58 proteins (the structures of group G, with the confidence of Boltz-2 in the B-factor column), and the score of a residue is the probability column of its residue table. [claim:C268] [evidence:E043,E044]
+The profile alphafold is the model that P2Rank offers for a predicted structure, which its web server added for the structures of the AlphaFold model database when no experimental structure is available [33,14]. [claim:C408] [evidence:E064,E065]
+P2Rank was trained by its authors on other data, its overlap with the 58 proteins was not analysed, and it reads a predicted structure and not an experimental one. [claim:C269] [evidence:E044]
+Neither model was trained for the label of this study, so the comparison shows how a general predictor of ligand-binding residues ranks the residues of this label and not how well it could rank them when trained for it. [claim:C270] [evidence:E044,E005]
+
+### 2.8 Pockets, scoring rule and mutant forms of Aurora kinase A
+
+AURKA (UniProt O14965, 403 residues) is the protein that is studied in detail here: it is one of the 58 proteins, its cluster holds no other protein, and it lies in the test part of fold 2, so the model that scores it is trained and validated on other clusters. [claim:C162] [evidence:E025,E035]
+All 202 entries that the RCSB lists for O14965 were downloaded as mmCIF files, and not only the entries that Kincore lists with an Allosteric ligand, because the pockets are defined from every ligand of AURKA, including the nucleotides of the ATP pocket. [claim:C163] [evidence:E035,E036]
+A chain was used when the alignment given in the file maps it to O14965, at least 30 of its residues were compared and at least 0.9 of them have the amino acid of UniProt at the mapped position, as for the labels; 200 of the 202 entries gave a usable structure and 0 chains were dropped for low identity. [claim:C164] [evidence:E019,E036]
+
+A ligand copy is a group of at least 15 heavy atoms, hydrogens removed and the first model only, that is not a part of a polymer chain of the file, so modified amino acids are not ligands; its contact residues are the residues of the same chain that have a heavy atom within 4.0 Å of a heavy atom of the copy, numbered in the UniProt sequence. [claim:C165] [evidence:E019,E035]
+The 284 copies with at least one contact residue were linked in pairs when the Jaccard index of their contact residues is at least 0.5 (Equation 9) and were joined by single linkage into 9 groups, called pockets and numbered by decreasing size. [claim:C166] [evidence:E035,E036]
+
+<p align="center"><i>J</i>(<i>A</i>, <i>B</i>) = |<i>A</i> ∩ <i>B</i>| / |<i>A</i> ∪ <i>B</i>| &emsp;&emsp; (9)</p>
+
+In Equation 9, <i>A</i> and <i>B</i> are the sets of contact residues of two ligand copies and |<i>A</i>| is the number of residues of a set; the index is 1 for two identical sets and 0 for two sets with no residue in common. [claim:C167] [evidence:E035]
+The ATP pocket is the pocket that holds the most copies of a nucleotide (ACP, AD9, ADN, ADP, AGS, AMP, ANP, APC, APR, ATP, ATR, GDP, GNP, GSP or GTP), and the target pocket is the second pocket by size; the two rules were fixed in the scripts before any score of AURKA was read and use no score of any model. [claim:C168] [evidence:E035]
+The ATP pocket is pocket 1, with 235 copies, 102 of them nucleotides, and 56 residues, and the target pocket is pocket 2, with 36 copies of 32 ligand codes in 36 entries, 1 of them a nucleotide, and 14 residues. [claim:C169] [evidence:E035,E036]
+The two pockets share 3 residues, and each of the other 7 pockets holds 4 copies or fewer. [claim:C218] [evidence:E035,E036]
+At a threshold of 0.3, used for the first grouping of AURKA, the two largest pockets had the same numbers of copies, ligand codes and residues and the same range of residues, and the third and fourth pockets differed. [claim:C170] [evidence:E036]
+The label of AURKA is not changed: the models are trained and scored on the label of the 58 proteins, and the split of its 61 positive residues by pocket is used only to define the target. [claim:C171] [evidence:E035,E036]
+Of the 61, 39 residues touch only pockets other than the ATP pocket, 10 only the ATP pocket, 6 both, and 6 none of the pockets. [claim:C213] [evidence:E035,E036]
+
+The model used here is DeepCoF-MCNN, in the weights that it has when AURKA is in the test part (fold 2), the evaluation uses the scores that this model gives to the residues of AURKA in each of the three training seeds, and the mutant forms are scored by the same weights and are never used in training. [claim:C172] [evidence:E028,E025,E039]
+For each of five values of <i>k</i>, 10, 15, 20, 30 and 50, <i>T</i><sub><i>k</i></sub> is the set of the <i>k</i> residues with the highest scores, with tied scores ordered by the smaller position, and the precision and the recall of <i>T</i><sub><i>k</i></sub> for the residues <i>R</i> of the target pocket are given by Equations 10 and 11. [claim:C173] [evidence:E035]
+
+<p align="center"><i>P</i><sub><i>k</i></sub> = |<i>T</i><sub><i>k</i></sub> ∩ <i>R</i>| / <i>k</i> &emsp;&emsp; (10)</p>
+
+<p align="center"><i>C</i><sub><i>k</i></sub> = |<i>T</i><sub><i>k</i></sub> ∩ <i>R</i>| / |<i>R</i>| &emsp;&emsp; (11)</p>
+
+In Equations 10 and 11, <i>R</i> is the set of the 14 residues of the target pocket, <i>P</i><sub><i>k</i></sub> is the precision and <i>C</i><sub><i>k</i></sub> the recall; scores given at random give an expected recall of <i>k</i> / 403 and an expected precision of 14 / 403, and the whole scale of <i>k</i> is reported, not one value chosen after the scores are seen. [claim:C174] [evidence:E035,E036]
+The average precision of the 403 residues, with the residues of <i>R</i> as positive, is also given, with 14 / 403 as its random level, and it is computed as the other average precisions of this study. [claim:C175] [evidence:E035,E036]
+
+The mutant forms of AURKA are the distinct sets of substitutions that the headers of the 200 usable structures list for their polymer chains, translated into the numbering of UniProt and kept only when the amino acid replaced is the one of UniProt at that position. [claim:C177] [evidence:E039]
+Of the 200 structures, 119 carry no substitution, 65 carry substitutions that make 18 distinct mutant forms with 21 distinct substitutions, and 16 have a field that gives no substitution; 2 substitutions written in a header cannot be placed on the UniProt sequence and are not used. [claim:C220] [evidence:E039]
+The sequence of a form is the sequence of UniProt with its substitutions, the wild-type letter of each substitution being checked, and it is read in full (403 residues) although the structures cover only part of it. [claim:C178] [evidence:E039,E005]
+Its features are made by the same code and the same settings as for the 58 proteins (ESM-2 embedding, the apo run for groups S and G, the probe runs for group Q, empty alignment, seed 2026), and the wild type is run again through the whole chain as a control. [claim:C221] [evidence:E039,E005]
+For each seed, and for each <i>k</i>, <i>M</i> is the set of the Jaccard indices (Equation 9) between <i>T</i><sub><i>k</i></sub> of each mutant form and <i>T</i><sub><i>k</i></sub> of the wild type of the same seed, and <i>D</i> is the set of the Jaccard indices between <i>T</i><sub><i>k</i></sub> of the wild type of each of the two other seeds and <i>T</i><sub><i>k</i></sub> of the wild type of this seed. [claim:C179] [evidence:E039,E035]
+The evaluation passes this part at <i>k</i> when the median of <i>M</i> is at least the median of <i>D</i>, so that a substitution moves the highest scores no more than the training seed does, and no threshold is set. [claim:C222] [evidence:E039,E035]
+Seed 2026 is the declared reference and the other two seeds are shown in the same way. [claim:C223] [evidence:E039,E035]
+The 16 mutant forms that do not replace Asp274 of the DFG motif were scored, together with the wild type run again. [claim:C254] [evidence:E042]
+The features of the form with seven substitutions failed in the first run because the path of a file written by Boltz-2 was longer than the 260 characters that Windows allows, and were made again with shorter paths, the same code, the same settings and the same seed. [claim:C255] [evidence:E042]
+Two controls are read before the scores of AURKA are read: the out-of-fold scores of the run that scores the forms must equal, file for file, those of the earlier run of the same seed, and the wild type run again through the whole chain is compared with the stored scores of AURKA, which measures the noise of the chain itself. [claim:C193] [evidence:E039]
+
+A separate check asks whether Boltz-2, run as a co-folding model, places a ligand into the second pocket of AURKA; it is a test of geometric plausibility and not independent evidence, because Boltz-2 is also the source of groups S, G and Q of DeepCoF-MCNN. [claim:C194] [evidence:E040]
+Seven ligands were chosen before the run. [claim:C195] [evidence:E040]
+Five occupy the second pocket in crystal structures of four compound campaigns (codes 5DN, T4O, JRW, A6H and A5W, with 21, 33, 23, 16 and 20 heavy atoms), and two are negatives: tozasertib (code VX6, 33 heavy atoms), a ligand of the ATP pocket of AURKA, and ibuprofen (code IBP, 15 heavy atoms), a decoy of the size of A6H that is not known to bind AURKA, which was not checked. [claim:C224] [evidence:E040]
+The SMILES are those of the Chemical Component Dictionary of the RCSB, except that ibuprofen is written without stereochemistry because the field of the dictionary is empty for its code. [claim:C196] [evidence:E040]
+Each ligand was given to Boltz-2 with the full UniProt sequence of AURKA (403 residues), an empty alignment, seed 2026 and three samples, in two conditions: the ligand alone, and the ligand together with ADP as a second ligand, which Boltz-2 places without any constraint. [claim:C197] [evidence:E040,E005]
+The 14 inputs went into one call, and no pocket and no contact constraint was given. [claim:C225] [evidence:E040,E005]
+For each sample the contact residues of the ligand are the residues of the protein with a heavy atom within 4.0 Å of a heavy atom of the ligand, and the share taken from them is the share that lies in the 14 residues of the second pocket. [claim:C198] [evidence:E040]
+A ligand is placed in the second pocket when the first share is at least 0.5 in at least two of the three samples of the first condition; samples are never chosen by their confidence, and the interface confidence scores of Boltz-2 are only reported. [claim:C199] [evidence:E040]
+The rule was fixed before the run, five positives and two negatives are described and not compared, no test is run, and if a negative ligand also enters the second pocket the check does not separate the two kinds of ligand and is reported so. [claim:C200] [evidence:E040]
+The residues are not merged into sites: the target pocket has a gap of 16 residues in the chain after residue 183, so merging by distance along the chain would split it, and merging by distance in space needs a reference structure and a threshold, so this evaluation does not report which site the model ranks first. [claim:C180] [evidence:E035,E036]
+
+The 36 structures of the target pocket are used by no model, and they are not independent of the label, which is made from structures of the same kind: they show that ligands are found at the 14 residues, and they do not test the label. [claim:C181] [evidence:E035,E036]
+The rule was written before the scores were read; AURKA is one protein, so there is no interval and no test. [claim:C182] [evidence:E035]
+
+### 2.9 Implementation and computing environment
+
+The embedding and the training were run on one server with an NVIDIA GeForce RTX 4060 Ti GPU of 16 GB in an environment with torch 2.5.1 (CUDA 12.1) [34], transformers 4.48.1 [35], numpy 2.3.4 and scikit-learn 1.7.2 [30], with the model weights read offline, and Boltz-2 was run on the same server in the environment described above. [claim:C103] [evidence:E016,E037,E041]
+AURKA is scored by a script that uses the same average-precision function as the other scores. [claim:C183] [evidence:E019,E035]
+The ESM-2 embedding of 117 proteins, which include the 58, took 11 s, and the training of the five folds of one seed (2026) took 5.6 s for ESM2+MLP, 10.7 s for ESM2+MCNN, 22.1 s for ESM2+Pairformer+MCNN, 13.5 s for ESM2+Geometry+MCNN, 162.7 s for ESM2+Probe+MCNN and 24.3 s for DeepCoF-MCNN. [claim:C205] [evidence:E041]
+
+## 3 Results
+
+### 3.1 Comparison of the models on the 58 proteins
+
+Table 4 gives the macro AUPR over clusters, the macro AUPR over proteins, the micro AUPR, the micro AUPR without fold 0 and the AUROC of the six models on the 58 proteins. [claim:C257] [evidence:E029]
+The random level of these five measures is 0.0434, 0.0604, 0.0372, 0.0246 and 0.5006. [claim:C273] [evidence:E029]
+The scores are test scores: every protein is scored once, out of fold, by the model of the fold whose test part holds it, and the validation proteins of a fold are used only to stop the training. [claim:C274] [evidence:E019,E025,E029]
+The first question is answered by ESM2+MLP, which was above the random level in all five measures, with a macro AUPR over clusters of 0.0861 ± 0.0033 against 0.0434. [claim:C317] [evidence:E029,E005]
+
+**Table 4. Comparison of the six models evaluated by AUPR and AUROC on the 58 proteins (mean ± standard deviation over three training seeds)**
+
+| Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | Micro AUPR without fold 0 | AUROC |
+|---|---:|---:|---:|---:|---:|---:|
+| ESM2+MLP | 3 seeds | 0.0861 ± 0.0033 | 0.1036 ± 0.0039 | 0.0697 ± 0.0026 | 0.0484 ± 0.0039 | 0.7014 ± 0.0512 |
+| ESM2+MCNN | 3 seeds | 0.0873 ± 0.0034 | 0.1049 ± 0.0033 | 0.0698 ± 0.0018 | 0.0487 ± 0.0008 | 0.7162 ± 0.0056 |
+| ESM2+Pairformer+MCNN | 3 seeds | 0.1015 ± 0.0047 | 0.1175 ± 0.0044 | 0.1021 ± 0.0034 | 0.0627 ± 0.0053 | 0.7798 ± 0.0069 |
+| ESM2+Geometry+MCNN | 3 seeds | 0.0924 ± 0.0032 | 0.1078 ± 0.0024 | 0.0804 ± 0.0133 | 0.0533 ± 0.0010 | 0.7599 ± 0.0221 |
+| ESM2+Probe+MCNN | 3 seeds | 0.1323 ± 0.0075 | 0.1444 ± 0.0045 | 0.0991 ± 0.0095 | 0.0704 ± 0.0026 | 0.7791 ± 0.0100 |
+| DeepCoF-MCNN | 3 seeds | 0.1176 ± 0.0053 | 0.1334 ± 0.0042 | 0.0941 ± 0.0073 | 0.0639 ± 0.0011 | 0.7631 ± 0.0116 |
+
+In Table 4 each row is one model of Table 3, and each cell is the mean ± standard deviation of the score over the three training seeds. [claim:C318] [evidence:E029,E019,E023,E025]
+The macro AUPR over clusters is the mean over the 45 clusters of the mean AUPR of the proteins of a cluster, and the macro AUPR over proteins is the mean over the 58 proteins of the AUPR of a protein, so in both a cluster or a protein has the same weight whatever its length. [claim:C319] [evidence:E029,E019,E023,E025]
+The micro AUPR and the AUROC pool the 35,188 residues of the 58 proteins, so a residue has the same weight, and the long proteins and the proteins with many positive residues count more. [claim:C320] [evidence:E029,E019,E023,E025]
+The macro and the micro scores differ although the label has one class, because the proteins differ in length and in the share of positive residues, which is 0.155 in fold 0 and 0.017 in fold 4 (Table 2). [claim:C321] [evidence:E029,E019,E023,E025]
+The micro AUPR without fold 0 leaves out the 9 proteins of fold 0, which hold 524 of the 1,295 positive residues (40.5%). [claim:C322] [evidence:E029,E019,E023,E025]
+
+![Figure 1](figures/figure1_models.png)
+
+**Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the six models on the 58 proteins (mean of the curves of the three training seeds; grey dashed line, random level)**
+
+Figure 1 shows the ROC curve (A) and the precision–recall curve (B) of the pooled out-of-fold scores of the six models, which are the curves behind the AUROC and the micro AUPR of Table 4. [claim:C323] [evidence:E029,E045]
+At a recall of 0.005 the precision was 0.2760 for ESM2+Probe+MCNN, 0.0937 for DeepCoF-MCNN and 0.0674 for ESM2+MLP, and at a false-positive rate of 0.2 the true-positive rate was 0.6533 for ESM2+Pairformer+MCNN, 0.5704 for DeepCoF-MCNN and 0.4293 for ESM2+MLP. [claim:C324] [evidence:E045]
+A recall of 0.005 rests on about 6 of the 1,295 positive residues, so the precision is also given at a recall of 0.10, which rests on about 130: there it was 0.1237 for ESM2+Probe+MCNN, 0.1098 for DeepCoF-MCNN and 0.0804 for ESM2+MLP. [claim:C409] [evidence:E045,E023]
+
+In comparison C1, DeepCoF-MCNN was above ESM2+MCNN by 0.0303, 0.0285, 0.0243, 0.0152 and 0.0469 in the macro AUPR over clusters, the macro AUPR over proteins, the micro AUPR, the micro AUPR without fold 0 and the AUROC, and the difference was larger than the larger standard deviation of the two models in all five measures. [claim:C325] [evidence:E029,E028]
+In comparison C2, ESM2+Pairformer+MCNN was above ESM2+MCNN by 0.0142, 0.0126, 0.0323, 0.0140 and 0.0636 in the same five measures, and the difference was larger than the larger standard deviation of the two models in all five measures. [claim:C326] [evidence:E029,E028]
+In comparison C3, ESM2+Geometry+MCNN was above ESM2+MCNN by 0.0051, 0.0029, 0.0106, 0.0046 and 0.0437 in the same five measures, and the difference was larger than the larger standard deviation of the two models in three of the five measures. [claim:C327] [evidence:E029,E028]
+In comparison C4, ESM2+Probe+MCNN was above ESM2+MCNN by 0.0450, 0.0395, 0.0293, 0.0217 and 0.0629 in the same five measures, and the difference was larger than the larger standard deviation of the two models in all five measures. [claim:C328] [evidence:E029,E028]
+
+### 3.2 Comparison of the settings of the multi-scale block
+
+Table 5 gives the seven sets of windows of the multi-scale convolutional block of DeepCoF-MCNN that were run at the block width of 1,280, with the number of parameters, the validation AUPR that was used for the choice of the setting and the test scores next to it. [claim:C347] [evidence:E038]
+
+**Table 5. Comparison of seven sets of windows of the multi-scale convolutional block of DeepCoF-MCNN, at the block width of 1,280, evaluated by validation AUPR and by test AUPR and AUROC on the 58 proteins (mean ± standard deviation over three training seeds)**
+
+| Windows | Parameters | Validation AUPR | Test micro AUPR | Test macro AUPR over clusters | Test AUROC |
+|---|---:|---:|---:|---:|---:|
+| 4, 8 | 228,547 | 0.1477 ± 0.0072 | 0.1161 ± 0.0262 | 0.1157 ± 0.0036 | 0.7781 ± 0.0042 |
+| 2, 4, 8 | 232,387 | 0.1444 ± 0.0100 | 0.1269 ± 0.0137 | 0.1218 ± 0.0069 | 0.7862 ± 0.0057 |
+| 4, 8, 16 (default) | 250,307 | 0.1466 ± 0.0153 | 0.0941 ± 0.0073 | 0.1176 ± 0.0053 | 0.7631 ± 0.0116 |
+| 8, 16, 32 | 286,147 | 0.1462 ± 0.0095 | 0.1252 ± 0.0073 | 0.1148 ± 0.0043 | 0.7822 ± 0.0061 |
+| 16, 32, 64 | 357,827 | 0.1407 ± 0.0083 | 0.1144 ± 0.0247 | 0.1186 ± 0.0035 | 0.7780 ± 0.0214 |
+| 4, 8, 16, 32 | 292,547 | 0.1407 ± 0.0085 | 0.1361 ± 0.0066 | 0.1228 ± 0.0055 | 0.7817 ± 0.0103 |
+| 4, 8, 16, 32, 64 | 375,747 | 0.1450 ± 0.0097 | 0.1023 ± 0.0130 | 0.1172 ± 0.0045 | 0.7749 ± 0.0208 |
+
+In Table 5 each row is one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues; the block width is held at 1,280, the width of the ESM-2 embedding. [claim:C348] [evidence:E038,E028]
+The validation AUPR of a row is the average precision of the validation proteins of a fold, averaged over the five folds and over the three seeds, and the three test columns are the scores of the 58 proteins out of fold; the test columns were not used for the choice of the setting. [claim:C349] [evidence:E038,E019]
+The number of parameters grows with the number and the size of the windows, from 228,547 to 375,747. [claim:C350] [evidence:E038]
+The validation AUPR of the seven sets ranged from 0.1407 to 0.1477, the highest belonging to the windows 4 and 8 (0.1477 ± 0.0072) and the default, the windows 4, 8 and 16, reaching 0.1466 ± 0.0153; the seven values differ by less than the standard deviation of the default over the three seeds, and by the rule of the Methods the default was kept. [claim:C351] [evidence:E038]
+The test micro AUPR of the seven sets ranged from 0.0941 to 0.1361, and the default had the lowest of the seven values (0.0941 ± 0.0073). [claim:C352] [evidence:E038]
+
+![Figure 2](figures/figure2_mcnn_windows.png)
+
+**Figure 2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold test scores of the seven sets of windows of Table 5 on the 58 proteins (mean of the curves of the three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
+
+Figure 2 shows the curves behind the test AUROC and the test micro AUPR of Table 5: at a recall of 0.005 the precision of the seven sets ranged from 0.0867 to 0.3352, at a recall of 0.10 from 0.1098 to 0.2287, the lowest of the seven belonging to the default set, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.5704 to 0.6402. [claim:C353] [evidence:E038,E045]
+
+Table 6 gives the four block widths that were run at the default set of windows, 4, 8 and 16, with the same columns as Table 5. [claim:C363] [evidence:E038]
+
+**Table 6. Comparison of four block widths of the multi-scale convolutional block of DeepCoF-MCNN, at the default set of windows (4, 8 and 16), evaluated by validation AUPR and by test AUPR and AUROC on the 58 proteins (mean ± standard deviation over three training seeds)**
+
+| Block width | Parameters | Validation AUPR | Test micro AUPR | Test macro AUPR over clusters | Test AUROC |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 120,707 | 0.1168 ± 0.0028 | 0.1022 ± 0.0172 | 0.1017 ± 0.0049 | 0.7623 ± 0.0212 |
+| 128 | 213,827 | 0.1113 ± 0.0011 | 0.0854 ± 0.0102 | 0.1013 ± 0.0047 | 0.7504 ± 0.0604 |
+| 256 | 400,067 | 0.1095 ± 0.0063 | 0.0952 ± 0.0053 | 0.1049 ± 0.0033 | 0.7739 ± 0.0208 |
+| 1,280 (default) | 250,307 | 0.1466 ± 0.0153 | 0.0941 ± 0.0073 | 0.1176 ± 0.0053 | 0.7631 ± 0.0116 |
+
+In Table 6 each row is one block width, which is the number of numbers that the block keeps for each residue, so a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. [claim:C364] [evidence:E038,E028]
+The number of parameters is not ordered by the width (120,707 at the width 64, 213,827 at 128, 400,067 at 256 and 250,307 at 1,280), because a width below 1,280 adds a linear map from the 1,280 numbers of the embedding to the width of the block, which the width of 1,280 does not need. [claim:C365] [evidence:E038,E028]
+The width of 1,280 had the highest validation AUPR of the four (0.1466 ± 0.0153 against 0.1095 to 0.1168), while the test micro AUPR of the four widths ranged from 0.0854 to 0.1022 and the width of 1,280 reached 0.0941 ± 0.0073. [claim:C366] [evidence:E038]
+
+![Figure 3](figures/figure3_mcnn_width.png)
+
+**Figure 3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold test scores of the four block widths of Table 6 on the 58 proteins (mean of the curves of the three training seeds; grey dashed line, random level)**
+
+Figure 3 shows the curves behind the test AUROC and the test micro AUPR of Table 6: at a recall of 0.005 the precision of the four widths ranged from 0.0937 to 0.1947, at a recall of 0.10 from 0.0925 to 0.1476, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.5362 to 0.5704. [claim:C367] [evidence:E038,E045]
+
+Table 7 repeats the four widths for each of the four sets of windows that were run at every width, with the validation AUPR alone, which is the measure that the choice of the setting used. [claim:C368] [evidence:E038]
+
+**Table 7. Validation AUPR of four block widths of the multi-scale convolutional block of DeepCoF-MCNN, for each of the four sets of windows run at every width (mean ± standard deviation over three training seeds)**
+
+| Windows | Width 64 | Width 128 | Width 256 | Width 1,280 |
+|---|---:|---:|---:|---:|
+| 4, 8 | 0.1168 ± 0.0046 | 0.1202 ± 0.0025 | 0.1129 ± 0.0060 | 0.1477 ± 0.0072 |
+| 4, 8, 16 (default) | 0.1168 ± 0.0028 | 0.1113 ± 0.0011 | 0.1095 ± 0.0063 | 0.1466 ± 0.0153 |
+| 4, 8, 16, 32 | 0.1174 ± 0.0074 | 0.1165 ± 0.0019 | 0.1164 ± 0.0060 | 0.1407 ± 0.0085 |
+| 4, 8, 16, 32, 64 | 0.1170 ± 0.0071 | 0.1109 ± 0.0037 | 0.1125 ± 0.0079 | 0.1450 ± 0.0097 |
+
+In Table 7 each row is one set of windows and each column one block width, and a cell is the validation AUPR of that setting; the four values of the column of the width 1,280 are the four rows of Table 5 that carry these sets of windows. [claim:C369] [evidence:E038]
+In each of the four sets of windows the width of 1,280 had the highest validation AUPR, and the four values at that width (0.1407 to 0.1477) were above the twelve values at the widths 64, 128 and 256 (0.1095 to 0.1202). [claim:C370] [evidence:E038]
+The test scores of the twelve settings with a width below 1,280 are in the result file of this comparison and are not repeated here, because the choice of the setting used the validation AUPR alone. [claim:C371] [evidence:E038]
+
+### 3.3 Comparison with published models
+
+Table 8 gives the five measures of Table 4 for DeepCoF-MCNN, the main model, and for the two published models, LBS-pLM and P2Rank, on the 58 proteins. [claim:C275] [evidence:E029,E044]
+
+**Table 8. Comparison of DeepCoF-MCNN with two published models evaluated by AUPR and AUROC on the 58 proteins (mean ± standard deviation over three training seeds for DeepCoF-MCNN; one run for each published model)**
+
+| Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | Micro AUPR without fold 0 | AUROC |
+|---|---:|---:|---:|---:|---:|---:|
+| DeepCoF-MCNN | 3 seeds | 0.1176 ± 0.0053 | 0.1334 ± 0.0042 | 0.0941 ± 0.0073 | 0.0639 ± 0.0011 | 0.7631 ± 0.0116 |
+| LBS-pLM (published) | 1 | 0.0785 | 0.0979 | 0.0728 | 0.0488 | 0.7270 |
+| P2Rank (published) | 1 | 0.0759 | 0.1007 | 0.0506 | 0.0360 | 0.5920 |
+
+In Table 8 the row of DeepCoF-MCNN is the row of Table 4, each published model has one run, and the five measures are those of Table 4. [claim:C336] [evidence:E029,E044]
+
+![Figure 4](figures/figure4_published_58.png)
+
+**Figure 4. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 58 proteins (grey dashed line, random level)**
+
+Figure 4 shows the curves of the three models on the 58 proteins: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 12 of the 18 inner false-positive rates of the grid, and its precision–recall curve at 15 of the 18 recall levels. [claim:C337] [evidence:E045]
+
+Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). [claim:C258] [evidence:E044]
+The macro AUPR over clusters was 0.0785 for LBS-pLM and 0.0759 for P2Rank, against 0.1176 ± 0.0053 for DeepCoF-MCNN and a random level of 0.0434. [claim:C259] [evidence:E029,E044]
+The micro AUPR was 0.0728 for LBS-pLM and 0.0506 for P2Rank, against 0.0941 ± 0.0073 for DeepCoF-MCNN and a random level of 0.0372. [claim:C260] [evidence:E029,E044]
+The AUROC was 0.7270 for LBS-pLM and 0.5920 for P2Rank, against 0.7631 ± 0.0116 for DeepCoF-MCNN and a random level of 0.5006. [claim:C261] [evidence:E029,E044]
+DeepCoF-MCNN was above LBS-pLM and P2Rank in all five measures, and both published models were above the random level in all five. [claim:C262] [evidence:E029,E044]
+
+Table 9 gives the same measures, without the micro AUPR without fold 0, on the 19 proteins of the 58 that are in none of the lists of the LBS-pLM repository (Methods). [claim:C276] [evidence:E044]
+
+**Table 9. Comparison of DeepCoF-MCNN with two published models evaluated by AUPR and AUROC on the 19 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for DeepCoF-MCNN; one run for each published model)**
+
+| Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
+|---|---:|---:|---:|---:|---:|
+| DeepCoF-MCNN | 3 seeds | 0.1431 ± 0.0078 | 0.1513 ± 0.0069 | 0.1201 ± 0.0087 | 0.7646 ± 0.0161 |
+| LBS-pLM (published) | 1 | 0.0871 | 0.1024 | 0.0922 | 0.7325 |
+| P2Rank (published) | 1 | 0.0879 | 0.1127 | 0.0706 | 0.6223 |
+
+In Table 9 the measures are computed on the residues of the 19 proteins only, with the same definitions as in Table 4, and the macro AUPR over clusters is the mean over the 16 clusters of these proteins. [claim:C338] [evidence:E044,E019,E025]
+The micro AUPR without fold 0 is not given for this subset although 4 of the 19 proteins lie in fold 0 and hold 172 of the 516 positive residues, so Table 9 has four measures where Table 8 has five. [claim:C410] [evidence:E044]
+
+![Figure 5](figures/figure5_published_19.png)
+
+**Figure 5. ROC curve (A) and precision–recall curve (B) of the pooled scores of DeepCoF-MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 19 proteins that are in none of the lists of the LBS-pLM repository (grey dashed line, random level)**
+
+Figure 5 shows the curves on the 19 proteins: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 12 of the 18 inner false-positive rates of the grid, and its precision–recall curve at 16 of the 18 recall levels. [claim:C339] [evidence:E045]
+
+The random level of the four measures on these 19 proteins is 0.0603, 0.0703, 0.0482 and 0.4991. [claim:C277] [evidence:E044]
+The macro AUPR over clusters was 0.0871 for LBS-pLM and 0.0879 for P2Rank, against 0.1431 ± 0.0078 for DeepCoF-MCNN. [claim:C278] [evidence:E044]
+The micro AUPR was 0.0922 for LBS-pLM and 0.0706 for P2Rank, against 0.1201 ± 0.0087 for DeepCoF-MCNN, and the AUROC was 0.7325 and 0.6223, against 0.7646 ± 0.0161. [claim:C279] [evidence:E044]
+DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures on these 19 proteins, and both published models were above the random level in all four. [claim:C280] [evidence:E044]
+These comparisons with the published models are exploratory: no test is run, each published model has one run, the 19 proteins are few, and neither model was trained for the label of this study. [claim:C272] [evidence:E044,E005]
+
+### 3.4 Reproducibility controls for Aurora kinase A
+
+The out-of-fold scores of the run that scores the forms were equal, file for file, to those of the earlier run of the same seed, in all three seeds. [claim:C233] [evidence:E042]
+The features of the wild type run again through the whole chain were identical to the stored features of AURKA, with a largest absolute difference of zero in the ESM-2 embedding, in group G, in group Q and in the two arrays of group S. [claim:C234] [evidence:E042]
+The scores of the wild type run again differed from the stored scores by less than the 10<sup>-6</sup> that the report prints, and the Jaccard index of the k highest scores was 1.000 at k = 10, 15, 20, 30 and 50, in each of the three seeds. [claim:C235] [evidence:E042]
+The chain gave the same features and the same scores when it was run again with the same settings and seed, so a difference below comes from a substitution or from the training seed and not from the chain. [claim:C236] [evidence:E042]
+
+### 3.5 Scores of the second-pocket residues in wild-type AURKA
+
+Table 10 gives, for each of the three seeds, the number of residues of the second pocket among the k highest scores of the wild type and the average precision of the 403 residues for the second pocket. [claim:C237] [evidence:E042]
+
+**Table 10. Residues of the second pocket (14 residues) among the k highest scores of the wild type of AURKA and average precision of the second pocket, by training seed**
+
+| Seed | k = 10 | k = 15 | k = 20 | k = 30 | k = 50 | Average precision |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026 | 5 | 6 | 6 | 7 | 7 | 0.346 |
+| 2027 | 4 | 4 | 5 | 8 | 9 | 0.255 |
+| 2028 | 2 | 5 | 5 | 7 | 8 | 0.214 |
+
+In Table 10 each row is one training seed, and the column k gives the number of the 14 residues of the second pocket that are among the k residues with the highest scores of the 403 residues of the wild type of AURKA. [claim:C340] [evidence:E042,E035]
+The number expected by chance in a column is 14 × k / 403, and the average precision is the area under the precision–recall curve of the ranking of the 403 residues, with the 14 residues of the second pocket as the positive ones. [claim:C341] [evidence:E042,E035]
+A count above the number expected by chance means that the model puts more residues of the second pocket among its highest scores than a ranking at random would, and all five values of k are reported so that none is chosen after the scores are seen. [claim:C342] [evidence:E042,E035]
+
+The 10 highest scores held 5, 4 and 2 residues of the second pocket in seeds 2026, 2027 and 2028, and the 50 highest held 7, 9 and 8. [claim:C238] [evidence:E042]
+The numbers of these residues expected by chance are 0.35, 0.52, 0.69, 1.04 and 1.74 at k = 10, 15, 20, 30 and 50, and the random level of the average precision is 0.035. [claim:C283] [evidence:E042]
+The average precision of the second pocket was between 0.214 and 0.346 over the three seeds, which is 6 to 10 times the random level of 0.035. [claim:C239] [evidence:E042]
+
+### 3.6 Effect of substitutions in the mutant forms of AURKA
+
+In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.667, 0.765, 0.861, 0.818 and 0.852 at k = 10, 15, 20, 30 and 50, against 0.429, 0.623, 0.603, 0.538 and 0.494 between the wild types of different seeds. [claim:C242] [evidence:E042]
+The declared condition, that the first median is at least the second, was met at all five values of k with each of the three seeds as the reference, which is 15 of 15 comparisons for the 16 forms. [claim:C243] [evidence:E042]
+For the single forms in seed 2026, the Jaccard index with the wild type ranged from 0.54 to 1.00 at k = 10, from 0.74 to 0.90 at k = 20 and from 0.69 to 0.92 at k = 50, and the 20 highest scores held 6 to 8 residues of the second pocket (6 for the wild type). [claim:C244] [evidence:E042]
+The form with seven substitutions is the only form with a substituted residue in the second pocket (position 203), so the forms do not allow a comparison of substitutions inside and outside the pocket. [claim:C245] [evidence:E042]
+Meeting the condition shows that a substitution moves the highest scores less than a change of the training seed does, and it does not show that the scores are right: a model that ignored the substitutions would meet it too. [claim:C246] [evidence:E042]
+
+### 3.7 Co-folding of seven ligands with AURKA
+
+Table 11 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket. [claim:C247] [evidence:E042,E040]
+
+**Table 11. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
+
+| Ligand | Role | Condition | Share in the second pocket | ipTM | Placed |
+|---|---|---|---|---|---|
+| 5DN | positive | c0 | 1.00, 0.83, 0.83 | 0.973, 0.968, 0.970 | yes |
+| 5DN | positive | c1 | 0.82, 0.91, 1.00 | 0.971, 0.968, 0.972 | yes |
+| T4O | positive | c0 | 0.00, 0.00, 0.00 | 0.771, 0.791, 0.654 | no |
+| T4O | positive | c1 | 0.83, 0.83, 0.83 | 0.951, 0.947, 0.953 | yes |
+| JRW | positive | c0 | 0.00, 1.00, 0.57 | 0.779, 0.704, 0.735 | yes |
+| JRW | positive | c1 | 0.83, 1.00, 0.90 | 0.945, 0.952, 0.946 | yes |
+| A6H | positive | c0 | 0.00, 0.00, 0.00 | 0.881, 0.877, 0.850 | no |
+| A6H | positive | c1 | 1.00, 0.80, 0.91 | 0.935, 0.934, 0.931 | yes |
+| A5W | positive | c0 | 1.00, 1.00, 0.91 | 0.908, 0.909, 0.878 | yes |
+| A5W | positive | c1 | 0.77, 1.00, 1.00 | 0.950, 0.926, 0.954 | yes |
+| VX6 | negative (ATP cleft) | c0 | 0.00, 0.00, 0.00 | 0.973, 0.975, 0.974 | no |
+| VX6 | negative (ATP cleft) | c1 | 0.00, 0.00, 0.00 | 0.888, 0.749, 0.795 | no |
+| IBP | negative (decoy) | c0 | 0.88, 0.88, 0.67 | 0.885, 0.876, 0.851 | yes |
+| IBP | negative (decoy) | c1 | 0.89, 0.82, 0.89 | 0.955, 0.941, 0.926 | yes |
+
+In Table 11 each row is one ligand in one condition: c0 is the ligand alone, and c1 is the ligand together with ADP, which Boltz-2 places without any constraint. [claim:C343] [evidence:E042,E040]
+The three numbers of a cell are the three samples of Boltz-2: the share of the contact residues of the ligand (heavy atoms within 4.0 Å) that lie in the 14 residues of the second pocket, and the interface confidence of the sample (ipTM). [claim:C344] [evidence:E042,E040]
+The column Placed applies the rule of the Methods, a share of at least 0.5 in at least two of the three samples, so a sample with no contact residue in the second pocket does not prevent a ligand from being placed when the other two samples pass; the rule was declared for the ligand alone, and the rows with ADP are given for reference. [claim:C345] [evidence:E042,E040]
+Five of the ligands occupy the second pocket in crystal structures, tozasertib is a ligand of the ATP pocket and ibuprofen is a decoy that is not known to bind AURKA. [claim:C346] [evidence:E042,E040]
+
+Given alone, 3 of the 5 ligands of the second pocket (5DN, JRW and A5W) were placed in it, and the other two (T4O and A6H) had no contact residue in the second pocket in any of the three samples. [claim:C248] [evidence:E042,E040]
+JRW was placed by two of its three samples, and the other sample had no contact residue in the second pocket. [claim:C249] [evidence:E042,E040]
+Together with ADP, all 5 ligands of the second pocket were placed in it, with shares between 0.77 and 1.00. [claim:C250] [evidence:E042,E040]
+Tozasertib, a ligand of the ATP pocket, was not placed in the second pocket in either condition, and none of its contact residues lay in the second pocket. [claim:C251] [evidence:E042,E040]
+Ibuprofen was placed in the second pocket in both conditions, with shares of 0.67 to 0.89 and an ipTM of 0.851 to 0.955, within the range of the ligands of the second pocket (0.654 to 0.973). [claim:C252] [evidence:E042,E040]
+A negative ligand entered the second pocket, so the check does not separate a ligand known to bind the second pocket from this decoy, which is not known to bind AURKA and was not tested for it. [claim:C253] [evidence:E042,E040]
+
+## 4 Discussion
+
+### 4.1 A labelled set, a split and a sequence-only baseline for the distal allosteric label
+
+This study contributes a labelled set for the residues that contact a ligand of the Kincore class Allosteric on human kinases, with 58 proteins, 35,188 residues and 1,295 positive residues, and a split by sequence cluster into five folds in which every protein is scored by a model that saw neither its cluster in training nor in validation. [claim:C372] [evidence:E022,E023,E025]
+The label is the set of residues at which some molecule was seen in a crystal: 310 of the 1,295 positive residues touch only ligands that are not drug-like, and 14 of the 58 proteins have no drug-like ligand at all, so the set measures where molecules sit and not where a drug binds. [claim:C373] [evidence:E023,E007]
+
+On this set a frozen protein language model with a small trained head ranks the residues above the random level in all five measures, with a macro AUPR over clusters of 0.0861 ± 0.0033 against 0.0434, which is 2.0 times the random level, and an AUROC of 0.7014 ± 0.0512 against 0.5006. [claim:C374] [evidence:E029]
+Reading the neighbouring residues with the multi-scale block moved these five measures by 0.0001 to 0.0148, less in each measure than the larger standard deviation of the two models over the three seeds, so an effect of that block alone is not shown. [claim:C375] [evidence:E029,E028]
+
+### 4.2 Frozen co-folding features as inputs to a residue-level head
+
+The study contributes a way of giving a co-folding model to a residue-level head without training it: Boltz-2 is run once per protein without any ligand, and three groups of per-residue numbers are stored, the single and pair representations of its trunk (S), the geometry of its predicted apo structure (G) and the contact frequencies of three fixed probe fragments (Q). [claim:C376] [evidence:E005,E006]
+Each of the four models that add a group was above ESM2+MCNN in all five measures, and the difference was larger than the larger standard deviation of the two models in all five measures for the groups S and Q and for the three together, and in three of the five measures for the group G. [claim:C377] [evidence:E029,E028]
+
+The largest gain belongs to the cheapest group: group Q adds 6,400 parameters to the 124,289 of ESM2+MCNN, 5.1% more, and raises the macro AUPR over clusters by 0.0450 (from 0.0873 ± 0.0034 to 0.1323 ± 0.0075), while group S adds 111,938 parameters, 90% more, for a gain of 0.0142. [claim:C378] [evidence:E029,E028]
+The ranking of the four models by the macro AUPR over clusters is therefore not their ranking by size, which is a measured fact about these four models and not a control: no model replaces a group by noise and no model enlarges ESM2+MCNN without adding information, so the data do not show that the information in a group is what raises the score. [claim:C379] [evidence:E029,E005,E028]
+The three groups together were not the highest of the six models in any of the five measures, the highest being ESM2+Probe+MCNN in the two macro AUPRs and in the micro AUPR without fold 0 and ESM2+Pairformer+MCNN in the micro AUPR and the AUROC. [claim:C380] [evidence:E029]
+
+### 4.3 The width of the multi-scale block and the choice of its windows
+
+The study also contributes a measured answer to which part of the multi-scale block matters on this set: the seven sets of windows that were run at the block width of 1,280 differ in validation AUPR by 0.0070, less than the standard deviation of the default over the three seeds (0.0153), while the width of the block separates the settings, the four values at the width of 1,280 (0.1407 to 0.1477) lying above the twelve values at the widths 64, 128 and 256 (0.1095 to 0.1202) and being the highest of their set of windows in all four sets. [claim:C381] [evidence:E038]
+The test scores agree with this ordering in one measure and not in the other: at the default set of windows the width of 1,280 has the highest test macro AUPR over clusters of the four widths (0.1176 ± 0.0053 against 0.1013 to 0.1049) and the third test micro AUPR (0.0941 ± 0.0073 against 0.0854 to 0.1022). [claim:C411] [evidence:E038,E029]
+The validation part of a fold holds 8 to 10 proteins, so a difference of 0.0070 in validation AUPR between settings is read here as no difference and not as a ranking. [claim:C413] [evidence:E038,E025]
+The choice between the settings used the validation AUPR by a rule fixed before the comparison, no setting passed it and the default was kept, so the setting of the main model was not chosen on a test score. [claim:C382] [evidence:E038]
+
+### 4.4 Performance relative to published models
+
+Two published predictors of ligand-binding residues were run as they are on the same proteins and scored with the same code, which places the models of this study next to the tools a reader would otherwise use: LBS-pLM and P2Rank were above the random level and below DeepCoF-MCNN in every measure, on the 58 proteins and on the 19 proteins that are in none of the lists of the LBS-pLM repository. [claim:C383] [evidence:E029,E044]
+On the 58 proteins the macro AUPR over clusters was 0.0785 for LBS-pLM and 0.0759 for P2Rank against 0.1176 ± 0.0053 for DeepCoF-MCNN, and the AUROC was 0.5920 for P2Rank, the lowest of the models reported here. [claim:C384] [evidence:E029,E044]
+
+These numbers do not say that the published models are weak at the task they were built for: neither was trained for this label, each has one run, the scores of LBS-pLM are not out of fold for 22 of the 58 proteins, and the 19 proteins were matched by accession only, so relatives of a listed protein remain among them. [claim:C385] [evidence:E044]
+The scores of the studies described in the Introduction were obtained on another data set and are not compared with the scores of this study. [claim:C386] [evidence:E008,E009]
+
+### 4.5 Behaviour of the main model on Aurora kinase A
+
+For Aurora kinase A the study contributes a scoring rule that was written before the scores were read, together with its controls: the whole chain of features and scores was reproduced exactly when the wild type was run again, and the number of residues of the second pocket among the k highest scores was above the number expected by chance at all five values of k in all three seeds, the counts running from 2 of the 14 residues at k = 10 to 9 at k = 50. [claim:C387] [evidence:E042,E035]
+A substitution moved the 20 highest scores less than a change of the training seed did (median Jaccard index 0.861 against 0.603), which is the declared condition and a low bar, because a model that ignored the substitutions would meet it too. [claim:C388] [evidence:E042]
+
+The check with Boltz-2 was declared with an outcome that could fail it, and it failed: 3 of the 5 ligands of the second pocket were placed in it when given alone, tozasertib was not, and ibuprofen, a decoy, was, so the check is shown not to separate a ligand of the second pocket from this decoy and is reported as such instead of being dropped. [claim:C389] [evidence:E042,E040]
+The measures of this part count the residues of the second pocket only and do not compare them with the residues of the ATP pocket, so they do not show that the model prefers one pocket to the other, and the 36 crystal structures of the second pocket show that ligands are found at its 14 residues without testing the label, which is made from structures of the same kind. [claim:C390] [evidence:E035,E036,E040]
+
+### 4.6 Limitations and further measurements
+
+The scores come from one set of three training seeds, their spread is a standard deviation and not an interval, no test is run, and the test parts of the five folds hold 7 to 15 proteins. [claim:C391] [evidence:E029,E025]
+The clusters separate full-length sequences and not kinase domains, so the scores do not speak for kinases of other families, and the 10 proteins of 1,161 to 1,711 residues were left out because of the memory and the run time of Boltz-2. [claim:C392] [evidence:E003,E026]
+Boltz-2 and the labels both come from the Protein Data Bank, so a difference caused by the features of Boltz-2 cannot be separated from memorisation, and the groups were added to the network over neighbouring residues only. [claim:C393] [evidence:E006,E028]
+
+The next measurements are a control that replaces each Boltz-2 group by noise or shuffles it across proteins, an ESM2+MCNN enlarged to the size of ESM2+Pairformer+MCNN, the two published models trained for the label of this study with the same folds and the same three seeds, and a set of decoy ligands for the check with Boltz-2 that is fixed before the run. [claim:C394] [evidence:E005,E044]
+
+## 5 Conclusion
+
+We present a labelled set of 58 human kinases, 35,188 residues and 1,295 residues that contact a ligand of the Kincore class Allosteric, a split by sequence cluster into five folds, and six models that are scored on it out of fold with three training seeds. [claim:C395] [evidence:E022,E023,E025,E029]
+A frozen protein language model with a small trained head reaches a macro AUPR over clusters of 0.0861 ± 0.0033 against 0.0434 for random scores, and adding frozen Boltz-2 features to the network over neighbouring residues raises all five measures, by 0.0450 in the macro AUPR over clusters for the contact frequencies of probe fragments, the group that adds the fewest parameters. [claim:C396] [evidence:E029,E028]
+No control replaces a group by noise, so the data do not show that the information in a group, and not the added parameters, raises the score. [claim:C397] [evidence:E005,E028]
+
+Two published predictors of ligand-binding residues, run as they are, stay below the main model in every measure on the 58 proteins and on the 19 proteins outside the lists of LBS-pLM, which shows that this label is not already covered by these tools and not that they are weak at their own task. [claim:C398] [evidence:E029,E044]
+On Aurora kinase A the residues of the second pocket had scores above chance at all five values of k in all three seeds, while the check with Boltz-2 placed a decoy in the same pocket and so does not separate a ligand of the pocket from it. [claim:C399] [evidence:E042,E040]
+
+The next measurements are the noise and size controls of the Boltz-2 groups, the two published models trained for this label, and a set of decoys fixed before the check with Boltz-2. [claim:C400] [evidence:E005,E044]
+
+## Author contributions
+
+[[TODO: insert only the human-approved statement generated from the validated CRediT record]]
+
+## Funding
+
+[[TODO: insert a verified funding statement or a verified not-applicable statement]]
+
+## Competing interests
+
+[[TODO: insert a verified disclosure or a verified not-applicable statement]]
+
+## Ethics and consent
+
+[[TODO: insert only verified approvals, identifiers, consent language, or a verified not-applicable statement]]
+
+## Data and code availability
+
+[[TODO: state actual access conditions, repositories, persistent identifiers and limits]]
+
+## AI-use disclosure
+
+[[TODO: the authors decide the disclosure according to the target journal's policy]]
+
+## References
+
+1. Modi V, Dunbrack RL. Kincore: a web resource for structural classification of protein kinases and their inhibitors. Nucleic Acids Research. 2021. doi:10.1093/nar/gkab920
+2. Roskoski R Jr. Classification of small molecule protein kinase inhibitors based upon the structures of their drug-enzyme complexes. Pharmacological Research. 2016. doi:10.1016/j.phrs.2015.10.021
+3. Wu P, Clausen MH, Nielsen TE. Allosteric small-molecule kinase inhibitors. Pharmacology & Therapeutics. 2015. doi:10.1016/j.pharmthera.2015.10.002
+4. Riedlová K, Škrhák V, Gatlin WG, Ludwick M, Turano L, Novotný M, et al. Predicting and Decoding Allosteric Binding Sites Using Protein Language Models and Structure-Based Machine Learning: An Energy Landscape-Guided Explainable AI Framework. Journal of Chemical Theory and Computation. 2026. doi:10.1021/acs.jctc.6c00427
+5. Gatlin W, Ludwick M, Turano L, Foley B, Riedlová K, Škrhák V, et al. Decoding the allosteric grammar of protein kinases: a dual-stream framework integrating protein language models and energy landscape frustration analysis. Protein Science. 2026. doi:10.1002/pro.70714
+6. Utgés JS, MacGowan SA, Barton GJ. LIGYSIS-web: a resource for the analysis of protein-ligand binding sites. Nucleic Acids Research. 2025. doi:10.1093/nar/gkaf411
+7. Parikh V, Foley B, Gatlin W, Ludwick M, Turano L, Verkhivker GM. Explainable AI reveals the allosteric blind spot in protein-ligand binding predictions. Cell Reports Physical Science. 2026. doi:10.1016/j.xcrp.2026.103448
+8. Purnomo J, Sun K, Head-Gordon T. CAFE: a co-folding approach for fragment exploration of allosteric and cryptic binding sites. bioRxiv (preprint). 2026. doi:10.64898/2026.07.19.739466
+9. Škrinjar P, Eberhardt J, Studer G, Tauriello G, Schwede T, Durairaj J. Evaluating generalization in protein–ligand cofolding methods. Nature Structural & Molecular Biology. 2026. doi:10.1038/s41594-026-01797-5
+10. Portnoi T, Keys AM, DiFrancesco BR, Gruver N. zPocket: better pocket finding with frozen co-folding features. arXiv (preprint). 2026. arXiv:2610.17696
+11. Passaro S, Corso G, Wohlwend J, Reveiz M, Thaler S, Somnath VR, et al. Boltz-2: towards accurate and efficient binding affinity prediction. bioRxiv (preprint). 2025. doi:10.1101/2025.06.14.659707
+12. Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science. 2023. doi:10.1126/science.ade2574
+13. Gazizov A, Lian A, Goverde C, Mou J, Ovchinnikov S, Polizzi NF. AF2BIND: predicting small-molecule binding sites using the pair representation of AlphaFold2. Nature Methods. 2026. doi:10.1038/s41592-026-03011-2
+14. Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021. doi:10.1038/s41586-021-03819-2
+15. Meller A, Ward M, Borowsky J, Kshirsagar M, Lotthammer JM, Oviedo F, et al. Predicting locations of cryptic pockets from single protein structures using the PocketMiner graph neural network. Nature Communications. 2023. doi:10.1038/s41467-023-36699-3
+16. Nikonova AS, Astsaturov I, Serebriiskii IG, Dunbrack RL, Golemis EA. Aurora A kinase (AURKA) in normal and pathological cell division. Cellular and Molecular Life Sciences. 2013. doi:10.1007/s00018-012-1073-7
+17. Du R, Huang C, Liu K, Li X, Dong Z. Targeting AURKA in Cancer: molecular mechanisms and opportunities for Cancer therapy. Molecular Cancer. 2021. doi:10.1186/s12943-020-01305-3
+18. Gustafson WC, Meyerowitz JG, Nekritz EA, Chen J, Benes C, Charron E, et al. Drugging MYCN through an allosteric transition in Aurora kinase A. Cancer Cell. 2014. doi:10.1016/j.ccr.2014.07.015
+19. Janeček M, Rossmann M, Sharma P, Emery A, Huggins DJ, Stockwell SR, et al. Allosteric modulation of AURKA kinase activity by a small-molecule inhibitor of its protein-protein interaction with TPX2. Scientific Reports. 2016. doi:10.1038/srep28528
+20. Bayliss R, Sardon T, Vernos I, Conti E. Structural basis of Aurora-A activation by TPX2 at the mitotic spindle. Molecular Cell. 2003. doi:10.1016/s1097-2765(03)00392-7
+21. Berman HM, Westbrook J, Feng Z, Gilliland G, Bhat TN, Weissig H, et al. The Protein Data Bank. Nucleic Acids Research. 2000. doi:10.1093/nar/28.1.235
+22. Smith TF, Waterman MS. Identification of common molecular subsequences. Journal of Molecular Biology. 1981. doi:10.1016/0022-2836(81)90087-5
+23. Henikoff S, Henikoff JG. Amino acid substitution matrices from protein blocks. Proceedings of the National Academy of Sciences. 1992. doi:10.1073/pnas.89.22.10915
+24. UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Research. 2025. doi:10.1093/nar/gkae1010
+25. Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nature Biotechnology. 2017. doi:10.1038/nbt.3988
+26. Loshchilov I, Hutter F. Decoupled weight decay regularization. In: 7th International Conference on Learning Representations (ICLR). 2019. arXiv:1711.05101
+27. Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. Journal of Molecular Biology. 1973. doi:10.1016/0022-2836(73)90011-9
+28. Hanks SK, Hunter T. Protein kinases 6. The eukaryotic protein kinase superfamily: kinase (catalytic) domain structure and classification. The FASEB Journal. 1995. doi:10.1096/fasebj.9.8.7768349
+29. Rogers D, Hahn M. Extended-connectivity fingerprints. Journal of Chemical Information and Modeling. 2010. doi:10.1021/ci100050t
+30. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825–2830.
+31. Saito T, Rehmsmeier M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLOS ONE. 2015. doi:10.1371/journal.pone.0118432
+32. Krivák R, Hoksza D. P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure. Journal of Cheminformatics. 2018. doi:10.1186/s13321-018-0285-8
+33. Jakubec D, Škoda P, Krivák R, Novotný M, Hoksza D. PrankWeb 3: accelerated ligand-binding site predictions for experimental and modelled protein structures. Nucleic Acids Research. 2022. doi:10.1093/nar/gkac389
+34. Ansel J, Yang E, He H, Gimelshein N, Jain A, Voznesensky M, et al. PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation. In: Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS). 2024. doi:10.1145/3620665.3640366
+35. Wolf T, Debut L, Sanh V, Chaumond J, Delangue C, Moi A, et al. Transformers: state-of-the-art natural language processing. In: Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations. 2020. doi:10.18653/v1/2020.emnlp-demos.6

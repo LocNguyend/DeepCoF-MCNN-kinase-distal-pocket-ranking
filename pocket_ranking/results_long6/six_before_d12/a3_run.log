@@ -1,0 +1,20 @@
+355 entry structures_mut/ co accession thuoc tap curate 44 protein; pocket ATP tu b1_pockets_2026-12-02.tsv; tap ma Kincore 5149 ma
+A3: ligand drug-like khong co nhan lop Kincore - trong hay ngoai khe ATP (2026-12-02)
+nguon: 355 entry structures_mut/ cua tap curate 44 protein; pocket ATP tu b1_pockets_2026-12-02.tsv
+entry co it nhat mot ban sao dat R1 va khong co nhan lop: 48
+tong ban sao ligand xet: 159
+
+Phan tang theo P3:
+  khong do duoc (chuoi khong co residue pocket ATP): 143 ban sao, trong do 143 KHONG co residue nao da la positive
+  T0 (chong lap pocket ATP): 11 ban sao, trong do 0 KHONG co residue nao da la positive
+  khong tiep xuc protein: 5 ban sao, trong do 5 KHONG co residue nao da la positive
+
+NGOAI khe ATP (T2 hoac T3), va KHONG residue nao da la positive = ung vien bi bo sot: 0 ban sao, 0 ma thanh phan
+
+chuoi khong co residue pocket ATP (domain khac?), va KHONG residue nao da la positive = ung vien bi bo sot: 143 ban sao, 2 ma thanh phan
+  NAG  141 ban sao, 14 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: EGFR
+  BMA  2 ban sao, 11 nguyen tu nang, toi da 2 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: EGFR
+
+0 entry bo qua: []
+KHONG gan nhan gi o day: 985 positive cua giai doan A khong bi cham, dataset_v2/ khong bi ghi.
+Bang: pocket_ranking/results_long6/six/a3_newlig_site_2026-12-02.tsv

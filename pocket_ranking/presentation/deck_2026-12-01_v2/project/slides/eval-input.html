@@ -1,0 +1,35 @@
+<section id="eval-input">
+<p class="eyebrow">Part 2 · Change 1 of 5</p>
+<h2>Input: baselines next to the same scores</h2>
+<div class="ev">
+<div class="ev-old">
+<p class="label-slate">Before</p>
+<div class="ev-vis">
+<div class="ev-chip"><p class="ev-chip-t">Features</p></div>
+<x-shape kind="arrow-right" style="width:36px; height:24px; background:#9FB3B8"></x-shape>
+<div class="ev-chip"><p class="ev-chip-t">MCNN head</p></div>
+<x-shape kind="arrow-right" style="width:36px; height:24px; background:#9FB3B8"></x-shape>
+<div class="ev-chip"><p class="ev-chip-t">Residue scores</p></div>
+</div>
+<p class="body-ink">Frozen ESM-2 and Boltz-2 features go into the MCNN head, which scores every residue.</p>
+</div>
+<div class="ev-new">
+<p class="label">After</p>
+<div class="ev-vis">
+<div class="ev-grid2">
+<div class="ev-chip-new"><p class="ev-chip-t">P2Rank</p></div>
+<div class="ev-chip-new"><p class="ev-chip-t">Probe-only</p></div>
+<div class="ev-chip-new"><p class="ev-chip-t">ESM2+Probe+MCNN</p></div>
+<div class="ev-chip-new"><p class="ev-chip-t">DeepCoF-MCNN</p></div>
+</div>
+</div>
+<p class="body-ink">The same scores, with two baselines next to them: P2Rank and a probe-only ranking from Boltz-2 contact frequency. One pocket rule covers all four.</p>
+</div>
+</div>
+<div class="ev-why">
+<p class="label-lt">Why</p>
+<p class="body-dark">AUROC is 0.7622 for a same-size sequence-only model and 0.7631 for DeepCoF-MCNN, so model size may explain part of the gap, while shuffling the probe group drops macro AUPR from 0.1176 to 0.0940. The probe-only ranking has no network, so it shows what ESM-2 and the MCNN add.</p>
+</div>
+<p class="source">Source: manuscript abstract and section 4.2; advisor recommendation, points B5 and B7</p>
+<aside>Input. Before, the only thing evaluated was our own model: frozen ESM-2 and Boltz-2 features into the MCNN head, giving a score for each residue. After, the model scores are unchanged, and two baselines sit beside them. P2Rank is run as it is and keeps its own pocket ranking. The probe-only ranking takes the contact frequency of the Boltz-2 probe fragments directly as the score of a residue, with no network, once without a blocker and once with ADP in the ATP pocket. ESM2+Probe+MCNN and DeepCoF-MCNN are the two trained models. All four go through the same pocket-matching rule, so the table can show whether ESM-2 and the MCNN help beyond the raw probe signal. The reason is the old comparison. A same-size sequence-only model has AUROC 0.7622 and DeepCoF-MCNN has 0.7631, so they are equal within the spread over seeds, and it reaches macro AUPR 0.0971 against 0.1176, so capacity and receptive field may explain part of the gap. Shuffling the probe group lowers macro AUPR from 0.1176 to 0.0940, so the probe contacts are the clearest contributor. No winner is declared between the two MCNN models on this set; a new test set will show whether probe features alone are enough.</aside>
+</section>

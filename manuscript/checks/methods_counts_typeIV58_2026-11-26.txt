@@ -1,0 +1,23 @@
+Counts behind the Methods (Type IV label, human proteins only, the 58 kept 2026-11-26), 2026-11-26; script manuscript/checks/methods_counts_typeIV.py (58 table)
+1. Allosteric ligand rows of the human proteins 871 in 447 entries; with at least one contact residue 862 rows in 445 entries; ligand not found 4 rows in 1 entries; found with no residue within 4.0 A 5 rows in 3 entries
+   entries with no contact row: 2 ['7C2W', '7O7K']
+2. Table 1 (contact rows): all ligands: entries 445, ligand rows 862, proteins 58, positive residues 1295
+   drug-like ligands (10 to 50 heavy atoms, not an ion or additive): entries 403, ligand rows 659, proteins 44, positive residues 985
+   other ligands: entries 81, ligand rows 203, proteins with such a row 21; residues positive only through other ligands 310; distinct ligand codes 363
+3. From c1_validation_typeIV58_2026-11-26.txt:
+   ligand rows 862 in 445 entries; proteins 58; table: dataset_v2/c1_protein_labels_typeIV58.tsv
+   contact residues (counted per ligand row) 6502; mapped to a UniProt position 6494; not mapped 8 (0.12%)
+   chains 583; route of the mapping: {'alignment': 20, 'deposited': 563}
+   identity of the structure with UniProt at the mapped position (chains that kept a mapping): median 1.000, at least 0.95: 582, 0.9 to 0.95: 1
+   chains DROPPED (contacts unmapped): 0: 
+4. Proteins 58, residues 35188, positive residues 1295 (0.0368); proteins longer than 1022 residues 4; longest 1132; shortest 298
+5. Clusters (full rule 0.30 identity, 0.8 coverage; hits of the MMseqs2 search of 117 sequences kept when both proteins are among these 58; single linkage; tools/c4_split_human58.py): 45 clusters, 39 hold one protein; largest H001 holds 9 proteins and 524 (40.5%) positives
+6. Folds (tools/c4_split_human58.py, made on these proteins): fold, clusters, proteins, residues, positives, rate, validation proteins, training proteins (test part)
+   fold 0: 1 clusters, 9 proteins, 3375 residues, 524 positives, rate 0.155, validation 10, training 39
+   fold 1: 6 clusters, 7 proteins, 4946 residues, 193 positives, rate 0.039, validation 10, training 41
+   fold 2: 12 clusters, 13 proteins, 7517 residues, 193 positives, rate 0.026, validation 9, training 36
+   fold 3: 13 clusters, 14 proteins, 7967 residues, 193 positives, rate 0.024, validation 8, training 36
+   fold 4: 13 clusters, 15 proteins, 11383 residues, 192 positives, rate 0.017, validation 8, training 35
+   no cluster lies in two parts (test, validation, training) in any of the five folds: checked
+7. pair representation, 2 bytes per value: 117 proteins 30.7 GiB; 58 human proteins 5.8 GiB
+7. pair representation, 4 bytes per value: 117 proteins 61.5 GiB; 58 human proteins 11.7 GiB

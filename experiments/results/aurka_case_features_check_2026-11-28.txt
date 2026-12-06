@@ -1,0 +1,5 @@
+esm2: shape (403, 1280), max abs difference 0, max abs value 8.531
+g: shape (403, 5), max abs difference 0, max abs value 1
+q: shape (403, 4), max abs difference 0, max abs value 1
+s: shape (403, 384), max abs difference 0, max abs value 1768
+zeta: shape (403, 384), max abs difference 0, max abs value 436.9

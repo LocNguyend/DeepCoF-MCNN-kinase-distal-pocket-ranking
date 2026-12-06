@@ -1,0 +1,18 @@
+N1 counts, Type IV only label, 2026-11-25; no threshold applied (stop rule waived by the user 2026-11-25)
+residues 48757; positive residues (any date) 1473; positive rate 0.0302
+in the table                                               proteins  68  clusters  53
+with >=1 positive residue, any date                        proteins  68  clusters  53
+Type IV ligand rows 899; drug-like 679; distinct ligand codes 378
+with >=1 drug-like Type IV ligand, any date                proteins  52  clusters  41
+with >=1 positive residue from a drug-like ligand (T1)     proteins  52  clusters  41
+positive residues from drug-like ligands only (T1): 1115 of 1473
+whose every Type IV ligand is not drug-like                proteins  16  clusters  16
+species: all 68 proteins are in the Kincore Human table (human only; UniProt organism of the earlier 104-protein table was checked by hand on 2026-11-25: 68 Homo sapiens)
+fold (test part): proteins, clusters, positive residues, residues, positive rate; validation proteins
+  fold 0:   9 proteins,   1 clusters,  524 /   3375 = 0.155; validation 12
+  fold 1:  11 proteins,  10 clusters,  237 /   6969 = 0.034; validation 11
+  fold 2:  17 proteins,  14 clusters,  237 /  15800 = 0.015; validation 10
+  fold 3:  15 proteins,  14 clusters,  238 /   9418 = 0.025; validation 11
+  fold 4:  16 proteins,  14 clusters,  237 /  13195 = 0.018; validation 10
+cluster sizes (proteins): largest 9 (H001), singletons 45, clusters 53
+largest cluster share of positives: 0.356

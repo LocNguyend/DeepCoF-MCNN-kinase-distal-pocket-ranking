@@ -1,0 +1,15 @@
+<section id="intro">
+<p class="eyebrow">Part 1 · Report</p>
+<h2>Introduction</h2>
+<div class="row3">
+<div class="pcard"><p class="label">Why distal pockets</p><p class="body">ATP pockets look alike across kinases, so selective ATP-site inhibitors are hard to make. Pockets away from the ATP site are proposed as a way around poor selectivity and drug resistance.</p></div>
+<div class="pcard"><p class="label-amber">What is hard</p><p class="body">A fine-tuned ESM-2 ranks residues of ATP-competitive ligands well (AUROC 0.968 for type I) and residues of distal ligands poorly (AUROC 0.676 and AUPR 0.077 for type IV).</p></div>
+<div class="pcard"><p class="label">Our approach</p><p class="body">Keep ESM-2 and Boltz-2 frozen and train a small head. Frozen co-folding features have ranked pockets well on other proteins (zPocket: AUPR 0.745 against 0.477 for P2Rank).</p></div>
+</div>
+<div class="strip">
+<p class="label-lt">Case study: Aurora kinase A (AURKA)</p>
+<p class="body-dark">A cancer drug target. Besides its ATP pocket, its structures show a second pocket of 14 residues (166–206), and 30 of its 36 entries (ligands of 15+ heavy atoms) come from studies of the AURKA–TPX2 interaction.</p>
+</div>
+<p class="source">Source: manuscript, sections 1.1 to 1.3</p>
+<aside>Three points. First, the ATP pockets of kinases are similar, which makes selectivity hard, so pockets away from the ATP site are of interest. Second, prediction is known to be hard there: the language model that does well for ATP-competitive ligands drops to AUROC 0.676 and AUPR 0.077 for distal ligands. Third, we keep ESM-2 and Boltz-2 frozen and train only a small head. AURKA is the case study, because it is a cancer drug target with a documented second pocket and it lies in the test part of fold 2.</aside>
+</section>

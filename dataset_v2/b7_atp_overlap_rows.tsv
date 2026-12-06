@@ -1,0 +1,1040 @@
+pdb	chain	code	resnum	ltype	category	n_contact	n_shared	atp_size
+1Q8U	A	H52	60962	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+1REK	A	PTL	60352	Allosteric	small, under 10 atoms	5	0	25
+1S9I	A	5EA	1001	Type3	drug-like, 10 to 50 atoms	18	5	21
+1S9I	B	5EA	1002	Type3	drug-like, 10 to 50 atoms	14	4	19
+1S9J	A	BBM	61001	Type3	drug-like, 10 to 50 atoms	17	5	19
+2BUJ	A	STU	61302	Allosteric	drug-like, 10 to 50 atoms	6	0	13
+2CMW	A	OLP	1341	Allosteric	drug-like, 10 to 50 atoms	5	0	16
+2CMW	A	OLP	1342	Allosteric	drug-like, 10 to 50 atoms	13	0	16
+2GNH	A	H52	60502	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+2P55	A	MRA	69000	Type3	drug-like, 10 to 50 atoms	14	5	21
+2QLQ	A	SR2	1483	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+2RG6	A	287	502	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+2VO0	A	M03	61355	Allosteric	drug-like, 10 to 50 atoms	10	0	20
+2VO7	A	M05	61351	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+2XYN	B	VX6	548	Allosteric	drug-like, 10 to 50 atoms	6	0	14
+2XYN	B	VX6	549	Allosteric	drug-like, 10 to 50 atoms	8	0	14
+2XYN	C	VX6	548	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+2XYN	C	VX6	549	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+2YIS	A	I46	1354	Allosteric	drug-like, 10 to 50 atoms	13	0	24
+2YIW	A	I46	1354	Allosteric	drug-like, 10 to 50 atoms	13	0	21
+3A2C	A	PDY	2	Allosteric	drug-like, 10 to 50 atoms	4	0	14
+3A2C	B	PDY	2	Allosteric	drug-like, 10 to 50 atoms	4	0	12
+3A2C	C	PDY	2	Allosteric	drug-like, 10 to 50 atoms	4	0	14
+3A2C	D	PDY	2	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+3A2C	E	PDY	2	Allosteric	drug-like, 10 to 50 atoms	4	0	12
+3A2C	F	PDY	2	Allosteric	drug-like, 10 to 50 atoms	6	0	14
+3A2C	G	PDY	2	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+3A2C	H	PDY	2	Allosteric	drug-like, 10 to 50 atoms	7	0	13
+3A2C	I	PDY	2	Allosteric	drug-like, 10 to 50 atoms	5	0	13
+3A2C	J	PDY	2	Allosteric	drug-like, 10 to 50 atoms	6	0	13
+3A2C	K	PDY	2	Allosteric	drug-like, 10 to 50 atoms	6	0	13
+3A2C	L	PDY	2	Allosteric	drug-like, 10 to 50 atoms	4	0	13
+3BWJ	A	ARX	60352	Allosteric	drug-like, 10 to 50 atoms	8	0	27
+3C5U	A	P41	361	Allosteric	drug-like, 10 to 50 atoms	15	0	17
+3CBL	A	STU	60902	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+3CBL	A	STU	60903	Allosteric	drug-like, 10 to 50 atoms	3	0	18
+3CD3	A	STU	60902	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+3CD3	A	STU	60903	Allosteric	drug-like, 10 to 50 atoms	3	0	18
+3DV3	A	MEK	69001	Type3	drug-like, 10 to 50 atoms	16	4	22
+3DY7	A	1CX	9002	Type3	drug-like, 10 to 50 atoms	13	4	18
+3E8N	A	VRA	61001	Type3	drug-like, 10 to 50 atoms	16	3	20
+3EQB	A	LUG	60001	Type3	drug-like, 10 to 50 atoms	15	4	21
+3EQC	A	3BM	1	Type3	drug-like, 10 to 50 atoms	17	5	21
+3EQG	A	4BM	1	Type3	drug-like, 10 to 50 atoms	14	3	18
+3EQH	A	5BM	1	Type3	drug-like, 10 to 50 atoms	18	2	18
+3EZR	A	EZR	301	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+3F3T	A	1AU	1	Type3	drug-like, 10 to 50 atoms	15	1	14
+3F3U	A	1AW	1	Type3	drug-like, 10 to 50 atoms	13	1	14
+3GVU	A	STI	61002	Allosteric	drug-like, 10 to 50 atoms	11	0	21
+3H30	A	RFZ	337	Allosteric	drug-like, 10 to 50 atoms	9	0	8
+3HL7	A	I46	60402	Allosteric	drug-like, 10 to 50 atoms	13	0	16
+3HLL	A	I46	60402	Allosteric	drug-like, 10 to 50 atoms	12	0	16
+3HLL	A	PO2	60501	Allosteric	small, under 10 atoms	3	0	16
+3HP2	A	I46	402	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+3HP2	A	I46	403	Allosteric	drug-like, 10 to 50 atoms	3	0	15
+3HP5	A	I46	402	Allosteric	drug-like, 10 to 50 atoms	11	0	19
+3HP5	A	I46	403	Allosteric	drug-like, 10 to 50 atoms	3	0	19
+3HRF	A	P47	1374	Allosteric	drug-like, 10 to 50 atoms	11	0	16
+3K3J	A	I46	362	Allosteric	drug-like, 10 to 50 atoms	13	0	17
+3K5V	A	STJ	60001	Allosteric	drug-like, 10 to 50 atoms	17	0	22
+3K5V	B	STJ	60001	Allosteric	drug-like, 10 to 50 atoms	17	0	23
+3LJ0	A	QUE	1	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+3LJ0	B	QUE	1	Allosteric	drug-like, 10 to 50 atoms	8	0	16
+3MBL	A	LSG	60007	Type3	drug-like, 10 to 50 atoms	15	4	19
+3MS9	A	MS9	60516	Allosteric	drug-like, 10 to 50 atoms	10	0	21
+3MS9	B	MS9	60516	Allosteric	drug-like, 10 to 50 atoms	10	0	23
+3MSS	A	MS7	60516	Allosteric	drug-like, 10 to 50 atoms	8	0	21
+3MSS	B	MS7	60516	Allosteric	drug-like, 10 to 50 atoms	8	0	24
+3MSS	C	MS7	60516	Allosteric	drug-like, 10 to 50 atoms	7	0	21
+3MSS	D	MS7	60516	Allosteric	drug-like, 10 to 50 atoms	9	0	22
+3OHT	A	1N1	2000	Allosteric	drug-like, 10 to 50 atoms	8	0	18
+3OHT	B	1N1	2000	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+3ORN	A	3OR	60400	Type3	drug-like, 10 to 50 atoms	21	5	21
+3ORO	A	NHE	334	Allosteric	drug-like, 10 to 50 atoms	6	1	21
+3ORZ	A	2A2	1	Allosteric	drug-like, 10 to 50 atoms	8	0	19
+3ORZ	B	2A2	1	Allosteric	drug-like, 10 to 50 atoms	11	0	19
+3ORZ	C	2A2	1	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+3ORZ	D	2A2	1	Allosteric	drug-like, 10 to 50 atoms	10	0	19
+3OS3	A	3OS	400	Type3	drug-like, 10 to 50 atoms	19	4	19
+3OTU	A	J30	1	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+3PJ1	A	LHL	2	Allosteric	drug-like, 10 to 50 atoms	5	0	15
+3PP1	A	IZG	60500	Type3	drug-like, 10 to 50 atoms	16	5	21
+3PXQ	A	2AN	60301	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+3PXQ	A	2AN	60302	Type3	drug-like, 10 to 50 atoms	13	5	15
+3PXZ	A	2AN	60299	Allosteric	drug-like, 10 to 50 atoms	8	0	14
+3PXZ	A	2AN	60300	Type3	drug-like, 10 to 50 atoms	12	4	14
+3PY1	A	2AN	60301	Allosteric	drug-like, 10 to 50 atoms	11	0	14
+3PY1	A	2AN	60302	Type3	drug-like, 10 to 50 atoms	13	3	14
+3PYY	A	3YY	60538	Allosteric	drug-like, 10 to 50 atoms	12	0	22
+3PYY	B	3YY	60532	Allosteric	drug-like, 10 to 50 atoms	12	0	21
+3ROC	A	29B	402	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+3SLS	A	77D	60500	Type3	drug-like, 10 to 50 atoms	13	4	20
+3SLS	B	77D	60500	Type3	drug-like, 10 to 50 atoms	14	4	21
+3TKU	A	M77	419	Allosteric	drug-like, 10 to 50 atoms	2	0	13
+3TKU	B	M77	419	Allosteric	drug-like, 10 to 50 atoms	2	0	13
+3V01	A	3V0	60501	Type3	drug-like, 10 to 50 atoms	17	6	20
+3V04	A	V04	60501	Type3	drug-like, 10 to 50 atoms	17	6	20
+3VVH	A	4BM	60703	Type3	drug-like, 10 to 50 atoms	17	6	20
+3VVH	B	4BM	60503	Type3	drug-like, 10 to 50 atoms	16	4	20
+3VVH	C	4BM	60503	Type3	drug-like, 10 to 50 atoms	18	6	20
+3WIG	A	CHU	60403	Type3	drug-like, 10 to 50 atoms	21	1	17
+3ZOS	A	0LI	61004	Allosteric	drug-like, 10 to 50 atoms	10	0	25
+4A06	A	A06	600	Allosteric	drug-like, 10 to 50 atoms	8	0	16
+4A07	A	AZ7	600	Allosteric	drug-like, 10 to 50 atoms	13	0	16
+4A07	A	AZ7	700	Allosteric	drug-like, 10 to 50 atoms	11	0	16
+4AN2	A	EUI	61382	Type3	drug-like, 10 to 50 atoms	18	7	21
+4AN3	A	5Y0	61384	Type3	drug-like, 10 to 50 atoms	15	5	20
+4AN9	A	2P7	61384	Type3	drug-like, 10 to 50 atoms	14	4	19
+4ANB	A	YQY	60501	Type3	drug-like, 10 to 50 atoms	16	6	21
+4ARK	A	M3K	61385	Type3	drug-like, 10 to 50 atoms	14	3	18
+4AW0	A	MJF	600	Allosteric	drug-like, 10 to 50 atoms	12	0	15
+4AW1	A	21O	1361	Allosteric	drug-like, 10 to 50 atoms	14	0	19
+4CFE	A	992	61553	Allosteric	drug-like, 10 to 50 atoms	10	1	17
+4CFE	C	992	61553	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+4CFF	C	C1V	61553	Allosteric	drug-like, 10 to 50 atoms	8	0	15
+4CNH	B	3U9	2402	Allosteric	drug-like, 10 to 50 atoms	10	0	16
+4CT1	A	31S	600	Allosteric	drug-like, 10 to 50 atoms	12	1	14
+4CZT	C	CPS	61315	Allosteric	drug-like, 10 to 50 atoms	8	0	15
+4CZT	D	CPS	61326	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+4CZT	D	CPS	61327	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+4CZU	B	CPS	61315	Allosteric	drug-like, 10 to 50 atoms	4	0	13
+4CZU	C	CPS	61314	Allosteric	drug-like, 10 to 50 atoms	6	0	12
+4CZU	D	CPS	61326	Allosteric	drug-like, 10 to 50 atoms	4	0	11
+4D1Z	A	WG8	1297	Allosteric	drug-like, 10 to 50 atoms	9	0	12
+4DLJ	A	6RG	401	Allosteric	drug-like, 10 to 50 atoms	18	0	13
+4EH2	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	13	0	6
+4EH3	A	IRG	402	Allosteric	drug-like, 10 to 50 atoms	14	0	12
+4EH4	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	14	0	11
+4EH5	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	13	0	9
+4EH6	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	13	0	9
+4EH7	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	13	0	10
+4EH8	A	IRG	401	Allosteric	drug-like, 10 to 50 atoms	11	0	10
+4EH8	A	0OP	402	Type3	drug-like, 10 to 50 atoms	12	4	10
+4EWQ	A	MWL	403	Allosteric	drug-like, 10 to 50 atoms	4	0	14
+4EZ7	A	2AN	60302	Type3	drug-like, 10 to 50 atoms	13	4	18
+4EZ7	A	2AN	60303	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+4F1M	A	BTB	61302	Allosteric	additive (PEG family etc.)	2	0	13
+4F1T	A	H52	61302	Allosteric	drug-like, 10 to 50 atoms	5	0	7
+4FKU	A	60K	60301	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+4G5J	A	0WM	1102	Allosteric	drug-like, 10 to 50 atoms	8	0	18
+4G5J	A	0WM	1103	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+4I41	A	MIX	501	Allosteric	drug-like, 10 to 50 atoms	15	1	17
+4LMN	A	EUI	60503	Type3	drug-like, 10 to 50 atoms	16	5	21
+4M0Y	A	M0Y	702	Type3	drug-like, 10 to 50 atoms	14	0	14
+4M0Z	A	M0Z	701	Type3	drug-like, 10 to 50 atoms	14	1	12
+4M14	A	QWS	702	Type3	drug-like, 10 to 50 atoms	16	1	13
+4M15	A	QWS	701	Type3	drug-like, 10 to 50 atoms	17	1	14
+4MNE	E	573	903	Type3	drug-like, 10 to 50 atoms	18	5	19
+4MNE	H	573	903	Type3	drug-like, 10 to 50 atoms	19	5	19
+4MNE	H	573	904	Allosteric	drug-like, 10 to 50 atoms	5	0	19
+4O1P	A	25L	904	Allosteric	large, over 50 atoms	17	0	18
+4O1P	B	25L	904	Allosteric	large, over 50 atoms	16	0	17
+4O1P	C	25L	904	Allosteric	large, over 50 atoms	16	0	18
+4O1P	D	25L	904	Allosteric	large, over 50 atoms	17	0	18
+4OLI	A	2TT	1201	Allosteric	drug-like, 10 to 50 atoms	15	0	18
+4PL3	A	31J	1001	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+4PL3	B	31J	1001	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+4PL4	A	31K	1001	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+4PL5	A	31L	1001	Allosteric	drug-like, 10 to 50 atoms	5	0	19
+4PL5	A	PEU	1004	Allosteric	additive (PEG family etc.)	1	0	19
+4QFR	A	32J	60606	Allosteric	drug-like, 10 to 50 atoms	10	0	19
+4QFS	A	32H	60602	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+4QTD	A	ANP	425	Allosteric	drug-like, 10 to 50 atoms	9	2	18
+4R3C	A	3GF	403	Allosteric	drug-like, 10 to 50 atoms	5	0	15
+4RQK	A	R1S	404	Allosteric	drug-like, 10 to 50 atoms	12	0	15
+4RQV	A	R2S	406	Allosteric	drug-like, 10 to 50 atoms	12	0	15
+4U7Z	A	3EW	60502	Type3	drug-like, 10 to 50 atoms	16	6	21
+4U80	A	3EX	60502	Type3	drug-like, 10 to 50 atoms	19	6	21
+4U81	A	3EY	60502	Type3	drug-like, 10 to 50 atoms	16	6	21
+4W9W	A	YDJ	402	Allosteric	drug-like, 10 to 50 atoms	7	0	14
+4XX9	A	RF4	402	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+4XX9	A	RF4	403	Allosteric	drug-like, 10 to 50 atoms	3	0	15
+4Y95	B	PE4	60705	Allosteric	additive (PEG family etc.)	8	3	23
+4Y95	C	PE4	61004	Allosteric	additive (PEG family etc.)	8	3	23
+4YO6	D	4GD	502	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+4Z83	E	4L7	60402	Allosteric	small, under 10 atoms	7	0	22
+4Z9L	A	ANP	501	Allosteric	drug-like, 10 to 50 atoms	13	3	22
+4ZHX	C	C1V	60602	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+5A14	A	LQ5	61298	Allosteric	drug-like, 10 to 50 atoms	8	0	22
+5CLP	B	42J	402	Allosteric	drug-like, 10 to 50 atoms	7	3	8
+5CLP	B	42J	403	Allosteric	drug-like, 10 to 50 atoms	11	0	8
+5CLP	B	42J	404	Allosteric	drug-like, 10 to 50 atoms	7	0	8
+5CLP	B	42J	405	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+5CLP	A	42J	403	Allosteric	drug-like, 10 to 50 atoms	7	0	12
+5CLP	A	42J	404	Allosteric	drug-like, 10 to 50 atoms	10	0	12
+5CLP	A	42J	405	Allosteric	drug-like, 10 to 50 atoms	4	0	12
+5CLP	A	42J	406	Allosteric	drug-like, 10 to 50 atoms	6	0	12
+5CSH	A	54E	401	Allosteric	drug-like, 10 to 50 atoms	12	0	9
+5CSH	A	54E	402	Allosteric	drug-like, 10 to 50 atoms	9	0	9
+5CSH	B	54E	403	Allosteric	drug-like, 10 to 50 atoms	9	0	11
+5CSH	B	54E	404	Allosteric	drug-like, 10 to 50 atoms	4	0	11
+5CU0	A	54R	401	Allosteric	drug-like, 10 to 50 atoms	13	2	8
+5CU0	A	54R	402	Allosteric	drug-like, 10 to 50 atoms	10	0	8
+5CU0	B	54R	401	Allosteric	drug-like, 10 to 50 atoms	14	1	8
+5CU0	B	54R	402	Allosteric	drug-like, 10 to 50 atoms	7	0	8
+5CU2	A	551	401	Allosteric	drug-like, 10 to 50 atoms	17	2	8
+5CU2	A	551	402	Allosteric	drug-like, 10 to 50 atoms	11	0	8
+5CU2	A	551	403	Allosteric	drug-like, 10 to 50 atoms	4	0	8
+5CU2	B	551	401	Allosteric	drug-like, 10 to 50 atoms	16	2	9
+5CU2	B	551	402	Allosteric	drug-like, 10 to 50 atoms	10	0	9
+5CVF	A	54Z	401	Allosteric	drug-like, 10 to 50 atoms	10	0	14
+5CVH	A	IHP	402	Allosteric	natural (ADP, cGMP, ...)	3	0	16
+5CVH	B	IHP	402	Allosteric	natural (ADP, cGMP, ...)	3	0	17
+5D41	A	57N	1103	Type3	drug-like, 10 to 50 atoms	16	5	21
+5DN3	A	5DN	402	Allosteric	drug-like, 10 to 50 atoms	8	0	20
+5DOS	A	5DN	402	Allosteric	drug-like, 10 to 50 atoms	10	0	21
+5DPV	A	5DN	401	Allosteric	drug-like, 10 to 50 atoms	9	0	17
+5DR2	A	5E1	60401	Allosteric	drug-like, 10 to 50 atoms	10	0	20
+5DR6	A	5E1	401	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+5DR9	A	5E2	402	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+5DT4	A	5DN	402	Allosteric	drug-like, 10 to 50 atoms	8	0	22
+5EZV	A	C1V	60602	Allosteric	drug-like, 10 to 50 atoms	8	0	19
+5EZV	C	C1V	60602	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+5F4N	A	5UY	302	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+5FBN	C	5WE	702	Allosteric	drug-like, 10 to 50 atoms	7	0	24
+5FBN	D	5WE	703	Allosteric	drug-like, 10 to 50 atoms	7	0	24
+5FBN	D	5WE	704	Allosteric	drug-like, 10 to 50 atoms	2	0	24
+5FBN	D	5WE	705	Allosteric	drug-like, 10 to 50 atoms	5	0	24
+5FBO	A	5WE	1002	Allosteric	drug-like, 10 to 50 atoms	8	0	20
+5FP5	A	1Y6	1298	Allosteric	drug-like, 10 to 50 atoms	4	0	10
+5FP6	A	MFZ	1296	Allosteric	drug-like, 10 to 50 atoms	10	0	12
+5GZ9	A	MAN	1004	Allosteric	drug-like, 10 to 50 atoms	7	1	21
+5GZA	A	ZZ1	405	Allosteric	drug-like, 10 to 50 atoms	3	3	20
+5HEZ	A	1M3	1203	Allosteric	drug-like, 10 to 50 atoms	10	0	17
+5HEZ	B	1M3	1202	Allosteric	drug-like, 10 to 50 atoms	10	0	18
+5HEZ	D	1M3	1202	Allosteric	drug-like, 10 to 50 atoms	9	0	19
+5HEZ	C	1M3	1202	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+5HU9	A	66K	60602	Allosteric	drug-like, 10 to 50 atoms	9	0	23
+5ISO	A	992	602	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+5ISO	C	992	602	Allosteric	drug-like, 10 to 50 atoms	10	0	19
+5J1W	C	6FB	60506	Allosteric	drug-like, 10 to 50 atoms	7	0	12
+5KQ5	A	6VT	60602	Allosteric	drug-like, 10 to 50 atoms	8	0	18
+5LVO	A	78W	402	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+5M0L	A	7CT	60402	Allosteric	drug-like, 10 to 50 atoms	11	0	13
+5MHI	A	7N9	60403	Allosteric	small, under 10 atoms	5	0	11
+5MO4	A	AY7	60602	Allosteric	drug-like, 10 to 50 atoms	18	0	25
+5MOE	B	IHP	404	Allosteric	natural (ADP, cGMP, ...)	4	0	14
+5MOE	B	OQC	408	Allosteric	drug-like, 10 to 50 atoms	8	0	14
+5MOE	B	OQC	409	Allosteric	drug-like, 10 to 50 atoms	8	0	14
+5MOE	A	IHP	404	Allosteric	natural (ADP, cGMP, ...)	3	0	16
+5MOE	A	OQC	409	Allosteric	drug-like, 10 to 50 atoms	4	0	16
+5MOE	A	OQC	410	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+5MOE	A	OQC	411	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+5MOT	A	HBD	402	Allosteric	drug-like, 10 to 50 atoms	4	0	8
+5MP8	A	RKN	406	Allosteric	drug-like, 10 to 50 atoms	14	0	15
+5MP8	B	RKN	405	Allosteric	drug-like, 10 to 50 atoms	13	0	13
+5MPJ	A	IHP	402	Allosteric	natural (ADP, cGMP, ...)	4	0	15
+5MPJ	A	J2P	403	Allosteric	drug-like, 10 to 50 atoms	11	2	15
+5N1K	A	489	60402	Allosteric	small, under 10 atoms	7	0	10
+5N32	A	8K5	60402	Allosteric	drug-like, 10 to 50 atoms	4	0	11
+5N3F	A	463	60404	Allosteric	drug-like, 10 to 50 atoms	2	0	10
+5N3O	A	5AO	60403	Allosteric	drug-like, 10 to 50 atoms	2	0	10
+5N3O	A	5AO	60405	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+5N3Q	A	3AB	60403	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+5N65	A	8OT	401	Allosteric	drug-like, 10 to 50 atoms	14	0	12
+5N66	A	BW1	401	Allosteric	drug-like, 10 to 50 atoms	15	0	20
+5NQC	A	1KP	402	Allosteric	drug-like, 10 to 50 atoms	8	0	9
+5O1S	A	9HB	802	Allosteric	drug-like, 10 to 50 atoms	4	0	9
+5OBJ	A	9QK	405	Allosteric	drug-like, 10 to 50 atoms	9	0	20
+5OBR	A	9QT	401	Allosteric	drug-like, 10 to 50 atoms	8	0	15
+5OQU	A	A4B	402	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+5OQU	A	IHP	408	Allosteric	natural (ADP, cGMP, ...)	3	0	15
+5ORJ	B	A4Q	404	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+5ORJ	A	A4Q	405	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+5ORJ	A	A4Q	406	Allosteric	drug-like, 10 to 50 atoms	10	0	17
+5ORJ	A	IHP	407	Allosteric	natural (ADP, cGMP, ...)	4	0	17
+5ORK	A	A4T	404	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+5ORL	A	A4W	407	Allosteric	drug-like, 10 to 50 atoms	9	0	19
+5ORN	A	A5E	404	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+5ORO	A	A5H	404	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+5ORP	A	A5K	404	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5ORR	A	A5Q	404	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5ORS	A	A5W	404	Allosteric	drug-like, 10 to 50 atoms	5	0	18
+5ORT	A	A5Z	406	Allosteric	drug-like, 10 to 50 atoms	8	0	18
+5ORV	A	A65	406	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5ORW	A	A6E	404	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5ORX	A	A6H	404	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5ORY	A	AY4	406	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5ORZ	A	A6W	407	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5OS0	A	A6Z	404	Allosteric	drug-like, 10 to 50 atoms	10	0	18
+5OS1	A	A7H	407	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5OS2	A	A7K	404	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5OS3	A	A7N	404	Allosteric	drug-like, 10 to 50 atoms	4	0	18
+5OS4	A	A8H	404	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5OS5	A	A8K	404	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5OS6	A	A7Q	404	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+5OS7	B	A8Q	402	Allosteric	drug-like, 10 to 50 atoms	13	0	9
+5OS7	A	A8Q	404	Allosteric	drug-like, 10 to 50 atoms	13	2	10
+5OS7	A	A8Q	405	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+5OS8	A	J27	404	Allosteric	drug-like, 10 to 50 atoms	13	0	9
+5OS8	A	J27	405	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+5OS8	A	J27	406	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+5OSD	A	A9B	404	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5OSE	A	A98	404	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+5OSF	A	A9E	404	Allosteric	drug-like, 10 to 50 atoms	5	0	18
+5OSL	A	A9K	406	Allosteric	drug-like, 10 to 50 atoms	12	0	13
+5OSL	A	A9K	407	Allosteric	drug-like, 10 to 50 atoms	6	0	13
+5OSP	A	A9W	406	Allosteric	drug-like, 10 to 50 atoms	12	0	16
+5OSR	A	AFK	404	Allosteric	drug-like, 10 to 50 atoms	12	0	13
+5OTR	A	AU8	403	Allosteric	drug-like, 10 to 50 atoms	12	0	8
+5OTR	A	AU8	404	Allosteric	drug-like, 10 to 50 atoms	1	0	8
+5OTR	A	AU8	405	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+5OUE	A	AVZ	403	Allosteric	drug-like, 10 to 50 atoms	12	1	9
+5OUL	A	AWE	403	Allosteric	drug-like, 10 to 50 atoms	14	1	8
+5OUL	A	AWE	404	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+5OUL	A	AWE	405	Allosteric	drug-like, 10 to 50 atoms	4	0	8
+5OUL	A	AWE	406	Allosteric	drug-like, 10 to 50 atoms	8	0	8
+5OUL	A	AWE	408	Allosteric	drug-like, 10 to 50 atoms	5	1	8
+5S75	B	HUH	505	Allosteric	small, under 10 atoms	3	0	17
+5S75	B	HUH	506	Allosteric	small, under 10 atoms	6	0	17
+5S75	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+5S75	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	2	0	18
+5S75	A	HUH	510	Allosteric	small, under 10 atoms	4	0	18
+5S75	A	HUH	511	Allosteric	small, under 10 atoms	3	0	18
+5S76	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	21
+5S76	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	21
+5S76	A	02A	509	Allosteric	small, under 10 atoms	6	0	21
+5S77	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S77	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S77	A	BAQ	510	Allosteric	small, under 10 atoms	6	0	17
+5S78	A	LU8	506	Allosteric	drug-like, 10 to 50 atoms	6	0	19
+5S78	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	2	0	19
+5S78	A	XGV	508	Allosteric	small, under 10 atoms	6	0	19
+5S78	A	XGV	509	Allosteric	small, under 10 atoms	6	0	19
+5S79	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	4	0	17
+5S79	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S7A	B	T5V	505	Allosteric	small, under 10 atoms	1	0	17
+5S7A	B	T5V	506	Allosteric	small, under 10 atoms	2	0	17
+5S7A	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S7A	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S7A	A	T5V	509	Allosteric	small, under 10 atoms	7	0	17
+5S7A	A	T5V	510	Allosteric	small, under 10 atoms	5	0	17
+5S7B	B	XH7	506	Allosteric	small, under 10 atoms	2	0	17
+5S7B	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+5S7B	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S7B	A	XH7	509	Allosteric	small, under 10 atoms	3	0	17
+5S7B	A	XH7	510	Allosteric	small, under 10 atoms	5	0	17
+5S7C	B	T5Y	505	Allosteric	small, under 10 atoms	4	0	18
+5S7C	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7C	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7C	A	T5Y	509	Allosteric	small, under 10 atoms	7	0	16
+5S7C	A	T5Y	510	Allosteric	small, under 10 atoms	5	0	16
+5S7C	A	T5Y	511	Allosteric	small, under 10 atoms	8	1	16
+5S7D	B	XHD	505	Allosteric	small, under 10 atoms	2	0	17
+5S7D	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+5S7D	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S7D	A	XHD	510	Allosteric	small, under 10 atoms	4	0	16
+5S7E	B	XEA	505	Allosteric	small, under 10 atoms	2	0	18
+5S7E	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7E	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S7F	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S7F	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7F	B	XH4	505	Allosteric	small, under 10 atoms	4	0	17
+5S7F	B	XH4	506	Allosteric	small, under 10 atoms	2	0	17
+5S7G	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	19
+5S7G	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	19
+5S7H	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7H	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S7H	A	HVB	509	Allosteric	small, under 10 atoms	1	0	16
+5S7H	A	HVB	510	Allosteric	small, under 10 atoms	4	1	16
+5S7I	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S7I	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7I	A	HV2	509	Allosteric	small, under 10 atoms	7	1	17
+5S7I	A	HV2	510	Allosteric	small, under 10 atoms	5	0	17
+5S7I	A	HV2	511	Allosteric	small, under 10 atoms	4	0	17
+5S7I	B	HV2	505	Allosteric	small, under 10 atoms	4	0	17
+5S7I	B	HV2	506	Allosteric	small, under 10 atoms	7	2	17
+5S7I	B	HV2	507	Allosteric	small, under 10 atoms	7	0	17
+5S7I	B	HV2	508	Allosteric	small, under 10 atoms	1	0	17
+5S7I	B	HV2	509	Allosteric	small, under 10 atoms	3	0	17
+5S7I	B	HV2	510	Allosteric	small, under 10 atoms	4	0	17
+5S7I	B	HV2	511	Allosteric	small, under 10 atoms	4	0	17
+5S7I	B	HV2	512	Allosteric	small, under 10 atoms	6	0	17
+5S7I	B	HV2	513	Allosteric	small, under 10 atoms	3	0	17
+5S7J	A	LU8	506	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+5S7J	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	3	0	18
+5S7J	A	XHG	508	Allosteric	small, under 10 atoms	1	0	18
+5S7K	B	XEJ	504	Allosteric	small, under 10 atoms	2	0	16
+5S7K	A	LU8	506	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7K	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S7K	A	XEJ	508	Allosteric	small, under 10 atoms	5	0	16
+5S7L	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7L	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7L	A	XHJ	509	Allosteric	small, under 10 atoms	4	0	16
+5S7L	B	XHJ	505	Allosteric	small, under 10 atoms	4	0	18
+5S7L	B	XHJ	506	Allosteric	small, under 10 atoms	3	2	18
+5S7L	B	XHJ	507	Allosteric	small, under 10 atoms	7	0	18
+5S7L	B	XHJ	508	Type3	small, under 10 atoms	6	0	18
+5S7M	B	HVK	505	Allosteric	small, under 10 atoms	5	0	17
+5S7M	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	1	0	16
+5S7M	A	HVK	508	Allosteric	small, under 10 atoms	5	0	16
+5S7M	A	HVK	509	Allosteric	small, under 10 atoms	4	0	16
+5S7N	B	2AI	505	Allosteric	small, under 10 atoms	5	0	17
+5S7N	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	5	0	16
+5S7N	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7N	A	2AI	509	Allosteric	small, under 10 atoms	3	0	16
+5S7O	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+5S7O	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7P	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7P	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7P	A	V1L	509	Allosteric	small, under 10 atoms	7	0	16
+5S7Q	B	XJM	1801	Allosteric	small, under 10 atoms	1	0	17
+5S7Q	B	XJM	1806	Allosteric	small, under 10 atoms	7	0	17
+5S7Q	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+5S7Q	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	4	0	16
+5S7R	B	XGS	505	Allosteric	small, under 10 atoms	5	0	17
+5S7R	B	XGS	506	Allosteric	small, under 10 atoms	4	0	17
+5S7R	B	XGS	507	Allosteric	small, under 10 atoms	4	0	17
+5S7R	B	XGS	508	Allosteric	small, under 10 atoms	6	0	17
+5S7R	B	XGS	509	Allosteric	small, under 10 atoms	5	0	17
+5S7R	B	XGS	510	Allosteric	small, under 10 atoms	2	0	17
+5S7R	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	5	0	16
+5S7R	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7R	A	XGS	509	Allosteric	small, under 10 atoms	4	0	16
+5S7R	A	XGS	510	Allosteric	small, under 10 atoms	4	0	16
+5S7R	A	XGS	511	Allosteric	small, under 10 atoms	7	2	16
+5S7R	A	XGS	512	Allosteric	small, under 10 atoms	6	0	16
+5S7R	A	XGS	513	Allosteric	small, under 10 atoms	2	0	16
+5S7S	B	09V	505	Allosteric	small, under 10 atoms	6	0	16
+5S7S	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S7S	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S7S	A	09V	510	Allosteric	small, under 10 atoms	5	0	17
+5S7T	B	XGJ	505	Allosteric	small, under 10 atoms	4	3	19
+5S7T	B	XGJ	506	Allosteric	small, under 10 atoms	6	2	19
+5S7T	B	XGJ	507	Allosteric	small, under 10 atoms	5	0	19
+5S7T	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S7T	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7T	A	XGJ	509	Allosteric	small, under 10 atoms	4	0	17
+5S7T	A	XGJ	510	Allosteric	small, under 10 atoms	4	1	17
+5S7T	A	XGJ	511	Allosteric	small, under 10 atoms	3	0	17
+5S7U	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S7U	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7U	B	XGY	505	Allosteric	small, under 10 atoms	4	0	18
+5S7U	B	XGY	506	Allosteric	small, under 10 atoms	2	0	18
+5S7V	B	XH1	505	Allosteric	small, under 10 atoms	4	2	16
+5S7V	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S7V	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7W	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+5S7W	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	15
+5S7X	B	LGA	505	Allosteric	small, under 10 atoms	4	0	18
+5S7X	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S7X	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S7X	A	LGA	510	Allosteric	small, under 10 atoms	6	0	17
+5S7Y	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S7Y	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	16
+5S7Y	B	XJP	505	Allosteric	small, under 10 atoms	3	0	17
+5S7Y	B	XJP	506	Allosteric	small, under 10 atoms	3	0	17
+5S7Y	B	XJP	507	Allosteric	small, under 10 atoms	4	0	17
+5S7Y	B	XJP	508	Allosteric	small, under 10 atoms	2	0	17
+5S7Y	B	XJP	509	Allosteric	small, under 10 atoms	5	0	17
+5S7Z	B	BYZ	505	Allosteric	small, under 10 atoms	6	0	17
+5S7Z	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	7	0	19
+5S7Z	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	19
+5S7Z	A	BYZ	510	Allosteric	small, under 10 atoms	7	0	19
+5S7Z	A	BYZ	511	Allosteric	small, under 10 atoms	2	0	19
+5S80	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+5S80	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	17
+5S80	B	XGM	505	Allosteric	small, under 10 atoms	3	0	17
+5S80	B	XGM	506	Allosteric	small, under 10 atoms	5	2	17
+5S81	B	XJV	505	Allosteric	small, under 10 atoms	9	1	17
+5S81	B	XJV	506	Allosteric	small, under 10 atoms	1	0	17
+5S81	B	XJV	507	Allosteric	small, under 10 atoms	4	0	17
+5S81	B	XJV	508	Allosteric	small, under 10 atoms	2	0	17
+5S81	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	7	0	19
+5S81	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	1	19
+5S81	A	XJV	510	Allosteric	small, under 10 atoms	6	0	19
+5S82	B	LAC	505	Allosteric	small, under 10 atoms	4	0	18
+5S82	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	8	0	19
+5S82	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	19
+5S83	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+5S83	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	3	0	18
+5S83	A	XJY	510	Type3	small, under 10 atoms	10	5	18
+5S84	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	20
+5S84	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	4	2	20
+5S85	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+5S85	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S85	A	XK4	509	Allosteric	small, under 10 atoms	6	0	17
+5S85	A	XK4	510	Allosteric	small, under 10 atoms	3	0	17
+5S85	A	XK4	511	Allosteric	small, under 10 atoms	5	0	17
+5S85	A	XK4	512	Allosteric	small, under 10 atoms	6	0	17
+5S85	B	XK4	506	Allosteric	small, under 10 atoms	4	0	18
+5S85	B	XK4	507	Allosteric	small, under 10 atoms	7	0	18
+5S86	B	XK7	505	Allosteric	small, under 10 atoms	5	0	16
+5S86	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S86	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S86	A	XK7	509	Allosteric	small, under 10 atoms	2	0	17
+5S87	B	XKD	505	Allosteric	small, under 10 atoms	5	4	16
+5S87	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+5S87	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	15
+5S88	B	XKS	505	Allosteric	small, under 10 atoms	2	0	17
+5S88	A	LU8	506	Allosteric	drug-like, 10 to 50 atoms	6	0	16
+5S88	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S89	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S89	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S89	A	XKV	509	Allosteric	small, under 10 atoms	6	0	17
+5S8A	B	XKY	505	Allosteric	small, under 10 atoms	5	0	17
+5S8A	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	7	0	17
+5S8A	A	LU8	509	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S8A	A	XKY	510	Allosteric	small, under 10 atoms	2	0	17
+5S8B	B	XFV	505	Allosteric	small, under 10 atoms	6	0	17
+5S8B	B	XFV	506	Allosteric	small, under 10 atoms	4	0	17
+5S8B	B	XFV	507	Allosteric	small, under 10 atoms	3	0	17
+5S8B	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	6	0	17
+5S8B	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	2	0	17
+5S8B	A	XFV	509	Allosteric	small, under 10 atoms	8	0	17
+5S8B	A	XFV	510	Allosteric	small, under 10 atoms	6	0	17
+5S8B	A	XFV	511	Allosteric	small, under 10 atoms	5	0	17
+5S8B	A	XFV	512	Allosteric	small, under 10 atoms	4	0	17
+5S9K	A	LU8	507	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+5S9K	A	LU8	508	Allosteric	drug-like, 10 to 50 atoms	3	0	16
+5S9K	B	YV4	505	Type3	small, under 10 atoms	6	0	16
+5TF9	A	7AV	501	Type3	drug-like, 10 to 50 atoms	15	2	14
+5TF9	B	7AV	501	Type3	drug-like, 10 to 50 atoms	14	1	14
+5UFU	A	85V	60602	Allosteric	drug-like, 10 to 50 atoms	13	0	19
+5WDY	A	A6S	902	Type3	drug-like, 10 to 50 atoms	13	2	15
+5WDY	B	A6S	503	Type3	drug-like, 10 to 50 atoms	16	3	12
+5WE8	A	A7Y	503	Type3	drug-like, 10 to 50 atoms	14	1	15
+5WE8	B	A7Y	503	Type3	drug-like, 10 to 50 atoms	14	1	10
+5WP1	A	BEZ	403	Allosteric	small, under 10 atoms	5	0	10
+5X2A	A	ANP	1108	Allosteric	drug-like, 10 to 50 atoms	12	3	14
+5Y80	A	IRE	60402	Allosteric	drug-like, 10 to 50 atoms	12	0	14
+6B1U	C	CG7	60602	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+6B1U	A	CG7	60602	Allosteric	drug-like, 10 to 50 atoms	9	0	19
+6B2E	A	CG7	60602	Allosteric	drug-like, 10 to 50 atoms	8	0	16
+6B2Q	A	0BD	302	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+6C9F	A	R34	60601	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+6C9G	A	R93	60601	Allosteric	drug-like, 10 to 50 atoms	11	1	18
+6C9H	A	R34	60601	Allosteric	drug-like, 10 to 50 atoms	9	0	17
+6C9J	A	R34	60601	Allosteric	drug-like, 10 to 50 atoms	11	0	17
+6DKG	A	22L	801	Allosteric	drug-like, 10 to 50 atoms	3	0	20
+6DKI	A	22L	801	Allosteric	drug-like, 10 to 50 atoms	4	0	21
+6DUK	A	JBJ	1103	Type3	drug-like, 10 to 50 atoms	21	5	20
+6DUK	B	JBJ	1103	Type3	drug-like, 10 to 50 atoms	17	5	18
+6DUK	C	JBJ	1103	Type3	drug-like, 10 to 50 atoms	16	5	20
+6DUK	D	JBJ	1103	Type3	drug-like, 10 to 50 atoms	19	5	20
+6DUK	E	JBJ	1103	Type3	drug-like, 10 to 50 atoms	17	5	20
+6DUK	F	JBJ	1103	Type3	drug-like, 10 to 50 atoms	18	5	19
+6E4T	A	HTV	60601	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+6E4U	A	HU7	60602	Allosteric	drug-like, 10 to 50 atoms	8	0	18
+6E4W	A	HUG	60602	Allosteric	drug-like, 10 to 50 atoms	10	0	18
+6EMH	A	C15	506	Allosteric	drug-like, 10 to 50 atoms	11	0	13
+6EMH	B	C15	504	Allosteric	drug-like, 10 to 50 atoms	9	0	13
+6EQ9	A	C15	506	Allosteric	drug-like, 10 to 50 atoms	11	0	21
+6FDY	U	DB8	302	Allosteric	drug-like, 10 to 50 atoms	9	0	14
+6FVF	A	503	401	Allosteric	drug-like, 10 to 50 atoms	16	0	8
+6FVG	A	E8K	401	Allosteric	drug-like, 10 to 50 atoms	15	0	15
+6G76	A	ANP	402	Allosteric	drug-like, 10 to 50 atoms	9	0	18
+6G77	A	ANP	401	Allosteric	drug-like, 10 to 50 atoms	11	0	19
+6G77	B	ANP	401	Allosteric	drug-like, 10 to 50 atoms	10	0	18
+6G8X	A	EQT	403	Allosteric	drug-like, 10 to 50 atoms	8	0	7
+6GES	A	EWH	402	Allosteric	drug-like, 10 to 50 atoms	9	0	14
+6GMD	A	A8Q	402	Allosteric	drug-like, 10 to 50 atoms	13	0	9
+6GMD	B	A8Q	404	Allosteric	drug-like, 10 to 50 atoms	13	2	10
+6GMD	B	A8Q	405	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+6HD4	A	FYW	60603	Allosteric	drug-like, 10 to 50 atoms	19	0	21
+6HD4	B	FYW	60601	Allosteric	drug-like, 10 to 50 atoms	19	0	23
+6HD6	A	FYH	60602	Allosteric	drug-like, 10 to 50 atoms	15	0	21
+6I2B	A	9LQ	60402	Allosteric	drug-like, 10 to 50 atoms	7	0	16
+6JX0	A	YY3	1102	Allosteric	drug-like, 10 to 50 atoms	4	0	13
+6M11	a	25A	1000	Allosteric	large, over 50 atoms	15	0	13
+6M11	b	25A	801	Allosteric	large, over 50 atoms	16	0	15
+6M12	b	25L	801	Allosteric	large, over 50 atoms	15	0	12
+6M12	a	25L	802	Allosteric	large, over 50 atoms	14	0	12
+6M13	a	25L	802	Allosteric	large, over 50 atoms	15	0	12
+6M13	b	25L	902	Allosteric	large, over 50 atoms	14	0	13
+6NPE	A	KWD	60604	Allosteric	drug-like, 10 to 50 atoms	14	0	19
+6NPE	B	KWD	60604	Allosteric	drug-like, 10 to 50 atoms	13	0	19
+6NPU	A	KWV	60602	Allosteric	drug-like, 10 to 50 atoms	15	0	22
+6NPU	B	KWV	60605	Allosteric	drug-like, 10 to 50 atoms	14	0	20
+6NPV	A	KWP	60603	Allosteric	drug-like, 10 to 50 atoms	15	0	20
+6NPV	B	KWP	60607	Allosteric	drug-like, 10 to 50 atoms	14	0	21
+6NYB	B	LCJ	60901	Type3	drug-like, 10 to 50 atoms	15	4	18
+6P1D	B	NQ1	1102	Type3	drug-like, 10 to 50 atoms	16	4	20
+6P1D	C	NQ1	1101	Type3	drug-like, 10 to 50 atoms	15	4	20
+6P1D	D	NQ1	1101	Type3	drug-like, 10 to 50 atoms	14	4	20
+6P1L	A	9LL	1103	Type3	drug-like, 10 to 50 atoms	15	5	19
+6P1L	C	9LL	1103	Type3	drug-like, 10 to 50 atoms	16	5	20
+6P1L	D	9LL	1103	Type3	drug-like, 10 to 50 atoms	17	5	20
+6P7G	B	NHE	802	Allosteric	drug-like, 10 to 50 atoms	3	0	22
+6P8Q	A	O57	2002	Type3	drug-like, 10 to 50 atoms	17	5	18
+6P8Q	B	O57	2002	Type3	drug-like, 10 to 50 atoms	15	4	16
+6P8Q	C	O57	2002	Type3	drug-like, 10 to 50 atoms	15	4	16
+6P8Q	D	O57	2002	Type3	drug-like, 10 to 50 atoms	15	4	14
+6PP9	B	LCJ	803	Type3	drug-like, 10 to 50 atoms	17	4	19
+6Q4D	A	HHT	302	Allosteric	drug-like, 10 to 50 atoms	5	0	9
+6Q4D	A	HHT	303	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+6Q4D	A	HHT	304	Allosteric	drug-like, 10 to 50 atoms	4	0	9
+6Q4D	A	HHT	305	Allosteric	drug-like, 10 to 50 atoms	8	0	9
+6Q4D	A	HHT	306	Allosteric	drug-like, 10 to 50 atoms	1	0	9
+6Q7T	A	HOW	403	Allosteric	small, under 10 atoms	4	1	6
+6QA1	A	HVK	402	Allosteric	small, under 10 atoms	4	0	6
+6QA1	A	HVK	404	Allosteric	small, under 10 atoms	3	0	6
+6QA1	A	HVK	405	Allosteric	small, under 10 atoms	3	0	6
+6QA1	A	HVK	406	Allosteric	small, under 10 atoms	5	1	6
+6QA1	A	HVK	407	Allosteric	small, under 10 atoms	5	0	6
+6QA1	A	HVK	408	Allosteric	small, under 10 atoms	10	0	6
+6QA4	A	HRZ	402	Allosteric	small, under 10 atoms	6	0	7
+6QA4	A	HRZ	404	Allosteric	small, under 10 atoms	4	0	7
+6QA4	A	HRZ	405	Type3	small, under 10 atoms	7	1	7
+6QAG	A	HUH	405	Allosteric	small, under 10 atoms	6	2	6
+6QAS	B	34W	316	Allosteric	drug-like, 10 to 50 atoms	10	1	13
+6QDZ	A	I46	401	Allosteric	drug-like, 10 to 50 atoms	12	0	21
+6QE1	A	I46	401	Allosteric	drug-like, 10 to 50 atoms	12	0	23
+6R49	A	JSB	504	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+6R4A	A	JRT	510	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+6R4B	A	JSN	508	Allosteric	drug-like, 10 to 50 atoms	7	0	18
+6R4C	A	JRQ	507	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+6R4D	A	JRW	505	Allosteric	drug-like, 10 to 50 atoms	9	0	17
+6SNX	A	UNU	60402	Allosteric	small, under 10 atoms	5	0	9
+6SOU	A	LPZ	406	Allosteric	drug-like, 10 to 50 atoms	5	0	7
+6SOV	A	LOT	406	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+6SOV	A	LOW	407	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+6SP9	A	LOT	407	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+6SP9	A	LOT	408	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+6SPL	A	LOW	407	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+6SPL	A	LOW	409	Allosteric	drug-like, 10 to 50 atoms	6	1	18
+6SRH	B	LU8	502	Allosteric	drug-like, 10 to 50 atoms	4	0	17
+6SRH	B	LU8	503	Allosteric	drug-like, 10 to 50 atoms	5	0	17
+6SZM	A	M2Z	501	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+6SZM	A	M2Z	502	Allosteric	drug-like, 10 to 50 atoms	4	0	18
+6T8X	A	MW8	403	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+6T8X	B	MW8	403	Allosteric	drug-like, 10 to 50 atoms	12	0	18
+6T8X	C	MW8	403	Allosteric	drug-like, 10 to 50 atoms	10	0	17
+6T8X	D	MW8	403	Allosteric	drug-like, 10 to 50 atoms	12	0	18
+6T8X	E	MW8	403	Allosteric	drug-like, 10 to 50 atoms	13	0	19
+6T8X	F	MW8	403	Allosteric	drug-like, 10 to 50 atoms	11	0	19
+6TIA	A	ND2	502	Allosteric	drug-like, 10 to 50 atoms	8	0	19
+6TIA	B	ND2	502	Allosteric	drug-like, 10 to 50 atoms	10	0	19
+6TIA	B	ND2	503	Allosteric	drug-like, 10 to 50 atoms	1	0	19
+6TIA	B	ND2	504	Allosteric	drug-like, 10 to 50 atoms	1	0	19
+6TLL	A	TBS	402	Allosteric	drug-like, 10 to 50 atoms	9	0	8
+6TLO	A	NKB	402	Allosteric	drug-like, 10 to 50 atoms	7	0	10
+6TLS	A	NL2	402	Allosteric	drug-like, 10 to 50 atoms	9	0	8
+6TLU	AAA	NKT	402	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+6TLV	A	NKW	402	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+6TPA	A	NZ5	60505	Allosteric	small, under 10 atoms	1	0	22
+6TPA	A	NZ5	60506	Allosteric	small, under 10 atoms	2	0	22
+6TPA	A	NZ5	60507	Allosteric	small, under 10 atoms	5	0	22
+6UNP	A	ADP	602	Allosteric	natural (ADP, cGMP, ...)	4	0	18
+6VPL	A	R7D	60606	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+6VPL	B	R7D	60605	Allosteric	drug-like, 10 to 50 atoms	8	0	15
+6VPM	A	R74	60603	Allosteric	drug-like, 10 to 50 atoms	8	0	13
+6VPM	B	R74	60602	Allosteric	drug-like, 10 to 50 atoms	8	0	14
+6X3N	A	5WE	702	Allosteric	drug-like, 10 to 50 atoms	8	0	19
+6X3O	A	5WE	702	Allosteric	drug-like, 10 to 50 atoms	7	0	25
+6X3O	B	5WE	702	Allosteric	drug-like, 10 to 50 atoms	7	0	25
+6X3P	A	UM4	702	Allosteric	drug-like, 10 to 50 atoms	9	0	32
+6XL4	D	NQ1	1103	Type3	drug-like, 10 to 50 atoms	15	4	20
+6XL4	A	NQ1	1302	Type3	drug-like, 10 to 50 atoms	13	3	17
+6XL4	B	NQ1	1201	Type3	drug-like, 10 to 50 atoms	14	4	18
+6Y7W	A	OFW	407	Allosteric	drug-like, 10 to 50 atoms	12	0	15
+6Y7X	A	OFQ	407	Allosteric	drug-like, 10 to 50 atoms	5	0	15
+6Y7Y	A	OFQ	407	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+6Y7Y	A	LOT	408	Allosteric	drug-like, 10 to 50 atoms	7	0	14
+6Y7Y	A	LOT	409	Allosteric	drug-like, 10 to 50 atoms	6	0	14
+6Y7Z	A	OG2	401	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+6Y80	A	OFZ	401	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+6Y81	A	OG5	412	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+6Y82	A	308	406	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+6Y85	A	OG8	401	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+6YA8	A	BEF	60603	Allosteric	small, under 10 atoms	4	2	16
+6YAT	A	3FX	401	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+6YCU	A	OKZ	405	Allosteric	drug-like, 10 to 50 atoms	6	0	15
+6YCW	A	OL8	405	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+6YG2	A	1E8	60513	Allosteric	drug-like, 10 to 50 atoms	12	0	19
+6YOT	A	P4W	60402	Allosteric	drug-like, 10 to 50 atoms	9	0	12
+6YPN	B	ADP	403	Allosteric	natural (ADP, cGMP, ...)	9	0	12
+6YTG	A	KHC	60502	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+6Z36	A	Q5Z	805	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+6Z36	A	Q5Z	806	Allosteric	drug-like, 10 to 50 atoms	3	0	18
+6Z4B	A	9LL	1102	Type3	drug-like, 10 to 50 atoms	14	4	16
+6Z4B	B	9LL	1102	Type3	drug-like, 10 to 50 atoms	13	4	15
+6Z4D	B	57N	1102	Type3	drug-like, 10 to 50 atoms	13	3	16
+6ZN0	A	NTN	60405	Allosteric	small, under 10 atoms	4	0	9
+7A2A	A	57N	1101	Type3	drug-like, 10 to 50 atoms	14	3	12
+7A2A	B	57N	1101	Type3	drug-like, 10 to 50 atoms	13	3	14
+7AT5	A	42J	403	Allosteric	drug-like, 10 to 50 atoms	9	0	22
+7AT5	B	42J	406	Allosteric	drug-like, 10 to 50 atoms	10	0	22
+7AT9	A	42J	501	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+7AT9	A	42J	512	Allosteric	drug-like, 10 to 50 atoms	7	3	10
+7AXV	A	S95	60401	Allosteric	drug-like, 10 to 50 atoms	4	0	12
+7B3M	A	SU5	60403	Type3	drug-like, 10 to 50 atoms	13	2	22
+7B3M	B	SU5	60403	Type3	drug-like, 10 to 50 atoms	14	4	21
+7B7R	A	T1K	60403	Type3	drug-like, 10 to 50 atoms	12	3	22
+7B7R	B	T1K	60403	Type3	drug-like, 10 to 50 atoms	14	3	21
+7B94	A	T3W	60403	Type3	drug-like, 10 to 50 atoms	11	3	21
+7B94	B	T3W	60403	Type3	drug-like, 10 to 50 atoms	11	3	20
+7B9L	A	T4N	60402	Type3	drug-like, 10 to 50 atoms	13	5	22
+7B9L	B	T4N	60402	Type3	drug-like, 10 to 50 atoms	14	5	22
+7DSY	a	25A	801	Allosteric	large, over 50 atoms	17	0	9
+7DSY	b	25A	801	Allosteric	large, over 50 atoms	15	0	11
+7DTS	a	25A	801	Allosteric	large, over 50 atoms	16	0	15
+7DTS	b	25A	801	Allosteric	large, over 50 atoms	13	0	16
+7ELW	a	25L	801	Allosteric	large, over 50 atoms	13	0	14
+7ELW	b	25L	801	Allosteric	large, over 50 atoms	13	0	16
+7I8I	A	ADP	403	Allosteric	natural (ADP, cGMP, ...)	9	1	23
+7I8L	A	ADP	402	Allosteric	natural (ADP, cGMP, ...)	9	1	23
+7I8Q	A	ADP	403	Allosteric	natural (ADP, cGMP, ...)	7	0	24
+7JUS	C	VKD	501	Type3	drug-like, 10 to 50 atoms	15	5	13
+7JUT	C	3EW	402	Type3	drug-like, 10 to 50 atoms	12	3	14
+7JUU	C	4BM	402	Type3	drug-like, 10 to 50 atoms	13	3	14
+7JUV	C	VKG	402	Type3	drug-like, 10 to 50 atoms	16	3	14
+7JUX	C	QOM	402	Type3	drug-like, 10 to 50 atoms	12	2	17
+7JUY	C	EUI	402	Type3	drug-like, 10 to 50 atoms	17	6	18
+7JUZ	C	3EW	402	Type3	drug-like, 10 to 50 atoms	14	3	18
+7JV0	C	4BM	402	Type3	drug-like, 10 to 50 atoms	14	4	14
+7JV1	C	VKG	402	Type3	drug-like, 10 to 50 atoms	12	2	14
+7JXK	D	JBJ	1103	Type3	drug-like, 10 to 50 atoms	20	5	18
+7JXK	A	JBJ	1102	Type3	drug-like, 10 to 50 atoms	19	3	14
+7JXK	C	JBJ	1102	Type3	drug-like, 10 to 50 atoms	16	2	15
+7JXK	E	JBJ	1102	Type3	drug-like, 10 to 50 atoms	18	2	16
+7JXK	F	JBJ	1102	Type3	drug-like, 10 to 50 atoms	21	3	15
+7JXM	D	9LL	1103	Type3	drug-like, 10 to 50 atoms	15	5	19
+7JXM	B	9LL	1102	Type3	drug-like, 10 to 50 atoms	16	4	15
+7JXP	A	JBJ	1103	Type3	drug-like, 10 to 50 atoms	21	5	20
+7JXP	B	JBJ	1103	Type3	drug-like, 10 to 50 atoms	20	5	20
+7JXP	D	JBJ	1103	Type3	drug-like, 10 to 50 atoms	19	5	19
+7JXP	F	JBJ	1103	Type3	drug-like, 10 to 50 atoms	18	5	20
+7JXP	C	JBJ	1101	Type3	drug-like, 10 to 50 atoms	19	4	17
+7JXP	E	JBJ	1101	Type3	drug-like, 10 to 50 atoms	17	4	17
+7JXQ	B	VNS	1103	Type3	drug-like, 10 to 50 atoms	21	5	19
+7JXQ	D	VNS	1103	Type3	drug-like, 10 to 50 atoms	18	5	19
+7JXQ	A	VNS	1102	Type3	drug-like, 10 to 50 atoms	19	5	19
+7JXQ	C	VNS	1102	Type3	drug-like, 10 to 50 atoms	20	5	19
+7JXW	A	VNS	1302	Type3	drug-like, 10 to 50 atoms	17	3	17
+7JXW	B	VNS	1302	Type3	drug-like, 10 to 50 atoms	19	4	17
+7JXW	C	VNS	1302	Type3	drug-like, 10 to 50 atoms	19	4	15
+7JXW	D	VNS	1302	Type3	drug-like, 10 to 50 atoms	16	4	17
+7JY4	A	W47	1701	Allosteric	drug-like, 10 to 50 atoms	9	0	17
+7K1H	A	VNS	1301	Type3	drug-like, 10 to 50 atoms	17	3	13
+7K1H	B	VNS	1301	Type3	drug-like, 10 to 50 atoms	17	3	15
+7K1H	C	VNS	1301	Type3	drug-like, 10 to 50 atoms	17	3	15
+7K1H	D	VNS	1301	Type3	drug-like, 10 to 50 atoms	17	3	15
+7K1H	E	VNS	1301	Type3	drug-like, 10 to 50 atoms	19	3	14
+7K1H	F	VNS	1301	Type3	drug-like, 10 to 50 atoms	14	3	13
+7K1I	A	VNS	1103	Type3	drug-like, 10 to 50 atoms	15	6	19
+7LG8	A	VNS	1101	Type3	drug-like, 10 to 50 atoms	18	3	17
+7LG8	C	VNS	1101	Type3	drug-like, 10 to 50 atoms	17	3	18
+7LG8	D	VNS	1101	Type3	drug-like, 10 to 50 atoms	17	4	19
+7LQD	A	TOE	60907	Allosteric	additive (PEG family etc.)	10	2	23
+7LTX	A	YFA	1103	Type3	drug-like, 10 to 50 atoms	18	5	19
+7LTX	B	YFA	1103	Type3	drug-like, 10 to 50 atoms	19	5	20
+7LTX	C	YFA	1103	Type3	drug-like, 10 to 50 atoms	17	5	19
+7LTX	D	YFA	1103	Type3	drug-like, 10 to 50 atoms	19	5	18
+7M0T	B	3EW	401	Type3	drug-like, 10 to 50 atoms	17	3	18
+7M0U	B	QO7	501	Type3	drug-like, 10 to 50 atoms	16	3	18
+7M0V	B	EUI	803	Type3	drug-like, 10 to 50 atoms	15	4	20
+7M0W	B	QOA	803	Type3	drug-like, 10 to 50 atoms	14	3	18
+7M0X	B	4BM	803	Type3	drug-like, 10 to 50 atoms	18	5	19
+7M0Y	B	QOM	404	Type3	drug-like, 10 to 50 atoms	16	4	19
+7M0Z	B	CHU	402	Type3	drug-like, 10 to 50 atoms	19	1	21
+7MYJ	A	ZQV	602	Allosteric	drug-like, 10 to 50 atoms	10	0	19
+7N9G	B	STI	60601	Allosteric	drug-like, 10 to 50 atoms	11	0	18
+7N9G	A	STI	60601	Allosteric	drug-like, 10 to 50 atoms	11	0	21
+7N9G	C	STI	60601	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+7PT7	8	BEF	1003	Allosteric	small, under 10 atoms	7	4	17
+7Q52	AAA	FE	60401	Allosteric	ion or short-list additive	4	0	12
+7QGB	A	7M0	402	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+7QGD	A	7M0	402	Allosteric	drug-like, 10 to 50 atoms	5	0	9
+7RJ8	A	PG6	402	Allosteric	additive (PEG family etc.)	4	0	17
+7RJ8	B	PG6	402	Allosteric	additive (PEG family etc.)	5	0	17
+7RWE	A	7TH	302	Type3	drug-like, 10 to 50 atoms	14	4	15
+7SA0	A	8KQ	306	Type3	drug-like, 10 to 50 atoms	19	4	16
+7T4T	A	PCG	60701	Allosteric	natural (ADP, cGMP, ...)	15	0	20
+7T4T	B	PCG	60701	Allosteric	natural (ADP, cGMP, ...)	15	0	20
+7T6F	A	ADN	61201	Allosteric	natural (ADP, cGMP, ...)	5	0	12
+7T6F	B	ADN	61201	Allosteric	natural (ADP, cGMP, ...)	5	0	12
+7UMB	C	U9F	402	Type3	large, over 50 atoms	16	4	15
+7UP6	A	OXM	60901	Allosteric	small, under 10 atoms	2	0	17
+7UP6	A	OXM	60902	Allosteric	small, under 10 atoms	3	0	17
+7X4H	A	8BH	408	Allosteric	drug-like, 10 to 50 atoms	6	0	11
+7X4U	A	8DK	402	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+7X4U	A	BTB	404	Allosteric	additive (PEG family etc.)	5	0	10
+7XC1	A	B8Z	405	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+7ZH8	A	IWU	503	Allosteric	drug-like, 10 to 50 atoms	7	0	7
+7ZH8	B	IWU	502	Allosteric	drug-like, 10 to 50 atoms	7	0	8
+7ZH8	C	IWU	504	Allosteric	drug-like, 10 to 50 atoms	7	0	6
+7ZH8	D	IWU	502	Allosteric	drug-like, 10 to 50 atoms	7	0	7
+7ZTL	A	BCN	506	Allosteric	drug-like, 10 to 50 atoms	8	3	18
+7ZY0	A	KC0	401	Allosteric	drug-like, 10 to 50 atoms	11	0	14
+7ZY2	A	H4N	404	Allosteric	drug-like, 10 to 50 atoms	11	0	15
+7ZY2	A	H4N	405	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+7ZY5	B	1NP	401	Allosteric	drug-like, 10 to 50 atoms	8	0	6
+7ZY8	B	KE0	405	Allosteric	drug-like, 10 to 50 atoms	11	1	9
+7ZYD	A	KD6	404	Allosteric	drug-like, 10 to 50 atoms	10	0	12
+7ZYK	A	KEC	402	Allosteric	drug-like, 10 to 50 atoms	11	0	12
+7ZYO	A	KEX	404	Allosteric	drug-like, 10 to 50 atoms	12	0	15
+7ZYO	A	KEX	405	Allosteric	drug-like, 10 to 50 atoms	5	0	15
+7ZYR	A	KF6	406	Allosteric	drug-like, 10 to 50 atoms	12	0	13
+8AE7	A	LVU	403	Allosteric	drug-like, 10 to 50 atoms	14	0	12
+8AEC	A	LW3	404	Allosteric	drug-like, 10 to 50 atoms	14	1	14
+8AEK	A	LVL	401	Allosteric	drug-like, 10 to 50 atoms	13	0	15
+8AEM	A	LVF	407	Allosteric	drug-like, 10 to 50 atoms	10	0	15
+8AOA	A	OZU	407	Allosteric	drug-like, 10 to 50 atoms	9	2	10
+8AOD	A	NYI	405	Allosteric	drug-like, 10 to 50 atoms	1	0	10
+8AOG	A	N29	404	Allosteric	drug-like, 10 to 50 atoms	8	1	9
+8AOG	A	N29	405	Allosteric	drug-like, 10 to 50 atoms	3	0	9
+8AOH	A	N96	406	Allosteric	drug-like, 10 to 50 atoms	4	0	10
+8AOI	A	NX0	406	Allosteric	drug-like, 10 to 50 atoms	5	0	7
+8BFM	A	QI6	404	Type3	drug-like, 10 to 50 atoms	8	2	9
+8BIK	A	QTN	61002	Allosteric	drug-like, 10 to 50 atoms	12	0	19
+8BIK	D	QTN	61002	Allosteric	drug-like, 10 to 50 atoms	11	0	18
+8BW9	C	QOM	60402	Type3	drug-like, 10 to 50 atoms	10	0	10
+8BZP	A	C15	512	Allosteric	drug-like, 10 to 50 atoms	10	0	13
+8BZP	B	C15	510	Allosteric	drug-like, 10 to 50 atoms	8	0	13
+8C14	A	T5L	418	Allosteric	drug-like, 10 to 50 atoms	10	2	16
+8C14	A	T0L	424	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+8C15	A	T4C	404	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+8C15	A	T5L	405	Allosteric	drug-like, 10 to 50 atoms	11	3	16
+8C1D	A	T2F	401	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+8C1D	A	T5L	405	Allosteric	drug-like, 10 to 50 atoms	11	3	17
+8C1E	A	T0X	401	Allosteric	drug-like, 10 to 50 atoms	9	0	23
+8C1F	A	T5L	409	Allosteric	drug-like, 10 to 50 atoms	11	3	17
+8C1F	A	T2O	417	Allosteric	drug-like, 10 to 50 atoms	11	0	17
+8C1G	A	T3I	401	Allosteric	drug-like, 10 to 50 atoms	11	0	17
+8C1G	A	T5L	406	Allosteric	drug-like, 10 to 50 atoms	11	3	17
+8C1H	A	T3U	401	Allosteric	drug-like, 10 to 50 atoms	12	0	17
+8C1H	A	T5L	405	Allosteric	drug-like, 10 to 50 atoms	11	3	17
+8C1I	A	T1L	404	Allosteric	drug-like, 10 to 50 atoms	8	0	17
+8C1I	A	T5L	405	Allosteric	drug-like, 10 to 50 atoms	11	3	17
+8C1K	A	T4O	401	Allosteric	drug-like, 10 to 50 atoms	11	0	16
+8C1K	A	T5L	405	Allosteric	drug-like, 10 to 50 atoms	11	3	16
+8C1M	A	T4X	402	Allosteric	drug-like, 10 to 50 atoms	9	0	16
+8CGC	A	LMR	1001	Allosteric	small, under 10 atoms	4	0	14
+8DGT	B	LCJ	60403	Type3	drug-like, 10 to 50 atoms	15	3	18
+8E4T	A	STU	61902	Allosteric	drug-like, 10 to 50 atoms	6	0	14
+8EJB	A	PD	704	Allosteric	small, under 10 atoms	1	0	16
+8EWY	A	ADN	61201	Allosteric	natural (ADP, cGMP, ...)	3	0	10
+8EWY	B	ADN	61201	Allosteric	natural (ADP, cGMP, ...)	3	0	10
+8FLL	A	BTB	705	Allosteric	additive (PEG family etc.)	4	0	19
+8FLN	A	BTB	705	Allosteric	additive (PEG family etc.)	4	0	19
+8FOW	A	7TW	304	Type3	drug-like, 10 to 50 atoms	16	5	20
+8FP0	A	7TW	304	Type3	drug-like, 10 to 50 atoms	17	4	16
+8GB4	A	YW5	1103	Type3	drug-like, 10 to 50 atoms	20	5	18
+8GB4	B	YW5	1103	Type3	drug-like, 10 to 50 atoms	20	5	19
+8GB4	C	YW5	1103	Type3	drug-like, 10 to 50 atoms	20	5	18
+8GB4	D	YW5	1103	Type3	drug-like, 10 to 50 atoms	18	4	19
+8GK5	A	YW5	1102	Type3	drug-like, 10 to 50 atoms	20	4	17
+8GK5	B	YW5	1102	Type3	drug-like, 10 to 50 atoms	20	4	18
+8GK5	C	YW5	1102	Type3	drug-like, 10 to 50 atoms	20	4	15
+8GK5	D	YW5	1102	Type3	drug-like, 10 to 50 atoms	20	4	16
+8HOA	A	HX2	60702	Allosteric	small, under 10 atoms	4	0	16
+8HV1	A	PE5	1101	Allosteric	additive (PEG family etc.)	7	0	10
+8HV3	A	PE5	1101	Allosteric	additive (PEG family etc.)	8	0	8
+8HV4	A	PE5	1101	Allosteric	additive (PEG family etc.)	9	0	9
+8HV5	A	PE5	1101	Allosteric	additive (PEG family etc.)	6	0	9
+8HV6	A	PE5	1101	Allosteric	additive (PEG family etc.)	7	0	10
+8HV7	A	PE5	1101	Allosteric	additive (PEG family etc.)	7	0	10
+8HV8	A	PE5	1101	Allosteric	additive (PEG family etc.)	7	0	9
+8HV9	A	PE5	1101	Allosteric	additive (PEG family etc.)	7	0	10
+8OF5	A	MPO	505	Allosteric	drug-like, 10 to 50 atoms	6	0	19
+8POD	A	F	60502	Allosteric	small, under 10 atoms	1	1	17
+8PST	A	DC6	402	Allosteric	drug-like, 10 to 50 atoms	10	0	12
+8PSW	A	D2I	402	Allosteric	drug-like, 10 to 50 atoms	10	0	13
+8PSY	A	EI0	402	Allosteric	drug-like, 10 to 50 atoms	10	0	13
+8PT0	A	EAI	403	Allosteric	drug-like, 10 to 50 atoms	8	0	20
+8PT1	A	E2A	402	Allosteric	drug-like, 10 to 50 atoms	10	0	20
+8PT3	A	D7O	401	Allosteric	drug-like, 10 to 50 atoms	5	0	16
+8PT5	A	D5R	402	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+8Q77	A	LN3	401	Allosteric	large, over 50 atoms	11	0	16
+8QBU	A	42J	404	Allosteric	drug-like, 10 to 50 atoms	10	0	15
+8R5E	A	Y6K	403	Allosteric	drug-like, 10 to 50 atoms	8	0	16
+8R5F	A	Y3H	403	Allosteric	drug-like, 10 to 50 atoms	8	0	20
+8R9S	A	PE3	401	Allosteric	additive (PEG family etc.)	5	0	13
+8R9S	A	PE3	403	Allosteric	additive (PEG family etc.)	1	0	13
+8R9S	B	PE3	401	Allosteric	additive (PEG family etc.)	2	0	15
+8R9S	B	PE3	402	Allosteric	additive (PEG family etc.)	4	0	15
+8S1B	B	K3R	61002	Allosteric	drug-like, 10 to 50 atoms	7	0	21
+8S1B	B	K3R	61003	Allosteric	drug-like, 10 to 50 atoms	6	0	21
+8SSN	B	AY7	60601	Allosteric	drug-like, 10 to 50 atoms	18	0	15
+8SSN	A	AY7	60601	Allosteric	drug-like, 10 to 50 atoms	13	0	16
+8SSP	A	PDO	507	Allosteric	small, under 10 atoms	5	0	16
+8SWE	A	GSH	802	Allosteric	natural (ADP, cGMP, ...)	2	0	15
+8TO4	C	IXR	1103	Type3	drug-like, 10 to 50 atoms	16	5	19
+8TO4	D	IXR	1103	Type3	drug-like, 10 to 50 atoms	14	5	19
+8UDT	A	MLT	61001	Allosteric	small, under 10 atoms	5	0	18
+8UDT	A	MLT	61002	Allosteric	small, under 10 atoms	3	0	18
+8UOJ	A	BEZ	408	Allosteric	small, under 10 atoms	6	0	15
+8VXE	A	A1AD9	402	Allosteric	drug-like, 10 to 50 atoms	14	0	12
+8YHW	D	PE8	703	Allosteric	additive (PEG family etc.)	5	0	23
+9AXY	B	A1AHE	401	Type3	drug-like, 10 to 50 atoms	20	2	20
+9BY4	A	PDO	61301	Allosteric	small, under 10 atoms	8	0	19
+9BY4	A	PDO	61304	Allosteric	small, under 10 atoms	3	0	19
+9BY6	A	PDO	1301	Allosteric	small, under 10 atoms	9	0	14
+9CJ3	A	PDO	408	Allosteric	small, under 10 atoms	4	2	24
+9CJ5	A	PDO	405	Allosteric	small, under 10 atoms	1	0	16
+9CZX	B	A1A1B	60403	Allosteric	drug-like, 10 to 50 atoms	6	0	18
+9DUE	A	BO3	302	Allosteric	small, under 10 atoms	3	2	13
+9ECU	B	A1BIS	401	Type3	drug-like, 10 to 50 atoms	18	3	19
+9EMY	A	PE4	602	Allosteric	additive (PEG family etc.)	2	0	15
+9ESJ	C	HHT	60502	Allosteric	drug-like, 10 to 50 atoms	6	0	10
+9ESJ	C	HHT	60503	Allosteric	drug-like, 10 to 50 atoms	3	0	10
+9ESJ	A	HHT	60602	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+9ESJ	A	HHT	60603	Allosteric	drug-like, 10 to 50 atoms	4	0	10
+9ESJ	A	HHT	60604	Allosteric	drug-like, 10 to 50 atoms	4	0	10
+9ESK	C	W3D	60502	Allosteric	drug-like, 10 to 50 atoms	7	0	10
+9ESK	A	W3D	60602	Allosteric	drug-like, 10 to 50 atoms	4	0	11
+9ESK	A	W3D	60603	Allosteric	drug-like, 10 to 50 atoms	3	0	11
+9ESL	C	V3U	60302	Allosteric	drug-like, 10 to 50 atoms	7	0	7
+9ESL	A	V3U	60302	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+9ESL	A	V3U	60303	Allosteric	drug-like, 10 to 50 atoms	8	0	10
+9ESN	C	UUS	60502	Allosteric	drug-like, 10 to 50 atoms	7	0	7
+9ESO	C	W3A	60301	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+9ESO	C	W3A	60303	Allosteric	drug-like, 10 to 50 atoms	7	0	8
+9ESQ	C	IT4	60301	Allosteric	drug-like, 10 to 50 atoms	7	0	10
+9ESQ	C	IT4	60303	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+9ESQ	A	IT4	60602	Allosteric	drug-like, 10 to 50 atoms	3	0	10
+9ESQ	A	IT4	60603	Allosteric	drug-like, 10 to 50 atoms	6	0	10
+9ESQ	A	IT4	60604	Allosteric	drug-like, 10 to 50 atoms	8	0	10
+9ESR	A	UU1	60301	Allosteric	small, under 10 atoms	8	0	14
+9ESR	A	UU1	60304	Allosteric	small, under 10 atoms	5	0	14
+9ESR	A	UU1	60305	Allosteric	small, under 10 atoms	3	0	14
+9ESR	C	UU1	60502	Allosteric	small, under 10 atoms	6	0	8
+9ESS	A	UUG	60601	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+9ESS	A	UUG	60604	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+9ESS	A	UUG	60605	Allosteric	drug-like, 10 to 50 atoms	6	0	9
+9ESS	C	UUG	60502	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+9ESV	C	3Z7	60502	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+9ESV	A	3Z7	60602	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+9ESV	A	3Z7	60603	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+9ESV	A	3Z7	60604	Allosteric	drug-like, 10 to 50 atoms	6	0	8
+9ESW	A	IJF	60301	Allosteric	small, under 10 atoms	3	0	7
+9ESW	A	IJF	60303	Allosteric	small, under 10 atoms	7	0	7
+9ESW	A	IJF	60304	Allosteric	small, under 10 atoms	6	0	7
+9ESW	C	IJF	60301	Allosteric	small, under 10 atoms	6	0	7
+9ESW	C	IJF	60303	Allosteric	small, under 10 atoms	5	0	7
+9ESW	C	IJF	60304	Allosteric	small, under 10 atoms	1	0	7
+9ESX	A	A1H6Y	60602	Allosteric	drug-like, 10 to 50 atoms	6	0	12
+9ESY	A	HH8	60601	Allosteric	drug-like, 10 to 50 atoms	7	0	6
+9ET1	A	IJL	60301	Allosteric	drug-like, 10 to 50 atoms	3	0	9
+9ET2	A	IJX	60301	Allosteric	drug-like, 10 to 50 atoms	4	0	5
+9ET3	A	1P8	60601	Allosteric	drug-like, 10 to 50 atoms	5	0	9
+9ET3	A	1P8	60603	Allosteric	drug-like, 10 to 50 atoms	8	0	9
+9ET3	A	1P8	60604	Allosteric	drug-like, 10 to 50 atoms	6	0	9
+9ET3	A	1P8	60605	Allosteric	drug-like, 10 to 50 atoms	3	0	9
+9ET3	C	1P8	60302	Allosteric	drug-like, 10 to 50 atoms	5	0	9
+9ET4	A	A1H6X	60603	Allosteric	drug-like, 10 to 50 atoms	6	0	6
+9ET4	C	A1H6X	60502	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+9ET5	A	T5G	60503	Allosteric	drug-like, 10 to 50 atoms	2	0	11
+9ET5	C	T5G	60502	Allosteric	drug-like, 10 to 50 atoms	5	0	11
+9ET6	A	HHQ	60301	Allosteric	small, under 10 atoms	2	0	12
+9ET6	A	HHQ	60304	Allosteric	small, under 10 atoms	5	0	12
+9ET6	A	HHQ	60305	Allosteric	small, under 10 atoms	6	0	12
+9ET6	C	HHQ	60302	Allosteric	small, under 10 atoms	6	0	8
+9ET6	C	HHQ	60303	Allosteric	small, under 10 atoms	4	0	8
+9ET7	A	HGQ	60302	Allosteric	small, under 10 atoms	4	0	8
+9ET8	A	IIS	60601	Allosteric	small, under 10 atoms	5	0	8
+9ET8	A	IIS	60603	Allosteric	small, under 10 atoms	6	0	8
+9ET8	C	IIS	60302	Allosteric	small, under 10 atoms	6	0	8
+9ET8	C	IIS	60303	Allosteric	small, under 10 atoms	3	0	8
+9ET9	A	HEW	60801	Allosteric	small, under 10 atoms	4	0	8
+9ET9	A	HEW	60803	Allosteric	small, under 10 atoms	7	0	8
+9ET9	A	HEW	60804	Allosteric	small, under 10 atoms	7	0	8
+9ET9	A	HEW	60805	Allosteric	small, under 10 atoms	5	0	8
+9ET9	C	HEW	60702	Allosteric	small, under 10 atoms	7	0	9
+9ETB	A	PYZ	60601	Allosteric	small, under 10 atoms	5	0	6
+9ETB	A	PYZ	60604	Allosteric	small, under 10 atoms	5	0	6
+9ETB	A	PYZ	60606	Allosteric	small, under 10 atoms	5	0	6
+9ETB	C	PYZ	60502	Allosteric	small, under 10 atoms	6	0	7
+9ETB	C	PYZ	60504	Allosteric	small, under 10 atoms	4	0	7
+9ETP	C	BYZ	60502	Allosteric	small, under 10 atoms	6	0	7
+9ETP	C	BYZ	60503	Allosteric	small, under 10 atoms	5	0	7
+9ETP	A	BYZ	60603	Allosteric	small, under 10 atoms	5	0	7
+9ETP	A	BYZ	60604	Allosteric	small, under 10 atoms	4	0	7
+9ETP	A	BYZ	60605	Allosteric	small, under 10 atoms	5	0	7
+9ETP	A	BYZ	60606	Allosteric	small, under 10 atoms	3	0	7
+9ETP	A	BYZ	60607	Allosteric	small, under 10 atoms	6	0	7
+9GTG	B	RCM	302	Type3	drug-like, 10 to 50 atoms	16	1	12
+9GTG	A	RCM	301	Type3	drug-like, 10 to 50 atoms	16	1	12
+9GTY	B	RCM	301	Type3	drug-like, 10 to 50 atoms	16	1	13
+9GUC	A	AMP	503	Allosteric	natural (ADP, cGMP, ...)	3	0	15
+9HKS	A	A1IVR	405	Allosteric	drug-like, 10 to 50 atoms	8	0	6
+9HKS	B	A1IVR	405	Allosteric	drug-like, 10 to 50 atoms	8	0	6
+9HL0	B	A1IVS	404	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+9HL7	B	A1IVT	404	Allosteric	drug-like, 10 to 50 atoms	7	0	9
+9HL7	C	A1IVT	403	Allosteric	drug-like, 10 to 50 atoms	9	0	7
+9HXU	A	SYA	402	Allosteric	drug-like, 10 to 50 atoms	4	0	9
+9HYH	A	SY4	401	Allosteric	drug-like, 10 to 50 atoms	13	0	13
+9HYH	B	SY4	402	Allosteric	drug-like, 10 to 50 atoms	13	0	13
+9HZH	A	T9Y	404	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+9HZH	B	T9Y	404	Allosteric	drug-like, 10 to 50 atoms	11	0	13
+9IHG	A	SYA	402	Allosteric	drug-like, 10 to 50 atoms	10	0	9
+9IHI	A	SY4	401	Allosteric	drug-like, 10 to 50 atoms	12	0	13
+9MMP	B	LCJ	60702	Type3	drug-like, 10 to 50 atoms	18	5	19
+9MMQ	B	LCJ	703	Type3	drug-like, 10 to 50 atoms	17	5	20
+9MMR	B	LCJ	60703	Type3	drug-like, 10 to 50 atoms	17	5	17
+9MMS	B	LCJ	703	Type3	drug-like, 10 to 50 atoms	15	4	22
+9N7R	A	A1BWC	60311	Allosteric	drug-like, 10 to 50 atoms	7	0	12
+9N7R	A	A1BWC	60312	Allosteric	drug-like, 10 to 50 atoms	5	0	12
+9N7R	A	A1BWC	60314	Type3	drug-like, 10 to 50 atoms	14	1	12
+9NYT	A	F50	404	Allosteric	small, under 10 atoms	2	0	16
+9O0V	D	CHU	401	Type3	drug-like, 10 to 50 atoms	20	2	17
+9O0V	F	CHU	401	Type3	drug-like, 10 to 50 atoms	20	3	20
+9Q8C	A	T9Y	402	Allosteric	drug-like, 10 to 50 atoms	13	0	6
+9Q8C	A	T9Y	403	Allosteric	drug-like, 10 to 50 atoms	11	3	6
+9Q9A	A	A1I4V	402	Allosteric	drug-like, 10 to 50 atoms	6	0	14
+9Q9B	A	VN9	401	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+9Q9D	A	R9G	402	Allosteric	drug-like, 10 to 50 atoms	4	0	15
+9Q9G	A	R9J	402	Allosteric	drug-like, 10 to 50 atoms	7	3	8
+9Q9G	A	R9J	403	Allosteric	drug-like, 10 to 50 atoms	3	0	8
+9QAB	A	RA7	401	Allosteric	drug-like, 10 to 50 atoms	7	0	13
+9QAB	A	RA7	403	Allosteric	drug-like, 10 to 50 atoms	4	0	13
+9QAG	A	RBJ	402	Allosteric	drug-like, 10 to 50 atoms	5	0	14
+9QB6	A	RDV	401	Allosteric	drug-like, 10 to 50 atoms	6	0	13
+9QVZ	A	LI	506	Allosteric	small, under 10 atoms	2	0	16
+9R5B	A	A1JCY	402	Allosteric	drug-like, 10 to 50 atoms	6	0	7
+9R5C	A	A1JCZ	401	Allosteric	drug-like, 10 to 50 atoms	12	0	11
+9RDU	A	A1JE8	60402	Allosteric	drug-like, 10 to 50 atoms	5	0	10
+9RDU	A	A1JE8	60403	Allosteric	small, under 10 atoms	9	0	10
+9RDV	A	A1JE7	60411	Allosteric	drug-like, 10 to 50 atoms	5	0	12
+9RDW	A	A1JE6	60406	Allosteric	small, under 10 atoms	7	0	12
+9RE0	A	A1JE3	60416	Allosteric	drug-like, 10 to 50 atoms	9	1	12
+9RE1	A	A1JE2	60403	Allosteric	drug-like, 10 to 50 atoms	2	0	15
+9RE3	A	A1JE0	60805	Allosteric	drug-like, 10 to 50 atoms	2	0	14
+9RE4	A	A1JEZ	60403	Allosteric	drug-like, 10 to 50 atoms	9	0	15
+9RE4	A	A1JEZ	60404	Allosteric	drug-like, 10 to 50 atoms	2	0	15
+9RE5	A	A1JEY	60402	Allosteric	drug-like, 10 to 50 atoms	6	0	12
+9RE7	A	D6V	60402	Allosteric	drug-like, 10 to 50 atoms	7	0	8
+9RE7	A	D6V	60403	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+9RE7	A	D6V	60404	Allosteric	drug-like, 10 to 50 atoms	5	0	8
+9RE8	A	A1JEQ	60402	Allosteric	drug-like, 10 to 50 atoms	9	1	15
+9RE9	A	A1JER	60407	Allosteric	drug-like, 10 to 50 atoms	10	0	11
+9REA	A	A1JES	60402	Allosteric	drug-like, 10 to 50 atoms	8	0	12
+9REG	A	A1JEP	60402	Allosteric	drug-like, 10 to 50 atoms	7	0	13
+9REJ	A	A1JEM	60605	Allosteric	drug-like, 10 to 50 atoms	9	0	9
+9REJ	A	A1JEM	60607	Allosteric	drug-like, 10 to 50 atoms	9	0	9
+9REK	A	D8P	60402	Allosteric	drug-like, 10 to 50 atoms	9	0	10
+9REK	A	D8P	60403	Allosteric	drug-like, 10 to 50 atoms	2	0	10
+9REK	A	D8P	60404	Allosteric	drug-like, 10 to 50 atoms	6	0	10
+9REO	A	A1JEJ	60401	Allosteric	drug-like, 10 to 50 atoms	2	0	14
+9REO	A	A1JEJ	60402	Allosteric	drug-like, 10 to 50 atoms	7	0	14
+9REO	A	A1JEJ	60405	Allosteric	drug-like, 10 to 50 atoms	10	2	14
+9REP	A	A1JFA	60402	Allosteric	drug-like, 10 to 50 atoms	7	0	15
+9REP	A	A1JFA	60403	Allosteric	drug-like, 10 to 50 atoms	8	0	15
+9SUY	A	A1JQV	60403	Allosteric	drug-like, 10 to 50 atoms	11	0	14
+9SXJ	A	12P	1402	Allosteric	additive (PEG family etc.)	10	0	16
+9T6K	A	15P	1402	Allosteric	additive (PEG family etc.)	2	0	18
+9T6K	A	15P	1404	Allosteric	additive (PEG family etc.)	7	0	18
+9TFX	AAAA	IHP	60501	Allosteric	natural (ADP, cGMP, ...)	4	0	7

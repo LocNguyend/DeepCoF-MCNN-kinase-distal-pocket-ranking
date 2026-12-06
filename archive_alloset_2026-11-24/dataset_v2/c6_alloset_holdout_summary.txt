@@ -1,0 +1,7 @@
+C6 AlloSet hold-out (117 proteins, 81 full-rule clusters); measurements of the data, not of any model.
+
+train: clusters 35, proteins 39, residues 38809, positives 583, rate 0.0150, proteins >1022 residues 11
+validation: clusters 12, proteins 13, residues 9076, positives 137, rate 0.0151, proteins >1022 residues 2
+test: clusters 34, proteins 47, residues 31635, positives 1555, rate 0.0492, proteins >1022 residues 7
+not used: clusters 12, proteins 18, residues 11050, positives 322, rate 0.0291, proteins >1022 residues 3
+dataset_audit.py split: no overlap found (exit 0)

@@ -1,0 +1,11 @@
+Counts behind the model description, design B (width 1280), 2026-11-26; script manuscript/checks/model_design_counts.py; each count is also asserted by tools/e0_train_typeIV.py --selftest
+1. ESM2+MLP: linear 1280->64 81984, layer norm 128, linear 64->64 4160, linear 64->1 65; total 86337; dropout 0.1 adds no parameter
+2. ESM2+MCNN: layer norm 1280 2560, depthwise convolutions windows 4, 8, 16: 6400, 11520, 21760 (sum 39680); head linear 1280->64 + 64->1 82049; total 124289
+3. Group S branch 111938 (two linear 384->32, two layer norms 32, two lifts 32->1280, gate linear 1344->2); group Q branch 6400 (linear 4->1280); group G branch 1280 x d_G + 1280 (linear d_G->1280)
+4. ESM2+Pairformer+MCNN 236227; ESM2+Probe+MCNN 130689; ESM2+Geometry+MCNN 124289 + 1280 d_G + 1280; DeepCoF-MCNN 242627 + 1280 d_G + 1280
+5. For reference, d_G = 6: ESM2+Geometry+MCNN 133249, DeepCoF-MCNN 251587
+7. positives with at least one other positive within 4 residues on either side: 92.6% of 1295; expected if the positives of each protein were placed at random (same number per protein): 57.5%
+7. positives with at least one other positive within 8 residues on either side: 95.8% of 1295; expected if the positives of each protein were placed at random (same number per protein): 69.4%
+7. positives with at least one other positive within 16 residues on either side: 97.8% of 1295; expected if the positives of each protein were placed at random (same number per protein): 80.1%
+8. runs of consecutive positive residues: 699, median length 1, longest 15, runs of one residue 60.5%
+9. positives joined when less than 5 residues apart: 328 groups, median width 3, 90th percentile 11, widest 65

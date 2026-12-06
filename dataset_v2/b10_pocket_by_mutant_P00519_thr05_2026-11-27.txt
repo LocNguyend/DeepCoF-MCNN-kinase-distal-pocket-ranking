@@ -1,0 +1,34 @@
+selftest ok
+
+P00519: chuoi UniProt 1130 residue
+1513 file, 72 cau truc dung duoc, 16 chuoi bi bo (khong map duoc hoac identity < 0,9)
+100 ban sao ligand >= 15 nguyen tu; 21 cau truc co dot bien, 51 WT hoac khong ro
+dot bien khong chuyen duoc sang so UniProt: ['H59Q']
+
+tui   copy  ligand  dang  loi  hop  Jmin  dai residue
+1       79      29     5    9   44  0.28  248-387
+2       14       6     2   17   24  0.71  332-510
+3        4       1     1    3    3  1.00  413-480
+4        2       1     1    8    8  1.00  235-302
+5        1       1     1    9    9  1.00  386-449
+
+=== cung MOT ma ligand, >=2 dang dot bien (phep so co doi chung) ===
+tui  ligand  dang  loi  hop  Jmin   cac dang
+1    NIL         2   25   25  1.00  WT; D363N+T315I
+1    A1CZ6       2   17   19  0.89  WT; T315I
+1    919         2   21   25  0.84  WT; T315I
+2    AY7         2   16   20  0.80  D363N+T315I; WT
+1    AXI         2   13   19  0.68  T315I; WT
+
+=== residue bi dot bien co NAM TRONG tui cua thuoc khong ===
+tui  ligand  dot bien       trong tui  cau truc
+1    919     T315I          TRONG      3QRJ
+1    A1CZ6   T315I          TRONG      9YUB
+1    ADP     H396P          ngoai      2G2I
+1    AGS     H396P          ngoai      2G2F
+1    AXI     T315I          ngoai      4TWP
+1    NIL     D363N          ngoai      5MO4
+1    NIL     T315I          TRONG      5MO4
+1    P16     H396P          ngoai      2G2H
+2    AY7     D363N          ngoai      5MO4
+2    AY7     T315I          ngoai      5MO4

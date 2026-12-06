@@ -1,0 +1,61 @@
+A3: ligand drug-like khong co nhan lop Kincore - trong hay ngoai khe ATP (2026-12-01)
+nguon: 3203 entry structures_mut/ cua tap curate 44 protein; pocket ATP tu b1_pockets_2026-12-01.tsv
+entry co it nhat mot ban sao dat R1 va khong co nhan lop: 243
+tong ban sao ligand xet: 332
+
+Phan tang theo P3:
+  T3 (>= 10 A): 35 ban sao, trong do 11 KHONG co residue nao da la positive
+  T2 (5-10 A): 10 ban sao, trong do 6 KHONG co residue nao da la positive
+  khong do duoc (chuoi khong co residue pocket ATP): 153 ban sao, trong do 145 KHONG co residue nao da la positive
+  T0 (chong lap pocket ATP): 134 ban sao, trong do 117 KHONG co residue nao da la positive
+
+NGOAI khe ATP (T2 hoac T3), va KHONG residue nao da la positive = ung vien bi bo sot: 17 ban sao, 8 ma thanh phan
+  FLC  8 ban sao, 13 nguyen tu nang, toi da 7 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: ACVR1
+  A1EVW  2 ban sao, 38 nguyen tu nang, toi da 5 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: MAP4K1
+  CXS  2 ban sao, 14 nguyen tu nang, toi da 4 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: STK4
+  A1JSZ  1 ban sao, 23 nguyen tu nang, toi da 2 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: CSNK2A2
+  B3P  1 ban sao, 19 nguyen tu nang, toi da 8 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: DDR1
+  CIT  1 ban sao, 13 nguyen tu nang, toi da 6 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: CHEK1
+  PGF  1 ban sao, 13 nguyen tu nang, toi da 4 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: AURKA
+  P4G  1 ban sao, 11 nguyen tu nang, toi da 5 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: AURKA
+
+chuoi khong co residue pocket ATP (domain khac?), va KHONG residue nao da la positive = ung vien bi bo sot: 145 ban sao, 35 ma thanh phan
+  NAG  38 ban sao, 14 nguyen tu nang, toi da 7 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: CSNK2A1,DDR1,KIT,NTRK1
+  4IP  7 ban sao, 28 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK,PDPK1
+  4PT  5 ban sao, 43 nguyen tu nang, toi da 14 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK,PDPK1
+  A1B6T  4 ban sao, 25 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6Q  4 ban sao, 22 nguyen tu nang, toi da 11 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6G  4 ban sao, 21 nguyen tu nang, toi da 11 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6U  4 ban sao, 21 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6V  4 ban sao, 21 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6W  4 ban sao, 20 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6F  4 ban sao, 19 nguyen tu nang, toi da 11 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6P  4 ban sao, 19 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6R  4 ban sao, 19 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6J  4 ban sao, 18 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6K  4 ban sao, 18 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6L  4 ban sao, 18 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6X  4 ban sao, 18 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1JIA  4 ban sao, 18 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1JR3  4 ban sao, 18 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  72V  4 ban sao, 12 nguyen tu nang, toi da 10 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  NYQ  4 ban sao, 11 nguyen tu nang, toi da 8 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6N  3 ban sao, 22 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6M  3 ban sao, 19 nguyen tu nang, toi da 11 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6S  3 ban sao, 19 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  QOK  3 ban sao, 19 nguyen tu nang, toi da 9 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: MLKL
+  6FS  2 ban sao, 31 nguyen tu nang, toi da 10 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BRAF
+  A1B6O  2 ban sao, 20 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  0YT  2 ban sao, 14 nguyen tu nang, toi da 1 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: CSNK2A1
+  3IS  2 ban sao, 11 nguyen tu nang, toi da 8 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  UJ2  1 ban sao, 27 nguyen tu nang, toi da 10 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: MLKL
+  UJ5  1 ban sao, 24 nguyen tu nang, toi da 12 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: MLKL
+  A1B6I  1 ban sao, 22 nguyen tu nang, toi da 10 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  A1B6H  1 ban sao, 21 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+  UJ8  1 ban sao, 20 nguyen tu nang, toi da 10 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: MLKL
+  PTR  1 ban sao, 17 nguyen tu nang, toi da 8 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: SRC
+  IS7  1 ban sao, 12 nguyen tu nang, toi da 8 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+
+1 entry bo qua: [('9AAA', "'occupancy' is not in list")]
+KHONG gan nhan gi o day: 985 positive cua giai doan A khong bi cham, dataset_v2/ khong bi ghi.
+Bang: pocket_ranking/results/a3_newlig_site_2026-12-01.tsv

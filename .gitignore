@@ -1,0 +1,16 @@
+# public PDB structures, re-downloadable (SHA-256 manifests are kept)
+dataset_v2/structures/
+dataset_v2/structures_mut/
+# third-party code and third-party full texts
+third_party/
+sources/
+# reviews of other unpublished manuscripts (confidential)
+manuscript/review_q2/
+manuscript/review_q3/
+# slides and speaking notes (binary, outdated)
+*.pptx
+*.docx
+# scratch
+__pycache__/
+*.pyc
+manuscript/figures$f.png

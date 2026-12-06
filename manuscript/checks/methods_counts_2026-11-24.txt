@@ -1,0 +1,18 @@
+Counts behind the Methods tables, computed 2026-11-24 from project files; nothing was written to dataset_v2.
+
+1. checks/class_positives.py (same mapping as tools/c1_merge_by_protein.py, no network, no writes) output:
+   union equals the label table for every protein: True
+   positive residues: Type3 624, Allosteric 2018, in both 45, union 2597
+   proteins with at least one Type3 positive 31, Allosteric 104; only Type3 13, only Allosteric 86, both 18
+
+2. Ligand rows with status ok and at least one contact residue (b3_ligand_contacts.tsv): 1471 rows in 831 entries.
+   Type3: 335 rows, 225 entries, 31 proteins. Allosteric: 1136 rows, 629 entries, 104 proteins. Entries with both: 225 + 629 - 831 = 23.
+   835 structure files downloaded; 3 entries with "ligand not found" (3Q6U, 4IWD, 7C2W); one more entry gives no contact residue.
+
+3. Species of the 117 proteins (Kincore tables Human_/Nonhuman_..._All.tab, column Species): 79 Homo sapiens, 38 from 21 other species
+   (Mus musculus 9, Arabidopsis thaliana 4, Mycobacterium tuberculosis 3, Rattus norvegicus 3, Bos taurus 2, Saccharomyces cerevisiae 2, one each of 15 more).
+
+4. From c1_validation_2026-11-24.txt: contact residues 13912, mapped to a UniProt position 13900, not mapped 12 (0.09%); chains 1121;
+   routes: deposited 1059, alignment 60, structure 2; chains dropped 0; one protein (A9UJZ9) has no UniProt sequence and keeps the structure sequence.
+
+5. From c4_split_k5_summary.txt and c4_summary_2026-11-24.txt: 81 clusters (63 singletons); folds of 11, 23, 26, 26, 31 proteins; 23 proteins longer than 1022 residues.

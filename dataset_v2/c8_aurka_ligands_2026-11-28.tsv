@@ -1,0 +1,131 @@
+pocket	code	name	formula	atoms	copies	entries	forms	residues_touched
+2	5DN	2-(3-bromophenyl)-8-fluoroquinoline-4-carboxylic acid	C16 H9 Br F N O2	21	4	5DN3,5DOS,5DPV,5DT4	T287A,WT	10
+2	5E1	2-(3-bromophenyl)quinoline-4-carboxylic acid	C16 H10 Br N O2	20	2	5DR2,5DR6	T287A,WT	10
+2	5E2	2-(3-bromophenyl)-6-chloroquinoline-4-carboxylic acid	C16 H9 Br Cl N O2	21	1	5DR9	WT	9
+2	9QK	2-(3-fluorophenyl)quinoline-4-carboxylic acid	C16 H10 F N O2	20	1	5OBJ	WT	9
+2	9QT	2-(3-chloranyl-5-fluoranyl-phenyl)quinoline-4-carboxylic acid	C16 H9 Cl F N O2	21	1	5OBR	WT	8
+2	A5Q	4-[4-(trifluoromethyl)phenyl]-1,2,3-thiadiazol-5-amine	C9 H6 F3 N3 S	16	1	5ORR	WT	6
+2	A5W	cyclobutyl-[4-(2-methoxyphenyl)piperidin-1-yl]methanone	C17 H23 N O2	20	1	5ORS	WT	5
+2	A5Z	[3-[2,6-bis(chloranyl)phenyl]-5-methyl-1,2-oxazol-4-yl]methanol	C11 H9 Cl2 N O2	16	1	5ORT	WT	8
+2	A6E	3-(4-fluoranylphenoxy)-1-thiomorpholin-4-yl-propan-1-one	C13 H16 F N O2 S	18	1	5ORW	WT	7
+2	A6H	6-[2,6-bis(chloranyl)phenoxy]pyridin-3-amine	C11 H8 Cl2 N2 O	16	1	5ORX	WT	7
+2	A6W	methyl 3-azanyl-5-thiophen-2-yl-thiophene-2-carboxylate	C10 H9 N O2 S2	15	1	5ORZ	WT	6
+2	A6Z	2-[4-(3-chlorophenyl)piperazin-1-ium-1-yl]ethanenitrile	C12 H15 Cl N3	16	1	5OS0	WT	10
+2	A7K	[2-[4-(hydroxymethyl)piperidin-1-yl]phenyl]methylazanium	C13 H21 N2 O	16	1	5OS2	WT	6
+2	A7Q	(6-phenoxypyridin-3-yl)methanol	C12 H11 N O2	15	1	5OS6	WT	6
+2	A8H	(3~{a}~{R},5~{S},7~{a}~{S})-5-phenyl-3~{a},4,5,6,7,7~{a}-hexahydroisoindole-1,3-dione	C14 H15 N O2	17	1	5OS4	WT	7
+2	A8K	4-(4-hydroxyphenyl)sulfanylphenol	C12 H10 O2 S	15	1	5OS5	WT	7
+2	AMP	ADENOSINE MONOPHOSPHATE	C10 H14 N5 O7 P	23	1	9GUC	C290A+C393A	3
+2	JRQ	ethyl 2-[(2~{R})-1-[(4-methylphenyl)methyl]-3-oxidanylidene-piperazin-2-yl]ethanoate	C16 H22 N2 O3	21	1	6R4C	WT	8
+2	JRT	2-(benzimidazol-1-yl)-~{N}-(2-phenylethyl)ethanamide	C17 H17 N3 O	21	1	6R4A	WT	5
+2	JRW	(1~{S},10~{S})-12-cyclobutyl-5-methyl-1-oxidanyl-10-propan-2-yl-9,12-diazatricyclo[8.2.1.0^{2,7}]trideca-2(7),3,5-trien-11-one	C19 H26 N2 O2	23	1	6R4D	WT	9
+2	JSB	(1~{S},10~{S})-12-cyclopropyl-1-oxidanyl-10-propan-2-yl-9,12-diazatricyclo[8.2.1.0^{2,7}]trideca-2(7),3,5-trien-11-one	C17 H22 N2 O2	21	1	6R49	C290A+C393A	7
+2	JSN	(6~{S})-6-[2,4-bis(fluoranyl)phenyl]-~{N},~{N},4-trimethyl-2-oxidanylidene-5,6-dihydro-1~{H}-pyrimidine-5-carboxamide	C14 H15 F2 N3 O2	21	1	6R4B	WT	7
+2	T0L	4-(4-chloranyl-3-cyano-phenyl)-1~{H}-indole-6-carboxylic acid	C16 H9 Cl N2 O2	21	1	8C14	WT	9
+2	T0X	4-(4-chloranyl-3-cyano-phenyl)-7-methyl-1~{H}-indole-6-carboxylic acid	C17 H11 Cl N2 O2	22	1	8C1E	WT	9
+2	T1L	4-(4-chloranyl-3-pyridin-2-yloxy-phenyl)-~{N}-cyclopropylsulfonyl-7-methyl-1~{H}-indole-6-carboxamide	C24 H20 Cl N3 O4 S	33	1	8C1I	C290A	8
+2	T2F	4-(4-chlorophenyl)-7-methyl-1~{H}-indole-6-carboxylic acid	C16 H12 Cl N O2	20	1	8C1D	C290A	8
+2	T2O	4-(4-chlorophenyl)-~{N}-cyclopropylsulfonyl-7-methyl-1~{H}-indole-6-carboxamide	C19 H17 Cl N2 O3 S	26	1	8C1F	C290A	11
+2	T3I	4-(4-chlorophenyl)-~{N}-(dimethylsulfamoyl)-7-methyl-1~{H}-indole-6-carboxamide	C18 H18 Cl N3 O3 S	26	1	8C1G	C290A	11
+2	T3U	4-(4-chloranyl-3-pyrazin-2-yloxy-phenyl)-~{N}-(dimethylsulfamoyl)-7-methyl-1~{H}-indole-6-carboxamide	C22 H20 Cl N5 O4 S	33	1	8C1H	C290A	12
+2	T4C	4-(4-chlorophenyl)-1~{H}-indole-6-carboxylic acid	C15 H10 Cl N O2	19	1	8C15	C290A	9
+2	T4O	4-(4-chloranyl-3-pyridin-2-yloxy-phenyl)-~{N}-(dimethylsulfamoyl)-7-methyl-1~{H}-indole-6-carboxamide	C23 H21 Cl N4 O4 S	33	1	8C1K	C290A	11
+2	T4X	3-oxidanyl-5-[4-(trifluoromethyloxy)phenyl]benzoic acid	C14 H9 F3 O4	21	1	8C1M	WT	9
+1	ADP	ADENOSINE-5'-DIPHOSPHATE	C10 H15 N5 O10 P2	27	71	1MQ4,1OL5,1OL7,2WQE,4BN1,4CEG,4DEE,5G1X,5L8J,5L8K,5L8L,5LXM,5ODT,5ORL,5ORN,5ORO,5ORP,5ORR,5ORS,5ORT,5ORV,5ORW,5ORX,5ORY,5ORZ,5OS0,5OS1,5OS2,5OS3,5OS4,5OS5,5OS6,5OSD,5OSE,5OSF,6R49,6R4A,6R4B,6R4C,6R4D,7ZTL,8C14,8C15,8C1D,8C1F,8C1G,8C1H,8C1I,8C1K,8C1M,8GUW,8OF5,8PR7,9GUC,9QVZ,9RVK,9S0K,9S0W,9S14,9S1G,9S61,9S7T,9SQ7,9SUY,9SV0	?,C290A,C290A+C393A,C290A+K339C+C393A,C290A+N332A+Q335A+C393A,D274N,D274N+C290A+C393A,T287D,WT	26
+1	ATP	ADENOSINE-5'-TRIPHOSPHATE	C10 H16 N5 O13 P3		10	1OL6,5DN3,5DNR,5DOS,5DR2,5DRD,5DT3,5DT4,5OBJ,8C1E	?,T287A,WT	24
+1	ANP	PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER	C10 H17 N6 O12 P3	31	8	2C6D,2DWB,6VPG,6VPH,6VPI,6VPJ,6VPL	?,WT	28
+1	ACP	?	?		7	4C3P,4C3R,5G15,6C83,6CPF	WT	21
+1	MPY	?	?		6	2BMC	?	19
+1	ZZL	?	?		6	2WTV,2WTW,2X81	?,WT	25
+1	627	?	?		5	2J50,8SSO,8SSP	WT	23
+1	SKE	?	?		5	5DPV,5DR6,5DR9,5DT0,5OBR	T287A,WT	17
+1	ADN	ADENOSINE	C10 H13 N5 O4		4	1MUO,4O0S,4O0U,4O0W	H254R,H254Y,WT	15
+1	N15	?	?		4	3W2C	WT	20
+1	45B	?	?		3	3H0Z	K124A+T287A+T288A	20
+1	97B	?	?		3	3H10	K124A+T287A+T288A	25
+1	0BY	?	?		2	3UO6	T287D	17
+1	0BZ	?	?		2	3UNZ	T287D	18
+1	0C4	?	?		2	3UOH	T287D	18
+1	0C5	?	?		2	3UOJ	T287D	18
+1	0C6	?	?		2	3UOK	T287D	18
+1	0C7	?	?		2	3UOL	T287D	16
+1	0K6	?	?		2	4DHF	T287D+T288D	16
+1	35R	?	?		2	6CPG	WT	14
+1	626	?	?		2	2J4Z	WT	17
+1	83H	?	?		2	3COH	K124A+Q154N+A203S+R251K+T287A+T288A+E336D	12
+1	AK8	?	?		2	3EFW	WT	21
+1	AMP	ADENOSINE MONOPHOSPHATE	C10 H14 N5 O7 P	23	2	6VPM	WT	14
+1	HPM	?	?		2	2C6E	?	23
+1	N13	?	?		2	3W18	WT	16
+1	P9J	?	?		2	3P9J,3W16	K124A+T287A+T288A,WT	14
+1	QMN	?	?		2	4UZD	WT	19
+1	VX6	N-[4-({4-(4-methylpiperazin-1-yl)-6-[(5-methyl-1H-pyrazol-3-yl)amino]pyrimidin-2-yl}sulfanyl)phenyl]cyclopropanecarboxamide	C23 H28 N8 O S		2	3E5A,4JBQ	T288D,WT	22
+1	0BX	?	?		1	3UO5	T287D	13
+1	0C0	?	?		1	3UO4	T287D	15
+1	0C3	?	?		1	3UOD	T287D	16
+1	0C8	?	?		1	3UP2	T287D	17
+1	0C9	?	?		1	3UP7	T287D	14
+1	0FY	?	?		1	3VAP	WT	23
+1	2JZ	?	?		1	3HA6	WT	15
+1	2VU	?	?		1	4PRJ	K124A+Q154N+A203S+R251K+T287A+T288A+E336D	16
+1	400	?	?		1	2XRU	?	19
+1	48B	?	?		1	3H0Y	K124A+T287A+T288A	15
+1	4QV	?	?		1	4ZS0	WT	11
+1	4RJ	?	?		1	4ZTR	WT	22
+1	4RK	?	?		1	4ZTS	WT	19
+1	4RM	?	?		1	4ZTQ	WT	17
+1	5GX	?	?		1	5AAD	?	17
+1	5VC	?	?		1	5EW9	WT	19
+1	5YZ	?	?		1	7FIC	C290A	21
+1	6F2	?	?		1	5AAG	?	14
+1	7HD	?	?		1	5AAE	?	18
+1	9A6	?	?		1	5ZAN	WT	15
+1	9YQ	?	?		1	5ONE	WT	17
+1	A0H	?	?		1	2XNG	WT	16
+1	AKI	?	?		1	3M11	T288D	21
+1	ASH	?	?		1	2XNE	?	15
+1	C0N	?	?		1	8JF4	WT	17
+1	C74	?	?		1	8JG8	WT	14
+1	CC3	?	?		1	2NP8	WT	15
+1	CJ5	?	?		1	4J8M	WT	23
+1	COA	?	?		1	6I2U	WT	23
+1	D36	?	?		1	3R21	T287D+T288D	15
+1	D37	?	?		1	3R22	T287D+T288D	15
+1	E47	?	?		1	8JMX	WT	12
+1	E9Z	?	?		1	3QBN	V279C+C290S+C393S	13
+1	EG7	?	?		1	6C2R	WT	18
+1	EGJ	?	?		1	6C2T	WT	15
+1	EML	?	?		1	3MYG	WT	17
+1	F8Z	?	?		1	6GRA	WT	24
+1	FH3	?	?		1	4BYI	WT	14
+1	FH5	?	?		1	4BYJ	WT	16
+1	G7T	?	?		1	6HJJ	L210C+C290A+C393A	19
+1	G7W	?	?		1	6HJK	L210C+C290A+C393A	18
+1	JVE	?	?		1	4UZH	WT	14
+1	L0C	?	?		1	2W1C	WT	12
+1	L0E	?	?		1	2W1E	WT	16
+1	L0F	?	?		1	2W1F	WT	13
+1	L0G	?	?		1	2W1G	WT	14
+1	MMH	?	?		1	3FDN	T288D	15
+1	NHI	?	?		1	4DEA	T287D	12
+1	NHJ	?	?		1	4DEB	T287D	15
+1	NHU	?	?		1	4DED	T287D	15
+1	NL4	?	?		1	5AAF	?	14
+1	NRM	?	?		1	3NRM	T287A+T288A	13
+1	OFI	?	?		1	3LAU	T288D	12
+1	OG0	?	?		1	9BZG	C290A+C393S	20
+1	OGR	?	?		1	9BZL	C290A+C393S	19
+1	PFQ	?	?		1	3K5U	T288D	15
+1	Q7Q	?	?		1	6Z4Y	WT	21
+1	RO9	?	?		1	3W10	T287A+T288A	13
+1	S9H	?	?		1	7AYH	WT	13
+1	S9K	?	?		1	7AYI	WT	13
+1	V0K	?	?		1	7O2V	WT	18
+1	VEK	?	?		1	4B0G	WT	18
+1	WPH	?	?		1	4JBO	T288D	22
+1	X6D	?	?		1	2X6D	WT	18
+1	XU1	?	?		1	4JAJ	WT	8
+1	XU2	?	?		1	4JAI	WT	14
+1	Y3M	?	?		1	4UYN	WT	23
+1	YM4	?	?		1	2X6E	WT	16
+1	YPH	?	?		1	4JBP	T288D	25

@@ -1,0 +1,269 @@
+{
+ "checked_on": "2026-11-24",
+ "records": {
+  "riedlova_jctc": {
+   "doi": "10.1021/acs.jctc.6c00427",
+   "crossref": {
+    "title": "Predicting and Decoding Allosteric Binding Sites Using Protein Language Models and Structure-Based Machine Learning: An Energy Landscape-Guided Explainable AI Framework",
+    "container": "Journal of Chemical Theory and Computation",
+    "year": 2026,
+    "authors": [
+     "Kamila Riedlová",
+     "Vít Škrhák",
+     "William G. Gatlin",
+     "Max Ludwick",
+     "Lucas Turano",
+     "Marian Novotný",
+     "David Hoksza",
+     "Gennady M. Verkhivker"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "42093179",
+    "source": "MED",
+    "pmid": "42093179",
+    "title": "Predicting and Decoding Allosteric Binding Sites Using Protein Language Models and Structure-Based Machine Learning: An Energy Landscape-Guided Explainable AI Framework.",
+    "abstract": "Computational prediction of allosteric binding sites in protein structures remains a persistent challenge, as these regulatory pockets evade detection by both sequence-based and structure-based algorithms. Both computational and physical origins of this predictive asymmetry remain insufficiently understood. In this study, we systematically examine the determinants of binding site predictability using a dual framework that integrates a fine-tuned protein language model and the structure-based method P2Rank as complementary tools probing a diverse data set of 453 human kinases, together with a physics-based interpretability layer derived from energy landscape frustration analysis. Both predictors exhibit a sharp and reproducible dichotomy on protein kinases, in which orthosteric ATP-binding sites can be identified with high precision, whereas allosteric sites are detected with substantially lower confidence across kinase structures and distinct conformational states. To decode this divergence, we deploy energy landscape-based explainable AI approach that integrates local frustration analysis as an independent physical interpretability layer, mapping predictive behavior to the underlying energetic organization of protein structures. This analysis reveals that predictive success is governed by the local energetic embedding of binding sites within the protein energy landscape. Orthosteric pockets are located in minimally frustrated basins that generate strong evolutionary and structural signatures, whereas allosteric pockets occupy predominantly neutrally frustrated zones associated with conformational plasticity and reduced evolutionary constraint. By integrating the prediction results with energy landscape analysis, our framework converts predictive performance into physically interpretable descriptors of binding site organization in protein kinases. These results establish energy landscape frustration as a potentially important determinant of algorithmic visibility and an interpretability layer providing a feasible strategy for diagnosing the limits of current prediction methods."
+   }
+  },
+  "gatlin_prosci": {
+   "doi": "10.1002/pro.70714",
+   "crossref": {
+    "title": "Decoding the allosteric grammar of protein kinases: A dual‐stream framework integrating protein language models and energy landscape frustration analysis",
+    "container": "Protein Science",
+    "year": 2026,
+    "authors": [
+     "Will Gatlin",
+     "Max Ludwick",
+     "Lucas Turano",
+     "Brandon Foley",
+     "Kamila Riedlová",
+     "Vít Škrhák",
+     "Marian Novotný",
+     "David Hoksza",
+     "Gennady M. Verkhivker"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "42423121",
+    "source": "MED",
+    "pmid": "42423121",
+    "title": "Decoding the allosteric grammar of protein kinases: A dual-stream framework integrating protein language models and energy landscape frustration analysis.",
+    "abstract": "The spatial and energetic encoding of allosteric regulatory sites remains a major challenge in structural biology, frequently representing a \"blind spot\" for sequence-based artificial intelligence (AI) models. We present a protein language model (PLM)-guided approach complemented by the energy landscape frustration analysis as a dual-stream framework to investigate the relationship between AI prediction of binding sites and biophysical organization of regulatory pockets across the human kinome. By probing a fine-tuned residue-level PLM classifier across 453 kinase structures, a clear performance gap is discovered between highly predictable orthosteric pockets (Types I, I.5, and II) and poorly resolved distal allosteric sites (Type IV). Rather than attempting to interpret this blind spot through internal AI attributions alone, we use independent local frustration profiles to analyze the underlying physics of these sites. We determine that the detectability of orthosteric and allosteric binding sites reflects their energetic embedding within the protein energy landscape. Orthosteric catalytic sites reside within minimally frustrated, optimized energetic regions that are consistently detected with high confidence. In contrast, allosteric sites are enriched in neutrally frustrated zones, producing diffuse and context-dependent predictions. We demonstrate that this neutral frustration of functional regions acts as a biophysical lubricant, facilitating the conformational plasticity required for regulatory transitions while simultaneously eroding the coevolutionary signals exploited by PLMs. Atomic-resolution analysis of abelson murine leukemia (ABL) kinase spanning multiple conformational states and complexes bound to diverse ligands provides mechanistic validation of this principle. The myristoyl allosteric pocket in ABL remains neutrally frustrated across complexes with physiological ligands, chemically diverse modulators, from allosteric inhibitors to activators, and conformations engaged with SH2-SH3 regulatory domains. We propose that allosteric sites are encoded in persistent neutrally frustrated regions optimized for context-dependent regulatory modulation. This study reveals how the organization of the protein energy landscape shapes universal \"allosteric grammar\" and algorithmic detectability of regulatory binding sites."
+   }
+  },
+  "parikh_crps": {
+   "doi": "10.1016/j.xcrp.2026.103448",
+   "crossref": {
+    "title": "Explainable AI reveals the allosteric blind spot in protein-ligand binding predictions",
+    "container": "Cell Reports Physical Science",
+    "year": 2026,
+    "authors": [
+     "Vedant Parikh",
+     "Brandon Foley",
+     "Will Gatlin",
+     "Max Ludwick",
+     "Lucas Turano",
+     "Gennady M. Verkhivker"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "42725092",
+    "source": "MED",
+    "pmid": "42725092",
+    "title": "Explainable AI reveals the allosteric blind spot in protein-ligand binding predictions.",
+    "abstract": "Artificial intelligence (AI) has transformed prediction of protein structure and interactions, yet modeling of allosteric binding remains a persistent challenge. We develop an explainable AI framework that interrogates AI models AlphaFold3, Protenix, Boltz-2, Chai-1, and DynamicBind on rigorously stratified datasets of orthosteric and allosteric ligand-protein complexes. While AI models excel in accurate modeling of orthosteric ligand binding, a consistent and substantial performance gap observed across diverse architectures emerges in prediction of allosteric complexes. The biophysical logic for this dichotomy is unveiled through physics-based lens of the energy landscape theory. Orthosteric binding creates dominant energetic funnels via ligand-induced minimal frustration quenching, while allosteric sites preserve neutral frustration landscapes in both apo and holo protein states. By linking prediction outcomes to frustration landscapes, this study recasts AI shortcomings in prediction of allosteric ligand binding as diagnostic indicators of allostery, establishing a physics-informed framework that turns the allosteric blind spot into mechanistic insight."
+   }
+  },
+  "skrinjar_nsmb": {
+   "doi": "10.1038/s41594-026-01797-5",
+   "crossref": {
+    "title": "Evaluating generalization in protein–ligand cofolding methods",
+    "container": "Nature Structural &amp; Molecular Biology",
+    "year": 2026,
+    "authors": [
+     "Peter Škrinjar",
+     "Jérôme Eberhardt",
+     "Gabriel Studer",
+     "Gerardo Tauriello",
+     "Torsten Schwede",
+     "Janani Durairaj"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "42103936",
+    "source": "MED",
+    "pmid": "42103936",
+    "title": "Evaluating generalization in protein-ligand cofolding methods.",
+    "abstract": "Deep learning has driven major breakthroughs in protein structure prediction; however, one of the next critical steps forward is accurately predicting how proteins interact with small-molecule ligands, to enable real-world applications such as drug discovery. Recent cofolding methods aim to address this challenge, but evaluating their performance has been inconclusive because of the lack of relevant benchmarking datasets. Here we present a comprehensive evaluation of four leading all-atom cofolding methods using our newly introduced benchmark dataset, Runs N' Poses. Runs N' Poses comprises 2,600 high-resolution protein-ligand systems released after the training cutoff used by these methods. We demonstrate that current cofolding approaches largely memorize ligand poses from their training data, hindering their use for de novo drug design. With this assessment and benchmark dataset, we aim to accelerate progress in the field by allowing for a more realistic assessment of the current state-of-the-art deep learning methods for predicting protein-ligand interactions."
+   }
+  },
+  "obendorf_jcim": {
+   "doi": "10.1021/acs.jcim.6c02169",
+   "crossref": {
+    "title": "Benchmarking Protein–Ligand\nCofolding Models:\nCorrect Ligand Placement Is Decoupled From Accurate Protein Conformation",
+    "container": "Journal of Chemical Information\nand Modeling",
+    "year": 2026,
+    "authors": [
+     "Leon Obendorf",
+     "Niklas Piet Doering",
+     "Petra Knaus",
+     "Gerhard Wolber"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "43001918",
+    "source": "MED",
+    "pmid": "43001918",
+    "title": "Benchmarking Protein-Ligand Cofolding Models: Correct Ligand Placement Is Decoupled From Accurate Protein Conformation.",
+    "abstract": "AI-driven cofolding models have become central tools for predicting protein-ligand complexes, yet it remains unclear whether the resulting structures recover the correct protein conformation or merely place the ligand plausibly within an otherwise mispredicted fold. Here, we benchmark four state-of-the-art cofolding models, AlphaFold3, RoseTTAFold3, Boltz-2, and Chai-1, and show that correct ligand placement is systematically decoupled from accurate prediction of the surrounding protein conformation. As test systems, we use kinases and Class A G protein-coupled receptors (GPCRs), families whose pharmacology depends on well-defined conformational states. To enable a prospective assessment, we evaluate complexes released after the training cutoffs of all tested models, together with one earlier nucleotide-bound structure as a control. We find that state-defining structural features, including kinase activation-loop, DFG/DYG geometries, and GPCR intracellular conformations such as ICL3, are frequently mispredicted even when ligand root-mean-square deviation (RMSD) is low. Cofolding adaptively remodels the orthosteric pocket around the bound ligand, but this local adaptation rarely propagates to the correct global conformation. Incorporating state-annotated templates and filtered multiple sequence alignments (MSAs) improves conformational recovery in some cases but has little effect in others, and model confidence metrics correlate with small-molecule placement but cannot report whether the local pocket geometry was recovered. Furthermore, while orthosteric ligand placement is generally reliable, the single allosteric complex in our set is misplaced by all models, even under explicit guidance. These results identify conformational decoupling as a fundamental limitation of current cofolding approaches across the systems evaluated, with direct implications for state-selective and structure-based drug design."
+   }
+  },
+  "cafe_biorxiv": {
+   "doi": "10.64898/2026.07.19.739466",
+   "crossref": {
+    "title": "CAFE: A Co-folding Approach for Fragment Exploration of Allosteric and Cryptic Binding Sites",
+    "container": "",
+    "year": 2026,
+    "authors": [
+     "Justin Purnomo",
+     "Kunyang Sun",
+     "Teresa Head-Gordon"
+    ],
+    "type": "posted-content"
+   },
+   "europepmc": {
+    "id": "PPR1283009",
+    "source": "PPR",
+    "pmid": null,
+    "title": "CAFE: A Co-folding Approach for Fragment Exploration of Allosteric and Cryptic Binding Sites",
+    "abstract": "Co-folding models hold immense potential for allosteric drug discovery, but have been severely hampered by their systematic bias toward orthosteric ligand binding. While fragment screening has been proposed for allosteric binding site discovery, we show that co-folding models still suffer from memorization in which chemically simpler fragments also default to canonical orthosteric binding sites. To overcome these limitations, we introduce CAFE (Co-folding Approach for Fragment Exploration), a co-folding protocol that uses competitive orthosteric blockers to divert fragments into non-canonical sites as illustrated here with the Boltz-2 co-folding model. Using ADP as an orthosteric blocker for the kinase family, we find CAFE substantially increases the allosteric binding site exploration for fragments, with notably strong absolute binding free energies that match or exceed those of known crystallographic poses, without post-hoc refinement of the Boltz-2 prediction. We also show that CAFE identifies cryptic binding pockets undetected by conventional pocket prediction tools, some of which are more thermodynamically favorable than the allosteric or orthosteric pockets. To demonstrate generality, we apply CAFE using Type I orthosteric blockers for kinase proteins, known orthosteric ligands as blockers for non-kinase proteins in the RAS-MAPK signaling pathway, and for virtual screening campaigns using fragment libraries for new fragments that selectively engage allosteric and cryptic binding sites. CAFE establishes orthosteric blocking and fragment screening as a training-free, inference-time protocol that helps overcome some of the limitations of current co-folding models while elevating their great promise for allosteric and cryptic binding drug discovery."
+   }
+  },
+  "boltz2_biorxiv": {
+   "doi": "10.1101/2025.06.14.659707",
+   "crossref": {
+    "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+    "container": "",
+    "year": 2025,
+    "authors": [
+     "Saro Passaro",
+     "Gabriele Corso",
+     "Jeremy Wohlwend",
+     "Mateo Reveiz",
+     "Stephan Thaler",
+     "Vignesh Ram Somnath",
+     "Noah Getz",
+     "Tally Portnoi",
+     "Julien Roy",
+     "Hannes Stark",
+     "David Kwabi-Addo",
+     "Dominique Beaini",
+     "Tommi Jaakkola",
+     "Regina Barzilay"
+    ],
+    "type": "posted-content"
+   },
+   "europepmc": {
+    "id": "PPR1039145",
+    "source": "PPR",
+    "pmid": null,
+    "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+    "abstract": "Accurately modeling biomolecular interactions is a central challenge in modern biology. While recent advances, such as AlphaFold3 and Boltz-1, have substantially improved our ability to predict biomolecular complex structures, these models still fall short in predicting binding affinity, a critical property underlying molecular function and therapeutic efficacy. Here, we present Boltz-2, a new structural biology foundation model that exhibits strong performance for both structure and affinity prediction. Boltz-2 introduces controllability features including experimental method conditioning, distance constraints, and multi-chain template integration for structure prediction, and is, to our knowledge, the first AI model to approach the performance of free-energy perturbation (FEP) methods in estimating small molecule–protein binding affinity. Crucially, it achieves strong correlation with experimental readouts on many benchmarks, while being at least 1000  × more computationally efficient than FEP. By coupling Boltz-2 with a generative model for small molecules, we demonstrate an effective workflow to find diverse, synthesizable, high-affinity binders, as estimated by absolute FEP simulations on the TYK2 target. To foster broad adoption and further innovation at the intersection of machine learning and biology, we are releasing Boltz-2 weights, inference, and training code  1 under a permissive open license, providing a robust and extensible foundation for both academic and industrial research."
+   }
+  },
+  "esm2_science": {
+   "doi": "10.1126/science.ade2574",
+   "crossref": {
+    "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+    "container": "Science",
+    "year": 2023,
+    "authors": [
+     "Zeming Lin",
+     "Halil Akin",
+     "Roshan Rao",
+     "Brian Hie",
+     "Zhongkai Zhu",
+     "Wenting Lu",
+     "Nikita Smetanin",
+     "Robert Verkuil",
+     "Ori Kabeli",
+     "Yaniv Shmueli",
+     "Allan dos Santos Costa",
+     "Maryam Fazel-Zarandi",
+     "Tom Sercu",
+     "Salvatore Candido",
+     "Alexander Rives"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "36927031",
+    "source": "MED",
+    "pmid": "36927031",
+    "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model.",
+    "abstract": "Recent advances in machine learning have leveraged evolutionary information in multiple sequence alignments to predict protein structure. We demonstrate direct inference of full atomic-level protein structure from primary sequence using a large language model. As language models of protein sequences are scaled up to 15 billion parameters, an atomic-resolution picture of protein structure emerges in the learned representations. This results in an order-of-magnitude acceleration of high-resolution structure prediction, which enables large-scale structural characterization of metagenomic proteins. We apply this capability to construct the ESM Metagenomic Atlas by predicting structures for >617 million metagenomic protein sequences, including >225 million that are predicted with high confidence, which gives a view into the vast breadth and diversity of natural proteins."
+   }
+  },
+  "kincore_nar": {
+   "doi": "10.1093/nar/gkab920",
+   "crossref": {
+    "title": "Kincore: a web resource for structural classification of protein kinases and their inhibitors",
+    "container": "Nucleic Acids Research",
+    "year": 2021,
+    "authors": [
+     "Vivek Modi",
+     "Roland L Dunbrack"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "34643709",
+    "source": "MED",
+    "pmid": "34643709",
+    "title": "Kincore: a web resource for structural classification of protein kinases and their inhibitors.",
+    "abstract": "The active form of kinases is shared across different family members, as are several commonly observed inactive forms. We previously performed a clustering of the conformation of the activation loop of all protein kinase structures in the Protein Data Bank (PDB) into eight classes based on the dihedral angles that place the Phe side chain of the DFG motif at the N-terminus of the activation loop. Our clusters are strongly associated with the placement of the activation loop, the C-helix, and other structural elements of kinases. We present Kincore, a web resource providing access to our conformational assignments for kinase structures in the PDB. While other available databases provide conformational states or drug type but not both, KinCore includes the conformational state and the inhibitor type (Type 1, 1.5, 2, 3, allosteric) for each kinase chain. The user can query and browse the database using these attributes or determine the conformational labels of a kinase structure using the web server or a standalone program. The database and labeled structure files can be downloaded from the server. Kincore will help in understanding the conformational dynamics of these proteins and guide development of inhibitors targeting specific states. Kincore is available at http://dunbrack.fccc.edu/kincore."
+   }
+  },
+  "af2bind_natmeth": {
+   "doi": "10.1038/s41592-026-03011-2",
+   "crossref": {
+    "title": "AF2BIND: predicting small-molecule binding sites using the pair representation of AlphaFold2",
+    "container": "Nature Methods",
+    "year": 2026,
+    "authors": [
+     "Artem Gazizov",
+     "Anna Lian",
+     "Casper Goverde",
+     "Jody Mou",
+     "Sergey Ovchinnikov",
+     "Nicholas F. Polizzi"
+    ],
+    "type": "journal-article"
+   },
+   "europepmc": {
+    "id": "41814061",
+    "source": "MED",
+    "pmid": "41814061",
+    "title": "AF2BIND: predicting small-molecule binding sites using the pair representation of AlphaFold2.",
+    "abstract": "Identification of small-molecule binding sites in proteins is an important task for drug discovery. Despite previous homology- and machine-learning-based approaches to this problem, true de novo binding-site prediction remains a challenge. Here we use features from a pretrained neural network to train a logistic regression model, AF2BIND, for accurate prediction of de novo binding sites. AF2BIND identifies binding sites without relying on homology modeling, multiple sequence alignments or knowledge of a pocket-compatible ligand. Interpretable aspects of the model can be used to predict chemical properties of compatible ligands. We apply AF2BIND on the human proteome to produce a database that includes thousands of unseen binding sites in disease-relevant proteins. We anticipate AF2BIND will be used to focus drug discovery efforts and uncover functional sites in proteins across the tree of life."
+   }
+  },
+  "zpocket_arxiv": {
+   "arxiv": "2610.17696",
+   "title": "zPocket: Better Pocket Finding with Frozen Co-Folding Features",
+   "authors": [
+    "Tally Portnoi",
+    "Allison M Keys",
+    "Benjamin R DiFrancesco",
+    "Nate Gruver"
+   ],
+   "published": "2026-10-13T04:23:31Z"
+  }
+ }
+}

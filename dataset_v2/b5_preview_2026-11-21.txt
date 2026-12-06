@@ -1,0 +1,34 @@
+[III] Kincore table Human_Allgroups_Allspatials_Alldihedrals_Type3.tab: rows 132, entries 91, UniProt 19, genes 19
+  ligand codes of this type, top 12: BMU 5, CHU 4, A1AHE 4, 4OQ 4, 4OR 4, RXN 4, A1CNV 4, EJP 4, JSW 4, W40 4, 4K7 3, RCM 3
+  chains with at least one ligand not in the short ion/additive list: 132 of 132; entries 91; UniProt 19
+  chains by kinase group: TKL 48, TYR 35, CMGC 28, STE 17, OTHER 3, AGC 1
+  entries of these chains missing from the B1 universe: 0 []
+  filtered chains by release window (entries / chains / UniProt):
+    <= 2023-06-01              entries   72  chains   98  UniProt  17
+    2023-06-01 to 2024-04-03   entries    7  chains   12  UniProt   2
+    > 2024-04-03               entries   12  chains   22  UniProt   2
+  proteins with a filtered III chain after 2023-06-01: 4; same class already before (T-known proxy) 2; protein has earlier entries of any kind but not this class (T-pocket proxy) 2; no earlier entry at all (T-protein proxy) 0
+    T-pocket proxy proteins: AKT2, MET
+    T-protein proxy proteins: 
+    T-known proxy proteins: MAP2K1, RIPK1
+[IV] Kincore table Human_Allgroups_Allspatials_Alldihedrals_Allosteric.tab: rows 99, entries 77, UniProt 18, genes 18
+  ligand codes of this type, top 12: 1F8 8, XOO 4, 6J9 3, EX6 2, EZJ 2, EXZ 2, 54P 2, 54R 2, AWK 2, AOW 2, AQ8 2, AQT 2
+  chains with at least one ligand not in the short ion/additive list: 99 of 99; entries 77; UniProt 18
+  chains by kinase group: CMGC 53, AGC 34, TYR 6, CAMK 3, STE 2, OTHER 1
+  entries of these chains missing from the B1 universe: 1 ['3Q6U']
+  filtered chains by release window (entries / chains / UniProt):
+    <= 2023-06-01              entries   56  chains   75  UniProt  12
+    2023-06-01 to 2024-04-03   entries    5  chains    8  UniProt   2
+    > 2024-04-03               entries   15  chains   15  UniProt   8
+  proteins with a filtered IV chain after 2023-06-01: 9; same class already before (T-known proxy) 4; protein has earlier entries of any kind but not this class (T-pocket proxy) 4; no earlier entry at all (T-protein proxy) 1
+    T-pocket proxy proteins: AKT2, GSK3B, PRKG1, SRC
+    T-protein proxy proteins: PAK2
+    T-known proxy proteins: AKT1, CDK2, CSNK2A1, MAPK14
+
+B4 preview: old labels (human chains) against the Kincore tables, chain by chain
+  III: old human chains 263; Kincore table chains 132; in both 109; old only 154; table only 23
+    old-only examples ['1S9IA', '1S9IB', '1S9JA', '2P55A', '3DV3A', '3DY7A']; table-only examples ['4F70A', '9AXAB', '9AXAD', '9AXCB', '9AXCD', '9GTYA']
+    table-only chains released after 2024-04-03 (cannot be in the old data): 22; table-only released on or before it: 1
+  IV: old human chains 479; Kincore table chains 99; in both 71; old only 408; table only 28
+    old-only examples ['2BUJA', '2CMWA', '2RG6A', '2XYNB', '2XYNC', '2YISA']; table-only examples ['3Q6UA', '4E8AA', '5N63A', '5O8UA', '5O8VA', '6HHFA']
+    table-only chains released after 2024-04-03 (cannot be in the old data): 15; table-only released on or before it: 13

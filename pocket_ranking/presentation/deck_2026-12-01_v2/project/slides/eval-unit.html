@@ -1,0 +1,30 @@
+<section id="eval-unit">
+<p class="eyebrow">Part 2 · Change 2 of 5</p>
+<h2>Unit: from a residue to a pocket</h2>
+<div class="ev">
+<div class="ev-old">
+<p class="label-slate">Before</p>
+<div class="ev-vis">
+<div class="ev-bars">
+<div class="sb" style="height:14px"></div><div class="sb" style="height:10px"></div><div class="sb" style="height:18px"></div><div class="sb" style="height:12px"></div><div class="sb" style="height:20px"></div><div class="sb" style="height:64px"></div><div class="sb" style="height:80px"></div><div class="sb" style="height:56px"></div><div class="sb" style="height:72px"></div><div class="sb" style="height:16px"></div><div class="sb" style="height:12px"></div><div class="sb" style="height:18px"></div><div class="sb" style="height:14px"></div><div class="sb" style="height:10px"></div><div class="sb" style="height:22px"></div><div class="sb" style="height:60px"></div><div class="sb" style="height:70px"></div><div class="sb" style="height:50px"></div><div class="sb" style="height:16px"></div><div class="sb" style="height:12px"></div><div class="sb" style="height:18px"></div><div class="sb" style="height:10px"></div><div class="sb" style="height:14px"></div><div class="sb" style="height:12px"></div>
+</div>
+</div>
+<p class="body-ink">Each residue gets its own score and is judged on its own. The residue metrics do not say which site the model ranks first.</p>
+</div>
+<div class="ev-new">
+<p class="label">After</p>
+<div class="ev-vis">
+<div class="ev-circ" style="width:104px; height:104px"><p class="pk-txt">A</p></div>
+<div class="ev-circ" style="width:88px; height:88px"><p class="pk-txt">B</p></div>
+<div class="ev-circ" style="width:72px; height:72px"><p class="pk-txt">C</p></div>
+</div>
+<p class="body-ink">High-scoring residues within 8 Å of each other on the Boltz-2 apo structure join into one pocket, and the pocket is what is ranked.</p>
+</div>
+</div>
+<div class="ev-why">
+<p class="label-lt">Why</p>
+<p class="body-dark">A lab tests a site, not a residue. Pocket 2 of AURKA has a 16-residue gap along the chain, so the grouping has to follow 3D distance, not sequence position.</p>
+</div>
+<p class="source">Schematic, not data. Source: manuscript section 2.8; advisor recommendation, point B2</p>
+<aside>Unit. Before, the prediction unit was the residue: every residue had a score and was judged as positive or negative. After, the unit is a pocket. For the residue-score methods we take the 60 highest-scoring residues of a kinase, link two of them when their heavy atoms lie within 8 angstrom on the Boltz-2 apo structure of that kinase, and every connected group of at least four residues is a pocket. P2Rank keeps its own pockets. The grouping follows 3D distance because pocket 2 of AURKA, residues 166 to 206, has a 16-residue gap along the chain, so a grouping by sequence position would split it.</aside>
+</section>

@@ -1,0 +1,160 @@
+stratum	lig_code	n_heavy	uniprot	gene	entry	chain	lig_seq	n_contact_uniprot	n_in_atp	f_in_atp	d_atp	n_already_positive	f_already_positive	best_jaccard_ref_distal	residues
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	A	1032	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	A	1151	3	0	0.0		0	0.0	0.0	116,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	A	1172	2	0	0.0		0	0.0	0.0	163,196
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	A	1328	11	0	0.0		0	0.0	0.0	340,345,348,350,351,352,354,355,356,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	A	1337	2	0	0.0		0	0.0	0.0	335,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	B	1032	2	0	0.0		0	0.0	0.0	53,56
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	B	1151	3	0	0.0		0	0.0	0.0	116,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1IVO	B	1328	10	0	0.0		0	0.0	0.0	345,348,350,351,352,354,355,356,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1MOX	B	630	1	0	0.0		0	0.0	0.0	196
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1YY9	A	3891	2	0	0.0		0	0.0	0.0	413,414
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1YY9	A	5041	4	0	0.0		0	0.0	0.0	508,527,528,537
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1YY9	A	5441	1	0	0.0		0	0.0	0.0	568
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	1YY9	A	625	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	A	3371	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	A	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	B	3371	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	B	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	E	3371	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	E	3891	2	0	0.0		0	0.0	0.0	390,413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	I	3371	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	M	3371	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	P	3371	3	0	0.0		0	0.0	0.0	335,360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	P	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	S	3371	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	S	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	V	3371	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2U	V	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2V	A	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3B2V	A	5041	1	0	0.0		0	0.0	0.0	528
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	A	3281	11	0	0.0		0	0.0	0.0	344,347,348,349,350,352,355,374,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	A	3282	1	0	0.0		0	0.0	0.0	347
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	A	3371	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	A	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	A	4201	4	0	0.0		0	0.0	0.0	412,413,444,468
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	D	3281	9	0	0.0		0	0.0	0.0	348,349,350,352,354,355,374,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	D	3282	1	0	0.0		0	0.0	0.0	347
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	D	3371	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3C09	D	3891	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1032	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1049	2	0	0.0		0	0.0	0.0	73,74
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1151	4	0	0.0		0	0.0	0.0	115,116,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1172	1	0	0.0		0	0.0	0.0	196
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1328	10	0	0.0		0	0.0	0.0	345,348,349,350,352,354,355,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1337	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1420	2	0	0.0		0	0.0	0.0	412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	A	1504	2	0	0.0		0	0.0	0.0	528,537
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	B	1032	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	B	1151	3	0	0.0		0	0.0	0.0	115,116,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	B	1328	9	0	0.0		0	0.0	0.0	348,349,350,352,355,374,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3NJP	B	1504	2	0	0.0		0	0.0	0.0	527,528
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3QWQ	A	1389	2	0	0.0		0	0.0	0.0	413,414
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	3QWQ	A	1420	4	0	0.0		0	0.0	0.0	412,444,446,468
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRL	A	603	3	0	0.0		0	0.0	0.0	357,360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRL	A	604	3	0	0.0		0	0.0	0.0	410,412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	A	605	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	A	606	3	0	0.0		0	0.0	0.0	410,412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	C	605	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	E	605	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	E	606	4	0	0.0		0	0.0	0.0	410,412,444,467
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	G	605	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	G	606	3	0	0.0		0	0.0	0.0	410,412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	I	605	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	I	606	3	0	0.0		0	0.0	0.0	410,412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	K	605	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRM	K	606	3	0	0.0		0	0.0	0.0	410,412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRO	A	703	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4KRO	A	704	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4UIP	A	1614	1	0	0.0		0	0.0	0.0	444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4UIP	A	1615	2	0	0.0		0	0.0	0.0	527,528
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	4UV7	A	3371	3	0	0.0		0	0.0	0.0	314,360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	A	3201	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	A	3206	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	A	3207	2	0	0.0		0	0.0	0.0	412,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	B	601	1	0	0.0		0	0.0	0.0	175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	B	602	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	C	603	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5WB7	D	601	2	0	0.0		0	0.0	0.0	172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	701	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	702	4	0	0.0		0	0.0	0.0	116,171,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	703	3	0	0.0		0	0.0	0.0	195,196,214
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	711	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	712	1	0	0.0		0	0.0	0.0	444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	713	6	0	0.0		0	0.0	0.0	528,537,538,539,541,550
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	5XWD	A	714	1	0	0.0		0	0.0	0.0	568
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6ARU	A	709	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6ARU	A	710	2	0	0.0		0	0.0	0.0	413,414
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	A	601	3	0	0.0		0	0.0	0.0	335,360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	A	602	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	B	601	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	B	602	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	E	601	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	E	604	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	6B3S	I	605	1	0	0.0		0	0.0	0.0	413
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LEN	A	4201	3	0	0.0		0	0.0	0.0	412,413,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LEN	B	901	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFR	A	601	12	0	0.0		0	0.0	0.0	345,347,348,349,350,352,354,355,374,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFR	B	601	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFR	B	602	4	0	0.0		0	0.0	0.0	115,116,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFR	B	603	11	0	0.0		0	0.0	0.0	344,348,349,350,352,354,355,374,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFR	B	604	2	0	0.0		0	0.0	0.0	344,347
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	A	3301	2	0	0.0		0	0.0	0.0	56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	B	601	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	B	602	3	0	0.0		0	0.0	0.0	115,116,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	C	601	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	D	601	2	0	0.0		0	0.0	0.0	56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7LFS	D	602	1	0	0.0		0	0.0	0.0	175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	701	4	0	0.0		0	0.0	0.0	52,56,57,78
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	702	1	0	0.0		0	0.0	0.0	73
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	703	5	0	0.0		0	0.0	0.0	115,116,171,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	704	10	0	0.0		0	0.0	0.0	345,348,349,350,352,354,355,379,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	705	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	706	3	0	0.0		0	0.0	0.0	412,415,444
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	7OM4	A	707	3	0	0.0		0	0.0	0.0	509,528,537
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGO	A	801	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGO	A	802	4	0	0.0		0	0.0	0.0	115,116,174,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGP	A	801	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGP	A	802	5	0	0.0		0	0.0	0.0	114,115,116,174,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGS	A	801	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGS	A	802	2	0	0.0		0	0.0	0.0	172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGS	B	801	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8HGS	B	802	2	0	0.0		0	0.0	0.0	172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKV	A	701	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKW	A	701	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKW	A	702	4	0	0.0		0	0.0	0.0	527,528,537,538
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKW	B	701	3	0	0.0		0	0.0	0.0	527,528,537
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKW	B	702	2	0	0.0		0	0.0	0.0	566,568
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKX	A	701	2	0	0.0		0	0.0	0.0	332,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	8UKX	A	702	2	0	0.0		0	0.0	0.0	567,568
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9IP7	A	701	1	0	0.0		0	0.0	0.0	361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9IP7	A	702	3	0	0.0		0	0.0	0.0	527,528,537
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9IPB	A	701	2	0	0.0		0	0.0	0.0	360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9IPB	A	702	2	0	0.0		0	0.0	0.0	527,528
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9E	A	701	3	0	0.0		0	0.0	0.0	52,56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9E	A	702	1	0	0.0		0	0.0	0.0	623
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	G	701	5	0	0.0		0	0.0	0.0	116,117,175,176,177
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	701	4	0	0.0		0	0.0	0.0	115,171,172,175
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	702	2	0	0.0		0	0.0	0.0	56,57
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	703	9	0	0.0		0	0.0	0.0	347,348,349,350,352,354,355,382,384
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	704	3	0	0.0		0	0.0	0.0	335,360,361
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	705	5	0	0.0		0	0.0	0.0	412,413,444,446,468
+khong do duoc (chuoi khong co residue pocket ATP)	NAG	14	P00533	EGFR	9Z9F	K	706	4	0	0.0		0	0.0	0.0	528,537,539,541
+khong do duoc (chuoi khong co residue pocket ATP)	BMA	11	P00533	EGFR	3C09	D	3283	1	0	0.0		0	0.0	0.0	347
+khong do duoc (chuoi khong co residue pocket ATP)	BMA	11	P00533	EGFR	7LFR	B	605	2	0	0.0		0	0.0	0.0	115,347
+T0 (chong lap pocket ATP)	A1ETY	41	P00533	EGFR	9VV1	A	1101	16	16	1.0	2.98	4	0.25	0.0	718,726,743,745,762,766,788,790,791,793,794,796,804,841,842,844
+T0 (chong lap pocket ATP)	A1CMF	38	P00533	EGFR	9PWI	A	1101	22	22	1.0	1.77	3	0.136	0.0	718,726,743,744,745,766,775,788,789,790,791,792,793,794,796,800,804,844,854,855,856,858
+T0 (chong lap pocket ATP)	A1B6E	33	P00533	EGFR	9NTP	A	1105	19	19	1.0	1.8	5	0.263	0.0	718,719,726,743,744,745,788,790,791,792,793,794,796,797,800,841,844,854,855
+T0 (chong lap pocket ATP)	A1MAO	29	P00533	EGFR	9VOX	A	1101	17	17	1.0	1.77	4	0.235	0.0	718,719,726,743,745,762,766,788,790,791,792,793,797,800,841,844,854
+T0 (chong lap pocket ATP)	A1MAP	29	P00533	EGFR	9VOZ	A	1101	16	16	1.0	1.77	4	0.25	0.0	718,723,726,743,745,762,766,788,790,791,793,797,800,841,844,854
+T0 (chong lap pocket ATP)	CIT	13	P00533	EGFR	8F1H	A	1102	6	1	0.167	3.46	1	0.167	0.0	841,876,877,878,879,880
+T0 (chong lap pocket ATP)	CIT	13	P00533	EGFR	8F1Y	A	1102	6	1	0.167	3.5	1	0.167	0.0	841,876,877,878,879,880
+T0 (chong lap pocket ATP)	CIT	13	P00533	EGFR	8F1Z	A	1102	7	1	0.143	3.66	1	0.143	0.0	841,876,877,878,879,880,920
+T0 (chong lap pocket ATP)	CIT	13	P00533	EGFR	8F1Z	A	1103	4	3	0.75	2.87	1	0.25	0.0	799,803,841,913
+T0 (chong lap pocket ATP)	FLC	13	P00533	EGFR	7U99	A	1102	7	1	0.143	3.52	1	0.143	0.0	841,876,877,878,879,880,920
+T0 (chong lap pocket ATP)	FLC	13	P00533	EGFR	7U9A	A	1102	5	1	0.2	3.37	1	0.2	0.0	841,877,878,879,880
+khong tiep xuc protein	2PE	28	P00533	EGFR	3NJP	B	615	0	0			0		0.0	
+khong tiep xuc protein	2PE	28	P00533	EGFR	3NJP	B	616	0	0			0		0.0	
+khong tiep xuc protein	2PE	28	P00533	EGFR	3NJP	B	617	0	0			0		0.0	
+khong tiep xuc protein	NAG	14	P00533	EGFR	3C09	A	4202	0	0			0		0.0	
+khong tiep xuc protein	BMA	11	P00533	EGFR	3C09	A	3283	0	0			0		0.0	

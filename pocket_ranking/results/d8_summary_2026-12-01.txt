@@ -1,0 +1,15 @@
+[44 proteins] runs with tables 132 of 132; without footprint 0
+  share >= 0.5: 124 of 132 runs; proteins occupied in >=2 of 3 fragments: 41 of 44
+  share >= 0.3: 126 of 132 runs; proteins occupied in >=2 of 3 fragments: 42 of 44
+  share >= 0.7: 108 of 132 runs; proteins occupied in >=2 of 3 fragments: 36 of 44
+  median share 0.929; median cover 0.737; median footprint size 16.000
+  fragment within 4 A of ADP: 150 of 396 samples; runs with at least one such sample 74
+  mean f_fragment over the ATP core, c1 minus c0: median -0.111; pairs with c1 below c0 89 of 132
+[43 kinases of the endpoint] runs with tables 129 of 129; without footprint 0
+  share >= 0.5: 123 of 129 runs; proteins occupied in >=2 of 3 fragments: 41 of 43
+  share >= 0.3: 125 of 129 runs; proteins occupied in >=2 of 3 fragments: 42 of 43
+  share >= 0.7: 107 of 129 runs; proteins occupied in >=2 of 3 fragments: 36 of 43
+  median share 0.929; median cover 0.737; median footprint size 16.000
+  fragment within 4 A of ADP: 146 of 387 samples; runs with at least one such sample 71
+  mean f_fragment over the ATP core, c1 minus c0: median -0.130; pairs with c1 below c0 89 of 129
+[AURKA, 21 c1 samples] share >= 0.5: 19 of 21; median share 0.933; median cover 0.789; ligand within 4 A of ADP: 1 of 21

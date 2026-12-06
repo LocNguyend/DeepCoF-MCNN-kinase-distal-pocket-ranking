@@ -1,0 +1,21 @@
+C4 split K=5 by full-rule cluster, human Type IV label (68 proteins, 53 clusters), deterministic; measurements of the data, not of any model.
+hits kept (both proteins among the 68): 42; clusters 53, singletons 45, largest [9, 2, 2, 2, 2, 2]
+all: proteins 68, residues 48757, positives 1473, rate 0.0302
+fold (the part that is scored): clusters, proteins, residues, positives, rate
+ fold 0: clusters 1, proteins 9, residues 3375, positives 524, rate 0.1553
+ fold 1: clusters 10, proteins 11, residues 6969, positives 237, rate 0.0340
+ fold 2: clusters 14, proteins 17, residues 15800, positives 237, rate 0.0150
+ fold 3: clusters 14, proteins 15, residues 9418, positives 238, rate 0.0253
+ fold 4: clusters 14, proteins 16, residues 13195, positives 237, rate 0.0180
+per outer fold f: test / validation / train (proteins, positives)
+ f0: test (9, 524), validation (12, 217), train (47, 732)
+   dataset_audit.py split: no overlap found (exit 0)
+ f1: test (11, 237), validation (11, 220), train (46, 1016)
+   dataset_audit.py split: no overlap found (exit 0)
+ f2: test (17, 237), validation (10, 239), train (41, 997)
+   dataset_audit.py split: no overlap found (exit 0)
+ f3: test (15, 238), validation (11, 208), train (42, 1027)
+   dataset_audit.py split: no overlap found (exit 0)
+ f4: test (16, 237), validation (10, 258), train (42, 978)
+   dataset_audit.py split: no overlap found (exit 0)
+checks: every protein in exactly one role per outer fold; no cluster spans roles; problems = 0

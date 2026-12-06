@@ -1,0 +1,47 @@
+B7 part A: 1039 Type3/Allosteric ligand rows in chains that also hold an ATP-site ligand (0 such chains had no readable ATP-site contacts); overlap = residues shared with the ATP-site ligand(s), 4.0 A, 2026-11-24
+class ligand category                   rows  share >=1 residue  share >=50%  median shared fraction
+III   drug-like, 10 to 50 atoms          166   164 ( 99%)      0 (  0%)        0.25
+III   small, under 10 atoms                4     2 ( 50%)      1 ( 25%)        0.07
+III   large, over 50 atoms                 1     1 (100%)      0 (  0%)        0.25
+IV    drug-like, 10 to 50 atoms          609    44 (  7%)      2 (  0%)        0.00
+IV    additive (PEG family etc.)          27     3 ( 11%)      0 (  0%)        0.00
+IV    natural (ADP, cGMP, ...)            21     2 ( 10%)      0 (  0%)        0.00
+IV    ion or short-list additive           1     0 (  0%)      0 (  0%)        0.00
+IV    small, under 10 atoms              193    21 ( 11%)      9 (  5%)        0.00
+IV    large, over 50 atoms                17     0 (  0%)      0 (  0%)        0.00
+codes most often sharing at least half of their residues with the ATP site: BEF 2, ZZ1 1, XHJ 1, XGJ 1, XH1 1, XJY 1, LU8 1, XKD 1, F 1, PDO 1, BO3 1
+
+B7 part B: temporal tiers (cutoff 2023-06-01); known = protein had the class before the cutoff; pocket = protein had other entries before, the class only after; new = no entry before
+
+== V0 no ligand filter
+[III or IV merged] chains 1121, proteins 117; proteins with a chain after the cutoff 39: known 18, POCKET 15, new 6
+     pocket: AKT2, CDK7, CKA1, DAPK1, FGFR2, FGFR3, GSK3B, KIT, MAP3K14, MAP4K1, MARK3, MET, PRKG1, SRC, VRK1
+     new:    CK2024380, DSOR1, PAK2, RIPK, RTKC8, TCUR0376
+[Type III] chains 335, proteins 31; proteins with a chain after the cutoff 8: known 4, POCKET 3, new 1
+     pocket: AKT2, MAP4K1, MET
+     new:    DSOR1
+[Type IV] chains 811, proteins 104; proteins with a chain after the cutoff 37: known 16, POCKET 16, new 5
+     pocket: AKT2, CDK7, CKA1, DAPK1, FGFR2, FGFR3, GSK3B, KIT, MAP3K14, MAP4K1, MARK3, MET, PRKG1, RIPK1, SRC, VRK1
+     new:    CK2024380, PAK2, RIPK, RTKC8, TCUR0376
+
+== V1 no filter, rows sharing a residue with an ATP-site ligand dropped
+[III or IV merged] chains 931, proteins 103; proteins with a chain after the cutoff 37: known 17, POCKET 14, new 6
+     pocket: AKT2, CDK7, CKA1, FGFR2, FGFR3, GSK3B, KIT, MAP3K14, MAP4K1, MARK3, MET, PRKG1, SRC, VRK1
+     new:    CK2024380, DSOR1, PAK2, RIPK, RTKC8, TCUR0376
+[Type III] chains 168, proteins 26; proteins with a chain after the cutoff 6: known 3, POCKET 2, new 1
+     pocket: AKT2, MET
+     new:    DSOR1
+[Type IV] chains 779, proteins 94; proteins with a chain after the cutoff 35: known 15, POCKET 15, new 5
+     pocket: AKT2, CDK7, CKA1, FGFR2, FGFR3, GSK3B, KIT, MAP3K14, MAP4K1, MARK3, MET, PRKG1, RIPK1, SRC, VRK1
+     new:    CK2024380, PAK2, RIPK, RTKC8, TCUR0376
+
+== V2 drug-like only (10 to 50 atoms, no ion, no additive)
+[III or IV merged] chains 981, proteins 92; proteins with a chain after the cutoff 28: known 17, POCKET 8, new 3
+     pocket: AKT2, CKA1, FGFR2, KIT, MAP4K1, MET, PRKG1, SRC
+     new:    DSOR1, RTKC8, TCUR0376
+[Type III] chains 327, proteins 28; proteins with a chain after the cutoff 8: known 4, POCKET 3, new 1
+     pocket: AKT2, MAP4K1, MET
+     new:    DSOR1
+[Type IV] chains 673, proteins 76; proteins with a chain after the cutoff 23: known 14, POCKET 7, new 2
+     pocket: AKT2, CKA1, FGFR2, KIT, MAP4K1, PRKG1, SRC
+     new:    RTKC8, TCUR0376

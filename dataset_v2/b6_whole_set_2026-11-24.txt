@@ -1,0 +1,9 @@
+whole-set counts (every kept protein, any release date); approximate 30% clusters, not MMseqs2; 2026-11-24
+L2  Type III       chains  327  proteins  28  clusters strict  22 (largest [4, 3, 2, 1, 1], singletons 19)  loose   1 (largest [28], singletons 0)
+L2  Type IV        chains  673  proteins  76  clusters strict  52 (largest [11, 3, 3, 3, 3], singletons 41)  loose   2 (largest [75, 1], singletons 1)
+L2  Type III or IV chains  981  proteins  92  clusters strict  61 (largest [11, 4, 3, 3, 3], singletons 46)  loose   2 (largest [91, 1], singletons 1)
+L2  proteins in both III and IV: 12
+L3  Type III       chains  327  proteins  28  clusters strict  22 (largest [4, 3, 2, 1, 1], singletons 19)  loose   1 (largest [28], singletons 0)
+L3  Type IV        chains  645  proteins  71  clusters strict  49 (largest [10, 3, 3, 3, 2], singletons 38)  loose   3 (largest [69, 1, 1], singletons 2)
+L3  Type III or IV chains  954  proteins  87  clusters strict  58 (largest [10, 4, 3, 3, 3], singletons 43)  loose   3 (largest [85, 1, 1], singletons 2)
+L3  proteins in both III and IV: 12

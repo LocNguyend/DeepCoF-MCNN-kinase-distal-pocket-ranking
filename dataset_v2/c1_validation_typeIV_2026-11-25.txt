@@ -1,0 +1,12 @@
+C1 merge by protein, label Type IV only (Kincore Allosteric ligand), 2026-11-25
+ligand rows 899 in 471 entries; proteins 68; table: dataset_v2/c1_protein_labels_typeIV.tsv
+contact residues (counted per ligand row) 6787; mapped to a UniProt position 6779; not mapped 8 (0.12%)
+chains 614; route of the mapping: {'alignment': 23, 'deposited': 591}
+identity of the structure with UniProt at the mapped position (chains that kept a mapping): median 1.000, at least 0.95: 613, 0.9 to 0.95: 1
+chains DROPPED (contacts unmapped): 0: 
+proteins without a UniProt sequence (numbering and sequence of the structure): []
+proteins that lost more than a fifth of their contacts: 
+positive residues 1473; drug-like 1115; residues in the table 48757
+SRC P12931: length 536, entries 3, positives 17 (drug-like 17): 279,280,281,282,283,284,298,300,389,391,394,407,410,411,414,419,426
+AKT2 P31751: length 481, entries 1, positives 19 (drug-like 19): 17,18,53,79,80,84,207,212,213,266,269,271,272,273,274,275,291,292,293
+KIT P10721: length 976, entries 1, positives 11 (drug-like 11): 570,572,573,574,643,787,788,789,791,847,848

@@ -1,0 +1,13 @@
+approximate 30% clusters inside tiers (not MMseqs2); 2026-11-21
+
+[III] proteins with a chain after the Boltz-2 cutoff, by tier; clusters lower bound under the strict and loose rule
+  T-pocket proxy       proteins   3   clusters strict   3   clusters loose   3
+  T-known proxy        proteins   4   clusters strict   4   clusters loose   4
+  T-pocket + T-known   proteins   7   clusters strict   7   clusters loose   2
+  all three tiers      proteins   8   clusters strict   7   clusters loose   1
+
+[IV] proteins with a chain after the Boltz-2 cutoff, by tier; clusters lower bound under the strict and loose rule
+  T-pocket proxy       proteins   7   clusters strict   7   clusters loose   3
+  T-known proxy        proteins  14   clusters strict   7   clusters loose   1
+  T-pocket + T-known   proteins  21   clusters strict  12   clusters loose   1
+  all three tiers      proteins  23   clusters strict  14   clusters loose   2

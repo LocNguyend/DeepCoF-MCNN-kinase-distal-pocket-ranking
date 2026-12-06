@@ -1,0 +1,31 @@
+Counts behind the AURKA case of the Abstract and the Introduction (checks/fill_aurka_case.py, 2026-11-28)
+length = 403
+pos = 61
+pos_drug = 54
+fold = 2
+cluster_size = 1
+usable = 200
+ncopy = 284
+ngroups = 9
+p1_copies = 235
+p1_nuc = 102
+p1_res = 56
+p2_copies = 36
+p2_entries = 36
+p2_codes = 32
+p2_res = 14
+p2_lo = 166
+p2_hi = 206
+p2_nuc = 1
+atp_only = 10
+n_citations = 6
+n_tpx_titles = 4
+n_tpx_entries = 30
+residues that touch only the ATP pocket = 143,144,162,164,174,177,181,274,276,277
+primary citations of the entries of the second pocket (entries):
+  11  Characterization of Three Druggable Hot-Spots in the Aurora-A/TPX2 Interaction Using Biochemical, Biophysical, and Fragment-Based Approaches.
+  10  Selective Aurora A-TPX2 Interaction Inhibitors Have In Vivo Efficacy as Targeted Antimitotic Agents.
+  7  Allosteric modulation of AURKA kinase activity by a small-molecule inhibitor of its protein-protein interaction with TPX2.
+  5  Construction of a Shape-Diverse Fragment Set: Design, Synthesis and Screen against Aurora-A Kinase.
+  2  Computationally-guided optimization of small-molecule inhibitors of the Aurora A kinase-TPX2 protein-protein interaction.
+  1  Identification of the Novel, Druggable T-Pocket on Aurora Kinase A: Revealing a Selective Mechanism of Affimer mediated  Allosteric Kinase Inhibition

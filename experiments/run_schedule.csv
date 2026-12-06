@@ -1,0 +1,86 @@
+run_id,arm,kind,phase,fold,seed,order_in_block,needs,experiments,conditional,status
+Main-noSGQ@f0,Main-noSGQ,train,0,0,2026,1,ESM-2,"E0,E1,E2,E3",False,done 2026-11-24 (server; see experiments/E0_provenance.txt; run order not the scheduled one)
+Main-noSGQ@f1,Main-noSGQ,train,0,1,2026,1,ESM-2,"E0,E1,E2,E3",False,done 2026-11-24 (server; see experiments/E0_provenance.txt; run order not the scheduled one)
+Main-noSGQ@f2,Main-noSGQ,train,0,2,2026,1,ESM-2,"E0,E1,E2,E3",False,done 2026-11-24 (server; see experiments/E0_provenance.txt; run order not the scheduled one)
+Main-noSGQ@f3,Main-noSGQ,train,0,3,2026,1,ESM-2,"E0,E1,E2,E3",False,done 2026-11-24 (server; see experiments/E0_provenance.txt; run order not the scheduled one)
+Main-noSGQ@f4,Main-noSGQ,train,0,4,2026,1,ESM-2,"E0,E1,E2,E3",False,done 2026-11-24 (server; see experiments/E0_provenance.txt; run order not the scheduled one)
+Main-noSQ@f0,Main-noSQ,train,1,0,2026,1,ESM-2 + G,E3,False,not run
+Main-noGQ@f0,Main-noGQ,train,1,0,2026,2,ESM-2 + S,E1,False,not run
+Main-noSQ@f1,Main-noSQ,train,1,1,2026,1,ESM-2 + G,E3,False,not run
+Main-noGQ@f1,Main-noGQ,train,1,1,2026,2,ESM-2 + S,E1,False,not run
+Main-noGQ@f2,Main-noGQ,train,1,2,2026,1,ESM-2 + S,E1,False,not run
+Main-noSQ@f2,Main-noSQ,train,1,2,2026,2,ESM-2 + G,E3,False,not run
+Main-noSQ@f3,Main-noSQ,train,1,3,2026,1,ESM-2 + G,E3,False,not run
+Main-noGQ@f3,Main-noGQ,train,1,3,2026,2,ESM-2 + S,E1,False,not run
+Main-noSQ@f4,Main-noSQ,train,1,4,2026,1,ESM-2 + G,E3,False,not run
+Main-noGQ@f4,Main-noGQ,train,1,4,2026,2,ESM-2 + S,E1,False,not run
+Main-noSG@f0,Main-noSG,train,2,0,2026,1,ESM-2 + Q,E2,False,not run
+Map-c1@f0,Map-c1,zero-train,2,0,,2,"Q map, ADP, no training",E2,False,not run
+Map-c0@f0,Map-c0,zero-train,2,0,,3,"Q map, no ADP, no training",E2,False,not run
+Main@f0,Main,train,2,0,2026,4,ESM-2 + S + G + Q,"E1,E2,E3,E4,E5",False,not run
+Main-Qc1only@f0,Main-Qc1only,train,2,0,2026,5,"Main, Q from the ADP condition only",E2,False,not run
+Main-Qc0only@f0,Main-Qc0only,train,2,0,2026,6,"Main, Q from the no-ADP condition only",E2,False,not run
+Main-Qc1only@f1,Main-Qc1only,train,2,1,2026,1,"Main, Q from the ADP condition only",E2,False,not run
+Main-Qc0only@f1,Main-Qc0only,train,2,1,2026,2,"Main, Q from the no-ADP condition only",E2,False,not run
+Map-c1@f1,Map-c1,zero-train,2,1,,3,"Q map, ADP, no training",E2,False,not run
+Main@f1,Main,train,2,1,2026,4,ESM-2 + S + G + Q,"E1,E2,E3,E4,E5",False,not run
+Map-c0@f1,Map-c0,zero-train,2,1,,5,"Q map, no ADP, no training",E2,False,not run
+Main-noSG@f1,Main-noSG,train,2,1,2026,6,ESM-2 + Q,E2,False,not run
+Map-c0@f2,Map-c0,zero-train,2,2,,1,"Q map, no ADP, no training",E2,False,not run
+Map-c1@f2,Map-c1,zero-train,2,2,,2,"Q map, ADP, no training",E2,False,not run
+Main@f2,Main,train,2,2,2026,3,ESM-2 + S + G + Q,"E1,E2,E3,E4,E5",False,not run
+Main-Qc1only@f2,Main-Qc1only,train,2,2,2026,4,"Main, Q from the ADP condition only",E2,False,not run
+Main-noSG@f2,Main-noSG,train,2,2,2026,5,ESM-2 + Q,E2,False,not run
+Main-Qc0only@f2,Main-Qc0only,train,2,2,2026,6,"Main, Q from the no-ADP condition only",E2,False,not run
+Map-c1@f3,Map-c1,zero-train,2,3,,1,"Q map, ADP, no training",E2,False,not run
+Main-noSG@f3,Main-noSG,train,2,3,2026,2,ESM-2 + Q,E2,False,not run
+Main-Qc0only@f3,Main-Qc0only,train,2,3,2026,3,"Main, Q from the no-ADP condition only",E2,False,not run
+Main@f3,Main,train,2,3,2026,4,ESM-2 + S + G + Q,"E1,E2,E3,E4,E5",False,not run
+Main-Qc1only@f3,Main-Qc1only,train,2,3,2026,5,"Main, Q from the ADP condition only",E2,False,not run
+Map-c0@f3,Map-c0,zero-train,2,3,,6,"Q map, no ADP, no training",E2,False,not run
+Map-c0@f4,Map-c0,zero-train,2,4,,1,"Q map, no ADP, no training",E2,False,not run
+Main-Qc0only@f4,Main-Qc0only,train,2,4,2026,2,"Main, Q from the no-ADP condition only",E2,False,not run
+Main-Qc1only@f4,Main-Qc1only,train,2,4,2026,3,"Main, Q from the ADP condition only",E2,False,not run
+Main@f4,Main,train,2,4,2026,4,ESM-2 + S + G + Q,"E1,E2,E3,E4,E5",False,not run
+Map-c1@f4,Map-c1,zero-train,2,4,,5,"Q map, ADP, no training",E2,False,not run
+Main-noSG@f4,Main-noSG,train,2,4,2026,6,ESM-2 + Q,E2,False,not run
+Main-M1c@f0,Main-M1c,train,3,0,2026,1,"Q from 1 fragment, draw c",E4,True,not run
+Main-M10@f0,Main-M10,train,3,0,2026,2,Q from 10 fragments,E4,True,not run
+Main-M2a@f0,Main-M2a,train,3,0,2026,3,"Q from 2 fragments, draw a",E4,True,not run
+Main-M1b@f0,Main-M1b,train,3,0,2026,4,"Q from 1 fragment, draw b",E4,True,not run
+Main-AFDB@f0,Main-AFDB,train,3,0,2026,5,"Main, G from AlphaFold DB structures",E5,True,not run
+Main-M2b@f0,Main-M2b,train,3,0,2026,6,"Q from 2 fragments, draw b",E4,True,not run
+Main-M1a@f0,Main-M1a,train,3,0,2026,7,"Q from 1 fragment, draw a",E4,True,not run
+Main-M2c@f0,Main-M2c,train,3,0,2026,8,"Q from 2 fragments, draw c",E4,True,not run
+Main-M2c@f1,Main-M2c,train,3,1,2026,1,"Q from 2 fragments, draw c",E4,True,not run
+Main-M2b@f1,Main-M2b,train,3,1,2026,2,"Q from 2 fragments, draw b",E4,True,not run
+Main-M1a@f1,Main-M1a,train,3,1,2026,3,"Q from 1 fragment, draw a",E4,True,not run
+Main-M2a@f1,Main-M2a,train,3,1,2026,4,"Q from 2 fragments, draw a",E4,True,not run
+Main-AFDB@f1,Main-AFDB,train,3,1,2026,5,"Main, G from AlphaFold DB structures",E5,True,not run
+Main-M10@f1,Main-M10,train,3,1,2026,6,Q from 10 fragments,E4,True,not run
+Main-M1c@f1,Main-M1c,train,3,1,2026,7,"Q from 1 fragment, draw c",E4,True,not run
+Main-M1b@f1,Main-M1b,train,3,1,2026,8,"Q from 1 fragment, draw b",E4,True,not run
+Main-M2b@f2,Main-M2b,train,3,2,2026,1,"Q from 2 fragments, draw b",E4,True,not run
+Main-M1b@f2,Main-M1b,train,3,2,2026,2,"Q from 1 fragment, draw b",E4,True,not run
+Main-M10@f2,Main-M10,train,3,2,2026,3,Q from 10 fragments,E4,True,not run
+Main-M1c@f2,Main-M1c,train,3,2,2026,4,"Q from 1 fragment, draw c",E4,True,not run
+Main-M2a@f2,Main-M2a,train,3,2,2026,5,"Q from 2 fragments, draw a",E4,True,not run
+Main-M2c@f2,Main-M2c,train,3,2,2026,6,"Q from 2 fragments, draw c",E4,True,not run
+Main-M1a@f2,Main-M1a,train,3,2,2026,7,"Q from 1 fragment, draw a",E4,True,not run
+Main-AFDB@f2,Main-AFDB,train,3,2,2026,8,"Main, G from AlphaFold DB structures",E5,True,not run
+Main-M2b@f3,Main-M2b,train,3,3,2026,1,"Q from 2 fragments, draw b",E4,True,not run
+Main-M2a@f3,Main-M2a,train,3,3,2026,2,"Q from 2 fragments, draw a",E4,True,not run
+Main-M10@f3,Main-M10,train,3,3,2026,3,Q from 10 fragments,E4,True,not run
+Main-M1c@f3,Main-M1c,train,3,3,2026,4,"Q from 1 fragment, draw c",E4,True,not run
+Main-M1a@f3,Main-M1a,train,3,3,2026,5,"Q from 1 fragment, draw a",E4,True,not run
+Main-AFDB@f3,Main-AFDB,train,3,3,2026,6,"Main, G from AlphaFold DB structures",E5,True,not run
+Main-M1b@f3,Main-M1b,train,3,3,2026,7,"Q from 1 fragment, draw b",E4,True,not run
+Main-M2c@f3,Main-M2c,train,3,3,2026,8,"Q from 2 fragments, draw c",E4,True,not run
+Main-M2b@f4,Main-M2b,train,3,4,2026,1,"Q from 2 fragments, draw b",E4,True,not run
+Main-M1c@f4,Main-M1c,train,3,4,2026,2,"Q from 1 fragment, draw c",E4,True,not run
+Main-M2c@f4,Main-M2c,train,3,4,2026,3,"Q from 2 fragments, draw c",E4,True,not run
+Main-M2a@f4,Main-M2a,train,3,4,2026,4,"Q from 2 fragments, draw a",E4,True,not run
+Main-M10@f4,Main-M10,train,3,4,2026,5,Q from 10 fragments,E4,True,not run
+Main-AFDB@f4,Main-AFDB,train,3,4,2026,6,"Main, G from AlphaFold DB structures",E5,True,not run
+Main-M1a@f4,Main-M1a,train,3,4,2026,7,"Q from 1 fragment, draw a",E4,True,not run
+Main-M1b@f4,Main-M1b,train,3,4,2026,8,"Q from 1 fragment, draw b",E4,True,not run

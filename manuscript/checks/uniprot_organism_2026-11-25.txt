@@ -1,0 +1,4 @@
+Organism check of the 68 proteins of the Type IV human label table, 2026-11-25.
+Query: UniProt REST, GET https://rest.uniprot.org/uniprotkb/accessions?accessions=<the 68 accessions of dataset_v2/c1_protein_labels_typeIV.tsv>&fields=accession,organism_id&format=tsv
+Answer: 68 of 68 accessions returned; organism_id 9606 (Homo sapiens) for all 68; no other organism.
+Run once by hand (no script kept); the 68 accessions are the first column of dataset_v2/c1_protein_labels_typeIV.tsv.

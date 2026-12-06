@@ -1,0 +1,421 @@
+selftest ok
+
+P00533: chuoi UniProt 1210 residue
+1513 file, 357 cau truc dung duoc, 19 chuoi bi bo (khong map duoc hoac identity < 0,9)
+525 ban sao ligand >= 15 nguyen tu; 170 cau truc co dot bien, 187 WT hoac khong ro
+dot bien khong chuyen duoc sang so UniProt: ['A865E', 'A866E', 'A867K', 'E158G', 'E164G', 'E666G', 'E909G', 'F973A']
+
+tui   copy  ligand  dang  loi  hop  Jmin  dai residue
+1      516     199    20    3   63  0.16  716-1006
+2        8       1     2    8    9  0.89  772-1015
+3        1       1     1    4    4  1.00  750-753
+
+=== cung MOT ma ligand, >=2 dang dot bien (phep so co doi chung) ===
+tui  ligand  dang  loi  hop  Jmin   cac dang
+1    5X4         2   15   16  0.94  WT; T790M
+1    8JC         2   13   14  0.93  T790M; L858R
+1    9LL         2   16   18  0.89  C797S+T790M+V948R; T790M+V948R
+2    PE5         2    8    9  0.89  E865A+E866A+K867A+L858; C797S+E865A+E866A+K867
+1    6JS         2   15   17  0.88  V948R; WT
+1    R28         2   19   22  0.86  T790M+V948R; WT
+1    C6O         2   16   19  0.84  C797S+E865A+E866A+K867; E865A+K867A
+1    ZRT         2   16   19  0.84  WT; T790M+V948R
+1    VNS         2   21   25  0.84  T790M+V948R; L858R+V948R
+1    4ZQ         2   15   18  0.83  E865A+E866A+K867A+L858; WT
+1    Q6K         2   18   22  0.82  WT; T790M+V948R
+1    AQ4         2   14   18  0.78  WT; V948R
+1    5Q4         2   14   18  0.78  E865A+E866A+K867A+L858; WT
+1    6GY         2   15   20  0.75  WT; C797S+T790M
+1    XA4         2   18   24  0.75  WT; T790M+V948R
+1    W2R         2   17   23  0.74  L858R+T790M; WT
+1    0UN         2   11   15  0.73  T790M; WT
+1    DJK         2   13   18  0.72  WT; L858R
+1    8BS         2   15   21  0.71  L858R+T790M+V948R; T790M+V948R
+1    7XO         2   12   17  0.71  L858R; T790M+V948R
+1    IRE         4   14   20  0.70  ?; WT; G719S+T790M; L858R+T790M+V948R
+1    A1L53       2   13   19  0.68  WT; L858R+T790M
+1    R2E         2   15   22  0.68  T790M+V948R; WT
+1    7XR         2   11   17  0.65  L858R; T790M+V948R
+1    KY9         2   16   25  0.64  WT; L858R+V948R
+1    1C9         2   12   19  0.63  WT; T790M
+1    8BM         2   12   19  0.63  L858R+T790M+V948R; WT
+1    8RC         2   13   21  0.62  T790M; T790M+V948R
+1    QP1         2   16   26  0.62  T790M+V948R; WT
+1    7XU         2   11   19  0.58  L858R; T790M+V948R
+1    VO7         2   11   20  0.55  T790M+V948R; WT
+1    ITQ         2   11   21  0.52  ?; WT
+1    ANP         8   10   23  0.50  L858R; V948R; ?; WT; G719S+T790M; T790M+V948R; I706Q; L858R+V948R
+1    HKI         2   13   27  0.48  ?; L858R+T790M
+1    AEE         2    9   19  0.47  ?; WT
+1    YY3         7    9   27  0.43  WT; L858R; T790M; E865A+E866A+K867A; C797S+E865A+E866A+K867; T790M+V948R; L858R+V948R
+1    85X         2    6   14  0.43  T790M; C797S+T790M
+1    03P         2    9   26  0.35  WT; L858R+T790M
+
+=== residue bi dot bien co NAM TRONG tui cua thuoc khong ===
+tui  ligand  dot bien       trong tui  cau truc
+1    03P     L858R          ngoai      3W2O
+1    03P     T790M          TRONG      3W2O
+1    0UN     T790M          TRONG      5X2K
+1    1C9     T790M          TRONG      4I24
+1    1E8     T790M          TRONG      5YU9
+1    3LH     T790M          ngoai      4WD5
+1    3QS     E865A          ngoai      4RJ8
+1    3QS     E866A          ngoai      4RJ8
+1    3QS     K867A          ngoai      4RJ8
+1    3QS     L858R          ngoai      4RJ8
+1    3QS     T790M          TRONG      4RJ8
+1    3QW     E865A          ngoai      4RJ4
+1    3QW     E866A          ngoai      4RJ4
+1    3QW     K867A          ngoai      4RJ4
+1    3QW     L858R          ngoai      4RJ4
+1    3QW     T790M          TRONG      4RJ4
+1    3QY     E865A          ngoai      4RJ5
+1    3QY     E866A          ngoai      4RJ5
+1    3QY     K867A          ngoai      4RJ5
+1    3QY     L858R          ngoai      4RJ5
+1    3QY     T790M          TRONG      4RJ5
+1    3R0     E865A          ngoai      4RJ6
+1    3R0     E866A          ngoai      4RJ6
+1    3R0     K867A          ngoai      4RJ6
+1    3R0     L858R          ngoai      4RJ6
+1    3R0     T790M          TRONG      4RJ6
+1    3R1     E865A          ngoai      4RJ7
+1    3R1     E866A          ngoai      4RJ7
+1    3R1     K867A          ngoai      4RJ7
+1    3R1     L858R          ngoai      4RJ7
+1    3R1     T790M          TRONG      4RJ7
+1    4YV     E865A          ngoai      5C8K
+1    4YV     E866A          ngoai      5C8K
+1    4YV     K867A          ngoai      5C8K
+1    4YV     L858R          ngoai      5C8K
+1    4YV     T790M          TRONG      5C8K
+1    4YW     E865A          ngoai      5C8M
+1    4YW     E866A          ngoai      5C8M
+1    4YW     K867A          ngoai      5C8M
+1    4YW     L858R          ngoai      5C8M
+1    4YW     T790M          TRONG      5C8M
+1    4YX     E865A          ngoai      5C8N
+1    4YX     E866A          ngoai      5C8N
+1    4YX     K867A          ngoai      5C8N
+1    4YX     L858R          ngoai      5C8N
+1    4YX     T790M          TRONG      5C8N
+1    4Z8     E865A          ngoai      5CAL
+1    4Z8     E866A          ngoai      5CAL
+1    4Z8     K867A          ngoai      5CAL
+1    4Z8     L858R          ngoai      5CAL
+1    4Z8     T790M          TRONG      5CAL
+1    4ZB     E865A          ngoai      5CAN
+1    4ZB     E866A          ngoai      5CAN
+1    4ZB     K867A          ngoai      5CAN
+1    4ZB     L858R          ngoai      5CAN
+1    4ZB     T790M          TRONG      5CAN
+1    4ZG     E865A          ngoai      5CAO
+1    4ZG     E866A          ngoai      5CAO
+1    4ZG     K867A          ngoai      5CAO
+1    4ZG     L858R          ngoai      5CAO
+1    4ZG     T790M          TRONG      5CAO
+1    4ZH     E865A          ngoai      5CAP
+1    4ZH     E866A          ngoai      5CAP
+1    4ZH     K867A          ngoai      5CAP
+1    4ZH     L858R          ngoai      5CAP
+1    4ZH     T790M          TRONG      5CAP
+1    4ZJ     E865A          ngoai      5CAQ
+1    4ZJ     E866A          ngoai      5CAQ
+1    4ZJ     K867A          ngoai      5CAQ
+1    4ZJ     L858R          ngoai      5CAQ
+1    4ZJ     T790M          TRONG      5CAQ
+1    4ZQ     E865A          ngoai      5CAS
+1    4ZQ     E866A          ngoai      5CAS
+1    4ZQ     K867A          ngoai      5CAS
+1    4ZQ     L858R          ngoai      5CAS
+1    4ZQ     T790M          TRONG      5CAS
+1    4ZR     E865A          ngoai      5CAU
+1    4ZR     E866A          ngoai      5CAU
+1    4ZR     K867A          ngoai      5CAU
+1    4ZR     L858R          ngoai      5CAU
+1    4ZR     T790M          TRONG      5CAU
+1    57N     T790M          TRONG      7A2A
+1    57N     V948R          ngoai      5D41
+1    5N3     E865A          ngoai      5EDQ
+1    5N3     E866A          ngoai      5EDQ
+1    5N3     K867A          ngoai      5EDQ
+1    5N3     L858R          ngoai      5EDQ
+1    5N3     T790M          TRONG      5EDQ
+1    5N4     E865A          ngoai      5EDR
+1    5N4     E866A          ngoai      5EDR
+1    5N4     K867A          ngoai      5EDR
+1    5N4     L858R          ngoai      5EDR
+1    5N4     T790M          TRONG      5EDR
+1    5Q2     E865A          ngoai      5EM5
+1    5Q2     E866A          ngoai      5EM5
+1    5Q2     K867A          ngoai      5EM5
+1    5Q2     L858R          ngoai      5EM5
+1    5Q2     T790M          TRONG      5EM5
+1    5Q3     E865A          ngoai      5EM6
+1    5Q3     E866A          ngoai      5EM6
+1    5Q3     K867A          ngoai      5EM6
+1    5Q3     L858R          ngoai      5EM6
+1    5Q3     T790M          TRONG      5EM6
+1    5Q4     E865A          ngoai      5EM7
+1    5Q4     E866A          ngoai      5EM7
+1    5Q4     K867A          ngoai      5EM7
+1    5Q4     L858R          ngoai      5EM7
+1    5Q4     T790M          TRONG      5EM7
+1    5X4     T790M          TRONG      5FEE
+1    5XH     T790M          TRONG      5FEQ
+1    60B     L858R          ngoai      5HCX
+1    60B     T790M          TRONG      5HCX
+1    60D     E865A          ngoai      5HCY
+1    60D     E866A          ngoai      5HCY
+1    60D     K867A          ngoai      5HCY
+1    60D     L858R          ngoai      5HCY
+1    60D     T790M          TRONG      5HCY
+1    60E     E865A          ngoai      5HCZ
+1    60E     E866A          ngoai      5HCZ
+1    60E     K867A          ngoai      5HCZ
+1    60E     L858R          ngoai      5HCZ
+1    60E     T790M          TRONG      5HCZ
+1    630     L858R          ngoai      5HG7
+1    630     T790M          TRONG      5HG7
+1    630     V948R          ngoai      5HG7
+1    633     L858R          ngoai      5HG5
+1    633     T790M          TRONG      5HG5
+1    633     V948R          ngoai      5HG5
+1    634     L858R          ngoai      5HG8
+1    634     T790M          TRONG      5HG8
+1    634     V948R          ngoai      5HG8
+1    63A     L858R          ngoai      5HG9
+1    63A     T790M          TRONG      5HG9
+1    63A     V948R          ngoai      5HG9
+1    63M     E865A          ngoai      5HIB
+1    63M     E866A          ngoai      5HIB
+1    63M     K867A          ngoai      5HIB
+1    63M     L858R          ngoai      5HIB
+1    63M     T790M          TRONG      5HIB
+1    63N     E865A          ngoai      5HIC
+1    63N     E866A          ngoai      5HIC
+1    63N     K867A          ngoai      5HIC
+1    63N     L858R          ngoai      5HIC
+1    63N     T790M          TRONG      5HIC
+1    6GY     C797S          ngoai      8H7X
+1    6GY     T790M          TRONG      8H7X
+1    6JS     V948R          ngoai      5JEB
+1    7G9     T790M          TRONG      7A2A
+1    7G9     V948R          ngoai      7A2A
+1    7XO     L858R          ngoai      5X26
+1    7XO     T790M          TRONG      5X2A
+1    7XO     V948R          ngoai      5X2A
+1    7XR     L858R          ngoai      5X27
+1    7XR     T790M          TRONG      5X2C
+1    7XR     V948R          ngoai      5X2C
+1    7XU     L858R          ngoai      5X28
+1    7XU     T790M          TRONG      5X2F
+1    7XU     V948R          ngoai      5X2F
+1    80U     T790M          TRONG      5GNK
+1    85X     T790M          TRONG      5XGN
+1    85X     C797S          ngoai      5XGN
+1    8AM     L858R          ngoai      5UG9
+1    8AM     T790M          TRONG      5UG9
+1    8AM     V948R          ngoai      5UG9
+1    8BM     L858R          ngoai      5UGA
+1    8BM     T790M          TRONG      5UGA
+1    8BM     V948R          ngoai      5UGA
+1    8BS     L858R          ngoai      5UGC
+1    8BS     T790M          TRONG      7JXK
+1    8BS     V948R          ngoai      5UGC
+1    8JC     T790M          TRONG      5XDK
+1    8JC     L858R          ngoai      5XDL
+1    8LU     L858R          ngoai      5Y25
+1    8LU     T790M          TRONG      5Y25
+1    8OV     L858R          ngoai      5UWD
+1    8OV     T790M          TRONG      5UWD
+1    8OV     V948R          ngoai      5UWD
+1    8RC     T790M          TRONG      7LG8
+1    8RC     V948R          ngoai      7LG8
+1    9JO     C797S          ngoai      5ZTO
+1    9JO     T790M          TRONG      6JRX
+1    9LL     C797S          ngoai      5ZWJ
+1    9LL     T790M          TRONG      7JXM
+1    9LL     V948R          ngoai      5ZWJ
+1    A1A5L   C797S          ngoai      9D3W
+1    A1A5L   E865A          ngoai      9D3W
+1    A1A5L   E866A          ngoai      9D3W
+1    A1A5L   K867A          ngoai      9D3W
+1    A1A5L   L858R          ngoai      9D3W
+1    A1A5L   T790M          TRONG      9D3W
+1    A1A5V   C797S          ngoai      9D3V
+1    A1A5V   E865A          ngoai      9D3V
+1    A1A5V   E866A          ngoai      9D3V
+1    A1A5V   K867A          ngoai      9D3V
+1    A1A5V   L858R          ngoai      9D3V
+1    A1A5V   T790M          TRONG      9D3V
+1    A1E1C   C797S          TRONG      9XU9
+1    A1E1C   L858R          ngoai      9XU9
+1    A1E1C   T790M          ngoai      9XU9
+1    A1ECU   C797S          TRONG      9JQ1
+1    A1ECU   L858R          ngoai      9JQ1
+1    A1ECU   T790M          TRONG      9JQ1
+1    A1ETY   C797S          ngoai      9VV1
+1    A1L53   L858R          ngoai      9KLW
+1    A1L53   T790M          TRONG      9KLW
+1    ADP     V948R          ngoai      4RIW
+1    ANP     L858R          TRONG      7K1I
+1    ANP     V948R          ngoai      2GS7
+1    ANP     G719S          TRONG      3VJN
+1    ANP     T790M          TRONG      8TO3
+1    ANP     I706Q          ngoai      5CNN
+1    AQ4     V948R          ngoai      4HJO
+1    C6O     C797S          TRONG      6JRJ
+1    C6O     E865A          ngoai      6JRJ
+1    C6O     E866A          ngoai      6JRJ
+1    C6O     K867A          ngoai      6JRJ
+1    C6O     T790M          TRONG      6JRJ
+1    DJK     L858R          ngoai      4LQM
+1    EUX     C797S          ngoai      6LUB
+1    EUX     E865A          ngoai      6LUB
+1    EUX     E866A          ngoai      6LUB
+1    EUX     K867A          ngoai      6LUB
+1    EUX     L858R          ngoai      6LUB
+1    EUX     T790M          TRONG      6LUB
+1    FI3     L858R          ngoai      4R5S
+1    HKI     L858R          ngoai      3W2Q
+1    HKI     T790M          TRONG      3W2Q
+1    I0A     C797S          TRONG      7VRA
+1    I0A     T790M          TRONG      7VRA
+1    IRE     G719S          TRONG      3UG2
+1    IRE     T790M          TRONG      4I22
+1    IRE     L858R          ngoai      4I22
+1    IRE     V948R          ngoai      4I22
+1    ITI     V948R          ngoai      3LZB
+1    IXC     T790M          TRONG      8TO3
+1    IXC     V948R          ngoai      8TO3
+1    JAU     C797S          ngoai      7ER2
+1    JAU     T790M          TRONG      7ER2
+1    JBJ     T790M          TRONG      7JXP
+1    JBJ     V948R          ngoai      6DUK
+1    KXY     L858R          TRONG      8A2D
+1    KXY     V948R          ngoai      8A2D
+1    KY9     L858R          TRONG      8A2B
+1    KY9     V948R          ngoai      8A2B
+1    L0N     C797S          ngoai      6S8A
+1    L0N     E865A          ngoai      6S8A
+1    L0N     E866A          ngoai      6S8A
+1    L0N     K867A          ngoai      6S8A
+1    L0N     T790M          TRONG      6S8A
+1    L0Q     C797S          ngoai      6S89
+1    L0Q     E865A          ngoai      6S89
+1    L0Q     E866A          ngoai      6S89
+1    L0Q     K867A          ngoai      6S89
+1    L0Q     T790M          TRONG      6S89
+1    L1H     E865A          ngoai      6S9B
+1    L1H     E866A          ngoai      6S9B
+1    L1H     K867A          ngoai      6S9B
+1    L1H     L858R          ngoai      6S9B
+1    L1H     T790M          TRONG      6S9B
+1    L1K     E865A          ngoai      6S9C
+1    L1K     E866A          ngoai      6S9C
+1    L1K     K867A          ngoai      6S9C
+1    L1K     L858R          ngoai      6S9C
+1    L1K     T790M          TRONG      6S9C
+1    M1O     T790M          TRONG      7U98
+1    M1O     V948R          ngoai      7U98
+1    N78     T790M          TRONG      6TG0
+1    N78     V948R          ngoai      6TG0
+1    N7B     T790M          TRONG      6TFZ
+1    N7B     V948R          ngoai      6TFZ
+1    N7C     E865A          ngoai      8HV5
+1    N7C     E866A          ngoai      8HV5
+1    N7C     K867A          ngoai      8HV5
+1    N7C     L858R          ngoai      8HV5
+1    N7C     T790M          TRONG      8HV5
+1    N7K     T790M          TRONG      6TFU
+1    N7K     V948R          ngoai      6TFU
+1    N7Q     T790M          TRONG      6TFV
+1    N7Q     V948R          ngoai      6TFV
+1    N7W     T790M          TRONG      6TFW
+1    N7W     V948R          ngoai      6TFW
+1    N7Z     T790M          TRONG      6TFY
+1    N7Z     V948R          ngoai      6TFY
+1    N82     T790M          TRONG      6TG1
+1    N82     V948R          ngoai      6TG1
+1    N86     C797S          ngoai      8HV6
+1    N86     E865A          ngoai      8HV6
+1    N86     E866A          ngoai      8HV6
+1    N86     K867A          ngoai      8HV6
+1    N86     L858R          ngoai      8HV6
+1    N86     T790M          TRONG      8HV6
+1    N8O     C797S          ngoai      8HV7
+1    N8O     E865A          ngoai      8HV7
+1    N8O     E866A          ngoai      8HV7
+1    N8O     K867A          ngoai      8HV7
+1    N8O     L858R          ngoai      8HV7
+1    N8O     T790M          TRONG      8HV7
+1    N9L     C797S          ngoai      8HV9
+1    N9L     E865A          ngoai      8HV9
+1    N9L     E866A          ngoai      8HV9
+1    N9L     K867A          ngoai      8HV9
+1    N9L     L858R          ngoai      8HV9
+1    N9L     T790M          TRONG      8HV9
+1    NSO     E865A          ngoai      8HY7
+1    NSO     E866A          ngoai      8HY7
+1    NSO     K867A          ngoai      8HY7
+1    Q6K     T790M          TRONG      8GK5
+1    Q6K     V948R          ngoai      6Z4B
+1    QCR     L858R          ngoai      8D73
+1    QCR     T790M          TRONG      8D73
+1    QCR     V948R          ngoai      8D73
+1    QP1     T790M          TRONG      6V66
+1    QP1     V948R          ngoai      6V66
+1    QP4     T790M          TRONG      6V5P
+1    QP4     V948R          ngoai      6V5P
+1    QP7     T790M          TRONG      6V5N
+1    QP7     V948R          ngoai      6V5N
+1    R1W     T790M          ngoai      7A6I
+1    R1W     V948R          ngoai      7A6I
+1    R28     T790M          TRONG      7A6K
+1    R28     V948R          ngoai      7A6K
+1    R2E     T790M          TRONG      8F1W
+1    R2E     V948R          ngoai      7A6J
+1    VNS     T790M          TRONG      7LG8
+1    VNS     V948R          ngoai      7JXQ
+1    VNS     L858R          TRONG      7K1I
+1    VO7     T790M          TRONG      7JXL
+1    VO7     V948R          ngoai      7JXL
+1    VUZ     L858R          ngoai      8KFQ
+1    W2P     L858R          ngoai      3W2P
+1    W2P     T790M          TRONG      3W2P
+1    W2R     L858R          TRONG      3W2R
+1    W2R     T790M          TRONG      3W2R
+1    W7W     C797S          ngoai      8WD4
+1    W7W     L858R          ngoai      8WD4
+1    W7W     T790M          TRONG      8WD4
+1    XA4     T790M          TRONG      7KY0
+1    XA4     V948R          ngoai      7KY0
+1    YA6     T790M          TRONG      8FV3
+1    YA6     V948R          ngoai      8FV3
+1    YAA     T790M          TRONG      8FV4
+1    YAA     V948R          ngoai      8FV4
+1    YFA     T790M          TRONG      7LTX
+1    YFA     V948R          ngoai      7LTX
+1    YUN     L858R          ngoai      4LL0
+1    YUN     T790M          TRONG      4LL0
+1    YW5     T790M          TRONG      8GK5
+1    YW5     V948R          ngoai      8GB4
+1    YY3     L858R          ngoai      6JWL
+1    YY3     T790M          TRONG      7JXW
+1    YY3     E865A          ngoai      6JXT
+1    YY3     E866A          ngoai      6JXT
+1    YY3     K867A          ngoai      6JXT
+1    YY3     C797S          TRONG      6LUD
+1    YY3     V948R          ngoai      7JXM
+1    ZNL     T790M          TRONG      8EME
+1    ZNL     V948R          ngoai      8EME
+1    ZRT     T790M          TRONG      7UKW
+1    ZRT     V948R          ngoai      7UKW
+2    PE5     E865A          ngoai      8HV1
+2    PE5     E866A          ngoai      8HV1
+2    PE5     K867A          ngoai      8HV1
+2    PE5     L858R          ngoai      8HV1
+2    PE5     T790M          ngoai      8HV1
+2    PE5     C797S          ngoai      8HV4
+3    YY3     T790M          ngoai      6JX0

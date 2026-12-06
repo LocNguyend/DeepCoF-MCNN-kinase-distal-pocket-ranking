@@ -1,0 +1,28 @@
+B3 per-ligand contacts (4.0 A heavy-atom, alt-location rule occ): 1484 ligand rows in 1129 chains
+status counts: {'ok-offset60000': 383, 'ok': 1095, 'ligand not found': 6}
+ligand copy found in the same chain: {True: 1478}
+ligand heavy atoms (percentiles 0,10,50,90,100): 1, 7, 21, 36, 75
+ligands with 1 to 3 heavy atoms (ions or fragments): 9
+ligand rows where the all-alt-loc rule adds residues: 90 of 1478
+
+validation, PRIMARY rule (alt-location rule occ): chain-level union against the old labels (same chain id, same class)
+  III: old chains 293; with a new label 293; identical residue sets 291 (99.3%); Jaccard mean 0.9996, median 1.000, min 0.944
+     new superset of old 2; new subset of old 0; other differences 0; new chains with no old label 42
+  IV: old chains 621; with a new label 621; identical residue sets 621 (100.0%); Jaccard mean 1.0000, median 1.000, min 1.000
+     new superset of old 0; new subset of old 0; other differences 0; new chains with no old label 192
+    5KMNA III: old 17, new 18, only old [], only new [0]
+    5KMLA III: old 17, new 18, only old [], only new [0]
+
+validation, sensitivity rule (every alt location): chain-level union against the old labels (same chain id, same class)
+  III: old chains 293; with a new label 293; identical residue sets 280 (95.6%); Jaccard mean 0.9971, median 1.000, min 0.857
+     new superset of old 13; new subset of old 0; other differences 0; new chains with no old label 42
+  IV: old chains 621; with a new label 621; identical residue sets 569 (91.6%); Jaccard mean 0.9898, median 1.000, min 0.600
+     new superset of old 52; new subset of old 0; other differences 0; new chains with no old label 192
+    5S7AB IV: old 3, new 5, only old [], only new [446, 468]
+    5R8VA IV: old 7, new 11, only old [], only new [232, 236, 249, 251]
+    6HD6A IV: old 15, new 21, only old [], only new [351, 453, 454, 456, 480, 482]
+    5S7TB IV: old 11, new 15, only old [], only new [222, 237, 244, 340]
+    5OTDA IV: old 11, new 15, only old [], only new [128, 136, 137, 140]
+    5OTHA IV: old 17, new 23, only old [], only new [128, 132, 133, 136, 137, 164]
+
+MEK1 example 3DV3A class III (primary rule): old 16 residues, new 16 residues, identical True

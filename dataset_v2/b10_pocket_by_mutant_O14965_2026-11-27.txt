@@ -1,0 +1,133 @@
+selftest ok
+
+O14965: chuoi UniProt 403 residue
+1513 file, 200 cau truc dung duoc, 0 chuoi bi bo (khong map duoc hoac identity < 0,9)
+284 ban sao ligand >= 15 nguyen tu; 65 cau truc co dot bien, 135 WT hoac khong ro
+dot bien khong chuyen duoc sang so UniProt: ['N85K', 'S93R']
+
+tui   copy  ligand  dang  loi  hop  Jmin  dai residue
+1      235      98    20    4   56  0.19  137-291
+2       36      32     4    7   14  0.50  166-206
+3        5       5     2    4   10  0.40  128-209
+4        5       3     2    6   14  0.43  286-338
+5        1       1     1    4    4  1.00  158-266
+6        1       1     1    9    9  1.00  183-283
+7        1       1     1    5    5  1.00  342-366
+
+=== cung MOT ma ligand, >=2 dang dot bien (phep so co doi chung) ===
+tui  ligand  dang  loi  hop  Jmin   cac dang
+1    SKE         2   17   17  1.00  T287A; WT
+2    5DN         2   10   10  1.00  WT; T287A
+2    5E1         2    9   10  0.90  T287A; WT
+1    P9J         2   11   14  0.79  K124A+T287A+T288A; WT
+1    ZZL         2   17   25  0.68  ?; WT
+1    ADN         3    8   15  0.67  WT; H254R; H254Y
+1    ADP         9   13   26  0.64  WT; ?; T287D; C290A+C393A; C290A+C393A+D274N; C290A+C393A+K339C; C290A; C290A+C393A+N332A+Q335; D274N
+1    VX6         2   12   22  0.55  WT; T288D
+1    ATP         3   12   24  0.52  ?; WT; T287A
+1    ANP         2   14   28  0.50  ?; WT
+
+=== residue bi dot bien co NAM TRONG tui cua thuoc khong ===
+tui  ligand  dot bien       trong tui  cau truc
+1    0BX     T287D          ngoai      3UO5
+1    0BY     T287D          ngoai      3UO6
+1    0BZ     T287D          ngoai      3UNZ
+1    0C0     T287D          ngoai      3UO4
+1    0C3     T287D          ngoai      3UOD
+1    0C4     T287D          ngoai      3UOH
+1    0C5     T287D          ngoai      3UOJ
+1    0C6     T287D          ngoai      3UOK
+1    0C7     T287D          ngoai      3UOL
+1    0C8     T287D          ngoai      3UP2
+1    0C9     T287D          ngoai      3UP7
+1    0K6     T287D          ngoai      4DHF
+1    0K6     T288D          ngoai      4DHF
+1    2VU     A203S          ngoai      4PRJ
+1    2VU     E336D          ngoai      4PRJ
+1    2VU     K124A          ngoai      4PRJ
+1    2VU     Q154N          ngoai      4PRJ
+1    2VU     R251K          ngoai      4PRJ
+1    2VU     T287A          ngoai      4PRJ
+1    2VU     T288A          ngoai      4PRJ
+1    45B     K124A          ngoai      3H0Z
+1    45B     T287A          ngoai      3H0Z
+1    45B     T288A          ngoai      3H0Z
+1    48B     K124A          ngoai      3H0Y
+1    48B     T287A          ngoai      3H0Y
+1    48B     T288A          ngoai      3H0Y
+1    5YZ     C290A          ngoai      7FIC
+1    83H     A203S          ngoai      3COH
+1    83H     E336D          ngoai      3COH
+1    83H     K124A          ngoai      3COH
+1    83H     Q154N          ngoai      3COH
+1    83H     R251K          ngoai      3COH
+1    83H     T287A          ngoai      3COH
+1    83H     T288A          ngoai      3COH
+1    97B     K124A          ngoai      3H10
+1    97B     T287A          ngoai      3H10
+1    97B     T288A          ngoai      3H10
+1    ADN     H254R          ngoai      4O0U
+1    ADN     H254Y          ngoai      4O0W
+1    ADP     T287D          ngoai      4DEE
+1    ADP     C290A          ngoai      5L8J
+1    ADP     C393A          ngoai      5L8J
+1    ADP     D274N          TRONG      9SV0
+1    ADP     K339C          ngoai      7ZTL
+1    ADP     N332A          ngoai      8OF5
+1    ADP     Q335A          ngoai      8OF5
+1    AKI     T288D          ngoai      3M11
+1    ATP     T287A          ngoai      5DOS
+1    D36     T287D          ngoai      3R21
+1    D36     T288D          ngoai      3R21
+1    D37     T287D          ngoai      3R22
+1    D37     T288D          ngoai      3R22
+1    E9Z     C290S          ngoai      3QBN
+1    E9Z     C393S          ngoai      3QBN
+1    E9Z     V279C          ngoai      3QBN
+1    G7T     C290A          ngoai      6HJJ
+1    G7T     C393A          ngoai      6HJJ
+1    G7T     L210C          TRONG      6HJJ
+1    G7W     C290A          ngoai      6HJK
+1    G7W     C393A          ngoai      6HJK
+1    G7W     L210C          ngoai      6HJK
+1    MMH     T288D          ngoai      3FDN
+1    NHI     T287D          ngoai      4DEA
+1    NHJ     T287D          ngoai      4DEB
+1    NHU     T287D          ngoai      4DED
+1    NRM     T287A          ngoai      3NRM
+1    NRM     T288A          ngoai      3NRM
+1    OFI     T288D          ngoai      3LAU
+1    OG0     C290A          ngoai      9BZG
+1    OG0     C393S          ngoai      9BZG
+1    OGR     C290A          ngoai      9BZL
+1    OGR     C393S          ngoai      9BZL
+1    P9J     K124A          ngoai      3P9J
+1    P9J     T287A          ngoai      3P9J
+1    P9J     T288A          ngoai      3P9J
+1    PFQ     T288D          ngoai      3K5U
+1    RO9     T287A          ngoai      3W10
+1    RO9     T288A          ngoai      3W10
+1    SKE     T287A          ngoai      5DPV
+1    VX6     T288D          ngoai      4JBQ
+1    WPH     T288D          ngoai      4JBO
+1    YPH     T288D          ngoai      4JBP
+2    5DN     T287A          ngoai      5DOS
+2    5E1     T287A          ngoai      5DR2
+2    AMP     C290A          ngoai      9GUC
+2    AMP     C393A          ngoai      9GUC
+2    JSB     C290A          ngoai      6R49
+2    JSB     C393A          ngoai      6R49
+2    T1L     C290A          ngoai      8C1I
+2    T2F     C290A          ngoai      8C1D
+2    T2O     C290A          ngoai      8C1F
+2    T3I     C290A          ngoai      8C1G
+2    T3U     C290A          ngoai      8C1H
+2    T4C     C290A          ngoai      8C15
+2    T4O     C290A          ngoai      8C1K
+4    A1JQV   D274N          ngoai      9SUY
+6    EPE     C290A          ngoai      8OF5
+6    EPE     C393A          ngoai      8OF5
+6    EPE     N332A          ngoai      8OF5
+6    EPE     Q335A          ngoai      8OF5
+7    EPE     C290A          ngoai      9GUC
+7    EPE     C393A          ngoai      9GUC

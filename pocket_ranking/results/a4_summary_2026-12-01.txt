@@ -1,0 +1,15 @@
+A4 chat luong entry, 2026-12-01: 4444 entry; bang pocket_ranking/results/a4_quality_2026-12-01.tsv
+
+Phuong phap: X-RAY DIFFRACTION 4284; ELECTRON MICROSCOPY 112; SOLUTION NMR 45; X-RAY DIFFRACTION+NEUTRON DIFFRACTION 2; ? 1
+Khong co do phan giai nao doc duoc: 46 entry (1AB2, 1AWO, 1AWW, 1AWX, 1HCS, 1HCT, 1JU5, 1P6S, 1QLY, 1SHC, 1WQU, 1WVZ, 1Z9I, 1ZXA, 1ZZP, 2DCR, 2GE9, 2JO8, 2KS1, 2L05...)
+Do phan giai: min 0.833, trung vi 2.11, max 7.5 A
+
+So entry theo nguong (de quy tac R10 chon nguong, KHONG phai ket qua nhan):
+  <= 2 A: 1866 / 4444
+  <= 2.5 A: 3303 / 4444
+  <= 3 A: 4077 / 4444
+  <= 3.5 A: 4304 / 4444
+  <= 4 A: 4365 / 4444
+
+r_free doc duoc o 4242 / 4444 entry; R10 CHI ghi lai, khong dung lam cua (xem ly do o A9)
+Entry doc loi: 0

@@ -1,0 +1,5 @@
+Old KinCoRe Excel rows (all organisms): are the Type3 / Allosteric ligands real drugs or ions and additives? (short explicit junk list)
+[III] rows 294; rows with a Type3-typed ligand 294; of these ALL Type3 ligands are ions/additives: 0; at least one non-junk Type3 ligand: 294; length mismatch rows 0
+     entries with a Type3 ligand 202 -> with a non-junk one 202; proteins 30 -> 30; junk codes counted: 
+[IV] rows 675; rows with a Allosteric-typed ligand 675; of these ALL Allosteric ligands are ions/additives: 1; at least one non-junk Allosteric ligand: 674; length mismatch rows 0
+     entries with a Allosteric ligand 515 -> with a non-junk one 514; proteins 89 -> 88; junk codes counted: FE 1

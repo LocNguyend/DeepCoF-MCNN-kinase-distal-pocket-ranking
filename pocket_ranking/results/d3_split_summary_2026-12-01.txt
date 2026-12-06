@@ -1,0 +1,25 @@
+D3 split sach o muc kinase domain, 2026-12-01 (quy tac: pocket_ranking/07_rules_split_clean_2026-12-01.md)
+Cum tu d1_pairs_2026-12-01.tsv: identity >= 0.5, >= 150 cot; canh giu lai 16; 47 cum tren 58 protein (cum cu: 45), don le 41, lon nhat [5, 4, 2, 2, 2, 2]
+Tat ca: protein 58, residue 35188, positive 1295, ti le 0.0368
+
+Fold (phan duoc cham diem): cum, protein, residue, positive, ti le
+  fold 0: cum 6, protein 10, residue 6043, positive 259, ti le 0.0429
+  fold 1: cum 9, protein 10, residue 5276, positive 259, ti le 0.0491
+  fold 2: cum 9, protein 12, residue 9205, positive 259, ti le 0.0281
+  fold 3: cum 11, protein 13, residue 7189, positive 259, ti le 0.0360
+  fold 4: cum 12, protein 13, residue 7475, positive 259, ti le 0.0346
+
+Moi outer fold f: test / validation / train (protein, positive)
+  f0: test (10, 259), validation (10, 199), train (38, 837)
+  f1: test (10, 259), validation (10, 203), train (38, 833)
+  f2: test (12, 259), validation (9, 192), train (37, 844)
+  f3: test (13, 259), validation (9, 255), train (36, 781)
+  f4: test (13, 259), validation (9, 219), train (36, 817)
+
+Dieu kien nghiem thu cua S2:
+  S2.1 cap ro ri o 0,50 khac fold: 0 (DAT)
+  S2.2 moi protein dung mot vai tro, khong cum nao bi tach: DAT
+  S2.3 moi fold >= 5 protein va >= 5% positive: DAT
+  S2.4 tu kiem hoi quy voi cum cu: chay --selftest
+
+Bang: pocket_ranking/results/d3_split_k5_clean_2026-12-01.tsv; dataset_v2/ khong bi ghi.

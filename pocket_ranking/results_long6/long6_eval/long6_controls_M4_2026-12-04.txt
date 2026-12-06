@@ -1,0 +1,18 @@
+CONTROL M4, 2026-12-04. O14965_WT (AURKA hoang da) chay lai qua toan chuoi, so voi ket qua da luu cua O14965.
+
+Dac trung (long6_features.py check):
+esm2: shape (403, 1280), max abs difference 0, max abs value 8.531
+g: shape (403, 5), max abs difference 0, max abs value 1
+q: shape (403, 4), max abs difference 0, max abs value 1
+s: shape (403, 384), max abs difference 0, max abs value 1768
+zeta: shape (403, 384), max abs difference 0, max abs value 436.9
+
+Diem fold 2 chay lai so voi diem out-of-fold da luu (long6_mini_root.py check):
+ESM2-MCNN+Q-p0.3: max |diff| 0.058405; Jaccard top-k 10: 1.000, 20: 0.905, 50: 0.923
+ESM2-MCNN+Q-p0.3-s2027: max |diff| 0.000000; Jaccard top-k 10: 1.000, 20: 1.000, 50: 1.000
+ESM2-MCNN+Q-p0.3-s2028: max |diff| 0.000000; Jaccard top-k 10: 1.000, 20: 1.000, 50: 1.000
+ESM2-MCNN+SGQ-p0.3: max |diff| 0.000000; Jaccard top-k 10: 1.000, 20: 1.000, 50: 1.000
+ESM2-MCNN+SGQ-p0.3-s2027: max |diff| 0.000000; Jaccard top-k 10: 1.000, 20: 1.000, 50: 1.000
+ESM2-MCNN+SGQ-p0.3-s2028: max |diff| 0.000000; Jaccard top-k 10: 1.000, 20: 1.000, 50: 1.000
+
+Ghi chu: 5/6 arm khop tuyet doi. Arm Q seed 2026 lech toi da 0.058 (Top-10 giong het, Top-20 Jaccard 0.905); chua tim nguyen nhan (nghi khong tat dinh cua GPU hoac file da cong bo chay o phien ban khac).

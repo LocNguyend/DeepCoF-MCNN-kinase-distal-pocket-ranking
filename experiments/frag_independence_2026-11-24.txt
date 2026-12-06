@@ -1,0 +1,19 @@
+Fragment independence check (2026-11-24). Run on the server with tools/frag_independence.py (rdkit in boltz_venv); transcribed from the server files experiments/frag_independence.txt and experiments/frag_candidates.txt.
+Label ligands: 669 distinct lig_code of Type3/Allosteric rows in dataset_v2/b3_ligand_contacts.tsv; structures read from the Boltz-2 CCD folder for 626; 43 missing (Kincore-specific codes A1AID, A1BIS, A1BU4..., A1JE0...A1JFA; not checked).
+Fingerprint: Morgan radius 2, 2048 bits. Substructure = fragment contained in the label ligand.
+
+Chosen on 2026-11-24:
+F1 indole c1ccc2[nH]ccc2c1        9 heavy atoms  max Tanimoto 0.462 (H4N, CSNK2A1 7ZY2)  contained in 45 of 626
+F2 benzamide NC(=O)c1ccccc1       9 heavy atoms  max Tanimoto 1.000 (UNU, PRKACA 6SNX: benzamide itself is a label ligand, 5 contact residues)  contained in 67 of 626
+F3 4-methylpiperidine CC1CCNCC1   7 heavy atoms  max Tanimoto 0.240 (XH4)  contained in 17 of 626
+
+Candidate replacements for F2 (same run):
+3-hydroxypyridine Oc1cccnc1       7  0.364 (OZU)  in 1 of 626
+cyclohexanol OC1CCCCC1            7  0.316 (T5L)  in 7
+benzimidazole c1ccc2[nH]cnc2c1    9  0.282 (D6V)  in 37
+imidazole c1c[nH]cn1              5  0.238 (HUH)  in 74
+acetanilide CC(=O)Nc1ccccc1      10  0.600 (IJX)  in 58
+tetrahydrofuran-3-ol OC1CCOC1     6  0.458 (8KB)  in 14
+pyrrolidin-2-one O=C1CCCN1        6  1.000 (BAQ)  in 10
+2-aminopyridine Nc1ccccn1         7  1.000 (HVK)  in 26
+Threshold: none set yet (user's decision). Numbers only.

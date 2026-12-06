@@ -1,0 +1,15 @@
+<section id="problem">
+<p class="eyebrow">Part 1 · Report</p>
+<h2>Problem: where to look beyond the ATP pocket</h2>
+<div class="row3">
+<div class="pcard"><p class="label">The need</p><p class="body">ATP pockets look alike across kinases, so ATP-site inhibitors are hard to make selective and meet drug resistance. A pocket away from the ATP site could be targeted instead.</p></div>
+<div class="pcard"><p class="label">What exists</p><p class="body">Structure-based pocket finders such as P2Rank, and protein language models fine-tuned on ligand-binding residues. Both are reported to rank ATP-competitive sites well.</p></div>
+<div class="pcard"><p class="label-amber">The gap</p><p class="stat-amber">AUPR 0.077</p><p class="body">for residues of distal (type IV) ligands with a fine-tuned ESM-2, against 0.629 to 0.749 for types I, I.5 and II.</p></div>
+</div>
+<div class="strip">
+<p class="label-lt">What an experimental team needs</p>
+<p class="body-dark">For a kinase whose ATP pocket is known, a short ranked list of additional pockets worth testing. A lab can test about three.</p>
+</div>
+<p class="source">Source: manuscript, sections 1.1 and 1.2; advisor recommendation, 1 December 2026</p>
+<aside>The problem in one line: we know where ATP-site ligands bind, but not where to look beyond it. Kinase ATP pockets look alike, so ATP-site inhibitors are hard to make selective and meet resistance, and a pocket away from the ATP site is an alternative. Pocket finders such as P2Rank and language models fine-tuned on ligand-binding residues are reported to do well for ATP-competitive ligands. For distal type IV ligands the fine-tuned ESM-2 has AUPR 0.077, against 0.629 to 0.749 for types I, I.5 and II. An experimental team that can test about three pockets needs a short ranked list of additional pockets for a kinase whose ATP pocket is known. The rest of the talk is about how to build and evaluate that list.</aside>
+</section>

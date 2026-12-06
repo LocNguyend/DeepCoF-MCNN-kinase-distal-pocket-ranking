@@ -1,0 +1,1852 @@
+{
+ "schema_version": "1.0",
+ "sources": [
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E001",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c1_protein_labels.tsv",
+   "source_type": "dataset",
+   "title": "Project label table: residues within 4 A of Type 3 or Allosteric ligands, merged by protein",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E002",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c4_split_k5.tsv; c4_split_k5_summary.txt; c4_clusters_full30.tsv",
+   "source_type": "dataset",
+   "title": "Project split: clusters and five folds",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E003",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c4_summary_2026-11-24.txt",
+   "source_type": "dataset",
+   "title": "Project clustering summary (MMseqs2 rule, domain-level relatives)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E004",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/structures_manifest.tsv",
+   "source_type": "dataset",
+   "title": "Project structure manifest (835 structures that Kincore lists with a Type 3 or Allosteric ligand)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E005",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/11_experimental_design.md; 07_model_design.md; 08_framework_esm2_boltz2.md",
+   "source_type": "other",
+   "title": "Project experimental design, version 4",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [
+    "Saro Passaro",
+    "Gabriele Corso",
+    "Jeremy Wohlwend",
+    "Mateo Reveiz",
+    "Stephan Thaler",
+    "Vignesh Ram Somnath",
+    "Noah Getz",
+    "Tally Portnoi",
+    "Julien Roy",
+    "Hannes Stark",
+    "David Kwabi-Addo",
+    "Dominique Beaini",
+    "Tommi Jaakkola",
+    "Regina Barzilay"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E006",
+   "identifiers": {
+    "doi": "10.1101/2025.06.14.659707",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Abstract (open licence); bioRxiv v1 full text (html) read by Claude 2026-11-24, data section: training structures from the PDB; metadata matched in Crossref 2026-11-24",
+   "source_type": "preprint",
+   "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2025
+  },
+  {
+   "authors": [
+    "Vivek Modi",
+    "Roland L Dunbrack"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E007",
+   "identifiers": {
+    "doi": "10.1093/nar/gkab920",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "34643709",
+    "url": ""
+   },
+   "locator": "Full text read by Claude via Europe PMC PMC8728253 on 2026-11-24: Methods give the Type 3 and Allosteric rules; project tables in boltz_direction/dataset_v2/kincore_tables/",
+   "source_type": "journal_article",
+   "title": "Kincore: a web resource for structural classification of protein kinases and their inhibitors",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2021
+  },
+  {
+   "authors": [
+    "Kamila Riedlová",
+    "Vít Škrhák",
+    "William G. Gatlin",
+    "Max Ludwick",
+    "Lucas Turano",
+    "Marian Novotný",
+    "David Hoksza",
+    "Gennady M. Verkhivker"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E008",
+   "identifiers": {
+    "doi": "10.1021/acs.jctc.6c00427",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "42093179",
+    "url": ""
+   },
+   "locator": "Full text read by Claude from local markdown data/processed/literature_md/Riedlova_2026_JCTC_PMC13217555.md (PMC XML converted 2026-11-08) on 2026-11-24; Methods, Results, Discussion; metadata matched in Crossref 2026-11-24",
+   "source_type": "journal_article",
+   "title": "Predicting and Decoding Allosteric Binding Sites Using Protein Language Models and Structure-Based Machine Learning: An Energy Landscape-Guided Explainable AI Framework",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Will Gatlin",
+    "Max Ludwick",
+    "Lucas Turano",
+    "Brandon Foley",
+    "Kamila Riedlová",
+    "Vít Škrhák",
+    "Marian Novotný",
+    "David Hoksza",
+    "Gennady M. Verkhivker"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E009",
+   "identifiers": {
+    "doi": "10.1002/pro.70714",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "42423121",
+    "url": ""
+   },
+   "locator": "Read by Claude from local markdown data/processed/literature_md/Gatlin_2026_ProteinScience_PMC13347374.md (PMC XML converted 2026-11-08) on 2026-11-24: Introduction, Methods and the metric sentences of the Results; Discussion not read; metadata matched in Crossref 2026-11-24",
+   "source_type": "journal_article",
+   "title": "Decoding the allosteric grammar of protein kinases: A dual‐stream framework integrating protein language models and energy landscape frustration analysis",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Vedant Parikh",
+    "Brandon Foley",
+    "Will Gatlin",
+    "Max Ludwick",
+    "Lucas Turano",
+    "Gennady M. Verkhivker"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E010",
+   "identifiers": {
+    "doi": "10.1016/j.xcrp.2026.103448",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "42725092",
+    "url": ""
+   },
+   "locator": "Abstract; metadata matched in Crossref 2026-11-24 (manuscript/checks/intro_checks_2026-11-24.json); main text not read",
+   "source_type": "journal_article",
+   "title": "Explainable AI reveals the allosteric blind spot in protein-ligand binding predictions",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Justin Purnomo",
+    "Kunyang Sun",
+    "Teresa Head-Gordon"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E011",
+   "identifiers": {
+    "doi": "10.64898/2026.07.19.739466",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Abstract; metadata matched in Crossref 2026-11-24 (manuscript/checks/intro_checks_2026-11-24.json); main text not read (full text read earlier, supplementary not read)",
+   "source_type": "preprint",
+   "title": "CAFE: A Co-folding Approach for Fragment Exploration of Allosteric and Cryptic Binding Sites",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Peter Škrinjar",
+    "Jérôme Eberhardt",
+    "Gabriel Studer",
+    "Gerardo Tauriello",
+    "Torsten Schwede",
+    "Janani Durairaj"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E012",
+   "identifiers": {
+    "doi": "10.1038/s41594-026-01797-5",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "42103936",
+    "url": ""
+   },
+   "locator": "Abstract; metadata matched in Crossref 2026-11-24 (manuscript/checks/intro_checks_2026-11-24.json); main text not read",
+   "source_type": "journal_article",
+   "title": "Evaluating generalization in protein–ligand cofolding methods",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Tally Portnoi",
+    "Allison M Keys",
+    "Benjamin R DiFrancesco",
+    "Nate Gruver"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E013",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": "https://arxiv.org/abs/2610.17696"
+   },
+   "locator": "Abstract; arXiv API record matched 2026-11-24; main text not read",
+   "source_type": "preprint",
+   "title": "zPocket: Better Pocket Finding with Frozen Co-Folding Features",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [
+    "Zeming Lin",
+    "Halil Akin",
+    "Roshan Rao",
+    "Brian Hie",
+    "Zhongkai Zhu",
+    "Wenting Lu",
+    "Nikita Smetanin",
+    "Robert Verkuil",
+    "Ori Kabeli",
+    "Yaniv Shmueli",
+    "Allan dos Santos Costa",
+    "Maryam Fazel-Zarandi",
+    "Tom Sercu",
+    "Salvatore Candido",
+    "Alexander Rives"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E014",
+   "identifiers": {
+    "doi": "10.1126/science.ade2574",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "36927031",
+    "url": ""
+   },
+   "locator": "Abstract; metadata matched in Crossref 2026-11-24; the abstract does not use the name ESM-2 (refs 2 and 3 cite this paper for ESM-2)",
+   "source_type": "journal_article",
+   "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2023
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E015",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c1_validation_2026-11-24.txt; b3_ligand_contacts.tsv",
+   "source_type": "dataset",
+   "title": "Project label validation: ligand rows and entries behind the label table",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E016",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/report_E0.md; experiments/E0_provenance.txt",
+   "source_type": "other",
+   "title": "Project E0 report: out-of-fold scores of the ESM-2 model (one seed, five folds)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [
+    "Gazizov A",
+    "Lian A",
+    "Goverde C",
+    "Mou J",
+    "Ovchinnikov S",
+    "Polizzi NF"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E017",
+   "identifiers": {
+    "doi": "10.1038/s41592-026-03011-2",
+    "isbn": "",
+    "pmcid": "PMC12982129",
+    "pmid": "41814061",
+    "url": ""
+   },
+   "locator": "Full text read by Claude from local markdown data/processed/literature_md/Gazizov_2026_AF2BIND_PMC12982129.md on 2026-11-24; metadata matched in Crossref 2026-11-24",
+   "source_type": "journal_article",
+   "title": "AF2BIND: predicting small-molecule binding sites using the pair representation of AlphaFold2",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2026
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E018",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/manuscript/checks/methods_counts_2026-11-24.txt; checks/class_positives.py",
+   "source_type": "other",
+   "title": "Project counts behind the Methods tables (classes, species, positives per class)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E019",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/tools/: b2_fetch_structures.py, b3_labels.py, c1_merge_by_protein.py, c4_clusters.py, c4_split_k5.py, e0_embed.py, e0_train.py, report_metrics.py",
+   "source_type": "other",
+   "title": "Project code of the labels, clusters, folds, embedding, ESM2 trainer and scoring",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E020",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/m3_notes.md",
+   "source_type": "other",
+   "title": "Project pilot notes of Boltz-2 on the server (shapes, versions, times)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E021",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/kincore_tables/*.tab",
+   "source_type": "dataset",
+   "title": "Kincore tables of human and non-human kinase chains, downloaded 2026-11-21",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E022",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c1_protein_labels_typeIV58.tsv; c1_validation_typeIV58_2026-11-26.txt",
+   "source_type": "dataset",
+   "title": "Project label table of the 58 human proteins with Allosteric ligands (residues within 4 A, merged by protein; equals the 68 table restricted to the 58) and its validation",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E023",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/manuscript/checks/methods_counts_typeIV58_2026-11-26.txt; checks/methods_counts_typeIV.py; dataset_v2/n1_type4_counts58_2026-11-26.txt; tools/n1_type4_counts.py",
+   "source_type": "other",
+   "title": "Project counts behind the Methods (ligand kinds, positives, clusters, folds, memory) for the 58-protein Allosteric label",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E024",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/manuscript/checks/uniprot_organism_2026-11-25.txt",
+   "source_type": "other",
+   "title": "UniProt organism check of the 68 proteins (the 58 are a subset)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E025",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/dataset_v2/c4_clusters_human58.tsv; c4_split_k5_human58.tsv; c4_split_k5_human58_summary.txt; tools/c4_split_human58.py",
+   "source_type": "dataset",
+   "title": "Project clusters and five folds of the 58 human proteins (full rule 0.30 and 0.8)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E026",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/14_dataset_design.md (section 11, decision 12, 2026-11-26)",
+   "source_type": "other",
+   "title": "Project decision record: the data are limited to the 58 proteins of at most 1,132 residues",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E027",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/manuscript/checks/model_design_counts_B_2026-11-26.txt; checks/model_design_counts.py; tools/e0_train_typeIV.py (--selftest)",
+   "source_type": "other",
+   "title": "Project counts of the parameters of the six models and of the neighbourhood of the positive residues along the chain",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E028",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/16_model_design_mcnn.md (decisions of 2026-11-26)",
+   "source_type": "other",
+   "title": "Project design file of the models with the MCNN network, the six models and the decisions of the author",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E029",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/: e1_scores_typeIV58_2026-11-27_all_models.md (sha256 2992b7d59ffd5730324f21cf159dff0067bfc70d1b4d6df6f93d8e89311d18a5); e1_scores_typeIV58_2026-11-28_seed2027.md (sha256 7d5a27e593b380e9ffa596e9e8a4fd8342f0e5031d408c39f212fe5dd62ebd66); e1_scores_typeIV58_2026-11-28_seed2028.md (sha256 fb28f957e4eecf2a30c169d38c4b996540563c8a9c2e13af2a7d8d9331ca9f19); e2_seed_summary_2026-11-28.md (sha256 46aa7dee634c1298d07c5c76f42c2760459366d302a559965c8bcff93ac3be87); tools/e1_score_typeIV58.py, tools/e2_summary.py",
+   "source_type": "other",
+   "title": "Project test scores of the six models and of random scores on the 58 proteins, three training seeds (2026, 2027, 2028)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E030",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/frag_independence_2026-11-24.txt (sha256 ca045bb9aee7d4bfef9ab1ced30641240ada01fc9c852fe4c6198c687e3b9e8f); tools/frag_independence.py; tools/q_run.py (fragment SMILES); 10_methodology_3d_fragments.md (decision of 2026-11-24)",
+   "source_type": "other",
+   "title": "Project check of the chemical similarity between the three probe fragments and the ligands of the labelled structures (2026-11-24)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [
+    "Nikonova AS",
+    "Astsaturov I",
+    "Serebriiskii IG",
+    "Dunbrack RL",
+    "Golemis EA"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E031",
+   "identifiers": {
+    "doi": "10.1007/s00018-012-1073-7",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "22864622",
+    "url": ""
+   },
+   "locator": "Abstract read in the Europe PMC record by Claude on 2026-11-28 (checks/aurka_refs_europepmc_2026-11-28.json); full text not opened; abstract read again in Europe PMC on 2026-11-29 for the sentences on non-mitotic functions, substrates, tumour associations and interacting proteins (introduction 1.3)",
+   "source_type": "journal_article",
+   "title": "Aurora A kinase (AURKA) in normal and pathological cell division",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2013
+  },
+  {
+   "authors": [
+    "Du R",
+    "Huang C",
+    "Liu K",
+    "Li X",
+    "Dong Z"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E032",
+   "identifiers": {
+    "doi": "10.1186/s12943-020-01305-3",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "33451333",
+    "url": ""
+   },
+   "locator": "Abstract read in the Europe PMC record by Claude on 2026-11-28 (checks/aurka_refs_europepmc_2026-11-28.json); full text not opened; abstract read again in Europe PMC on 2026-11-29 for the sentences on non-mitotic functions, substrates, tumour associations and interacting proteins (introduction 1.3)",
+   "source_type": "journal_article",
+   "title": "Targeting AURKA in Cancer: molecular mechanisms and opportunities for Cancer therapy",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2021
+  },
+  {
+   "authors": [
+    "Gustafson WC",
+    "Meyerowitz JG",
+    "Nekritz EA",
+    "Chen J",
+    "Benes C",
+    "Charron E",
+    "Simonds EF",
+    "Seeger R",
+    "Matthay KK",
+    "Hertz NT",
+    "Eilers M",
+    "Shokat KM",
+    "Weiss WA"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E033",
+   "identifiers": {
+    "doi": "10.1016/j.ccr.2014.07.015",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "25175806",
+    "url": ""
+   },
+   "locator": "Abstract read in the Europe PMC record by Claude on 2026-11-28 (checks/aurka_refs_europepmc_2026-11-28.json); full text not opened",
+   "source_type": "journal_article",
+   "title": "Drugging MYCN through an allosteric transition in Aurora kinase A",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2014
+  },
+  {
+   "authors": [
+    "Janeček M",
+    "Rossmann M",
+    "Sharma P",
+    "Emery A",
+    "Huggins DJ",
+    "Stockwell SR",
+    "Stokes JE",
+    "Tan YS",
+    "Almeida EG",
+    "Hardwick B",
+    "Narvaez AJ",
+    "Hyvönen M",
+    "Spring DR",
+    "McKenzie GJ",
+    "Venkitaraman AR"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E034",
+   "identifiers": {
+    "doi": "10.1038/srep28528",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "27339427",
+    "url": ""
+   },
+   "locator": "Abstract read in the Europe PMC record by Claude on 2026-11-28 (checks/aurka_refs_europepmc_2026-11-28.json); full text not opened",
+   "source_type": "journal_article",
+   "title": "Allosteric modulation of AURKA kinase activity by a small-molecule inhibitor of its protein-protein interaction with TPX2",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2016
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E035",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: dataset_v2/b10_pocket_by_mutant_O14965_thr05_2026-11-27.txt (sha256 811cab5cc20bdf20679f2172cd9d83b809d0963f18e7080f69a7c1e57d7c6871); dataset_v2/c5_label_split_O14965_2026-11-27.txt (sha256 298137b567db85f663329c4b09a7addedbb13292885daaccd7e04e71808d6d23); dataset_v2/c4_split_k5_human58.tsv (sha256 fa5b88b5b128a7d8575685f399041421f4809ac1dd5961c872f14289f03e419b); tools/c6_score_case.py (sha256 e9aa3e66499500d2f2eb98174d0d96282602c22754370b8fb6ba29a26be358e3); manuscript/checks/aurka_case_counts_2026-11-28.txt (sha256 5a895288a1885282cdb28c59201818a9ab72b3f69d9d9de5427888a95e839c17); tools/c5_split_label_by_pocket.py; manuscript/checks/fill_aurka_case.py",
+   "source_type": "other",
+   "title": "Project counts and scoring rule of the AURKA case (pockets, label split, fold, structures, rule fixed before scoring)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E036",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: manuscript/checks/aurka_methods_counts_2026-11-28.txt (sha256 1381c931c5b7c21ad9935a1bfed84b20d548dda038ea1ffcd4151984f78c0af6); dataset_v2/b10_pocket_by_mutant_O14965_thr05_2026-11-27.txt (sha256 811cab5cc20bdf20679f2172cd9d83b809d0963f18e7080f69a7c1e57d7c6871); dataset_v2/b10_pocket_by_mutant_O14965_2026-11-27.txt (sha256 31d8d382908b95a5d71861f5f477212c20c669abc7b18c67908f1c66a44261ee); dataset_v2/c5_label_split_O14965_2026-11-27.txt (sha256 298137b567db85f663329c4b09a7addedbb13292885daaccd7e04e71808d6d23); tools/c6_score_case.py (sha256 e9aa3e66499500d2f2eb98174d0d96282602c22754370b8fb6ba29a26be358e3); tools/b10_pocket_by_mutant.py (sha256 964fb2ecc47bd85e59b96641e18567f02740b4a7122d248ffc8687a3102467ab); tools/c5_split_label_by_pocket.py (sha256 daa1ac49adec0ccdd193cd317bb110593466645cca1f6bf7151190064d121a1e); sources/search_log.tsv (line of 2026-11-27, B9, O14965); manuscript/checks/fill_aurka_methods.py",
+   "source_type": "other",
+   "title": "Project counts behind the Methods of the AURKA case (structures, pockets, label split, mutant forms)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E037",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: tools/s_run.py (sha256 272c1c8e5bbaef599cbf8bbced45e056b00f9353b302c5875fa808c566f70a02); tools/q_run.py (sha256 9981445ad51701f798a33e19b5330d9c48f5abd49617ad09bfde9e0d6579e967); tools/g_features.py (sha256 2d9c3e30d0a183ce639316b386bef5c8da1ad152b92b028dee9cc2b38e0965b8); tools/q_features.py (sha256 a563ff86ed48a7df995f8cebebfa7c03baaa4a5b2938eb64d7e8eba310a23fc5); experiments/m3_notes.md (sha256 0f856c7c5b41693c9d483fb1c84087147968d9f7f6ea65b15ac936441b12e017)",
+   "source_type": "other",
+   "title": "Project scripts that make the Boltz-2 groups S, G and Q, and the notes of the pilot runs",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E038",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: experiments/results/e3_mcnn_selection_2026-11-28.md (sha256 216c3b319f480edb3e0e1198f12cfec3cff29ced9ae58b743fc1d875b8b95e48); experiments/results/e3_valid_and_test_2026-11-28.md (sha256 a9cb58e801a488b3a6747da74a9d8bf8186ca24df590a22123c926cd46216806); tools/e0_train_typeIV.py (sha256 bca18c7e4f5ee976b0af1824776ba55d29618869222c792f7b858e0d9629618d)",
+   "source_type": "other",
+   "title": "Project results of the choice of the MCNN setting and the parameter counts of the six models",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E039",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: dataset_v2/c7_aurka_summary_2026-11-28.txt (sha256 70d3d4cde25eee8bf0edd574cb470747608bf1c4fbda16474f157a0b9de8162c); dataset_v2/c7_aurka_structures_2026-11-28.tsv (sha256 a949aad6491ebf5c0d717bd50ffd652ac20063eda03e66ecffdf298148ce0801); dataset_v2/c7_aurka_mutant_sequences_2026-11-28.tsv (sha256 fd9356b12bc768f47cfd423c320b84b1e9ace4da78990fc2b920c3c09fb636fb); tools/c7_aurka_mutants.py (sha256 7aedb5c5383af8b3e5e3b002284021612c173d1d15e21156f3f91306d4bbe2db); tools/case_features.py (sha256 673e7e9412a65291720683ce961f6e061f756d7b8ab0080f29c8fa6b2ac2ce61); tools/case_score.py (sha256 7a29ba2e9800d8824c9aa242532cdd158c00b0f1b89e203e7f33c7a2c4d2f1d5)",
+   "source_type": "other",
+   "title": "Project count of the structural mutants of AURKA and the case scoring script",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E040",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/: tools/cofold_ligands.py (sha256 cc5c83e3443a860857106f478c48f2d040d15621fcce6e0debe5ab64ec6e5bf1); dataset_v2/c8_aurka_ligands_2026-11-28.tsv (sha256 131f9163a117c398d9e32af11bbba5444e26a96fb61fcc7240adbd0d291aef84); tools/q_run.py (sha256 9981445ad51701f798a33e19b5330d9c48f5abd49617ad09bfde9e0d6579e967); 17_mutation_pocket_test.md section 5i (ligands approved by the author on 2026-11-28)",
+   "source_type": "other",
+   "title": "Project design of the co-folding test of seven ligands on AURKA, declared before the run",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E041",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/server_counts_2026-11-28.txt (sha256 6f9264ed36cce17ec0cec7558ee07f4252df067f1130d8f21f03edb759d5bba2); transcribed from the server files s_qc.tsv, q_qc.tsv, g_features_58_2026-11-27.log and the training logs, whose FNV-1a values are in the file",
+   "source_type": "other",
+   "title": "Counts and times read from the server for the Boltz-2 groups and the training of the six models",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E042",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/: aurka_case_report_2026-11-28.txt (sha256 2b7014edcb016d28e0ffd9f6554eb3382f0393e8a7bc1c1db28b5cd451a6e599); aurka_case_features_check_2026-11-28.txt (sha256 3b8e5c13b63742d5b106e3f8db2d70a598d7fd43a8050072e4fcf51be36685e3); aurka_cofold_report_2026-11-28.txt (sha256 d26c3cdba2cfdeda4b152a1db905038195157bdb7f8abd79064f70fe61ace8d3); tools/case_score.py, tools/case_features.py, tools/cofold_ligands.py, tools/e0_train_typeIV.py (option --extra-skip); 17_mutation_pocket_test.md sections 5j and 5k",
+   "source_type": "other",
+   "title": "Project results of the AURKA case: scores of the main model on the wild type and 16 mutant forms (three seeds), control of the features of the wild type run again, and Boltz-2 placement of seven ligands",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [
+    "Radoslav Krivák",
+    "David Hoksza"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E043",
+   "identifiers": {
+    "doi": "10.1186/s13321-018-0285-8",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Title, authors, journal and year matched in Crossref on 2026-11-29; abstract and full text not read",
+   "source_type": "journal_article",
+   "title": "P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2018
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E044",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/: ext_lbsplm_scores_2026-11-28.md (sha256 f72ed61033e03e1bbbccc19ef1765d3cb18f028d695644c8802a883a2a3ad1c9); ext_lbsplm_clean_subset_2026-11-29.md (sha256 b8ce2a10d6367c189a73986f4fab82cd9f6d1043bef690b5aa28c06eea8dc12f); tools/ext_lbsplm_predict.py, tools/ext_lbsplm_clean_subset.py, tools/ext_p2rank_to_pred.py, tools/e1_score_typeIV58.py; the training-overlap lists are those printed in that file",
+   "source_type": "other",
+   "title": "Project scores of two published predictors, LBS-pLM and P2Rank, run as they are on the 58 proteins and on the 19 proteins outside the lists of the LBS-pLM repository",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E045",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/curves_typeIV58_2026-11-29.json (sha256 711281195e353f20f8e962d5fdec65063be06bf3b17e0733840904d2efa80196); tools/curves_typeIV58.py (server), checks/make_figures.py (figures 1 to 4)",
+   "source_type": "other",
+   "title": "Project ROC and precision-recall curves of the pooled out-of-fold scores of the models, of the 19 settings of the multi-scale block and of the two published models",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [
+    "Roskoski R Jr"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E046",
+   "identifiers": {
+    "doi": "10.1016/j.phrs.2015.10.021",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "26529477",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract gives the types I, I1/2, II, III, IV, V and VI and states that types III and IV are allosteric; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Classification of small molecule protein kinase inhibitors based upon the structures of their drug-enzyme complexes",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2016
+  },
+  {
+   "authors": [
+    "Wu P",
+    "Clausen MH",
+    "Nielsen TE"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E047",
+   "identifiers": {
+    "doi": "10.1016/j.pharmthera.2015.10.002",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "26478442",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states the sequential and structural similarity of the ATP pockets, the resulting problem of selectivity, and allosteric pockets as a proposed alternative against poor selectivity and drug resistance; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Allosteric small-molecule kinase inhibitors",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2015
+  },
+  {
+   "authors": [
+    "Hanks SK",
+    "Hunter T"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E048",
+   "identifiers": {
+    "doi": "10.1096/fasebj.9.8.7768349",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "7768349",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states that the kinase domain of 250 to 300 residues holds 12 conserved subdomains that fold into a common catalytic core; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Protein kinases 6. The eukaryotic protein kinase superfamily: kinase (catalytic) domain structure and classification",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 1995
+  },
+  {
+   "authors": [
+    "Utgés JS",
+    "MacGowan SA",
+    "Barton GJ"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E049",
+   "identifiers": {
+    "doi": "10.1093/nar/gkaf411",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "40377089",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract gives 65,000 binding sites across 25,000 proteins and the definition of a site by aggregating the protein-ligand interfaces of the biological assemblies of one protein; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "LIGYSIS-web: a resource for the analysis of protein-ligand binding sites",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2025
+  },
+  {
+   "authors": [
+    "Meller A",
+    "Ward M",
+    "Borowsky J",
+    "Kshirsagar M",
+    "Lotthammer JM",
+    "Oviedo F",
+    "Ferres JL",
+    "Bowman GR"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E050",
+   "identifiers": {
+    "doi": "10.1038/s41467-023-36699-3",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "36859488",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states that PocketMiner predicts where pockets open in molecular dynamics simulations and reports an AUROC of 0.87 on 39 experimentally confirmed cryptic pockets; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Predicting locations of cryptic pockets from single protein structures using the PocketMiner graph neural network",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2023
+  },
+  {
+   "authors": [
+    "Bayliss R",
+    "Sardon T",
+    "Vernos I",
+    "Conti E"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E051",
+   "identifiers": {
+    "doi": "10.1016/s1097-2765(03)00392-7",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "14580337",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states the crystal structures of phosphorylated Aurora-A with and without a 43-residue domain of TPX2, and that TPX2 pulls the activation segment and buries the phosphothreonine without a global conformational change; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Structural basis of Aurora-A activation by TPX2 at the mitotic spindle",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2003
+  },
+  {
+   "authors": [
+    "Berman HM",
+    "Westbrook J",
+    "Feng Z",
+    "Gilliland G",
+    "Bhat TN",
+    "Weissig H"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E052",
+   "identifiers": {
+    "doi": "10.1093/nar/28.1.235",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "10592235",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1093/nar/28.1.235) on 2026-11-30; cited for the archive from which the mmCIF files of this study were taken; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "The Protein Data Bank",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2000
+  },
+  {
+   "authors": [
+    "UniProt Consortium"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E053",
+   "identifiers": {
+    "doi": "10.1093/nar/gkae1010",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1093/nar/gkae1010) on 2026-11-30; cited for the accessions, sequences and organism records used in this study; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "UniProt: the Universal Protein Knowledgebase in 2025",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2025
+  },
+  {
+   "authors": [
+    "Steinegger M",
+    "Söding J"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E054",
+   "identifiers": {
+    "doi": "10.1038/nbt.3988",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "29035372",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1038/nbt.3988) on 2026-11-30; cited for the program that searched the 117 sequences against each other; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2017
+  },
+  {
+   "authors": [
+    "Smith TF",
+    "Waterman MS"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E055",
+   "identifiers": {
+    "doi": "10.1016/0022-2836(81)90087-5",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "7265238",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1016/0022-2836(81)90087-5) on 2026-11-30; cited for the local alignment used to map chains to UniProt; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Identification of common molecular subsequences",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 1981
+  },
+  {
+   "authors": [
+    "Henikoff S",
+    "Henikoff JG"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E056",
+   "identifiers": {
+    "doi": "10.1073/pnas.89.22.10915",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "1438297",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1073/pnas.89.22.10915) on 2026-11-30; cited for the BLOSUM62 matrix used by that alignment; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Amino acid substitution matrices from protein blocks",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 1992
+  },
+  {
+   "authors": [
+    "Shrake A",
+    "Rupley JA"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E057",
+   "identifiers": {
+    "doi": "10.1016/0022-2836(73)90011-9",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "4760134",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1016/0022-2836(73)90011-9) on 2026-11-30; cited for the algorithm of the solvent accessibility of group G; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Environment and exposure to solvent of protein atoms. Lysozyme and insulin",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 1973
+  },
+  {
+   "authors": [
+    "Rogers D",
+    "Hahn M"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E058",
+   "identifiers": {
+    "doi": "10.1021/ci100050t",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "20426451",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1021/ci100050t) on 2026-11-30; cited for the fingerprints used to compare the probe fragments with the ligand codes of the labels; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Extended-connectivity fingerprints",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2010
+  },
+  {
+   "authors": [
+    "Loshchilov I",
+    "Hutter F"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E059",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": "https://arxiv.org/abs/1711.05101"
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/) on 2026-11-30; record read at arxiv.org/abs/1711.05101; cited for the optimiser that trained every model of this study; the full text was not opened",
+   "source_type": "conference_paper",
+   "title": "Decoupled weight decay regularization",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2019
+  },
+  {
+   "authors": [
+    "Ansel J",
+    "Yang E",
+    "He H",
+    "Gimelshein N",
+    "Jain A",
+    "Voznesensky M"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E060",
+   "identifiers": {
+    "doi": "10.1145/3620665.3640366",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1145/3620665.3640366) on 2026-11-30; cited for the library in which the models were trained; the full text was not opened",
+   "source_type": "conference_paper",
+   "title": "PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2024
+  },
+  {
+   "authors": [
+    "Wolf T",
+    "Debut L",
+    "Sanh V",
+    "Chaumond J",
+    "Delangue C",
+    "Moi A"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E061",
+   "identifiers": {
+    "doi": "10.18653/v1/2020.emnlp-demos.6",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.18653/v1/2020.emnlp-demos.6) on 2026-11-30; cited for the library that ran ESM-2; the full text was not opened",
+   "source_type": "conference_paper",
+   "title": "Transformers: state-of-the-art natural language processing",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2020
+  },
+  {
+   "authors": [
+    "Pedregosa F",
+    "Varoquaux G",
+    "Gramfort A",
+    "Michel V",
+    "Thirion B",
+    "Grisel O"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E062",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "Journal of Machine Learning Research 2011;12:2825-2830, a journal without a DOI; cited for the functions that compute every average precision, every AUROC and every curve of this study; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Scikit-learn: machine learning in Python",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2011
+  },
+  {
+   "authors": [
+    "Saito T",
+    "Rehmsmeier M"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E063",
+   "identifiers": {
+    "doi": "10.1371/journal.pone.0118432",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "25738806",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states that the visual interpretation of a ROC plot can be deceptive on an imbalanced data set and that a precision-recall plot evaluates the share of true positives among the positive predictions; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2015
+  },
+  {
+   "authors": [
+    "Jakubec D",
+    "Škoda P",
+    "Krivák R",
+    "Novotný M",
+    "Hoksza D"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E064",
+   "identifiers": {
+    "doi": "10.1093/nar/gkac389",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "35609995",
+    "url": ""
+   },
+   "locator": "; abstract read in the Europe PMC record on 2026-11-30: the abstract states that PrankWeb 3 predicts binding sites for structures of the AlphaFold model database when no experimental structure is available; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "PrankWeb 3: accelerated ligand-binding site predictions for experimental and modelled protein structures",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2022
+  },
+  {
+   "authors": [
+    "Jumper J",
+    "Evans R",
+    "Pritzel A",
+    "Green T",
+    "Figurnov M",
+    "Ronneberger O"
+   ],
+   "confidentiality": "public",
+   "evidence_id": "E065",
+   "identifiers": {
+    "doi": "10.1038/s41586-021-03819-2",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "34265844",
+    "url": ""
+   },
+   "locator": "Bibliographic record read by Claude in Crossref (api.crossref.org/works/10.1038/s41586-021-03819-2) on 2026-11-30; cited for the model whose pair representation AF2BIND reads and whose predicted structures the profile of P2Rank was made for; the full text was not opened",
+   "source_type": "journal_article",
+   "title": "Highly accurate protein structure prediction with AlphaFold",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": 2021
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E066",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/: m4_controls_summary_2026-11-30.md (sha256 73f22c6876cb874098c6376cd5fe532dc3825e2f64dd418bed0ff3bb11660298); e1_scores_typeIV58_2026-11-30_m4_seed2026.md (sha256 b0b5b3c5fb668a2aaaa47bb7d35b36e9dec110c45be567ac11f5373190e7f7f6); e1_scores_typeIV58_2026-11-30_m4_seed2027.md (sha256 fbe12d7c0935d0b10d59c8074b550ad04a98e56548ec132cfe6593b2ec7b62f5); e1_scores_typeIV58_2026-11-30_m4_seed2028.md (sha256 f3bf0d55f0d3eaec098ef9ec60c3b53848b1d215849e232a066701b3900a23d6); tools/m4_shuffle_features.py, tools/m4_run.py, tools/e0_train_typeIV.py, tools/e1_score_typeIV58.py, tools/e2_summary.py; the per-seed files carry the sha256 of every prediction file and record that every average precision and AUROC equals scikit-learn; 20_ke_hoach_m4_m5.md",
+   "source_type": "other",
+   "title": "Project test scores of the two controls of the Boltz-2 groups on the 58 proteins: each group shuffled across proteins, the three shuffled together, and an ESM2+MCNN of the same size with no Boltz-2 input, three training seeds (2026, 2027, 2028)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E067",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/aurka_m5_null_2026-11-30.txt (sha256 8a5ef1a5c96f4e900649c22d6155468fa6062dca54702dbafa238cff48196500); tools/m5_null_aurka.py, tools/case_score.py, tools/c6_score_case.py; read from the stored out-of-fold scores experiments/pred/caseSGQ-s{2026,2027,2028}.tsv, with no model run",
+   "source_type": "other",
+   "title": "Project counts of the AURKA case under the second null: positive residues of the label among the k highest scores of the wild type and the two expected numbers, three training seeds",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E068",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/aurka_model_compare_2026-11-29.txt (sha256 482d3cc5e3279518a20cbfe64474996df1ec34260415f3eb86d2e6d600fe61a3); tools/case_compare_models.py, tools/c6_score_case.py; 17_mutation_pocket_test.md section 5l",
+   "source_type": "other",
+   "title": "Project scores of the six models of this study and of the two published models on the AURKA case, part A only (residues of the second pocket among the k highest scores and average precision)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E069",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/experiments/results/m7_druglike_2026-11-30.md (sha256 4df60bc162ef78c8945ced96c56bb8a2e57c63f3b6718ff3fe59c287b74637c0); tools/m7_score_druglike.py, tools/e1_score_typeIV58.py, tools/report_metrics.py; the file lists the sha256 of the 18 prediction files it read and records that every average precision and AUROC of the main model equals scikit-learn; the two labels are the columns pos and pos_drug of dataset_v2/c1_protein_labels_typeIV58.tsv",
+   "source_type": "other",
+   "title": "Project test scores of the six models against the full label and against the drug-like label, on the 44 proteins that have a drug-like positive residue, three training seeds (2026, 2027, 2028)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E070",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/pocket_ranking/02_rules_label_2026-12-01.md (sha256 f8bcb78cc2fe71cee4966dc3f62b15b25c4377f14da58e329ca81c0e6ae83e6f); boltz_direction/pocket_ranking/04_rules_pocket_2026-12-01.md (sha256 2fdd0be9ef8627cb25102a065285a16988370dcfcb3526ad3e82ebcbe6369739); boltz_direction/pocket_ranking/results/a1_summary_2026-12-01_pdbfull_res3.txt (sha256 05eb54629e5fe5790b8648c7038909b26df231568bf8de68aef5448fe27f0215); boltz_direction/pocket_ranking/results/a4_summary_2026-12-01.txt (sha256 a279dccada94e2c69fbdf2bcb760f879492b5e89d36e1095a2c8ac1ab237d100); boltz_direction/pocket_ranking/results/b1_summary_2026-12-01_res3.txt (sha256 812adffdddd6bf297ecb9152879bba3c32619b8f922b8499906436ed335968e4)",
+   "source_type": "other",
+   "title": "Project residue states, reference pockets, ATP pockets and distance strata of the pocket-level analysis (2026-12-01)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E071",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/pocket_ranking/05_rules_predicted_pocket_2026-12-01.md (sha256 85b08dc7415787396c488b85baf65ea707fadab3e2928901f3b3a7ee23908779); boltz_direction/pocket_ranking/tools/c1_pocket_ranking.py (sha256 8b6f2364c699e690fcdb2bdef584ccb41de677a92542455ae0608d613f322d76); boltz_direction/pocket_ranking/results/c1_main_table_2026-12-01.md (sha256 1e6f9e220f6e068572c2a38af63694bd26d59a8e2052114e89621cbf8ab26d97); boltz_direction/pocket_ranking/results/c2_diag_pockets_2026-12-01.md (sha256 c1c502cb9d8d070e5eac13a93c84367bc73da0fc975d9a56fdb24974616f648a)",
+   "source_type": "other",
+   "title": "Project predicted-pocket rules and pocket hit rates on the sequence-cluster split (2026-12-01)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E072",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/pocket_ranking/06_rules_split_2026-12-01.md (sha256 c1eaf5cc4f6c899a1d8db8dbfc161593c1c2903894e60db7d4d8af1ae6aa9079); boltz_direction/pocket_ranking/07_rules_split_clean_2026-12-01.md (sha256 d1e6889ad597a001d75471f4c4003fcfceb835cc14f8a4a9b1253021c4b9728b); boltz_direction/pocket_ranking/results/d1_domain_split_2026-12-01.txt (sha256 50811c00e24e0878892df1e5f40aa721027d173f40fd8f80cc129e222fdb7418); boltz_direction/pocket_ranking/results/d2_leak_2026-12-01.md (sha256 4a0fc151cc427c883cc8e25f4577050e4b9a4c8a2848eae9a89665d0455d2a8f); boltz_direction/pocket_ranking/results/d3_split_summary_2026-12-01.txt (sha256 920838f752166f37eaf4c8b021de5f9493dbdb555f09cd561b5081513882c650); boltz_direction/pocket_ranking/tools/d4_retrain_clean.py (sha256 caa9f6210eddc243d3afdcab87b26455d3868a2d941e977e3cf70eeb890a584b); boltz_direction/pocket_ranking/results/c1_main_table_2026-12-01_res3_clean.md (sha256 d04943a46f184b638c23aa4d3b81af50634093b8f74c0a80540d17938ab6c762)",
+   "source_type": "other",
+   "title": "Project catalytic-domain audit of the split, retraining on domain clusters and pocket hit rates on them (2026-12-01)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E073",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/pocket_ranking/08_rules_measure_sensitivity_2026-12-01.md (sha256 2716b3bffa808ed5ec119d6a940f3960715350057d83c28d61a2290915c8939b); boltz_direction/pocket_ranking/tools/d6_measure_sensitivity.py (sha256 6c5fd17218c45c983a648a42dab69a4f5b79730c0ca0adc61882de163937da8b); boltz_direction/pocket_ranking/results/d6_tables_2026-12-01.md (sha256 ac4babcebc3a6553476941d6f157a76faf839b095842b396bba3551d3cb45643)",
+   "source_type": "other",
+   "title": "Project exploratory check of other ways to build and match candidate pockets (2026-12-01)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  },
+  {
+   "authors": [],
+   "confidentiality": "public",
+   "evidence_id": "E074",
+   "identifiers": {
+    "doi": "",
+    "isbn": "",
+    "pmcid": "",
+    "pmid": "",
+    "url": ""
+   },
+   "locator": "boltz_direction/pocket_ranking/05_rules_predicted_pocket_2026-12-01.md (sha256 85b08dc7415787396c488b85baf65ea707fadab3e2928901f3b3a7ee23908779); boltz_direction/pocket_ranking/tools/d7_declared_checks.py (sha256 eb4fb84b19577c717295633355c512479bf37a039c626dd0bb733afdda6a62f3); boltz_direction/pocket_ranking/results/d7_counts_2026-12-01.tsv (sha256 a57a524295616fa06242bf770b79e8dfc2c31d50e4e7e0814ab7377cc8860558)",
+   "source_type": "other",
+   "title": "Project completion of the checks declared with the pocket rules, coverage and rank of the ATP candidate (2026-12-01)",
+   "verification": {
+    "source_opened": false,
+    "status": "unverified",
+    "verified_by": "",
+    "verified_on": ""
+   },
+   "year": null
+  }
+ ]
+}

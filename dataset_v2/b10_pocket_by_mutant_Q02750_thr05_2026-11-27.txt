@@ -1,0 +1,73 @@
+selftest ok
+
+Q02750: chuoi UniProt 393 residue
+1513 file, 96 cau truc dung duoc, 4 chuoi bi bo (khong map duoc hoac identity < 0,9)
+201 ban sao ligand >= 15 nguyen tu; 32 cau truc co dot bien, 64 WT hoac khong ro
+dot bien khong chuyen duoc sang so UniProt: ['D587E', 'F559E', 'Q156R', 'R563A', 'S265N', 'S266K', 'S365A', 'Y267F']
+
+tui   copy  ligand  dang  loi  hop  Jmin  dai residue
+1      114      15     8   12   40  0.52  74-225
+2       86      36     3   25   39  0.68  77-234
+3        1       1     1    5    5  1.00  87-130
+
+=== cung MOT ma ligand, >=2 dang dot bien (phep so co doi chung) ===
+tui  ligand  dang  loi  hop  Jmin   cac dang
+1    ACP         2   21   24  0.88  ?; WT
+2    A1AHE       2   22   26  0.85  S218A+S222A; WT
+2    CHU         2   21   25  0.84  WT; S218A+S222A
+1    ANP         3   23   28  0.82  WT; S218D+S222D+S298A+T292; S218A+S222A
+1    ATP         2   19   24  0.79  WT; ?
+2    3EW         2   14   19  0.74  WT; S218A+S222A
+1    ADP         3   18   26  0.72  ?; WT; S218A+S222A
+2    LCJ         2   16   24  0.67  S218A+S222A; WT
+2    4BM         3   13   20  0.65  ?; WT; S218A+S222A
+2    EUI         3   13   22  0.62  ?; WT; S218A+S222A
+1    AGS         4   16   32  0.57  ?; S298A+T292A; S218A+S222A; WT
+
+=== residue bi dot bien co NAM TRONG tui cua thuoc khong ===
+tui  ligand  dot bien       trong tui  cau truc
+1    5U5     S298N          ngoai      5EYM
+1    5U5     S299K          ngoai      5EYM
+1    5U5     Y300F          ngoai      5EYM
+1    ADP     S218A          ngoai      6NYB
+1    ADP     S222A          ngoai      6NYB
+1    AGS     S298A          ngoai      3W8Q
+1    AGS     T292A          ngoai      3W8Q
+1    AGS     S218A          ngoai      6Q0J
+1    AGS     S222A          ngoai      6Q0J
+1    ANP     S218D          ngoai      5YT3
+1    ANP     S222D          ngoai      5YT3
+1    ANP     S298A          ngoai      5YT3
+1    ANP     T292A          ngoai      5YT3
+1    ANP     S218A          ngoai      6PP9
+1    ANP     S222A          ngoai      6PP9
+1    E62     S298N          ngoai      5HZE
+1    E62     S299K          ngoai      5HZE
+1    E62     Y300F          ngoai      5HZE
+1    FZC     S298N          ngoai      7XLP
+1    FZC     S299K          ngoai      7XLP
+1    FZC     Y300K          ngoai      7XLP
+1    GIK     S298N          ngoai      7XNC
+1    GIK     S299K          ngoai      7XNC
+1    GIK     Y300K          ngoai      7XNC
+1    WNT     S298A          ngoai      8YP4
+1    WNT     T286A          ngoai      8YP4
+1    WNT     T292A          ngoai      8YP4
+2    3EW     S218A          ngoai      7M0T
+2    3EW     S222A          ngoai      7M0T
+2    4BM     S218A          ngoai      7M0X
+2    4BM     S222A          ngoai      7M0X
+2    A1AHE   S218A          ngoai      9AXA
+2    A1AHE   S222A          ngoai      9AXA
+2    CHU     S218A          ngoai      7M0Z
+2    CHU     S222A          ngoai      7M0Z
+2    EUI     S218A          ngoai      7M0V
+2    EUI     S222A          ngoai      7M0V
+2    LCJ     S218A          ngoai      13DV
+2    LCJ     S222A          ngoai      13DV
+2    QO7     S218A          ngoai      7M0U
+2    QO7     S222A          ngoai      7M0U
+2    QOA     S218A          ngoai      7M0W
+2    QOA     S222A          ngoai      7M0W
+2    QOM     S218A          ngoai      7M0Y
+2    QOM     S222A          ngoai      7M0Y

@@ -1,0 +1,19 @@
+A3: ligand drug-like khong co nhan lop Kincore - trong hay ngoai khe ATP (2026-12-04)
+nguon: 150 entry structures_mut/ cua tap curate 44 protein; pocket ATP tu b1_pockets_2026-12-01.tsv
+entry co it nhat mot ban sao dat R1 va khong co nhan lop: 39
+tong ban sao ligand xet: 27
+
+Phan tang theo P3:
+  T3 (>= 10 A): 3 ban sao, trong do 0 KHONG co residue nao da la positive
+  T2 (5-10 A): 1 ban sao, trong do 0 KHONG co residue nao da la positive
+  khong do duoc (chuoi khong co residue pocket ATP): 7 ban sao, trong do 6 KHONG co residue nao da la positive
+  T0 (chong lap pocket ATP): 16 ban sao, trong do 15 KHONG co residue nao da la positive
+
+NGOAI khe ATP (T2 hoac T3), va KHONG residue nao da la positive = ung vien bi bo sot: 0 ban sao, 0 ma thanh phan
+
+chuoi khong co residue pocket ATP (domain khac?), va KHONG residue nao da la positive = ung vien bi bo sot: 6 ban sao, 1 ma thanh phan
+  4IP  6 ban sao, 28 nguyen tu nang, toi da 13 residue tiep xuc, Jaccard cao nhat voi ref_distal 0.0, protein: BTK
+
+0 entry bo qua: []
+KHONG gan nhan gi o day: 985 positive cua giai doan A khong bi cham, dataset_v2/ khong bi ghi.
+Bang: pocket_ranking/results_long6/58/a3_newlig_site_2026-12-04.tsv

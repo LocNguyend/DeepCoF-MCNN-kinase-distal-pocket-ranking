@@ -1,0 +1,6 @@
+S1 split domain: 44 protein, 35 cum domain (d3_split_k5_clean), duong 984
+fold 0: test 5 protein / 180 duong, validation 8 protein / 160 duong, train 31 protein / 644 duong
+fold 1: test 8 protein / 232 duong, validation 7 protein / 156 duong, train 29 protein / 596 duong
+fold 2: test 10 protein / 99 duong, validation 7 protein / 167 duong, train 27 protein / 718 duong
+fold 3: test 9 protein / 227 duong, validation 7 protein / 138 duong, train 28 protein / 619 duong
+fold 4: test 12 protein / 246 duong, validation 6 protein / 143 duong, train 26 protein / 595 duong

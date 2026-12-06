@@ -1,0 +1,118 @@
+uniprot	gene	length	tier	role	n_pos_pre	n_pos_post	removed_from_train_because
+A0A2I0BRS6	CK2024380	561	new	test	0	2	
+A0A811MC32	RIPK	441	new	test	0	4	
+A5H025	RNASEL	743	pre_only	train	18	0	
+A9UJZ9	P38A	389	pre_only	not used	8	0	similar to test protein MAPK14 (P47811)
+A9VBW0	RTKC8	1911	new	test	0	6	
+D1A2F7	TCUR0376	865	new	test	0	20	
+O00311	CDC7	574	pre_only	validation	4	0	
+O14733	MAP2K7	419	pre_only	train	13	0	
+O14757	CHEK1	476	pre_only	validation	23	0	
+O14965	AURKA	403	known	test	45	42	same protein as a test protein
+O14976	GAK	1311	pre_only	validation	12	0	
+O15530	PDPK1	556	known	test	27	12	same protein as a test protein
+O49839	PBL2	426	pre_only	train	5	0	
+O54874	CDC42BPA	1732	pre_only	train	11	0	
+O60674	JAK2-2	1132	pre_only	train	11	0	
+O75385	ULK1	1050	pre_only	train	10	0	
+O75460	ERN1	977	pre_only	train	22	0	
+O75582	RPS6KA5-2	802	pre_only	train	5	0	
+O75716	STK16	305	pre_only	train	6	0	
+P00517	PRKACA	351	pre_only	not used	24	0	similar to test protein PRKACA (P25321)
+P00519	ABL1	1130	known	test	57	18	same protein as a test protein
+P00520	ABL1	1123	pre_only	not used	21	0	similar to test protein ABL1 (P00519)
+P00523	SRC	533	pre_only	not used	23	0	similar to test protein SRC (P12931)
+P00533	EGFR	1210	known	test	56	46	same protein as a test protein
+P04629	NTRK1	796	pre_only	train	37	0	
+P05132	PRKACA	351	pre_only	not used	5	0	similar to test protein PRKACA (P25321)
+P06243	CDC7	507	pre_only	train	7	0	
+P07332	FES	822	pre_only	train	10	0	
+P07333	CSF1R	972	pre_only	train	4	0	
+P08069	IGF1R	1367	pre_only	train	31	0	
+P08581	MET	1390	pocket	test	0	42	
+P10721	KIT	976	pocket	test	0	11	
+P11309	PIM1	313	pre_only	train	15	0	
+P12931	SRC	536	pocket	test	0	17	
+P15056	BRAF	766	pre_only	train	3	0	
+P17612	PRKACA	351	pre_only	not used	8	0	similar to test protein PRKACA (P25321)
+P18654	RPS6KA3-2	740	pre_only	train	4	0	
+P19784	CSNK2A2	350	known	test	16	66	same protein as a test protein
+P21802	FGFR2	821	pocket	test	0	2	
+P22607	FGFR3	806	pocket	test	0	7	
+P24941	CDK2	298	known	test	89	76	same protein as a test protein
+P25321	PRKACA	351	known	test	93	106	same protein as a test protein
+P27361	MAPK3	379	pre_only	not used	9	0	similar to test protein MAPK1 (P28482)
+P27448	MARK3	753	pocket	test	0	6	
+P28482	MAPK1	360	known	test	102	13	same protein as a test protein
+P29320	EPHA3	983	pre_only	train	13	0	
+P29597	TYK2-12	1187	pre_only	train	15	0	
+P29678	MAP2K1	393	pre_only	not used	25	0	similar to test protein MAP2K1 (Q02750)
+P31749	AKT1	480	known	test	29	29	same protein as a test protein
+P31751	AKT2	481	pocket	test	0	24	
+P32361	IRE1	1115	pre_only	train	8	0	
+P33981	TTK	857	pre_only	train	10	0	
+P36507	MAP2K2	400	pre_only	not used	18	0	similar to test protein MAP2K1 (Q02750)
+P42684	ABL2	1182	pre_only	not used	32	0	similar to test protein ABL1 (P00519)
+P45983	MAPK8	427	known	test	21	8	same protein as a test protein
+P47811	MAPK14	360	known	test	116	9	same protein as a test protein
+P49137	MAPKAPK2	400	pre_only	validation	15	0	
+P49336	CDK8	464	pre_only	train	24	0	
+P49759	CLK1	484	pre_only	train	15	0	
+P49841	GSK3B	420	pocket	test	0	10	
+P50613	CDK7	346	pocket	test	0	8	
+P52332	JAK1-12	1153	pre_only	train	5	0	
+P53355	DAPK1	1430	pocket	test	0	3	
+P53667	LIMK1	647	pre_only	train	23	0	
+P53671	LIMK2	638	pre_only	train	20	0	
+P53779	MAPK10	464	known	test	25	14	same protein as a test protein
+P54645	PRKAA1	559	pre_only	not used	13	0	similar to test protein PRKAA2 (P54646)
+P54646	PRKAA2	552	known	test	12	12	same protein as a test protein
+P68400	CSNK2A1	391	known	test	113	36	same protein as a test protein
+P9WI73	PKNG	750	pre_only	validation	4	0	
+P9WI81	PKNB	626	pre_only	train	6	0	
+P9WI83	PKNA	431	pre_only	train	8	0	
+Q02750	MAP2K1	393	known	test	40	31	same protein as a test protein
+Q04771	ACVR1	509	known	test	176	1	same protein as a test protein
+Q05397	PTK2	1052	pre_only	train	17	0	
+Q06187	BTK	659	pre_only	train	18	0	
+Q06486	CSNK1D	415	pre_only	train	9	0	
+Q08345	DDR1	913	pre_only	train	29	0	
+Q08467	CKA1	409	pocket	test	0	5	
+Q08881	ITK	620	pre_only	train	18	0	
+Q12866	MERTK	999	pre_only	train	22	0	
+Q13043	STK4	487	pre_only	train	4	0	
+Q13131	PRKAA1	559	pre_only	not used	14	0	similar to test protein PRKAA2 (P54646)
+Q13153	PAK1	545	pre_only	not used	23	0	similar to test protein PAK2 (Q13177)
+Q13164	MAPK7	816	pre_only	train	13	0	
+Q13177	PAK2	524	new	test	0	1	
+Q13546	RIPK1	671	known	test	26	28	same protein as a test protein
+Q13627	DYRK1A	763	pre_only	train	7	0	
+Q13873	BMPR2	1038	pre_only	train	4	0	
+Q13976	PRKG1	671	pocket	test	0	30	
+Q16539	MAPK14	360	known	test	62	35	same protein as a test protein
+Q23551	TWITCHIN	7158	pre_only	validation	7	0	
+Q24324	DSOR1	396	new	test	0	10	
+Q2PAY2	ROP18	554	pre_only	train	18	0	
+Q3TUA9	POMK	349	pre_only	validation	7	0	
+Q3UHJ0	AAK1	959	pre_only	train	9	0	
+Q3ZC95	BTK	659	pre_only	train	8	0	
+Q58530	BUD32	535	pre_only	validation	42	0	
+Q5U3W1	POMK	347	pre_only	validation	3	0	
+Q6PHR2	ULK3	472	pre_only	train	9	0	
+Q6XHB2	ROCO4	1726	pre_only	validation	6	0	
+Q8IU85	CAMK1D	385	pre_only	train	8	0	
+Q8NB16	MLKL	471	pre_only	train	3	0	
+Q8VDF3	DAPK2	370	pre_only	train	4	0	
+Q92918	MAP4K1	833	pocket	test	0	31	
+Q93VD3	CIPK23	482	pre_only	train	12	0	
+Q99558	MAP3K14	947	pocket	test	0	5	
+Q99986	VRK1	396	pocket	test	0	14	
+Q9EQY0	ERN1	977	pre_only	train	9	0	
+Q9H4A3	WNK1	2382	pre_only	train	20	0	
+Q9HCP0	CSNK1G1	422	pre_only	train	15	0	
+Q9LSI9	BIR2	605	pre_only	validation	1	0	
+Q9NSY1	BMP2K	1161	pre_only	train	7	0	
+Q9NWZ3	IRAK4	460	pre_only	validation	17	0	
+Q9UK32	RPS6KA6-1	745	pre_only	train	12	0	
+Q9UM73	ALK	1620	pre_only	validation	26	0	
+Q9Y5S2	CDC42BPB	1711	pre_only	train	2	0	

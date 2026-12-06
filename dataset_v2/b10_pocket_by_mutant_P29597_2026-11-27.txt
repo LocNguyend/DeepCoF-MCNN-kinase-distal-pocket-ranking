@@ -1,0 +1,117 @@
+selftest ok
+
+P29597: chuoi UniProt 1187 residue
+1365 file, 50 cau truc dung duoc, 2 chuoi bi bo (khong map duoc hoac identity < 0,9)
+73 ban sao ligand >= 15 nguyen tu; 20 cau truc co dot bien, 30 WT hoac khong ro
+dot bien khong chuyen duoc sang so UniProt: ['S1016A']
+
+tui   copy  ligand  dang  loi  hop  Jmin  dai residue
+1       43      21     2   15   29  0.52  595-775
+2       30      28     6   12   31  0.52  901-1043
+
+=== cung MOT ma ligand, >=2 dang dot bien (phep so co doi chung) ===
+tui  ligand  dang  loi  hop  Jmin   cac dang
+2    IZA         2   16   18  0.89  C1142A+C936A+E971A+K97; ?
+
+=== residue bi dot bien co NAM TRONG tui cua thuoc khong ===
+tui  ligand  dot bien       trong tui  cau truc
+1    2TT     D1023N         ngoai      4OLI
+2    0X2     D1023N         ngoai      4GFO
+2    0X5     C1142A         ngoai      4GIH
+2    0X5     C936A          ngoai      4GIH
+2    0X5     D1023N         ngoai      4GIH
+2    0X5     E971A          ngoai      4GIH
+2    0X5     K972A          ngoai      4GIH
+2    0X5     Q969A          ngoai      4GIH
+2    0X6     C1142A         ngoai      4GII
+2    0X6     C936A          ngoai      4GII
+2    0X6     D1023N         ngoai      4GII
+2    0X6     E971A          ngoai      4GII
+2    0X6     K972A          ngoai      4GII
+2    0X6     Q969A          ngoai      4GII
+2    0XH     C1142A         ngoai      4GJ2
+2    0XH     C936A          ngoai      4GJ2
+2    0XH     D1023N         ngoai      4GJ2
+2    0XH     E971A          ngoai      4GJ2
+2    0XH     K972A          ngoai      4GJ2
+2    0XH     Q969A          ngoai      4GJ2
+2    0XP     C1142A         ngoai      4GJ3
+2    0XP     C936A          ngoai      4GJ3
+2    0XP     D1023N         ngoai      4GJ3
+2    0XP     E971A          ngoai      4GJ3
+2    0XP     K972A          ngoai      4GJ3
+2    0XP     Q969A          ngoai      4GJ3
+2    2TT     D1023N         ngoai      4OLI
+2    2YK     C1142A         ngoai      4PY1
+2    2YK     C936A          ngoai      4PY1
+2    2YK     E971A          ngoai      4PY1
+2    2YK     K972A          ngoai      4PY1
+2    2YK     Q969A          ngoai      4PY1
+2    9T6     C1142A         ngoai      6AAM
+2    9T6     C936A          ngoai      6AAM
+2    9T6     D1023N         ngoai      6AAM
+2    9T6     E971A          ngoai      6AAM
+2    9T6     I1114L         ngoai      6AAM
+2    9T6     K972A          ngoai      6AAM
+2    9T6     Q969A          ngoai      6AAM
+2    9ZS     C1142A         ngoai      5WAL
+2    9ZS     C936A          ngoai      5WAL
+2    9ZS     D1023N         ngoai      5WAL
+2    9ZS     E971A          ngoai      5WAL
+2    9ZS     K972A          ngoai      5WAL
+2    9ZS     Q969A          ngoai      5WAL
+2    ADP     C1142A         ngoai      4GVJ
+2    ADP     C936A          ngoai      4GVJ
+2    ADP     E971A          ngoai      4GVJ
+2    ADP     K972A          ngoai      4GVJ
+2    ADP     Q969A          ngoai      4GVJ
+2    G4J     C1142A         ngoai      6DBM
+2    G4J     C936A          ngoai      6DBM
+2    G4J     E971A          ngoai      6DBM
+2    G4J     K972A          ngoai      6DBM
+2    G4J     Q969A          ngoai      6DBM
+2    G5D     C1142A         ngoai      6DBK
+2    G5D     C936A          ngoai      6DBK
+2    G5D     E971A          ngoai      6DBK
+2    G5D     K972A          ngoai      6DBK
+2    G5D     Q969A          ngoai      6DBK
+2    IZA     C1142A         ngoai      3LXP
+2    IZA     C936A          ngoai      3LXP
+2    IZA     E971A          ngoai      3LXP
+2    IZA     K972A          ngoai      3LXP
+2    IZA     Q969A          ngoai      3LXP
+2    MI1     C1142A         ngoai      3LXN
+2    MI1     C936A          ngoai      3LXN
+2    MI1     E971A          ngoai      3LXN
+2    MI1     K972A          ngoai      3LXN
+2    MI1     Q969A          ngoai      3LXN
+2    R4S     C1142A         ngoai      6VNY
+2    R4S     C936A          ngoai      6VNY
+2    R4S     E971A          ngoai      6VNY
+2    R4S     K972A          ngoai      6VNY
+2    R4S     Q969A          ngoai      6VNY
+2    R4V     C1142A         ngoai      6VNX
+2    R4V     C936A          ngoai      6VNX
+2    R4V     E971A          ngoai      6VNX
+2    R4V     K972A          ngoai      6VNX
+2    R4V     Q969A          ngoai      6VNX
+2    R4Y     C1142A         ngoai      6VNV
+2    R4Y     C936A          ngoai      6VNV
+2    R4Y     E971A          ngoai      6VNV
+2    R4Y     K972A          ngoai      6VNV
+2    R4Y     Q969A          ngoai      6VNV
+2    R5D     C1142A         ngoai      6VNS
+2    R5D     C936A          ngoai      6VNS
+2    R5D     E971A          ngoai      6VNS
+2    R5D     K972A          ngoai      6VNS
+2    R5D     Q969A          ngoai      6VNS
+2    UWM     C1142A         ngoai      6X8G
+2    UWM     C936A          ngoai      6X8G
+2    UWM     E971A          ngoai      6X8G
+2    UWM     K972A          ngoai      6X8G
+2    UWM     Q969A          ngoai      6X8G
+2    UWP     C1142A         ngoai      6X8F
+2    UWP     C936A          ngoai      6X8F
+2    UWP     E971A          ngoai      6X8F
+2    UWP     K972A          ngoai      6X8F
+2    UWP     Q969A          ngoai      6X8F

@@ -1,0 +1,18 @@
+C1 merge by protein, label V0 (any Kincore Type3/Allosteric ligand), 2026-11-24
+ligand rows 1471 in 831 entries; proteins 117; table: dataset_v2/c1_protein_labels.tsv
+contact residues (counted per ligand row) 13912; mapped to a UniProt position 13900; not mapped 12 (0.09%)
+chains 1121; route of the mapping: {'deposited': 1059, 'alignment': 60, 'structure': 2}
+identity of the structure with UniProt at the mapped position (chains that kept a mapping): median 1.000, at least 0.95: 1120, 0.9 to 0.95: 1
+chains DROPPED (contacts unmapped): 0: 
+proteins without a UniProt sequence (numbering and sequence of the structure): ['A9UJZ9']
+proteins that lost more than a fifth of their contacts: 
+tiers (proteins): {'new': 6, 'pre_only': 78, 'known': 18, 'pocket': 15}   (b8 V0 merged: pocket 15, known 18, new 6)
+MEK1 3DV3 chain A, Type3 ligand rows in UniProt numbering: [80, 97, 115, 118, 127, 141, 143, 189, 208, 209, 210, 211, 212, 215, 216, 219]  == the 16 residues of the old example: True
+tier pocket   proteins  15  median positives before the cutoff   0.0  after  10.0  after, drug-like only   2.0  after and new vs before  10.0  median length 753
+tier known    proteins  18  median positives before the cutoff  50.5  after  28.5  after, drug-like only  24.5  after and new vs before   4.5  median length 415
+tier new      proteins   6  median positives before the cutoff   0.0  after   5.0  after, drug-like only   3.0  after and new vs before   5.0  median length 542
+tier pre_only proteins  78  median positives before the cutoff  11.0  after   0.0  after, drug-like only   0.0  after and new vs before   0.0  median length 642
+SRC P00523 tier pre_only: length 533, positives before 23, after 0 (drug-like 0): after = 
+SRC P12931 tier pocket: length 536, positives before 0, after 17 (drug-like 17): after = 279,280,281,282,283,284,298,300,389,391,394,407,410,411,414,419,426
+AKT2 P31751 tier pocket: length 481, positives before 0, after 24 (drug-like 24): after = 17,18,53,79,80,82,84,200,204,207,212,213,265,266,269,271,272,273,274,275,291,292,293,299
+KIT P10721 tier pocket: length 976, positives before 0, after 11 (drug-like 11): after = 570,572,573,574,643,787,788,789,791,847,848
