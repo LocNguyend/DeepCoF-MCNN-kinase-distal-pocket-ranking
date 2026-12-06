@@ -35,11 +35,11 @@ The scores of the studies described in the Introduction were obtained on another
 
 ### 4.5 Ranking distal ligand-binding pockets
 
-With the ATP candidate set aside, every method missed the reference pockets in most kinases: on the sequence-cluster split the highest Top-3 hit rate was that of DeepCoF-MCNN, 0.302 ± 0.000 by density peaks and 0.326 ± 0.047 by mean-shift, against 0.209 for P2Rank and 0.256 and 0.279 for the probe-only baseline with ADP, and the 95% intervals of the baselines include the values of DeepCoF-MCNN with one exception, that of P2Rank for mean-shift. {E084,E091}
+With the ATP candidate set aside, every method missed the reference pockets in most kinases: on the sequence-cluster split the highest Top-3 hit rate was that of DeepCoF-MCNN, 0.326 ± 0.047, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, and the 95% intervals of the baselines include the value of DeepCoF-MCNN with one exception, that of P2Rank. {E084,E091}
 
-The two trained models did not clearly rank above the probe contact frequencies, which are also one of their inputs: DeepCoF-MCNN was above both probe-only baselines at Top-3 and ESM2+Probe+MCNN (0.225 ± 0.054 and 0.202 ± 0.059) was below both, and the three seeds of ESM2+Probe+MCNN by density peaks ranged from 0.163 to 0.256, more than the 0.077 between the means of the two models. {E084,E091}
-Changing how candidates are built changed the picture more than changing which model scored the residues: the Top-3 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN on the sequence-cluster split were 0.078 and 0.070 with single linkage, 0.295 and 0.202 with peeling, 0.302 and 0.225 with density peaks and 0.326 and 0.202 with mean-shift, while the probe-only baseline with ADP reached 0.163 with single linkage, 0.349 with peeling, 0.256 with density peaks and 0.279 with mean-shift, and random residue scores reached 0.041 with peeling. {E084,E091}
-The two scales were added after the tables of single linkage had been seen, on the same 43 kinases and 114 reference pockets, and neither was chosen as the main one: the Top-1 and Top-3 hit rates are close, mean-shift is higher from Top-5 together with more candidates per kinase, and it falls below density peaks at a width of 5 Å or more, so the two scales do not show that one groups pockets better. {E089,E091}
+The two trained models did not clearly rank above the probe contact frequencies, which are also one of their inputs: DeepCoF-MCNN was above both probe-only baselines at Top-3 and ESM2+Probe+MCNN (0.202 ± 0.059) was below both, and the seeds of the two models differed by 0.093 and 0.116 in Top-3, about the 0.124 between their means. {E084,E091}
+Changing how candidates are built changed the picture more than changing which model scored the residues: the Top-3 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN on the sequence-cluster split were 0.078 and 0.070 with single linkage, 0.295 and 0.202 with peeling and 0.326 and 0.202 with mean-shift, while the probe-only baseline with ADP reached 0.163 with single linkage, 0.349 with peeling and 0.279 with mean-shift, and random residue scores reached 0.041 with peeling. {E084,E091}
+Mean-shift was chosen as the grouping of the results by the author, after the tables of single linkage and of density peaks had been seen, on the same 43 kinases and 114 reference pockets, because its Top-10 hit rates were higher: the Top-1 and Top-3 hit rates of the two are close, mean-shift offers more candidates per kinase, and it falls below density peaks at a width of 5 Å or more, so the choice does not show that mean-shift groups pockets better. {E089,E091}
 In the nine ways of building and matching candidates DeepCoF-MCNN was below the probe-only baseline with ADP in seven and above it in two, ESM2+Probe+MCNN was below it in all nine, and both were above random residue scores in all nine, so the models carry a signal for the position of reference pockets, but in most of the nine they do not rank above the probe contact frequencies that they receive. {E084}
 
 In most probe runs the added ADP sat in the ATP pocket, so the probe-only baseline with ADP is read as a baseline in which that pocket is largely occupied and not blocked, since fragments still came within 4.0 Å of the ADP in 150 of 396 samples. {E077}
@@ -74,11 +74,11 @@ The clusters and the folds were made on a larger set of kinases and kept for the
 Boltz-2 and the labels both come from the Protein Data Bank, so a difference caused by the features of Boltz-2 cannot be separated from memorisation, and the groups were added to the network over neighbouring residues only [11]. {E006}
 Two pairs of the 44 proteins have catalytic domains of at least 50% identity and lie in different folds of the sequence-cluster split, ABL1 with SRC and KIT with FGFR2, so the model that scored one kinase of such a pair had the other in its training or validation part. {E072}
 
-The domain-cluster split, which keeps proteins that share a catalytic domain in the same fold, was compared with the sequence-cluster split in Section 3.1 only, and it did not move the pocket hit rates in one direction on either grouping scale; the residue-level scores were not computed on domain-cluster folds, and since the training sets of the two splits differ widely, the difference is not assigned to the pairs of proteins that share a domain. {E072,E084}
-In the stratum of reference pockets farthest from the ATP core (T3, 14 kinases) DeepCoF-MCNN matched a pocket in 3, 0 and 1 and ESM2+Probe+MCNN in 2, 0 and 0 kinases in the three seeds on the sequence-cluster split with density peaks (0.095 and 0.048 on both scales), and neither matched any with single linkage. {E084,E091}
+The domain-cluster split, which keeps proteins that share a catalytic domain in the same fold, was compared with the sequence-cluster split in Section 3.1 only, and it did not move the pocket hit rates in one direction; the residue-level scores were not computed on domain-cluster folds, and since the training sets of the two splits differ widely, the difference is not assigned to the pairs of proteins that share a domain. {E072,E084}
+In the stratum of reference pockets farthest from the ATP core (T3, 14 kinases) DeepCoF-MCNN matched a pocket in 3, 0 and 1 and ESM2+Probe+MCNN in 2, 0 and 0 kinases in the three seeds on the sequence-cluster split with mean-shift (0.095 and 0.048), and neither matched any with single linkage. {E084,E091}
 With single linkage DeepCoF-MCNN and ESM2+Probe+MCNN offered about one candidate pocket per kinase, so that analysis does not measure how they rank pockets beyond the first, and the order of the methods changed with the Jaccard threshold (single linkage) and with the way the candidates were built. {E084}
-The minimum of 4 residues of a candidate was chosen by hand and no other value was tried, so the number of candidates of the two scales and the hit rates of Table 4 may depend on it. {E089,E091}
-The two scales share the 43 kinases and the 114 reference pockets that had been seen, the grid of the width σ of mean-shift was run on the sequence-cluster split only, and its main setting (σ = 4 Å, τ = 0.3) was seen in an earlier run on that split before it was fixed for this report and applied unchanged to the domain-cluster split. {E091}
+The minimum of 4 residues of a candidate was chosen by hand and no other value was tried, so the number of candidates and the hit rates of Table 4 may depend on it. {E089,E091}
+Mean-shift was chosen after its results and those of density peaks had been seen on the 43 kinases and the 114 reference pockets, the grid of the width σ was run on the sequence-cluster split only, and its main setting (σ = 4 Å, τ = 0.3) was seen in an earlier run on that split before it was fixed for this report and applied unchanged to the domain-cluster split. {E091}
 
 The structures of the probe runs were not kept, so the ADP was checked from its contact frequencies over three samples and not sample by sample. {E077}
 The publication behind each ligand was not read to separate distal binding from a demonstrated regulatory role. {E019}
@@ -97,7 +97,7 @@ A control that gives each protein the features of another protein returns the ma
 In the residue-level measures, two published predictors of ligand-binding residues, run as they are, stay below the main model on the 44 proteins and on the 14 proteins outside the lists of LBS-pLM, which shows that this label is not already covered by these tools and not that they are weak at their own task. {E083,E044}
 
 We also evaluate whether distal ligand-binding pockets of human protein kinases can be ranked once the ATP pocket is set aside, on 43 kinases with 114 reference pockets, for P2Rank, the probe contact frequencies of Boltz-2 and DeepCoF-MCNN trained on a single label, with ESM2+Probe+MCNN added as a comparison. {E084}
-With candidates built on two scales, density peaks and mean-shift, reported side by side and added after the results of single linkage had been seen, the Top-3 hit rate on the sequence-cluster split was 0.302 ± 0.000 and 0.326 ± 0.047 for DeepCoF-MCNN and 0.225 ± 0.054 and 0.202 ± 0.059 for the added comparison ESM2+Probe+MCNN, against 0.209 for P2Rank and 0.256 and 0.279 for the probe-only baseline with ADP, whose 95% intervals contain the values of DeepCoF-MCNN with one exception. {E084,E089,E091}
+With candidates built by mean-shift, chosen after the results of single linkage and of density peaks had been seen, the Top-3 hit rate on the sequence-cluster split was 0.326 ± 0.047 for DeepCoF-MCNN and 0.202 ± 0.059 for the added comparison ESM2+Probe+MCNN, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, whose 95% intervals contain the value of DeepCoF-MCNN with one exception, that of P2Rank. {E084,E089,E091}
 With single linkage, the construction declared first, the two models offered about one candidate per kinase and their Top-3 hit rates were 0.078 and 0.070, below both probe-only baselines, and the order of the methods changed with the matching threshold and with the way the candidates were built, so the evaluation does not establish a reliable ranker of distal pockets. {E084}
 With peeling the two models offered 7.0 to 7.2 candidates per kinase and Top-3 hit rates of 0.202 and 0.295 on sequence-cluster folds, above the 0.041 of random scores; because the grouping was extended after the results were seen, the construction would have to be declared before it is run on kinases that were not used here. {E084}
 On six longer kinases held out from training the Top-3 hit rate was 0.167 for both models by density peaks, equal to the fragment contacts alone, and no method matched a pocket in the farthest stratum. {E087}
@@ -201,9 +201,9 @@ The candidates of the methods are those of the pocket tables of the server (c1_p
 
 @@ADPTABLE@@
 
-## Supplementary Tables S19 to S24. Other constructions of candidates, the two scales in detail and AURKA on an experimental structure
+## Supplementary Tables S19 to S24. Other constructions of candidates, mean-shift in detail and AURKA on an experimental structure
 
-Tables S19 and S21 are checks that change one setting of the rules with single linkage at 8 Å, and their rules were written in a dated file before the run (Methods, pocket-level ranking); Table S20 gives the coverage of the two scales, Table S22 the table of single linkage, Table S23 the check of AURKA on an experimental structure and Table S24 the sensitivity of mean-shift. {E078,E081,E090,E091}
+Tables S19 and S21 are checks that change one setting of the rules with single linkage at 8 Å, and their rules were written in a dated file before the run (Methods, pocket-level ranking); Table S20 gives the coverage with mean-shift and with density peaks, Table S22 the table of single linkage, Table S23 the check of AURKA on an experimental structure and Table S24 the sensitivity of mean-shift, and Table S24D the values of density peaks. {E078,E081,E090,E091}
 All are over 43 kinases and 114 reference pockets. {E084}
 Tables S19 to S24 use the same matching as Table 4; in Table S21 the first column is single linkage at 8 Å, and the other two columns keep the unknown residues of the classes A and C in the candidates and in the match, with the reference pockets as they are (first) or reduced to their verified residues (second). {E078}
 No test is run. {E078}
@@ -232,7 +232,7 @@ No test is run. {E078}
 
 @@S24@@
 
-## Supplementary Table S24N. Single linkage at 8 Å, the construction declared first, and the checks declared with it
+## Supplementary Tables S24N and S24D. Single linkage at 8 Å, the construction declared first, and the checks declared with it, and density peaks at 8 Å
 
 Supplementary Table S24N gives the Top-3 hit rate of the methods on the 43 kinases with candidates built by single linkage at 8 Å, the construction declared first, and under the checks that the rules declared with it, each check changing one setting. {E084}
 The checks were declared and run for single linkage only, and they were not run with density peaks or with mean-shift. {E071,E084}
@@ -240,6 +240,12 @@ The checks were declared and run for single linkage only, and they were not run 
 **Table S24N. Top-3 pocket hit rate with candidates built by single linkage at 8 Å (first column) and under the checks declared with it, 43 kinases, each other column changing one setting of it (one run, or mean ± standard deviation over three training seeds; –, not applicable)**
 
 @@S24N@@
+
+Supplementary Table S24D gives the values of density peaks at 8 Å, the construction that was the main one before mean-shift was chosen, on both splits and with the number of candidates per kinase. {E084,E089}
+
+**Table S24D. Top-k pocket hit rate and Top-3 by stratum with candidates built by density peaks at 8 Å, 43 kinases (one run, or mean ± standard deviation over three training seeds; the domain-cluster folds only for the two models trained on them)**
+
+@@S24D@@
 
 With single linkage the two models offered 1.1 to 1.2 candidates per kinase and the probe-only baselines 0.7 and 1.5, and the Top-3 hit rate on the sequence-cluster split was 0.078 ± 0.013 for DeepCoF-MCNN and 0.070 ± 0.047 for ESM2+Probe+MCNN, below the 0.163 and 0.116 of the probe-only baselines with and without ADP and the 0.209 of P2Rank, and on the domain-cluster split 0.093 ± 0.023 and 0.155 ± 0.013 (Supplementary Table S22). {E084}
 With 40 starting residues the Top-3 hit rate of DeepCoF-MCNN rose to 0.147 ± 0.013 and that of ESM2+Probe+MCNN to 0.093 ± 0.070 on the sequence-cluster split, and with 100 starting residues the two values were 0.054 ± 0.013 and 0.062 ± 0.036, so the number of starting residues moved the hit rate of DeepCoF-MCNN by up to 0.093. {E084}

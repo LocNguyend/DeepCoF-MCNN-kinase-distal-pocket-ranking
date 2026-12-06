@@ -203,7 +203,7 @@ def build():
         l = re.sub(r"\bFigure (\d+)\b", lambda m: "Figure " + str(int(m.group(1)) + 2), l)
         l = re.sub(r"\b(Table|Figure) N(\d+)\b", lambda m: m.group(1) + " " + m.group(2), l)
         l = re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
-        return re.sub(r"\bS24N\b", "S24", l)
+        return re.sub(r"\bS24D\b", "S25", re.sub(r"\bS24N\b", "S24", l))
     L = [shift(l) if not l.startswith("@@") else l for l in L]
     # 2026-12-07: Sections 3.5 and 3.6 become one section; 3.7 to 3.9 move up by one
     L = [l for l in L if l != "### 3.6 Scores of the second-pocket residues in wild-type AURKA"]
@@ -272,7 +272,7 @@ def evidence():
 
 def banned(text):
     body = text.split("## References")[0] + text.split("## Supplementary material")[1]
-    bad = ["35,188", "1,295", "binary label", "five-state", "45 clusters", "45 sequence clusters", "Tables 10 to 15", "S16 to S20", "than before", "earlier version", "old label", "Figure 4", "Table 19", "S25", "so với bản trước"]
+    bad = ["35,188", "1,295", "binary label", "five-state", "45 clusters", "45 sequence clusters", "Tables 10 to 15", "S16 to S20", "than before", "earlier version", "old label", "Figure 4", "Table 19", "S26", "so với bản trước"]
     return [b for b in bad if b in body]
 
 
@@ -296,7 +296,7 @@ def selftest():
     ids = re.findall(r"\[claim:(C\d+)\]", text)
     assert len(ids) == len(set(ids)) and all(re.search(r"\[evidence:E\d{3}", l) for l in lines if "[claim:" in l)
     assert not banned(text), banned(text)
-    for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "T15"):
+    for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "S24D", "T15"):
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
     assert nums == sorted(nums) == list(range(1, 19)), nums
