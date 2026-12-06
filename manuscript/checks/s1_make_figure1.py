@@ -1,8 +1,8 @@
-"""Figure 1 of the manuscript (ROC curve in panel A, precision-recall curve in panel B) of DeepCoF-MCNN, ESM2+Probe+MCNN, LBS-pLM and P2Rank on the 44 proteins
+"""Figure 3 of the manuscript (ROC curve in panel A, precision-recall curve in panel B) of DeepCoF-MCNN, ESM2+Probe+MCNN, LBS-pLM and P2Rank on the 44 proteins
 of the single label (18,683 residues, 984 positives), from pocket_ranking/results_s1/s1_curves_single_label.json (made on the server by
 pocket_ranking/tools/s1_curves_single_label.py; sha256 in pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv). Same drawing code as make_figures.py (copied
 lines 9-72), a curve of a model with three seeds is the mean of its three curves at the same grid points, the dashed grey line is the random level.
-  python -X utf8 checks/s1_make_figure1.py             draws figures/figure1_curves_44.svg and .png (Edge headless)
+  python -X utf8 checks/s1_make_figure1.py             draws figures/figure3_curves_44.svg and .png (Edge headless)
   python -X utf8 checks/s1_make_figure1.py --selftest  checks the file (44 proteins, 18683 residues, 984 positives, 20 ROC and 18 PR points per model) and the SVG"""
 import json, pathlib, subprocess
 
@@ -86,9 +86,9 @@ if __name__ == "__main__":
         selftest()
     else:
         selftest()
-        figure("figure1_curves_44", e5, 984 / 18683, ncol=2)
+        figure("figure3_curves_44", e5, 984 / 18683, ncol=2)
         EDGE = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if pathlib.Path(p).exists()), None)
-        svg = OUT / "figure1_curves_44.svg"; png = svg.with_suffix(".png")
+        svg = OUT / "figure3_curves_44.svg"; png = svg.with_suffix(".png")
         if EDGE:
             subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", f"--screenshot={png}", f"--window-size={W},{H}", svg.as_uri()], check=True, timeout=180, capture_output=True)
         print(svg.name, png.exists())

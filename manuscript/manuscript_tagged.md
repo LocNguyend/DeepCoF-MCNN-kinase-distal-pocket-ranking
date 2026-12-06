@@ -497,7 +497,7 @@ Table 5 gives the seven sets of windows at the block width of 1,280, each row be
 The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. [claim:C755] [evidence:E083,E038]
 In the test columns the windows 4, 8 were below the default in the five measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. [claim:C756] [evidence:E083]
 
-![Figure 1](figures/figureS2_mcnn_windows.png)
+![Figure 1](figures/figure1_mcnn_windows.png)
 
 **Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table 5 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
 
@@ -516,7 +516,7 @@ Table 6 gives the four block widths at the default windows 4, 8 and 16, a width 
 
 The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. [claim:C759] [evidence:E083]
 
-![Figure 2](figures/figureS3_mcnn_width.png)
+![Figure 2](figures/figure2_mcnn_width.png)
 
 **Figure 2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table 6 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level)**
 
@@ -580,7 +580,7 @@ Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two publis
 | P2Rank (published, probability) | 1 | 0.0781 | 0.1144 | 0.0691 | 0.5867 |
 | Random scores | 200 draws | 0.0559 | 0.0766 | 0.0532 | 0.4998 |
 
-![Figure 3](figures/figure1_curves_44.png)
+![Figure 3](figures/figure3_curves_44.png)
 
 **Figure 3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level)**
 

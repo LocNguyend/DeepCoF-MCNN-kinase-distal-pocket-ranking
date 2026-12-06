@@ -1,8 +1,8 @@
-"""Figures S2 and S3 of the supplement: ROC curve (A) and precision-recall curve (B) of the pooled out-of-fold scores of the settings of the multi-scale block of DeepCoF-MCNN
+"""Figures 1 and 2 of the manuscript: ROC curve (A) and precision-recall curve (B) of the pooled out-of-fold scores of the settings of the multi-scale block of DeepCoF-MCNN
 on the single label (44 proteins, 18,683 residues, 984 positives), from pocket_ranking/results_s1/s1_curves_family.json (made on the server by
-pocket_ranking/tools/s1_curves_family.py, which stops unless the mean AUROC and AUPR of every setting equal Tables S16A and S16B). Same drawing code as s1_make_figure1.py.
-Figure S2: the seven sets of windows at the block width of 1,280. Figure S3: the four block widths at the windows 4, 8 and 16.
-  python -X utf8 checks/s1_make_figures_family.py             draws figures/figureS2_mcnn_windows.* and figureS3_mcnn_width.* (svg, png by Edge headless)
+pocket_ranking/tools/s1_curves_family.py, which stops unless the mean AUROC and AUPR of every setting equal Tables 5 and 6). Same drawing code as s1_make_figure1.py.
+Figure 1: the seven sets of windows at the block width of 1,280. Figure 2: the four block widths at the windows 4, 8 and 16.
+  python -X utf8 checks/s1_make_figures_family.py             draws figures/figure1_mcnn_windows.* and figure2_mcnn_width.* (svg, png by Edge headless)
   python -X utf8 checks/s1_make_figures_family.py --selftest  checks the file and the entries"""
 import json, pathlib, subprocess, sys, time
 
@@ -38,9 +38,9 @@ if __name__ == "__main__":
     selftest()
     if "--selftest" not in sys.argv:
         e2, e3 = entries()
-        f1.figure("figureS2_mcnn_windows", e2, 984 / 18683, ncol=3)
-        f1.figure("figureS3_mcnn_width", e3, 984 / 18683, ncol=3)
-        for n in ("figureS2_mcnn_windows", "figureS3_mcnn_width"):
+        f1.figure("figure1_mcnn_windows", e2, 984 / 18683, ncol=3)
+        f1.figure("figure2_mcnn_width", e3, 984 / 18683, ncol=3)
+        for n in ("figure1_mcnn_windows", "figure2_mcnn_width"):
             svg = f1.OUT / f"{n}.svg"; png = svg.with_suffix(".png")
             edge = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if pathlib.Path(p).exists()), None)
             if edge:
