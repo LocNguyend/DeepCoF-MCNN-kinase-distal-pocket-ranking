@@ -195,7 +195,7 @@ No random baseline was declared for these checks, and no test is run. {E071}
 Supplementary Tables S16A to S16C give the 19 settings of DeepCoF-MCNN that the rule of the Methods compared on the validation AUPR, with the test scores beside the validation AUPR in the first two tables. {E083,E038}
 The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. {E038}
 Each cell is the mean ± standard deviation over the three training seeds. {E083}
-The test scores of the nine settings at a width below 1,280 with the windows 4,8; 4,8,16,32 or 4,8,16,32,64, which are in Supplementary Table S16C only, are in the result file of this comparison. {E083}
+The test scores of the nine settings at a width below 1,280 with the windows 4,8; 4,8,16,32 or 4,8,16,32,64, which are in Supplementary Table S16C only, are in Table 5 of the main text. {E083}
 
 **Table S16A. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and by test AUPR and AUROC on the single label (mean ± standard deviation over three training seeds)**
 

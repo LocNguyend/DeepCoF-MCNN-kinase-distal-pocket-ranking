@@ -166,7 +166,7 @@ Each check changes one setting of the rules with single linkage at 8 Å, the con
 
 ## Supplementary Tables S16A to S16C. Settings of the multi-scale block
 
-Supplementary Tables S16A to S16C give the 19 settings of DeepCoF-MCNN that the rule of the Methods compared on the validation AUPR, with the test scores beside the validation AUPR in the first two tables. The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. Each cell is the mean ± standard deviation over the three training seeds. The test scores of the nine settings at a width below 1,280 with the windows 4,8; 4,8,16,32 or 4,8,16,32,64, which are in Supplementary Table S16C only, are in the result file of this comparison.
+Supplementary Tables S16A to S16C give the 19 settings of DeepCoF-MCNN that the rule of the Methods compared on the validation AUPR, with the test scores beside the validation AUPR in the first two tables. The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. Each cell is the mean ± standard deviation over the three training seeds. The test scores of the nine settings at a width below 1,280 with the windows 4,8; 4,8,16,32 or 4,8,16,32,64, which are in Supplementary Table S16C only, are in Table 10 of the main text.
 
 **Table S16A. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and by test AUPR and AUROC on the single label (mean ± standard deviation over three training seeds)**
 
@@ -246,7 +246,7 @@ Supplementary Table S17 gives, for each method and seed on the sequence-cluster 
 
 ## Supplementary Tables S19 to S24. Other constructions of candidates, the two scales in detail and AURKA on an experimental structure
 
-Tables S19 and S21 are checks that change one setting of the rules with single linkage at 8 Å, and their rules were written in a dated file before the run (Methods, pocket-level ranking); Table S20 gives the coverage of the two scales, Table S22 the table of single linkage, Table S23 the check of AURKA on an experimental structure and Table S24 the sensitivity of mean-shift. All are over 43 kinases and 114 reference pockets. Tables S19 to S24 use the same matching as Table 8; in Table S21 the first column is single linkage at 8 Å, and the other two columns keep the unknown residues of the classes A and C in the candidates and in the match, with the reference pockets as they are (first) or reduced to their verified residues (second). No test is run.
+Tables S19 and S21 are checks that change one setting of the rules with single linkage at 8 Å, and their rules were written in a dated file before the run (Methods, pocket-level ranking); Table S20 gives the coverage of the two scales, Table S22 the table of single linkage, Table S23 the check of AURKA on an experimental structure and Table S24 the sensitivity of mean-shift. All are over 43 kinases and 114 reference pockets. Tables S19 to S24 use the same matching as Table 9; in Table S21 the first column is single linkage at 8 Å, and the other two columns keep the unknown residues of the classes A and C in the candidates and in the match, with the reference pockets as they are (first) or reduced to their verified residues (second). No test is run.
 
 **Table S19. Candidates by single linkage at 6 Å instead of 8 Å; match by Jaccard index of at least 0.25**
 
