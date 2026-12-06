@@ -558,10 +558,6 @@ At the pocket level, however, with single linkage the single candidate of the ma
 
 The next measurements are the two published models trained for this label and a set of decoys fixed before the check with Boltz-2.
 
-## Author contributions
-
-[[TODO: insert only the human-approved statement generated from the validated CRediT record]]
-
 ## Funding
 
 This research received no external funding.
@@ -576,7 +572,7 @@ This study used only public data on protein sequences and crystal structures [21
 
 ## Data and code availability
 
-The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the scores of the models and the code that produced the tables of this paper are in the repository https://github.com/LocNguyend/kinase-distal-pocket-ranking (first commit 30f267b), with the rules of each analysis written in dated files before its run; the repository leaves out the PDB structure files, which can be downloaded again, and it is private at the date of this draft. [[TODO: make the repository public and archive it with a persistent identifier before submission]]
+The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the scores of the models and the code that produced the tables of this paper are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the rules of each analysis written in dated files before its run; the repository leaves out the PDB structure files, which can be downloaded again.
 
 ## AI-use disclosure
 
