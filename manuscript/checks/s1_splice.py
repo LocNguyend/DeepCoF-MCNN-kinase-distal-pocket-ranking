@@ -182,7 +182,7 @@ def build():
     s35 = L[ix(L, "### 3.5 Reproducibility"):ix(L, "### 3.6 Scores")]
     s38 = [x.replace("Table 15", "Table 14") for x in L[ix(L, "### 3.8 Co-folding"):ix(L, "## 4 Discussion")]]
     supp_adp = [x.replace("S22", "S18") for x in L[ix(L, "## Supplementary Table S22"):ix(L, "## Supplementary Tables S23 to S25")]]
-    res = tick("R31") + [""] + adp + [""] + tick("R32") + [""] + tick("R33") + [""] + tick("R34") + [""] + s35 + tick("R36") + [""] + tick("R37") + [""] + s38 + tick("R38") + [""]
+    res = tick("R32") + [""] + tick("R33") + [""] + tick("R34") + [""] + tick("R31") + [""] + adp + [""] + s35 + tick("R36") + [""] + tick("R37") + [""] + s38 + tick("R38") + [""]
     block(L, "### 3.1 Ranking of distal ligand-binding pockets", "## 4 Discussion", res)
     block(L, "## 4 Discussion", "## Author contributions", tick("DISCUSSION") + [""] + tick("CONCLUSION") + [""])
     i = ix(L, "[[TODO: insert only the human-approved statement")
@@ -193,6 +193,10 @@ def build():
         supp += supp_adp if x == "@@ADPTABLE@@" else [x]
     i = ix(L, "## Supplementary material")
     L[i:] = supp + [""]
+    # 2026-12-07: results in the order residue level (old 3.2), controls (3.3), published models (3.4), pocket ranking (3.1); tables and sections are numbered again
+    S_MAP, T_MAP = {"1": "4", "2": "1", "3": "2", "4": "3"}, {"4": "8", "5": "9", "6": "10", "7": "11", "8": "4", "9": "5", "10": "6", "11": "7"}
+    renum = lambda l: re.sub(r"\bTable (\d+)\b", lambda m: "Table " + T_MAP.get(m.group(1), m.group(1)), re.sub(r"\bSection 3\.(\d)\b", lambda m: "Section 3." + S_MAP.get(m.group(1), m.group(1)), re.sub(r"^### 3\.(\d) ", lambda m: "### 3." + S_MAP.get(m.group(1), m.group(1)) + " ", l)))
+    L = [renum(l) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))

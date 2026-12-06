@@ -256,8 +256,6 @@ def residue_blocks():
     for m in MODELS6:
         r = six[m]; L.append(f"| {m} | {int(r[1]):,} | " + " | ".join(r[2:]) + " |")
     perm = test["DeepCoF-MCNN, labels permuted (seed 2026)"]; rnd = test["random scores (mean of 200 draws)"]
-    L.append("| DeepCoF-MCNN, labels permuted among the scored residues (seed 2026, one run) | 250,307 | – | " + " | ".join(perm[1:]) + " |")
-    L.append("| Random scores (mean of 200 draws) | – | – | " + " | ".join(rnd[1:]) + " |")
     out = {"T8": "\n".join(L)}
     sh = md_rows("s1_shuf_2026-12-04.md", "Shuffled Boltz-2 groups", 8)
     L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + " |", "|---|---:|---|---|---|---|---|---|"]
@@ -495,7 +493,7 @@ def selftest():
     # shape: Table 4 has 7 rows, the checks table 7, every d6 table 8 rows
     assert blocks["T6"].count("\n") == 6 and all(blocks[f"S{i}"].count("\n") == 7 for i in range(1, 10)) and "domain clusters" not in blocks["S15"] + blocks["S19"] + blocks["S21"] + blocks["T7"]
     assert blocks["T7"] == blocks["S7"] and "Random residue scores" in blocks["T7"]
-    r8 = blocks["T8"].split("\n"); assert len(r8) == 10 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "0.0599" in r8[8] and "0.0559" in r8[9]
+    r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 6 and blocks["T11"].count("\n") == 6 and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | sequence clusters | Density peaks | 3 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 | – |" in blocks["T4"] and "| DeepCoF-MCNN | sequence clusters | Mean-shift | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | – |" in blocks["T4"] and "| 0.135–0.400 |" in blocks["T4"] and blocks["T4"].count(chr(10)) == 12
     assert "| DeepCoF-MCNN | sequence clusters | Mean-shift | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
