@@ -166,21 +166,30 @@ Each check changes one setting of the rules with single linkage at 8 Å, the con
 
 ## Supplementary Table S16. The second pocket of AURKA by method
 
-Supplementary Table S16 gives, for each method and seed on the sequence-cluster split, the candidates for AURKA, the highest Jaccard index of a candidate with the second pocket (unknown residues removed from both), and the reference pocket that a candidate was matched to with single linkage at 8 Å. The candidates of the methods are those of the pocket tables of the server (c1_pockets), and the residues of the second pocket are those of the Methods.
+Supplementary Table S16 gives, for each method and seed on the sequence-cluster split, the candidates for AURKA, the highest Jaccard index of a candidate with the second pocket (unknown residues removed from both), and the reference pocket that a candidate was matched to, with mean-shift and with single linkage at 8 Å. The candidates of the methods are those of the pocket tables of the server (c1_pockets) for single linkage and those of the run of mean-shift on AURKA for mean-shift, and the residues of the second pocket are those of the Methods.
 
-**Table S16. The second pocket of AURKA among the candidate pockets of each method with single linkage at 8 Å (a candidate is matched to one reference pocket only; the rank is that of the candidate with the highest Jaccard index with the second pocket)**
+**Table S16. The second pocket of AURKA among the candidate pockets of each method with mean-shift and with single linkage at 8 Å (a candidate is matched to one reference pocket only; the rank is that of the candidate with the highest Jaccard index with the second pocket)**
 
-| Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |
-|---|---|---:|---:|---:|---|
-| P2Rank | – | 9 | 0.00 | – | pocket 6 (candidate 7, 0.30) |
-| Probe-only, fragments alone (c0) | – | 1 | 0.20 | 1 | none |
-| Probe-only, with ADP (c1) | – | 1 | 0.26 | 1 | pocket 3 (0.40) |
-| ESM2+Probe+MCNN | 2026 | 1 | 0.20 | 1 | pocket 3 (0.50) |
-| ESM2+Probe+MCNN | 2027 | 1 | 0.20 | 1 | pocket 3 (0.50) |
-| ESM2+Probe+MCNN | 2028 | 1 | 0.09 | 1 | none |
-| DeepCoF-MCNN | 2026 | 1 | 0.20 | 1 | pocket 3 (0.50) |
-| DeepCoF-MCNN | 2027 | 1 | 0.20 | 1 | none |
-| DeepCoF-MCNN | 2028 | 1 | 0.26 | 1 | pocket 3 (0.33) |
+| Grouping | Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |
+|---|---|---|---:|---:|---:|---|
+| Mean-shift | P2Rank | – | 9 | 0.00 | – | pocket 6 (candidate 7, 0.30) |
+| Mean-shift | Probe-only, fragments alone (c0) | – | 2 | 0.33 | 1 | pocket 2 (candidate 1, 0.33) |
+| Mean-shift | Probe-only, with ADP (c1) | – | 2 | 0.26 | 1 | pocket 3 (candidate 1, 0.40) |
+| Mean-shift | ESM2+Probe+MCNN | 2026 | 3 | 0.20 | 1 | pocket 3 (candidate 1, 0.50); pocket 5 (candidate 2, 0.27) |
+| Mean-shift | ESM2+Probe+MCNN | 2027 | 4 | 0.20 | 2 | pocket 3 (candidate 1, 0.50); pocket 5 (candidate 3, 0.50) |
+| Mean-shift | ESM2+Probe+MCNN | 2028 | 3 | 0.14 | 2 | pocket 3 (candidate 2, 0.40) |
+| Mean-shift | DeepCoF-MCNN | 2026 | 4 | 0.26 | 1 | pocket 3 (candidate 1, 0.40) |
+| Mean-shift | DeepCoF-MCNN | 2027 | 5 | 0.14 | 1 | pocket 3 (candidate 1, 0.50); pocket 5 (candidate 3, 0.39) |
+| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |
+| Single linkage | P2Rank | – | 9 | 0.00 | – | pocket 6 (candidate 7, 0.30) |
+| Single linkage | Probe-only, fragments alone (c0) | – | 1 | 0.20 | 1 | none |
+| Single linkage | Probe-only, with ADP (c1) | – | 1 | 0.26 | 1 | pocket 3 (0.40) |
+| Single linkage | ESM2+Probe+MCNN | 2026 | 1 | 0.20 | 1 | pocket 3 (0.50) |
+| Single linkage | ESM2+Probe+MCNN | 2027 | 1 | 0.20 | 1 | pocket 3 (0.50) |
+| Single linkage | ESM2+Probe+MCNN | 2028 | 1 | 0.09 | 1 | none |
+| Single linkage | DeepCoF-MCNN | 2026 | 1 | 0.20 | 1 | pocket 3 (0.50) |
+| Single linkage | DeepCoF-MCNN | 2027 | 1 | 0.20 | 1 | none |
+| Single linkage | DeepCoF-MCNN | 2028 | 1 | 0.26 | 1 | pocket 3 (0.33) |
 
 ## Supplementary Table S17. The ADP of the condition with ADP
 
@@ -238,15 +247,15 @@ Tables S18 and S20 are checks that change one setting of the rules with single l
 | DeepCoF-MCNN | domain clusters | 3 | 1.1 | 0.085 ± 0.013 | 0.093 ± 0.023 | 0.093 ± 0.023 | 0.093 ± 0.023 | – |
 | ESM2+Probe+MCNN | domain clusters | 3 | 1.2 | 0.140 ± 0.000 | 0.155 ± 0.013 | 0.155 ± 0.013 | 0.155 ± 0.013 | – |
 
-**Table S22. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form): for each method four digits, the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models; the left value of each cell is on the structure of Boltz-2 and the right value on 4J8N**
+**Table S22. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift, by density peaks and by single linkage: for each method four digits, the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models; the left value of each cell is on the structure of Boltz-2 and the right value on 4J8N**
 
-| Method | Density peaks | Single linkage |
-|---|---|---|
-| P2Rank | 0001 / 0111 | 0001 / 0111 |
-| Probe-only, fragments alone (c0) | 1111 / 1111 | 0000 / 0000 |
-| Probe-only, with ADP (c1) | 1111 / 1111 | 1111 / 1111 |
-| ESM2+Probe+MCNN | 1222 / 3333 | 2222 / 2222 |
-| DeepCoF-MCNN | 3333 / 3333 | 2222 / 2222 |
+| Method | Mean-shift | Density peaks | Single linkage |
+|---|---|---|---|
+| P2Rank | 0001 / 0111 | 0001 / 0111 | 0001 / 0111 |
+| Probe-only, fragments alone (c0) | 1111 / 1111 | 1111 / 1111 | 0000 / 0000 |
+| Probe-only, with ADP (c1) | 1111 / 1111 | 1111 / 1111 | 1111 / 1111 |
+| ESM2+Probe+MCNN | 2333 / 3333 | 1222 / 3333 | 2222 / 2222 |
+| DeepCoF-MCNN | 3333 / 3333 | 3333 / 3333 | 2222 / 2222 |
 
 **Table S23. Top-3 and Top-10 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN with candidates built by mean-shift at widths σ of 3 to 6 Å, with hard assignment or with τ = 0.3, beside density peaks (mean over three training seeds, sequence-cluster split)**
 

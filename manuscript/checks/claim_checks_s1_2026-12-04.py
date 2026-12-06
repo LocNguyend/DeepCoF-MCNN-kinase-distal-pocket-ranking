@@ -146,16 +146,17 @@ def nine():
 
 
 LONG6 = MS.parent / "pocket_ranking" / "results_long6_s1" / "long6_counts.tsv"
+X5L6 = MS.parent / "pocket_ranking" / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv"   # the same rows with mean-shift (construction ms) added
 
 
 def long6():
     """Six long kinases (results_long6_s1/long6_counts.tsv): kinases matched at Top-3 by density peaks per seed, and candidates per kinase (mean, SD over three seeds) for the two models."""
     import statistics
-    rows = [dict(zip("construction method seed name n_kinase h1 h3 h5 h10 cand".split(), l.split(chr(9)))) for l in LONG6.read_text(encoding="utf-8").splitlines()[1:] if l]
+    rows = [dict(zip("construction method seed name n_kinase h1 h3 h5 h10 cand".split(), l.split(chr(9)))) for l in X5L6.read_text(encoding="utf-8").splitlines()[1:] if l]
     def sel(c, m, col):
         return [int(r[col]) for r in rows if r["construction"] == c and r["method"] == m]
     ms = lambda v: f"{statistics.mean(v) / 6:.1f} ± {statistics.stdev(v) / 6:.1f}"
-    return dict(dc_top3=sel("dp", "DC", "h3"), q_top3=sel("dp", "Q", "h3"), cand_dp=(ms(sel("dp", "Q", "cand")), ms(sel("dp", "DC", "cand"))), cand_sl=(ms(sel("sl", "Q", "cand")), ms(sel("sl", "DC", "cand"))),
+    return dict(dc_ms_top3=sel("ms", "DC", "h3"), q_ms_top3=sel("ms", "Q", "h3"), cand_ms=(ms(sel("ms", "Q", "cand")), ms(sel("ms", "DC", "cand"))), dc_top3=sel("dp", "DC", "h3"), q_top3=sel("dp", "Q", "h3"), cand_dp=(ms(sel("dp", "Q", "cand")), ms(sel("dp", "DC", "cand"))), cand_sl=(ms(sel("sl", "Q", "cand")), ms(sel("sl", "DC", "cand"))),
                 n=len({r["n_kinase"] for r in rows}), t3=[int(r["h3"]) for r in rows if r["method"] == "P2"])
 
 
@@ -174,7 +175,8 @@ def extra_needles():
 
 def long6_needles():
     l = long6()
-    return [f"Density peaks gave {l['cand_dp'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_dp'][1]} for DeepCoF-MCNN, and single linkage {l['cand_sl'][0][:3]} and {l['cand_sl'][1][:3]}",
+    return [f"Mean-shift gave {l['cand_ms'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_ms'][1]} for DeepCoF-MCNN, density peaks {l['cand_dp'][0]} and {l['cand_dp'][1]}, and single linkage {l['cand_sl'][0][:3]} and {l['cand_sl'][1][:3]}",
+            f"for ESM2+Probe+MCNN ({l['q_ms_top3'][0]}, {l['q_ms_top3'][1]} and {l['q_ms_top3'][2]} kinases in the seeds 2026, 2027 and 2028)",
             f"that is {l['q_top3'][0]}, {l['q_top3'][1]} and {l['q_top3'][2]} of the six kinases for ESM2+Probe+MCNN and {l['dc_top3'][0]}, {l['dc_top3'][1]} and {l['dc_top3'][2]} for DeepCoF-MCNN"]
 
 
@@ -191,7 +193,7 @@ def selftest():
     assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
     n = nine()
     assert n["DeepCoF-MCNN"]["adp"] == (2, 7) and n["ESM2+Probe+MCNN"]["adp"] == (0, 9) and n["DeepCoF-MCNN"]["p2"] == (3, 6) and n["DeepCoF-MCNN"]["dom"] == (4, 5) and n["ESM2+Probe+MCNN"]["dom"] == (8, 1), n
-    assert len(extra_needles()) == 10 and long6()["dc_top3"] == [2, 0, 1] and long6()["q_top3"] == [1, 1, 1] and long6()["cand_dp"] == ("4.3 ± 0.1", "4.7 ± 0.3") and long6()["cand_sl"][0].startswith("1.0") and long6()["cand_sl"][1].startswith("0.9")
+    assert len(extra_needles()) == 10 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8") and long6()["dc_top3"] == [2, 0, 1] and long6()["q_top3"] == [1, 1, 1] and long6()["cand_dp"] == ("4.3 ± 0.1", "4.7 ± 0.3") and long6()["cand_sl"][0].startswith("1.0") and long6()["cand_sl"][1].startswith("0.9")
     assert spans("1-3,5") == {1, 2, 3, 5}
     print("selftest ok: 44 proteins, 984 positive, 17,699 negative, 18,683 scored, 35 clusters, folds, validation parts, AURKA 403/54/258/204/145 with the 14 residues of the second pocket among its positives")
 

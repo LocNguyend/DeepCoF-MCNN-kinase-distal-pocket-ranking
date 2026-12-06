@@ -243,8 +243,23 @@ def table_grid(rows):
 X1 = RES.parent / "results_experimental_structure" / "x1_aurka_report_2026-12-06.md"
 
 
+X5A = RES.parent / "results_meanshift" / "x5_aurka_ms_counts_2026-12-07.tsv"
+X5C = RES.parent / "results_meanshift" / "x5_aurka_ms_candidates_apo_2026-12-07.tsv"
+X5L6 = RES.parent / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv"
+
+
+def x5_digits():
+    """Mean-shift on AURKA: four digits (hits at Top-1, 3, 5, 10 summed over the runs) on the Boltz-2 structure and on 4J8N, for the five methods (x5 run)."""
+    ln = X5A.read_text(encoding="utf-8").splitlines()
+    rows = [dict(zip(ln[0].split("	"), l.split("	"))) for l in ln[1:]]
+    out = {}
+    for m in ("P2", "c0", "c1", "Q", "DC"):
+        out[m] = " / ".join("".join(str(sum(int(r[f"h{k}"]) for r in rows if r["mode"] == mode and r["method"] == m)) for k in (1, 3, 5, 10)) for mode in ("apo_E", "exp_E"))
+    return out
+
+
 def table_x1():
-    """S23: hits on AURKA, Boltz-2 apo structure -> experimental 4J8N, from the table 'Từng kinase' of the x1 report; the single-label (S1) columns only."""
+    """S22: hits on AURKA, Boltz-2 apo structure -> experimental 4J8N, from the table 'Từng kinase' of the x1 report (density peaks, single linkage) and the x5 run (mean-shift); the single-label (S1) columns only."""
     rows = {}
     on = False
     for l in X1.read_text(encoding="utf-8").splitlines():
@@ -258,9 +273,10 @@ def table_x1():
                 rows[c[0]] = c
     assert set(rows) == {"single linkage", "density peaks"}
     cols = [("P2", 1), ("c0", 2), ("c1", 3), ("Q", 6), ("DC", 7)]   # P2Rank, c0, c1, ESM2+Probe+MCNN (S1), DeepCoF-MCNN (S1)
-    L = ["| Method | Density peaks | Single linkage |", "|---|---|---|"]
+    msd = x5_digits()
+    L = ["| Method | Mean-shift | Density peaks | Single linkage |", "|---|---|---|---|"]
     for m, i in cols:
-        L.append(f"| {NAME[m]} | " + " | ".join(rows[k][i].replace(" → ", " / ") for k in ("density peaks", "single linkage")) + " |")
+        L.append(f"| {NAME[m]} | {msd[m]} | " + " | ".join(rows[k][i].replace(" → ", " / ") for k in ("density peaks", "single linkage")) + " |")
     return "\n".join(L)
 
 
@@ -436,18 +452,36 @@ def span(s):
     return o
 
 
+HR2P = {"Hr1": 4, "Hr2": 3, "Hr3": 2, "Hr4": 6, "Hr5": 7, "Hr6": 5}   # reference pocket Hr id of the x5 run -> pocket number of the manuscript
+
+
+def x5_cands():
+    """Mean-shift candidates for O14965 on the Boltz-2 structure (x5 run): {key: [(residues, matched label)]}, same keys as CAND."""
+    ln = X5C.read_text(encoding="utf-8").splitlines()
+    out = {}
+    for l in ln[1:]:
+        r = dict(zip(ln[0].split("	"), l.split("	")))
+        if r["mode"] != "apo_E" or r["rank"] == "ATP":
+            continue
+        key = r["method"].replace("P2", "P2Rank") + (r["seed"] if r["seed"] != "-" else "")
+        m = f"pocket {HR2P[r['matched_ref'].split('_')[1]]} (candidate {r['rank']}, {float(r['jaccard']):.2f})" if r["matched_ref"] else ""
+        out.setdefault(key, []).append((r["residues"], m))
+    assert list(out) == list(CAND) and [len(v) for v in out.values()] == [9, 2, 2, 3, 4, 3, 4, 5, 4]
+    return out
+
+
 def table_candidates():
     unk, p2 = span(UNK), span(POCKET2) - span(UNK)
-    L = ["| Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |", "|---|---|---:|---:|---:|---|"]
+    L = ["| Grouping | Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |", "|---|---|---|---:|---:|---:|---|"]
     names = {"P2Rank": "P2Rank", "c0": NAME["c0"], "c1": NAME["c1"], "Q": "ESM2+Probe+MCNN", "DC": "DeepCoF-MCNN"}
-    for key, cands in CAND.items():
-        meth = "P2Rank" if key == "P2Rank" else key if key in ("c0", "c1") else key[:-4] if key.startswith("Q") or key.startswith("DC") else key
-        meth = "Q" if key.startswith("Q") else "DC" if key.startswith("DC") else key
-        seed = key[-4:] if meth in ("Q", "DC") else "–"
-        js = [len((span(r) - unk) & p2) / len((span(r) - unk) | p2) for r, _ in cands]
-        best = max(range(len(js)), key=lambda i: (js[i], -i))
-        matched = "; ".join(m for _, m in cands if m) or "none"
-        L.append(f"| {names[meth]} | {seed} | {len(cands)} | {js[best]:.2f} | {best + 1 if js[best] > 0 else '–'} | {matched} |")
+    for gname, src in (("Mean-shift", x5_cands()), ("Single linkage", CAND)):
+        for key, cands in src.items():
+            meth = "Q" if key.startswith("Q") else "DC" if key.startswith("DC") else key
+            seed = key[-4:] if meth in ("Q", "DC") else "–"
+            js = [len((span(r) - unk) & p2) / len((span(r) - unk) | p2) for r, _ in cands]
+            best = max(range(len(js)), key=lambda i: (js[i], -i))
+            matched = "; ".join(m for _, m in cands if m) or "none"
+            L.append(f"| {gname} | {names[meth]} | {seed} | {len(cands)} | {js[best]:.2f} | {best + 1 if js[best] > 0 else '–'} | {matched} |")
     return "\n".join(L)
 
 
@@ -499,18 +533,21 @@ LONG6 = MS.parent / "pocket_ranking" / "results_long6_s1" / "long6_counts.tsv"
 
 
 def table_long6():
-    """Table 15: six long kinases, Top-k hit rate (share of the 6 kinases with a matched reference pocket), mean and SD over three seeds for the two models, one value for the baselines."""
-    rows = [dict(zip("construction method seed name n_kinase h1 h3 h5 h10 cand".split(), l.split("\t"))) for l in LONG6.read_text(encoding="utf-8").splitlines()[1:] if l]
-    assert all(r["n_kinase"] == "6" for r in rows) and len(rows) == 18
+    """Table 18: six long kinases, Top-k hit rate (share of the 6 kinases with a matched reference pocket), mean and SD over three seeds for the two models, one value for the baselines; mean-shift (x5 run) beside density peaks and single linkage (the last two rebuilt in the same run and equal to the stored long6_counts.tsv)."""
+    cols = "construction method seed name n_kinase h1 h3 h5 h10 cand t1_3 t2_3 t3_3 t1_10 t2_10 t3_10".split()
+    rows = [dict(zip(cols, l.split("	"))) for l in X5L6.read_text(encoding="utf-8").splitlines()[1:] if l]
+    assert all(r["n_kinase"] == "6" for r in rows) and len(rows) == 27
+    old = [l.split("	")[:10] for l in LONG6.read_text(encoding="utf-8").splitlines()[1:] if l]
+    assert sorted(old) == sorted([[r[c] for c in cols[:10]] for r in rows if r["construction"] != "ms"])
     def cell(m, c, col):
         v = [int(r[col]) / 6 for r in rows if r["construction"] == c and r["method"] == m]
         return ms(v) if len(v) > 1 else f"{v[0]:.3f}"
     def cand(m, c):
         v = [int(r["cand"]) / 6 for r in rows if r["construction"] == c and r["method"] == m]
         return ms(v, 1) if len(v) > 1 else f"{v[0]:.1f}"
-    L = ["| Method | Density peaks: Top-1 | Top-3 | Top-10 | Candidates per kinase | Single linkage: Top-3 | Candidates per kinase |", "|---|---:|---:|---:|---:|---:|---:|"]
+    L = ["| Method | Mean-shift: Top-1 | Top-3 | Top-10 | Candidates per kinase | Density peaks: Top-3 | Candidates per kinase | Single linkage: Top-3 | Candidates per kinase |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for m in ("P2", "c0", "c1", "DC", "Q"):
-        L.append(f"| {NAME[m]} | {cell(m, 'dp', 'h1')} | {cell(m, 'dp', 'h3')} | {cell(m, 'dp', 'h10')} | {cand(m, 'dp')} | {cell(m, 'sl', 'h3')} | {cand(m, 'sl')} |")
+        L.append(f"| {NAME[m]} | {cell(m, 'ms', 'h1')} | {cell(m, 'ms', 'h3')} | {cell(m, 'ms', 'h10')} | {cand(m, 'ms')} | {cell(m, 'dp', 'h3')} | {cand(m, 'dp')} | {cell(m, 'sl', 'h3')} | {cand(m, 'sl')} |")
     return "\n".join(L)
 
 
@@ -565,9 +602,10 @@ def selftest():
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 |" in blocks["T4"] and "95%" not in blocks["T4"] and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
     assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
-    assert "| DeepCoF-MCNN | 3333 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
+    assert "| DeepCoF-MCNN | 3333 / 3333 | 3333 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 | 1222 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
     l6 = blocks["T15"].split("\n")
-    assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.167 | 0.167 ± 0.167 | 0.167 ± 0.167 | 4.7 ± 0.3 | 0.056 ± 0.096 | 0.9 ± 0.1 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.3 |"), l6
+    assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 | 0.167 ± 0.167 | 4.7 ± 0.3 | 0.056 ± 0.096 | 0.9 ± 0.1 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
+    s17 = blocks["S17"].split(chr(10)); assert len(s17) == 20 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17 and "| Single linkage | DeepCoF-MCNN | 2028 | 1 | 0.26 | 1 | pocket 3 (0.33) |" in s17
     assert ms([0.1, 0.2]) == "0.150 ± 0.071" and ms([0.5], 1, False) == "0.5"
     print("selftest ok: Table 4 cells equal the server main table, d6 K1xM1 equals d7 V0 to rounding, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
 
