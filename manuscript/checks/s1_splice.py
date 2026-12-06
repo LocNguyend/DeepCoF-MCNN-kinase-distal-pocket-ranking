@@ -197,8 +197,13 @@ def build():
     S_MAP, T_MAP = {"1": "4", "2": "1", "3": "2", "4": "3"}, {"4": "8", "5": "9", "6": "10", "7": "11", "8": "4", "9": "5", "10": "6", "11": "7"}
     renum = lambda l: re.sub(r"\bTable (\d+)\b", lambda m: "Table " + T_MAP.get(m.group(1), m.group(1)), re.sub(r"\bSection 3\.(\d)\b", lambda m: "Section 3." + S_MAP.get(m.group(1), m.group(1)), re.sub(r"^### 3\.(\d) ", lambda m: "### 3." + S_MAP.get(m.group(1), m.group(1)) + " ", l)))
     L = [renum(l) if not l.startswith("@@") else l for l in L]
-    # 2026-12-07: the 19 settings of the block are Table 5 ("Table N5" in the sources), so the tables from 5 on move up by one
-    L = [re.sub(r"\bTable N5\b", "Table 5", re.sub(r"\bTable (\d+)\b", lambda m: "Table " + str(int(m.group(1)) + (int(m.group(1)) >= 5)), l)) if not l.startswith("@@") else l for l in L]
+    # 2026-12-07: the three tables and two figures of the multi-scale block (sources: Table N5 to N7, Figure N1, N2) come first in Section 3.1; tables from 5 on move up by 3, figures by 2, and the supplementary tables S17 to S24 become S16 to S23 (the old S16A to S16C are Tables 5 to 7 now)
+    def shift(l):
+        l = re.sub(r"\bTable (\d+)\b", lambda m: "Table " + str(int(m.group(1)) + 3 * (int(m.group(1)) >= 5)), l)
+        l = re.sub(r"\bFigure (\d+)\b", lambda m: "Figure " + str(int(m.group(1)) + 2), l)
+        l = re.sub(r"\b(Table|Figure) N(\d)\b", lambda m: m.group(1) + " " + m.group(2), l)
+        return re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
+    L = [shift(l) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -262,7 +267,7 @@ def evidence():
 
 def banned(text):
     body = text.split("## References")[0] + text.split("## Supplementary material")[1]
-    bad = ["35,188", "1,295", "binary label", "five-state", "45 clusters", "45 sequence clusters", "Tables 10 to 15", "S16 to S20", "than before", "earlier version", "old label", "Figure 4", "Table 17", "S25", "so với bản trước"]
+    bad = ["35,188", "1,295", "binary label", "five-state", "45 clusters", "45 sequence clusters", "Tables 10 to 15", "S16 to S20", "than before", "earlier version", "old label", "Figure 4", "Table 19", "S25", "so với bản trước"]
     return [b for b in bad if b in body]
 
 
@@ -289,12 +294,12 @@ def selftest():
     for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "T15"):
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
-    assert nums == sorted(nums) == list(range(1, 17)), nums
+    assert nums == sorted(nums) == list(range(1, 19)), nums
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
     assert not miss, miss
-    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 16 in order")
+    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 18 in order")
 
 
 def main():

@@ -190,47 +190,6 @@ No random baseline was declared for these checks, and no test is run. {E071}
 
 @@S15@@
 
-## Supplementary Tables S16A to S16C. Settings of the multi-scale block
-
-Supplementary Tables S16A to S16C give the 19 settings of DeepCoF-MCNN that the rule of the Methods compared on the validation AUPR, with the test scores beside the validation AUPR in the first two tables. {E083,E038}
-The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. {E038}
-Each cell is the mean ± standard deviation over the three training seeds. {E083}
-The test scores of the nine settings at a width below 1,280 with the windows 4,8; 4,8,16,32 or 4,8,16,32,64, which are in Supplementary Table S16C only, are in Table 5 of the main text. {E083}
-
-**Table S16A. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and by test AUPR and AUROC on the single label (mean ± standard deviation over three training seeds)**
-
-@@S16A@@
-
-In Supplementary Table S16A each row is one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the block width is held at 1,280, the width of the ESM-2 embedding. {E083}
-The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. {E083,E038}
-In the test columns the windows 4, 8 were below the default in the five measures, and the highest macro AUPR over clusters of the seven rows was that of the default, 0.1455 ± 0.0083. {E083}
-
-![Figure S2](figures/figureS2_mcnn_windows.png)
-
-**Figure S2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Supplementary Table S16A on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
-
-Supplementary Figure S2 shows the curves behind the AUROC and the micro AUPR of Supplementary Table S16A: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. {E083}
-
-**Table S16B. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and by test AUPR and AUROC on the single label (mean ± standard deviation over three training seeds)**
-
-@@S16B@@
-
-In Supplementary Table S16B each row is one block width, the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. {E083}
-The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. {E083}
-
-![Figure S3](figures/figureS3_mcnn_width.png)
-
-**Figure S3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Supplementary Table S16B on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level)**
-
-Supplementary Figure S3 shows the curves behind the AUROC and the micro AUPR of Supplementary Table S16B: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. {E083}
-
-**Table S16C. Validation AUPR of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
-
-@@S16C@@
-
-In Supplementary Table S16C each row is one set of windows and each column one block width, and the column of the width 1,280 holds the validation AUPR of four rows of Supplementary Table S16A. {E083}
-In each of the four sets of windows the width of 1,280 had the highest validation AUPR, and the four values at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917). {E083,E038}
-
 ## Supplementary Table S17. The second pocket of AURKA by method
 
 Supplementary Table S17 gives, for each method and seed on the sequence-cluster split, the candidates for AURKA, the highest Jaccard index of a candidate with the second pocket (unknown residues removed from both), and the reference pocket that a candidate was matched to with single linkage at 8 Å. {E085,E084}

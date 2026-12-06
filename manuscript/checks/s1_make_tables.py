@@ -281,35 +281,30 @@ def residue_blocks():
         return f"| {label} | {int(r[1]):,} | " + " | ".join(r[2:]) + " |"
     head = " | ".join(H5)
     NL = chr(10)
-    L = ["| Windows | Parameters | Validation AUPR | " + head + " |", "|---|---:|---|---|---|---|---|---|"]
-    for w in ["4,8", "2,4,8", "4,8,16", "8,16,32", "16,32,64", "4,8,16,32", "4,8,16,32,64"]:
-        L.append(row(w, "1280", w.replace(",", ", ") + (" (default)" if w == "4,8,16" else "")))
-    out["S16A"] = NL.join(L)
-    L = ["| Block width | Parameters | Validation AUPR | " + head + " |", "|---:|---:|---|---|---|---|---|---|"]
-    for f in ("64", "128", "256", "1280"):
-        L.append(row("4,8,16", f, f"{int(f):,}" + (" (default)" if f == "1280" else "")))
-    out["S16B"] = NL.join(L)
-    L = ["| Windows | Width 64 | Width 128 | Width 256 | Width 1,280 |", "|---|---:|---:|---:|---:|"]
-    for w in ("4,8", "4,8,16", "4,8,16,32", "4,8,16,32,64"):
-        L.append(f"| {w.replace(',', ', ')}" + (" (default)" if w == "4,8,16" else "") + " | " + " | ".join(cell[(w, f)][2] for f in ("64", "128", "256", "1280")) + " |")
-    out["S16C"] = NL.join(L)
-    # all 19 settings in one table, with the difference of the validation AUPR from the default (mean of the three per-seed values, not the rounded means)
     lines = (RES / "s1_family_2026-12-04.md").read_text(encoding="utf-8").splitlines()
     k0 = next(k for k, l in enumerate(lines) if l.startswith("| 2,4,8 | 1280 |"))
-    val = {}
+    val = {}                                      # mean of the three per-seed validation AUPRs, not rounded
     for l in lines[k0:k0 + 19]:
         c = [x.strip() for x in l.strip("|").split("|")]
         val[(c[0], c[1])] = sum(float(x) for x in c[3].split("/")) / 3
     dflt = val[("4,8,16", "1280")]
-    order = [("4,8,16", "1280")] + [(w, "1280") for w in ("4,8", "2,4,8", "8,16,32", "16,32,64", "4,8,16,32", "4,8,16,32,64")] + [(w, f) for w in ("4,8", "4,8,16", "4,8,16,32", "4,8,16,32,64") for f in ("64", "128", "256")]
-    assert len(order) == len(set(order)) == 19 and set(order) == set(val)
-    L = ["| Windows | Block width | Parameters | Validation AUPR | Difference from the default | " + head + " |", "|---|---:|---:|---|---:|---|---|---|---|---|"]
-    for w, f in order:
+    def diff(w, f):
+        return "–" if (w, f) == ("4,8,16", "1280") else f"{val[(w, f)] - dflt:+.4f}".replace("-", "−")
+    def row(w, f, label):
         r = cell[(w, f)]
-        d = "–" if (w, f) == ("4,8,16", "1280") else f"{val[(w, f)] - dflt:+.4f}".replace("-", "−")
-        tag = " (default)" if (w, f) == ("4,8,16", "1280") else " (chosen by the rule)" if (w, f) == ("4,8", "1280") else ""
-        L.append(f"| {w.replace(',', ', ')}{tag} | {int(f):,} | {int(r[1]):,} | " + " | ".join(r[2:3]) + f" | {d} | " + " | ".join(r[3:]) + " |")
-    out["T5M"] = NL.join(L)
+        return f"| {label} | {int(r[1]):,} | {r[2]} | {diff(w, f)} | " + " | ".join(r[3:]) + " |"
+    L = ["| Windows | Parameters | Validation AUPR | Difference from the default | " + head + " |", "|---|---:|---|---:|---|---|---|---|---|"]
+    for w in ["4,8", "2,4,8", "4,8,16", "8,16,32", "16,32,64", "4,8,16,32", "4,8,16,32,64"]:
+        L.append(row(w, "1280", w.replace(",", ", ") + (" (default)" if w == "4,8,16" else "")))
+    out["S16A"] = NL.join(L)
+    L = ["| Block width | Parameters | Validation AUPR | Difference from the default | " + head + " |", "|---:|---:|---|---:|---|---|---|---|---|"]
+    for f in ("64", "128", "256", "1280"):
+        L.append(row("4,8,16", f, f"{int(f):,}" + (" (default)" if f == "1280" else "")))
+    out["S16B"] = NL.join(L)
+    L = ["| Windows | Validation AUPR, width 64 | Validation AUPR, width 128 | Validation AUPR, width 256 | Validation AUPR, width 1,280 | Macro AUPR over clusters, width 64 | Macro AUPR over clusters, width 128 | Macro AUPR over clusters, width 256 | Macro AUPR over clusters, width 1,280 |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for w in ("4,8", "4,8,16", "4,8,16,32", "4,8,16,32,64"):
+        L.append(f"| {w.replace(',', ', ')}" + (" (default)" if w == "4,8,16" else "") + " | " + " | ".join(cell[(w, f)][2] for f in ("64", "128", "256", "1280")) + " | " + " | ".join(cell[(w, f)][3] for f in ("64", "128", "256", "1280")) + " |")
+    out["S16C"] = NL.join(L)
     return out
 
 
@@ -511,10 +506,8 @@ def selftest():
     assert blocks["T6"].count("\n") == 6 and all(blocks[f"S{i}"].count("\n") == 7 for i in range(1, 10)) and "domain clusters" not in blocks["S15"] + blocks["S19"] + blocks["S21"] + blocks["T7"]
     assert blocks["T7"] == blocks["S7"] and "Random residue scores" in blocks["T7"]
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
-    assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 6 and blocks["T11"].count("\n") == 6 and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
+    assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 6 and blocks["T11"].count("\n") == 6 and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | sequence clusters | Density peaks | 3 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 | – |" in blocks["T4"] and "| DeepCoF-MCNN | sequence clusters | Mean-shift | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | – |" in blocks["T4"] and "| 0.135–0.400 |" in blocks["T4"] and blocks["T4"].count(chr(10)) == 12
-    t5 = blocks["T5M"].split(chr(10))
-    assert len(t5) == 21 and t5[2].startswith("| 4, 8, 16 (default) | 1,280 | 250,307 | 0.1161 ± 0.0043 | – | 0.1455 ± 0.0083 |") and "| 4, 8 (chosen by the rule) | 1,280 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["T5M"] and sum(1 for r in t5[2:] if r.split("|")[5].strip().startswith("+") and float(r.split("|")[5]) > 0.0043) == 1
     assert "| DeepCoF-MCNN | sequence clusters | Mean-shift | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
     assert "| DeepCoF-MCNN | 3333 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
     l6 = blocks["T15"].split("\n")
