@@ -201,8 +201,9 @@ def build():
     def shift(l):
         l = re.sub(r"\bTable (\d+)\b", lambda m: "Table " + str(int(m.group(1)) + 3 * (int(m.group(1)) >= 5)), l)
         l = re.sub(r"\bFigure (\d+)\b", lambda m: "Figure " + str(int(m.group(1)) + 2), l)
-        l = re.sub(r"\b(Table|Figure) N(\d)\b", lambda m: m.group(1) + " " + m.group(2), l)
-        return re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
+        l = re.sub(r"\b(Table|Figure) N(\d+)\b", lambda m: m.group(1) + " " + m.group(2), l)
+        l = re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
+        return re.sub(r"\bS24N\b", "S24", l)
     L = [shift(l) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}

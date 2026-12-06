@@ -133,38 +133,47 @@ SCALE = {"DP": "Density peaks", "MS": "Mean-shift"}
 
 
 def table_main(rows):
-    """Table 4: the two grouping scales side by side (x3 report, sequence-cluster split); density peaks alone on the domain-cluster split (d11)."""
-    x, g = x3_tables(), group(rows, "H0")
-    L = ["| Method | Split | Grouping | Runs | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |", "|---|---|---|---:|---|---|---|---|---|"]
+    """Table 11: the two grouping scales side by side (x3 report, sequence-cluster split); the domain-cluster split is in table_split."""
+    x = x3_tables()
+    L = ["| Method | Grouping | Runs | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |", "|---|---|---:|---|---|---|---|---|"]
     for m, s in ORDER:
+        if s == "dom":
+            continue
         runs = 1 if m in ("P2", "c0", "c1") else 3
         if m == "P2":
             v = x["top"][m]
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | none (own pockets) | 1 | {v[0]} | {v[2]} | {v[4]} | {v[6]} | {x['ci'][m]['DP']} |")
-            continue
-        if s == "dom":
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | {SCALE['DP']} | 3 | " + " | ".join(ms(rate(g, (m, s), c)) for c in ("h1", "h3", "h5", "h10")) + " | – |")
+            L.append(f"| {NAME[m]} | none (own pockets) | 1 | {v[0]} | {v[2]} | {v[4]} | {v[6]} | {x['ci'][m]['DP']} |")
             continue
         for j, k in enumerate(("DP", "MS")):
             v = x["top"][m]
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | {SCALE[k]} | {runs} | " + " | ".join(v[i + j] for i in (0, 2, 4, 6)) + f" | {x['ci'][m][k] if runs == 1 else '–'} |")
-    return "\n".join(L)
+            L.append(f"| {NAME[m]} | {SCALE[k]} | {runs} | " + " | ".join(v[i + j] for i in (0, 2, 4, 6)) + f" | {x['ci'][m][k] if runs == 1 else '–'} |")
+    return chr(10).join(L)
 
 
 def table_main_strata(rows):
-    x, g = x3_tables(), group(rows, "H0")
-    L = ["| Method | Split | Grouping | T1 Top-3 | T2 Top-3 | T3 Top-3 | T1 Top-10 | T2 Top-10 | T3 Top-10 |", "|---|---|---|---|---|---|---|---|---|"]
+    x = x3_tables()
+    L = ["| Method | Grouping | T1 Top-3 | T2 Top-3 | T3 Top-3 | T1 Top-10 | T2 Top-10 | T3 Top-10 |", "|---|---|---|---|---|---|---|---|"]
     for m, s in ORDER:
+        if s == "dom":
+            continue
         if m == "P2":
             v = [c.split(" / ") for c in x["strata"][m]]
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | none (own pockets) | " + " | ".join(v[i][j] for j in (0, 1) for i in (0, 2, 4)) + " |")
-        elif s == "dom":
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | {SCALE['DP']} | " + " | ".join(ms([int(r[f"t{k}{p}"]) / NSTRATA[k] for r in g[(m, s)]], 3, False) for p in "ab" for k in "123") + " |")
+            L.append(f"| {NAME[m]} | none (own pockets) | " + " | ".join(v[i][j] for j in (0, 1) for i in (0, 2, 4)) + " |")
         else:
             v = [c.split(" / ") for c in x["strata"][m]]
             for j, k in enumerate(("DP", "MS")):
-                L.append(f"| {NAME[m]} | {SPLIT[s]} | {SCALE[k]} | " + " | ".join(v[i + j][q] for q in (0, 1) for i in (0, 2, 4)) + " |")
-    return "\n".join(L)
+                L.append(f"| {NAME[m]} | {SCALE[k]} | " + " | ".join(v[i + j][q] for q in (0, 1) for i in (0, 2, 4)) + " |")
+    return chr(10).join(L)
+
+
+def table_split(rows):
+    """Table 13: the two trained models on the sequence-cluster and on the domain-cluster folds; single linkage and density peaks (mean-shift was run on the sequence-cluster split alone)."""
+    a, b = group(rows, "V0"), group(rows, "H0")
+    L = ["| Method | Folds | Top-3, single linkage | Top-1, density peaks | Top-3, density peaks | Top-5, density peaks | Top-10, density peaks | T1 Top-3, density peaks | T2 Top-3, density peaks | T3 Top-3, density peaks |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for m, s in [("DC", "seq"), ("DC", "dom"), ("Q", "seq"), ("Q", "dom")]:
+        L.append(f"| {NAME[m]} | {SPLIT[s]} | {ms(rate(a, (m, s), 'h3'))} | " + " | ".join(ms(rate(b, (m, s), c)) for c in ("h1", "h3", "h5", "h10")) + " | " +
+                 " | ".join(ms([int(r[f"t{k}a"]) / NSTRATA[k] for r in b[(m, s)]]) for k in "123") + " |")
+    return chr(10).join(L)
 
 
 def table_main_cov(rows):
@@ -464,7 +473,7 @@ def table_long6():
 
 def build():
     rows = read_counts("d7_counts.tsv", "d10_counts.tsv", "d11_counts.tsv")
-    blocks = {"T4": table_main(rows), "T5": table_main_strata(rows), "T6": table_checks(rows)}
+    blocks = {"T4": table_main(rows), "T5": table_main_strata(rows), "S24N": table_checks(rows), "T13S": table_split(rows)}
     d6 = d6_blocks()
     assert len(d6) == 9
     blocks["T7"] = d6_table(d6[6][1])
@@ -484,7 +493,7 @@ def build():
     blocks["T2"], blocks["T2D"] = table_folds("seq"), table_folds("dom")
     blocks["T15"] = table_long6()
     # the two splits are compared in Section 3.1 only (Tables 4 and 5, S22); every other pocket table uses the sequence-cluster split
-    for n in ["T6", "T7", "S15", "S19", "S21"] + [f"S{i}" for i in range(1, 15)]:
+    for n in ["S24N", "T7", "S15", "S19", "S21"] + [f"S{i}" for i in range(1, 15)]:
         blocks[n] = "\n".join(l for l in blocks[n].split("\n") if "| domain clusters |" not in l)
     return blocks, rows, d6
 
@@ -503,12 +512,13 @@ def selftest():
         cells = [x.strip() for x in k1m1[key].strip("|").split("|")]
         assert abs(float(cells[4]) - statistics.mean(rate(g, (m, s), "h3"))) < 1.1e-3, (key, cells[4])
     # shape: Table 4 has 7 rows, the checks table 7, every d6 table 8 rows
-    assert blocks["T6"].count("\n") == 6 and all(blocks[f"S{i}"].count("\n") == 7 for i in range(1, 10)) and "domain clusters" not in blocks["S15"] + blocks["S19"] + blocks["S21"] + blocks["T7"]
+    assert blocks["S24N"].count("\n") == 6 and all(blocks[f"S{i}"].count("\n") == 7 for i in range(1, 10)) and "domain clusters" not in blocks["S15"] + blocks["S19"] + blocks["S21"] + blocks["T7"]
+    t13 = blocks["T13S"]; assert t13.count(chr(10)) == 5 and "| DeepCoF-MCNN | domain clusters | 0.093 ± 0.023 | 0.101 ± 0.013 | 0.264 ± 0.036 | 0.310 ± 0.036 | 0.310 ± 0.036 | 0.269 ± 0.049 | 0.078 ± 0.034 | 0.119 ± 0.041 |" in t13 and "| ESM2+Probe+MCNN | sequence clusters | 0.070 ± 0.047 | 0.109 ± 0.036 | 0.225 ± 0.054 |" in t13 and "| DeepCoF-MCNN | Density peaks | 3 | 0.178 ± 0.013 | 0.302 ± 0.000 |" in blocks["T4"]
     assert blocks["T7"] == blocks["S7"] and "Random residue scores" in blocks["T7"]
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
-    assert "| DeepCoF-MCNN | sequence clusters | Density peaks | 3 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 | – |" in blocks["T4"] and "| DeepCoF-MCNN | sequence clusters | Mean-shift | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | – |" in blocks["T4"] and "| 0.135–0.400 |" in blocks["T4"] and blocks["T4"].count(chr(10)) == 12
-    assert "| DeepCoF-MCNN | sequence clusters | Mean-shift | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
+    assert "| DeepCoF-MCNN | Density peaks | 3 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 | – |" in blocks["T4"] and "| DeepCoF-MCNN | Mean-shift | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | – |" in blocks["T4"] and "| 0.135–0.400 |" in blocks["T4"] and blocks["T4"].count(chr(10)) == 10 and "domain" not in blocks["T4"] + blocks["T5"]
+    assert "| DeepCoF-MCNN | Mean-shift | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
     assert "| DeepCoF-MCNN | 3333 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
     l6 = blocks["T15"].split("\n")
     assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.167 | 0.167 ± 0.167 | 0.167 ± 0.167 | 4.7 ± 0.3 | 0.056 ± 0.096 | 0.9 ± 0.1 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.3 |"), l6

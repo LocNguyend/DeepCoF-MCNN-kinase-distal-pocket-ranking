@@ -256,3 +256,17 @@ Tables S18 and S20 are checks that change one setting of the rules with single l
 | DeepCoF-MCNN Top-10 | 0.380 | 0.341 | 0.380 | 0.395 | 0.403 | 0.310 | 0.318 | 0.202 | 0.178 |
 | ESM2+Probe+MCNN Top-3 | 0.225 | 0.178 | 0.186 | 0.209 | 0.202 | 0.186 | 0.194 | 0.163 | 0.171 |
 | ESM2+Probe+MCNN Top-10 | 0.287 | 0.287 | 0.302 | 0.318 | 0.326 | 0.209 | 0.217 | 0.163 | 0.171 |
+
+## Supplementary Table S24. Top-3 hit rate with single linkage at 8 Å under the checks declared with it
+
+Supplementary Table S24 gives the Top-3 hit rate of the methods on the 43 kinases with candidates built by single linkage at 8 Å, the construction declared first, and under the checks that the rules declared with it, each check changing one setting. The checks were declared and run for single linkage only, and they were not run with density peaks or with mean-shift.
+
+**Table S24. Top-3 pocket hit rate with candidates built by single linkage at 8 Å (first column) and under the checks declared with it, 43 kinases, each other column changing one setting of it (one run, or mean ± standard deviation over three training seeds; –, not applicable)**
+
+| Method | Split | Single linkage at 8 Å | 40 starting residues | 100 starting residues | Jaccard 0.1 | Jaccard 0.5 | Mean contact frequency |
+|---|---|---|---|---|---|---|---|
+| P2Rank | not used | 0.209 | – | – | 0.326 | 0.070 | – |
+| Probe-only, fragments alone (c0) | not used | 0.116 | 0.116 | 0.116 | 0.140 | 0.023 | 0.116 |
+| Probe-only, with ADP (c1) | not used | 0.163 | 0.163 | 0.163 | 0.233 | 0.093 | 0.209 |
+| DeepCoF-MCNN | sequence clusters | 0.078 ± 0.013 | 0.147 ± 0.013 | 0.054 ± 0.013 | 0.256 ± 0.047 | 0.023 ± 0.023 | – |
+| ESM2+Probe+MCNN | sequence clusters | 0.070 ± 0.047 | 0.093 ± 0.070 | 0.062 ± 0.036 | 0.194 ± 0.067 | 0.023 ± 0.023 | – |

@@ -231,3 +231,12 @@ No test is run. {E078}
 **Table S24. Top-3 and Top-10 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN with candidates built by mean-shift at widths σ of 3 to 6 Å, with hard assignment or with τ = 0.3, beside density peaks (mean over three training seeds, sequence-cluster split)**
 
 @@S24@@
+
+## Supplementary Table S24N. Top-3 hit rate with single linkage at 8 Å under the checks declared with it
+
+Supplementary Table S24N gives the Top-3 hit rate of the methods on the 43 kinases with candidates built by single linkage at 8 Å, the construction declared first, and under the checks that the rules declared with it, each check changing one setting. {E084}
+The checks were declared and run for single linkage only, and they were not run with density peaks or with mean-shift. {E071,E084}
+
+**Table S24N. Top-3 pocket hit rate with candidates built by single linkage at 8 Å (first column) and under the checks declared with it, 43 kinases, each other column changing one setting of it (one run, or mean ± standard deviation over three training seeds; –, not applicable)**
+
+@@S24N@@
