@@ -205,6 +205,10 @@ def build():
         l = re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
         return re.sub(r"\bS24N\b", "S24", l)
     L = [shift(l) if not l.startswith("@@") else l for l in L]
+    # 2026-12-07: Sections 3.5 and 3.6 become one section; 3.7 to 3.9 move up by one
+    L = [l for l in L if l != "### 3.6 Scores of the second-pocket residues in wild-type AURKA"]
+    L = [re.sub(r"^### 3\.5 Reproducibility controls for Aurora kinase A", "### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A", l) for l in L]
+    L = [re.sub(r"^### 3\.([789]) ", lambda m: "### 3." + str(int(m.group(1)) - 1) + " ", re.sub(r"\bSection 3\.([6789])\b", lambda m: "Section 3." + str(int(m.group(1)) - 1), l)) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
