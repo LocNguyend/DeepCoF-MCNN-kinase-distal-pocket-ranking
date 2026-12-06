@@ -6,7 +6,7 @@ DeepCoF-MCNN is the model of the analysis; ESM2+Probe+MCNN, the model with group
 Neither scale is the main one: both were added after the tables of single linkage at 8 Å, the construction declared first, had been seen, on the same 43 kinases and 114 reference pockets, so their values are not those of a rule fixed before the results; the values of single linkage and of the checks declared with it are in Supplementary Table S24N. {E084,E089,E091}
 On the sequence-cluster split DeepCoF-MCNN placed a reference pocket among its three best candidates for 0.302 ± 0.000 of the 43 kinases by density peaks and 0.326 ± 0.047 by mean-shift, and ESM2+Probe+MCNN for 0.225 ± 0.054 and 0.202 ± 0.059, against 0.209 for P2Rank and 0.233 and 0.256 (density peaks) or 0.233 and 0.279 (mean-shift) for the probe-only baselines without and with ADP (Table 4). {E084,E091}
 
-**Table 4. Top-k pocket hit rate on 43 kinases with 114 reference pockets, with candidates of the methods that score residues built by density peaks (8 Å) and by mean-shift (σ = 4 Å, τ = 0.3) (one run for the methods not trained here, or mean ± standard deviation over three training seeds for DeepCoF-MCNN and the added comparison ESM2+Probe+MCNN, which were trained on the sequence-cluster folds; mean-shift was run on the sequence-cluster split alone)**
+**Table 4. Top-k pocket hit rate on 43 kinases with 114 reference pockets, with candidates of the methods that score residues built by density peaks (8 Å) and by mean-shift (σ = 4 Å, τ = 0.3) (one run for the methods not trained here, or mean ± standard deviation over three training seeds for DeepCoF-MCNN and the added comparison ESM2+Probe+MCNN, which were trained on the sequence-cluster folds; the domain-cluster folds are in Table N13)**
 
 @@T4@@
 
@@ -27,24 +27,25 @@ The three highest-ranked candidates matched 10 of the 114 reference pockets for 
 In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.323 by density peaks and 0.387 by mean-shift for DeepCoF-MCNN and 0.226 and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.194 and 0.161 without ADP and 0.226 and 0.258 with it, and in T2, with 17 kinases, 0.098 and 0.098 for DeepCoF-MCNN and 0.118 and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. {E091}
 In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases on both scales (3, 0 and 1 kinases in the three seeds by density peaks) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.143 by density peaks and 0.286 by mean-shift, and 0.071 for that with ADP. {E084,E091}
 
-Table N13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them, and mean-shift was run on the sequence-cluster folds alone. {E084,E091}
+Table N13 compares the two splits for the two models that were trained on both, on both grouping scales; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. {E084,E091}
 
-**Table N13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by density peaks: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds)**
+**Table N13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by density peaks and by mean-shift: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds)**
 
 @@T13S@@
 
-The Top-3 hit rate of DeepCoF-MCNN was 0.264 ± 0.036 on the domain-cluster folds against 0.302 ± 0.000 on the sequence-cluster folds, and that of ESM2+Probe+MCNN 0.256 ± 0.023 against 0.225 ± 0.054. {E084}
-In the stratum T3 the Top-3 hit rate was 0.119 and 0.071 on the domain-cluster folds against 0.095 and 0.048 on the sequence-cluster folds. {E084,E091}
-The change of split therefore did not move the hit rates of the two models in one direction, and no test is run. {E084}
+The Top-3 hit rate of DeepCoF-MCNN on the domain-cluster folds was 0.264 ± 0.036 by density peaks and 0.264 ± 0.048 by mean-shift, against 0.302 ± 0.000 and 0.326 ± 0.047 on the sequence-cluster folds, and that of ESM2+Probe+MCNN was 0.256 ± 0.023 and 0.240 ± 0.027 against 0.225 ± 0.054 and 0.202 ± 0.059. {E084,E091}
+At Top-10 mean-shift was higher on the domain-cluster folds as well, 0.333 ± 0.088 against 0.310 ± 0.036 for DeepCoF-MCNN and 0.372 ± 0.040 against 0.287 ± 0.036 for ESM2+Probe+MCNN, with 5.50 and 5.70 candidates per kinase against 4.02 and 4.33 by density peaks (means over the three seeds), so that, as on the sequence-cluster folds, the table does not separate a better grouping from a longer list. {E084,E091}
+In the stratum T3 the Top-3 hit rate on the domain-cluster folds was 0.119 and 0.071 by density peaks and 0.048 and 0.095 by mean-shift, against 0.095 and 0.048 on both scales on the sequence-cluster folds. {E084,E091}
+The change of split therefore did not move the hit rates of the two models in one direction on either scale, and no test is run. {E084}
 
-Table 7 gives one of the other ways of the Methods, peeling with the same Jaccard match, which gives the methods that score residues longer lists (4.7 to 7.2 candidates per kinase) than density peaks. {E084,E073}
+Table 7 repeats the two scales for every method and adds one of the other ways of the Methods, peeling with the same Jaccard match, which gives the methods that score residues longer lists (4.7 to 7.2 candidates per kinase) than density peaks or mean-shift (1.6 to 5.4). {E084,E073,E091}
 
-**Table 7. Candidates built by peeling and matched by the same Jaccard rule, 43 kinases (one run; mean of three training seeds for DeepCoF-MCNN and ESM2+Probe+MCNN, which were trained on the sequence-cluster folds)**
+**Table 7. Candidates built by density peaks, by mean-shift and by peeling and matched by the same Jaccard rule, 43 kinases (one run; mean of three training seeds for DeepCoF-MCNN and ESM2+Probe+MCNN, which were trained on the sequence-cluster folds)**
 
 @@T7@@
 
-On the sequence-cluster split the probe-only baseline with ADP had the highest Top-3 hit rate of Table 7, 0.349, against 0.295 for DeepCoF-MCNN, 0.209 for P2Rank, 0.202 for ESM2+Probe+MCNN and 0.041 for random residue scores; at Top-10 the values were 0.395, 0.388, 0.372, 0.318 and 0.090. {E084}
-In the stratum T3 the Top-3 hit rate of DeepCoF-MCNN and of ESM2+Probe+MCNN on the sequence-cluster split was 0.048 and 0.071, against 0.046 for random scores and 0.214 for P2Rank. {E084}
+By peeling, on the sequence-cluster split, the probe-only baseline with ADP had the highest Top-3 hit rate of Table 7, 0.349, against 0.295 for DeepCoF-MCNN, 0.209 for P2Rank, 0.202 for ESM2+Probe+MCNN and 0.041 for random residue scores; at Top-10 the values were 0.395, 0.388, 0.372, 0.318 and 0.090; by density peaks and by mean-shift DeepCoF-MCNN had the highest Top-3 hit rate, 0.302 and 0.326, against 0.256 and 0.279 for the baseline with ADP. {E084,E091}
+In the stratum T3, by peeling, the Top-3 hit rate of DeepCoF-MCNN and of ESM2+Probe+MCNN on the sequence-cluster split was 0.048 and 0.071, against 0.046 for random scores and 0.214 for P2Rank. {E084}
 Across the nine combinations (Supplementary Tables S1 to S9) on the sequence-cluster split, DeepCoF-MCNN had a higher Top-3 hit rate than the probe-only baseline with ADP in 2 and a lower one in 7, ESM2+Probe+MCNN had a lower one in all 9, and both models were above random residue scores in all 9; against P2Rank, DeepCoF-MCNN was above in 3 and below in 6, and ESM2+Probe+MCNN was below in all 9. {E084!}
 A distance of 8 Å between centres is a lenient match, since with peeling random scores already reached a Top-10 hit rate of 0.390. {E084}
 The nine combinations use the same data and are not independent, no test is run, and none of them replaces the two scales of Table 4. {E073}
