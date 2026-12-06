@@ -2060,7 +2060,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_s1/d7_counts.tsv (sha256 527d7b20a9a6e049617e47c84a205458847a468d609ef27440e203b02809c48a); boltz_direction/pocket_ranking/results_s1/d10_counts.tsv (sha256 7a9bcc65caf5828d3922bfb8529adb8cf0d2d7c6d1471654e5898f3eedcec35b); boltz_direction/pocket_ranking/results_s1/d11_counts.tsv (sha256 4f3d76b4a41594d930bcb661cbfd9b5047d57b23a3e6daed670301b7258d874f); boltz_direction/pocket_ranking/results_s1/d6_tables.md (sha256 abbe208379d38f428bcf4f534d5e1bb080f18d9a89e54ed76953640f8fff40ec); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 a45ba5be47de488d8148a474b7cbfa8615782c67366a7934bee955a3924432ce)",
+      "locator": "boltz_direction/pocket_ranking/results_s1/d7_counts.tsv (sha256 527d7b20a9a6e049617e47c84a205458847a468d609ef27440e203b02809c48a); boltz_direction/pocket_ranking/results_s1/d10_counts.tsv (sha256 7a9bcc65caf5828d3922bfb8529adb8cf0d2d7c6d1471654e5898f3eedcec35b); boltz_direction/pocket_ranking/results_s1/d11_counts.tsv (sha256 4f3d76b4a41594d930bcb661cbfd9b5047d57b23a3e6daed670301b7258d874f); boltz_direction/pocket_ranking/results_s1/d6_tables.md (sha256 abbe208379d38f428bcf4f534d5e1bb080f18d9a89e54ed76953640f8fff40ec); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 71d9597547b9d3b1eee087d12413fd38d900c6c47c5e00df8427b78bf5b0a062)",
       "source_type": "other",
       "title": "Project pocket-level counts of the models trained on the single label under the declared rules and checks, and the tables made from them",
       "verification": {
@@ -2170,7 +2170,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/17_decision_density_peaks_main_2026-12-06.md (sha256 2f0db7b7b78ac279119038bcedd53d5f587edce7fc3d3a46c2a3da550d35ed19); boltz_direction/pocket_ranking/results_label_scenarios/k12_report_2026-12-05.md (sha256 da5838bbc9298777acacc98f29969b75ab10cf1aa62c9240f054194a3d55afac); boltz_direction/pocket_ranking/results/e2_density_peaks_2026-12-01.md (sha256 9abcb670c142936d5efab7b51426a66ee8596740a63608d6249af8ec7dec1047); boltz_direction/pocket_ranking/results_s1/d11_counts.tsv (sha256 4f3d76b4a41594d930bcb661cbfd9b5047d57b23a3e6daed670301b7258d874f); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 a45ba5be47de488d8148a474b7cbfa8615782c67366a7934bee955a3924432ce)",
+      "locator": "boltz_direction/pocket_ranking/17_decision_density_peaks_main_2026-12-06.md (sha256 2f0db7b7b78ac279119038bcedd53d5f587edce7fc3d3a46c2a3da550d35ed19); boltz_direction/pocket_ranking/results_label_scenarios/k12_report_2026-12-05.md (sha256 da5838bbc9298777acacc98f29969b75ab10cf1aa62c9240f054194a3d55afac); boltz_direction/pocket_ranking/results/e2_density_peaks_2026-12-01.md (sha256 9abcb670c142936d5efab7b51426a66ee8596740a63608d6249af8ec7dec1047); boltz_direction/pocket_ranking/results_s1/d11_counts.tsv (sha256 4f3d76b4a41594d930bcb661cbfd9b5047d57b23a3e6daed670301b7258d874f); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 71d9597547b9d3b1eee087d12413fd38d900c6c47c5e00df8427b78bf5b0a062)",
       "source_type": "other",
       "title": "Project pocket-level construction of candidates: density peaks as the main construction (decision of 2026-12-06 after both tables had been seen), the k12 report with the baselines under density peaks, the counts of the models under density peaks",
       "verification": {

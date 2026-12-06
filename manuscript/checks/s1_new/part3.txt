@@ -161,7 +161,7 @@ A shuffle destroys the information of a group about the protein and at the same 
 
 Table 10 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two published models, LBS-pLM and P2Rank, on the 44 proteins. {E083,E044}
 
-**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; random scores, mean of 200 draws)**
+**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
 @@T10@@
 
@@ -180,7 +180,7 @@ DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures, and both publish
 ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. {E083}
 Table 11 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues. {E083,E044}
 
-**Table 11. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; random scores, mean of 200 draws)**
+**Table 11. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
 @@T11@@
 

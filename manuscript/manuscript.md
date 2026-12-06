@@ -323,7 +323,7 @@ A shuffle destroys the information of a group about the protein and at the same 
 
 Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two published models, LBS-pLM and P2Rank, on the 44 proteins.
 
-**Table 9. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; random scores, mean of 200 draws)**
+**Table 9. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
 | Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
 |---|---|---|---|---|---|
@@ -331,7 +331,6 @@ Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two publis
 | ESM2+Probe+MCNN | 3 seeds | 0.1239 ± 0.0082 | 0.1488 ± 0.0102 | 0.0853 ± 0.0150 | 0.5663 ± 0.0565 |
 | LBS-pLM (published) | 1 | 0.0708 | 0.1002 | 0.0782 | 0.6403 |
 | P2Rank (published, probability) | 1 | 0.0781 | 0.1144 | 0.0691 | 0.5867 |
-| Random scores | 200 draws | 0.0559 | 0.0766 | 0.0532 | 0.4998 |
 
 ![Figure 3](figures/figure3_curves_44.png)
 
@@ -345,7 +344,7 @@ The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, again
 
 ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. Table 10 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues.
 
-**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; random scores, mean of 200 draws)**
+**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
 | Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
 |---|---|---|---|---|---|
@@ -353,7 +352,6 @@ ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 �
 | ESM2+Probe+MCNN | 3 seeds | 0.1464 ± 0.0064 | 0.1587 ± 0.0060 | 0.0940 ± 0.0243 | 0.6010 ± 0.0533 |
 | LBS-pLM (published) | 1 | 0.0833 | 0.1027 | 0.0836 | 0.6564 |
 | P2Rank (published, probability) | 1 | 0.0917 | 0.1239 | 0.0780 | 0.6229 |
-| Random scores | 200 draws | 0.0686 | 0.0779 | 0.0542 | 0.4999 |
 
 On these 14 proteins the macro AUPR over clusters was 0.0833 for LBS-pLM and 0.0917 for P2Rank, against 0.2051 ± 0.0154 for DeepCoF-MCNN and 0.1464 ± 0.0064 for ESM2+Probe+MCNN, and the AUROC was 0.6564 and 0.6229, against 0.7505 ± 0.0432 and 0.6010 ± 0.0533. The subset is small, AURKA is one of its 14 proteins, the scores move with a few proteins, and no interval and no test is given. These comparisons with the published models are exploratory: no test is run, each published model has one run, and neither model was trained for the label of this study.
 
