@@ -18,15 +18,13 @@ With τ = 0.3, 5.7% of the residues used by mean-shift belonged to two or more c
 At Top-3 the 95% intervals of the baselines were 0.081 to 0.314 for P2Rank, 0.086 to 0.357 for the probe-only baseline with the fragments alone and 0.135 to 0.400 for that with ADP, so the Top-3 value of DeepCoF-MCNN, 0.326, lies inside the intervals of the probe-only baselines and above the upper end of that of P2Rank (0.314); no test is run. {E084,E091}
 The three seeds of DeepCoF-MCNN gave Top-3 hit rates of 0.279, 0.372 and 0.326 and those of ESM2+Probe+MCNN 0.256, 0.209 and 0.140, ranges of 0.093 and 0.116 that are of the size of the difference of 0.124 between the means of the two models. {E084,E091}
 The three highest-ranked candidates matched 10 of the 114 reference pockets for P2Rank, 11 and 12 for the probe-only baseline with the fragments alone and with ADP, and on the sequence-cluster split 16.7 for DeepCoF-MCNN and 10.0 for ESM2+Probe+MCNN (Supplementary Table S20). {E084,E091}
+In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.387 for DeepCoF-MCNN and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.161 without ADP and 0.258 with it, and in T2, with 17 kinases, 0.098 for DeepCoF-MCNN and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. {E091}
+In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases (3, 0 and 1 kinases in the three seeds) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.286, and 0.071 for that with ADP. {E084,E091}
+Table N13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. {E084,E091}
 
 **Table 5. Top-3 and Top-10 pocket hit rates by distance stratum, with candidates built by mean-shift: T1 (58 reference pockets, 31 kinases), T2 (23, 17) and T3 (33, 14) (one run, or mean over three training seeds)**
 
 @@T5@@
-
-In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.387 for DeepCoF-MCNN and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.161 without ADP and 0.258 with it, and in T2, with 17 kinases, 0.098 for DeepCoF-MCNN and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. {E091}
-In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases (3, 0 and 1 kinases in the three seeds) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.286, and 0.071 for that with ADP. {E084,E091}
-
-Table N13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. {E084,E091}
 
 **Table N13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by mean-shift: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds)**
 

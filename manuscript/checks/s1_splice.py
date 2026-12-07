@@ -218,6 +218,8 @@ def build():
     L = [l for l in L if l != "### 3.6 Scores of the second-pocket residues in wild-type AURKA"]
     L = [re.sub(r"^### 3\.5 Reproducibility controls for Aurora kinase A", "### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A", l) for l in L]
     L = [re.sub(r"^### 3\.([789]) ", lambda m: "### 3." + str(int(m.group(1)) - 1) + " ", re.sub(r"\bSection 3\.([6789])\b", lambda m: "Section 3." + str(int(m.group(1)) - 1), l)) if not l.startswith("@@") else l for l in L]
+    # 2026-12-07: the paragraph on the ADP condition joins the paragraph before it in Section 3.4
+    i = ix(L, "The condition with ADP did largely what it was meant to do"); assert L[i - 1] == "", L[i - 1]; del L[i - 1]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
