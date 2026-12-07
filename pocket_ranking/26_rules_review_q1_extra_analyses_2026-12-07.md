@@ -32,3 +32,5 @@ Script: `tools/x6_pocket_per_kinase.py` (`--selftest`, `run`), `tools/x7_residue
 - M7: ứng viên trung bình P2Rank 9,98, DeepCoF 5,36, Q 5,02, c0 1,67, c1 2,42; P2Rank ở Top-5 đưa ra 4,86 ứng viên (0,256) so với DeepCoF 4,64 (0,395); Top-10 P2Rank 8,09 (0,372) so với 5,36 (0,403).
 - M10 (seed Boltz-2 thứ hai cho nhóm Q) không chạy: bản thảo ghi giới hạn ở mục 2.4 và 4.7.
 - Lưu ý: AUROC trung bình ESM2+MCNN ở split chuỗi và split domain đều 0,6215 (SD khác nhau 0,0425 và 0,0220); trùng 4 chữ số, chưa kiểm từng seed.
+- Kiểm AUROC ESM2+MCNN theo seed (tools/x9_auroc_check.py): split chuỗi 0,6462, 0,6458, 0,5725 (trung bình 0,62151); split domain 0,6462, 0,6042, 0,6141 (trung bình 0,62151). Hai file điểm khác nhau từng seed; hai trung bình trùng 4 chữ số là ngẫu nhiên, không phải lỗi dùng nhầm file.
+- Kiểm tài liệu tham khảo (Crossref, OpenAlex, arXiv): 34 trong 35 mục của danh sách (DOI hoặc arXiv; trừ [30] scikit-learn không có DOI) đều trả về đúng tên bài, tác giả đầu và năm, kể cả [9] (Nature Struct. Mol. Biol. 2026, tên bài đúng như trong danh sách); [4,5,7,8,9,10,13] đối chiếu với abstract, các câu mô tả ở 1.1–1.2 khớp.

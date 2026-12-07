@@ -3,7 +3,7 @@
 This scaffold is intentionally incomplete. Remove this banner only after every local
 validator passes and accountable human authors approve the final document.
 
-# Ranking distal ligand-binding pockets of human protein kinases with frozen co-folding and protein language model features, with a closer look at Aurora kinase A
+# DeepCoF-MCNN: frozen Boltz-2 and ESM-2 features for distal ligand-binding residues and candidate pocket ranking in human protein kinases
 
 ## Abstract
 
@@ -780,7 +780,7 @@ This study used only public data on protein sequences and crystal structures [21
 
 ## Data and code availability
 
-The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the code, the rules of each analysis (written in dated files before its run) and the result tables that the tables of this paper were made from are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the SHA-256 of the result files that were copied from the compute server in pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv; the repository leaves out the PDB structure files, which can be downloaded again. The out-of-fold scores of each residue for each model and seed, the stored Boltz-2 features, the per-kinase hit tables and the lists of candidate pockets are on the compute server and are not in the repository, and the environment is described by the versions of Section 2.10 and not by a lock file.
+The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the code, the rules of each analysis (written in dated files before its run) and the result tables that the tables of this paper were made from are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the SHA-256 of the residue-level result files that were copied from the compute server on 4 December 2026 in pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv (the later pocket-ranking and interval result files have no recorded hash); the repository leaves out the PDB structure files, which can be downloaded again. The out-of-fold scores of each residue for each model and seed, the stored Boltz-2 features, the per-kinase hit tables and the lists of candidate pockets are on the compute server and are not in the repository, and the environment is described by the versions of Section 2.10 and not by a lock file.
 
 ## AI-use disclosure
 
