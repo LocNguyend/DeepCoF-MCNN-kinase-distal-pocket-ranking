@@ -168,16 +168,13 @@ def extra_needles():
     dif = [abs(a[0] - b[0]) for a, b in zip(mcnn, mlp)]
     return [f"C1, DeepCoF-MCNN against ESM2+MCNN: {c['C1'][0]}", f"C2, ESM2+Pairformer+MCNN against ESM2+MCNN: {c['C2'][0]}", f"C3, ESM2+Geometry+MCNN against ESM2+MCNN: {c['C3'][0]}",
             f"C4, ESM2+Probe+MCNN against ESM2+MCNN: {c['C4'][0]}",
-            f"in {d['adp'][0]} and a lower one in {d['adp'][1]}, ESM2+Probe+MCNN had a lower one in all {q['adp'][1]}, and both models were above random residue scores in all {min(d['rnd'][0], q['rnd'][0])}",
-            f"DeepCoF-MCNN was above in {d['p2'][0]} and below in {d['p2'][1]}, and ESM2+Probe+MCNN was below in all {q['p2'][1]}",
             f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
 
 
 def long6_needles():
     l = long6()
-    return [f"Mean-shift gave {l['cand_ms'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_ms'][1]} for DeepCoF-MCNN, and density peaks {l['cand_dp'][0]} and {l['cand_dp'][1]}",
-            f"for ESM2+Probe+MCNN ({l['q_ms_top3'][0]}, {l['q_ms_top3'][1]} and {l['q_ms_top3'][2]} kinases in the seeds 2026, 2027 and 2028)",
-            f"that is {l['q_top3'][0]}, {l['q_top3'][1]} and {l['q_top3'][2]} of the six kinases for ESM2+Probe+MCNN and {l['dc_top3'][0]}, {l['dc_top3'][1]} and {l['dc_top3'][2]} for DeepCoF-MCNN"]
+    return [f"Mean-shift gave {l['cand_ms'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_ms'][1]} for DeepCoF-MCNN",
+            f"for ESM2+Probe+MCNN ({l['q_ms_top3'][0]}, {l['q_ms_top3'][1]} and {l['q_ms_top3'][2]} kinases in the seeds 2026, 2027 and 2028)"]
 
 
 def selftest():
@@ -193,7 +190,7 @@ def selftest():
     assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
     n = nine()
     assert n["DeepCoF-MCNN"]["adp"] == (2, 7) and n["ESM2+Probe+MCNN"]["adp"] == (0, 9) and n["DeepCoF-MCNN"]["p2"] == (3, 6) and n["DeepCoF-MCNN"]["dom"] == (4, 5) and n["ESM2+Probe+MCNN"]["dom"] == (8, 1), n
-    assert len(extra_needles()) == 10 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8") and long6()["dc_top3"] == [2, 0, 1] and long6()["q_top3"] == [1, 1, 1] and long6()["cand_dp"] == ("4.3 ± 0.1", "4.7 ± 0.3") and long6()["cand_sl"][0].startswith("1.0") and long6()["cand_sl"][1].startswith("0.9")
+    assert len(extra_needles()) == 7 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8") and long6()["dc_top3"] == [2, 0, 1] and long6()["q_top3"] == [1, 1, 1] and long6()["cand_dp"] == ("4.3 ± 0.1", "4.7 ± 0.3") and long6()["cand_sl"][0].startswith("1.0") and long6()["cand_sl"][1].startswith("0.9")
     assert spans("1-3,5") == {1, 2, 3, 5}
     print("selftest ok: 44 proteins, 984 positive, 17,699 negative, 18,683 scored, 35 clusters, folds, validation parts, AURKA 403/54/258/204/145 with the 14 residues of the second pocket among its positives")
 

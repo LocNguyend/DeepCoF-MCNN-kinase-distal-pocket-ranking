@@ -1,0 +1,6 @@
+# Quyết định 25 (2026-12-07): bản thảo chỉ còn một cách gom, mean-shift
+
+Lộc, 2026-12-07: "single linkage giờ còn dùng nữa đâu", rồi "Bỏ hết" và "giờ chỉ 1 cách là mean shift thôi". Bản thảo (manuscript.md, supplementary.md) bỏ mọi kết quả của single linkage, density peaks và peeling: Supplementary Tables S1–S15, S18, S20–S21, S24, S25 cũ và Bảng 14 (peeling) cũ bị bỏ; các bảng còn lại đánh số lại S1–S5; Bảng 15–18 thành 14–17; tài liệu [34] (density peaks) bỏ khỏi danh sách. Bảng 11, 12, 13, 17 (sáu kinase dài), S1 (pocket thứ hai AURKA), S3 (độ phủ), S4 (4J8N), S5 (lưới σ) chỉ còn mean-shift.
+- Giữ trong bản thảo một câu trung thực: mean-shift được chọn sau khi các cách gom khác đã chạy trên cùng 43 kinase và 114 reference pocket, nên kết quả không phải quy tắc cố định trước dữ liệu; điểm chọn σ = 4 Å, τ = 0,3 đã thấy ở một lần chạy trước.
+- Không xoá file kết quả cũ (`results_s1/`, `results_meanshift/`, `results_long6_s1/`) và các quy tắc 10–24; chỉ bản thảo không báo cáo chúng. "Single linkage" còn lại trong bản thảo chỉ là phép gom cụm protein và gom bản sao ligand thành pocket tham chiếu, không phải cách dựng ứng viên.
+- Mất theo: các kiểm khai báo cho single linkage (40/100 residue khởi đầu, ngưỡng Jaccard 0,1/0,5, trung bình tần số tiếp xúc), nền ngẫu nhiên của chín tổ hợp, và so sánh các cách gom; không còn trong bản thảo.

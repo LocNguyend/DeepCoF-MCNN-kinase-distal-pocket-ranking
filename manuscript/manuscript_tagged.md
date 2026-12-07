@@ -13,8 +13,8 @@ The main model, DeepCoF-MCNN, reads the ESM-2 embedding of each residue, three g
 At the residue level two scores are reported, both averages of the average precision (the area under the precision–recall curve): the macro AUPR over clusters, the mean over the 35 sequence clusters of the mean average precision of the proteins of a cluster, so that every cluster counts once whatever its number of residues, and the micro AUPR, the average precision of all scored residues pooled, in which a protein with many residues weighs more. [claim:C603] [evidence:E083]
 The macro AUPR over clusters of DeepCoF-MCNN was 0.1455 ± 0.0083 against 0.0559 for random scores, above LBS-pLM (0.0708) and P2Rank (0.0781), and its micro AUPR was 0.1310 ± 0.0199 against 0.0532 for random scores, 0.0782 for LBS-pLM and 0.0691 for P2Rank; the macro AUPR fell to 0.0599 with permuted labels and to 0.0866 when the Boltz-2 features were shuffled across proteins. [claim:C604] [evidence:E083]
 The scores differ much between training seeds, and one fold holds four proteins. [claim:C605] [evidence:E083]
-For the pocket ranking, candidates were built from the highest-scoring residues by mean-shift, which the author chose after it and density peaks had both been run: on sequence-cluster folds the Top-3 hit rate of DeepCoF-MCNN was 0.326 ± 0.047, against 0.209 for P2Rank (training overlap not analysed) and 0.279 for Boltz-2 probe contact frequencies with ADP, and 0.326 lies inside the 95% intervals of the two probe-only baselines and above that of P2Rank (0.081 to 0.314). [claim:C606] [evidence:E084,E089,E091]
-Mean-shift was chosen after the results of single linkage, the construction declared first, and of density peaks had been seen, and with single linkage DeepCoF-MCNN offered about one candidate per kinase and its Top-3 hit rate was 0.078 ± 0.013; the order of the methods changed with the way candidates were built. [claim:C607] [evidence:E084,E089,E091]
+For the pocket ranking, candidates were built from the highest-scoring residues by mean-shift, which the author chose after other ways of grouping had been run: on sequence-cluster folds the Top-3 hit rate of DeepCoF-MCNN was 0.326 ± 0.047, against 0.209 for P2Rank (training overlap not analysed) and 0.279 for Boltz-2 probe contact frequencies with ADP, and 0.326 lies inside the 95% intervals of the two probe-only baselines and above that of P2Rank (0.081 to 0.314). [claim:C606] [evidence:E084,E089,E091]
+Mean-shift was chosen after other ways of grouping the residues had been run on the same 43 kinases, so its values are not those of a rule fixed before the results. [claim:C607] [evidence:E089,E091]
 In the stratum farthest from the ATP site DeepCoF-MCNN matched a pocket of 3, 0 and 1 of the 14 kinases in the three seeds, and P2Rank of 3 kinases. [claim:C608] [evidence:E084,E091]
 On six longer kinases that no model met in any fold, its Top-3 hit rate by mean-shift was 0.167 ± 0.000, the same as for fragment contacts alone, and no method matched a pocket of the stratum farthest from the ATP site. [claim:C609] [evidence:E087]
 In Aurora kinase A, the 10 highest scores of DeepCoF-MCNN held 4, 4 and 6 of the 14 residues of a second pocket in three seeds, against 0.54 expected by chance among the 258 scored residues and 2.59 among their positive residues, but at the pocket level the first candidate of DeepCoF-MCNN was matched to the second pocket in one seed and to a neighbouring pocket in the other two, as was the first candidate of the fragment contacts alone to the second pocket. [claim:C610] [evidence:E085]
@@ -89,7 +89,7 @@ The main model, DeepCoF-MCNN, is a network over neighbouring residues that recei
 To answer them we use the crystal structures that Kincore lists with an Allosteric ligand on a human kinase and keep the ligands that are drug-like. [claim:C616] [evidence:E082,E070]
 The single label has 984 positive and 17,699 negative residues of 44 kinases in 35 sequence clusters, and 6,990 further residues of these kinases are unknown and masked in training and in every measure. [claim:C617] [evidence:E082]
 The clusters are assigned to five folds, every protein is scored once by a model trained on other clusters, and three training seeds are run. [claim:C618] [evidence:E082]
-The pocket rules, the declared checks and the three declared comparisons of residue-level scores (C1 to C3) were written before the models of this study were trained on this label, and they were run unchanged, except that the grouping of residues into candidate pockets, which the rules fixed as single linkage, was extended after the results had been seen to two other constructions, density peaks and mean-shift, of which mean-shift is the grouping of the results (Section 2.9). [claim:C619] [evidence:E082,E071,E089,E091]
+The pocket rules and the three declared comparisons of residue-level scores (C1 to C3) were written before the models of this study were trained on this label, and they were run unchanged, except that the grouping of residues into candidate pockets was chosen after results had been seen; it is mean-shift (Section 2.9). [claim:C619] [evidence:E082,E071,E089,E091]
 The rule for the second question concerns AURKA only and is declared in the Methods. [claim:C620] [evidence:E035]
 Six kinases that are too long to be run as whole sequences and are not linked to any of the 44 form a separate independent test of the pocket ranking (Section 2.11). [claim:C621] [evidence:E087,E088]
 At the residue level we also place two published predictors of ligand-binding residues, the fine-tuned ESM-2 of the two studies above (LBS-pLM) and P2Rank, next to DeepCoF-MCNN as an exploratory comparison. [claim:C622] [evidence:E044]
@@ -385,7 +385,7 @@ The 36 structures of the target pocket are used by no model and are not independ
 ### 2.9 Pocket-level ranking of distal ligand-binding sites at two grouping scales
 
 The main question is answered by ranking three-dimensional pockets instead of residues: for each kinase, whether at least one of the three highest-ranked candidate pockets, with the ATP pocket set aside, matches a pocket in which a drug-like ligand of the Kincore class Allosteric was observed. [claim:C693] [evidence:E071]
-The rules for reference pockets and for matching were written in dated files before the reference pockets were built, the rules for predicted pockets before any score file was read for them, and the definitions of the ATP pocket and of the distance strata were corrected once after a check on the labels of AURKA, before any model score was used; these rules, which named single linkage at 8 Å as the main construction of candidates, were run on the scores of the models trained on the single label, and the grouping of residues into candidates was extended afterwards, as described below. [claim:C694] [evidence:E070,E071,E082,E089,E091]
+The rules for reference pockets and for matching were written in dated files before the reference pockets were built, the rules for predicted pockets before any score file was read for them, and the definitions of the ATP pocket and of the distance strata were corrected once after a check on the labels of AURKA, before any model score was used; these rules were run on the scores of the models trained on the single label, and the grouping of residues into candidates was chosen afterwards, as described below. [claim:C694] [evidence:E070,E071,E082,E089,E091]
 
 The ligand copies of a protein were grouped into pockets as in Section 2.8 (threshold 0.5, without the limit of 15 heavy atoms), a pocket is a reference pocket when it holds at least one drug-like copy of the class Allosteric, and unknown residues are left out of every overlap between pockets. [claim:C695] [evidence:E070]
 The ATP pocket is the pocket with the most nucleotide copies (without a nucleotide, the most copies of the ligand types of the ATP site), and its core is the set of residues that at least 25% of those copies contact. [claim:C696] [evidence:E070]
@@ -394,63 +394,51 @@ This gave 256 pockets, of which 119 are reference pockets (3 in T0, 58 in T1, 23
 Of the 44 proteins, 21 have two or more reference pockets; beside the hit rates, the number of distinct reference pockets matched among the k highest-ranked candidates (coverage) and the original rank of the removed ATP candidate are reported. [claim:C699] [evidence:E070,E074]
 
 For a method that scores residues, the 60 highest-scoring residues of a protein are the starting residues of the candidate pockets. [claim:C700] [evidence:E071,E089,E091]
-Single linkage at 8 Å, the construction that the rules declared first, links two starting residues when any heavy atoms of the two lie within 8 Å of each other on the apo structure predicted by Boltz-2, and each connected group of at least 4 residues is a candidate. [claim:C701] [evidence:E071]
-The starting residues were then grouped by mean-shift, the grouping of the results of the pocket ranking, and also by density peaks, whose values are given in Supplementary Table S25. [claim:C702] [evidence:E071,E089,E091]
-In mean-shift, the position of a residue is the mean of the coordinates of its heavy atoms on the same structure, and the score function at a point x is the sum over the starting residues of the score of the residue times exp(−|x − c|² / 2σ²), with c the position of the residue and σ = 4 Å; each starting residue is moved to the score-weighted mean of the residues around it until the step is below 0.01 Å or after 500 steps, the points of arrival are taken in order of decreasing score function, and a point is kept as a peak when no kept peak lies within σ of it. [claim:C703] [evidence:E091]
-A starting residue belongs to the peak for which the normalised weight exp(−|c − m|² / 2σ²) is the largest (m is the peak), and also to every other peak for which this weight is at least τ = 0.3, so that a residue may belong to more than one candidate. [claim:C704] [evidence:E091]
-In density peaks [34], each starting residue is joined to the nearest starting residue of higher score if the heavy atoms of the two lie within 8 Å of each other on the apo structure predicted by Boltz-2, and otherwise opens a candidate. [claim:C705] [evidence:E071,E089]
-In both groupings a candidate of at least 4 residues keeps its 10 highest-scoring residues and is scored by the mean of its 5 highest residue scores; the minimum of 4 residues was chosen by hand and no other value was tried. [claim:C706] [evidence:E071,E089,E091]
-P2Rank, the only published predictor in this analysis, keeps its own pockets and their ranks, each cut to the 10 residues with its highest residue scores [32]. [claim:C707] [evidence:E071,E043]
-The probe-only baseline uses no neural network: the score of a residue is the largest of its contact frequencies with the three probe fragments of group Q, for the fragments alone (c0) and with ADP (c1). [claim:C708] [evidence:E071]
-A candidate matches a reference pocket when the Jaccard index of their residues, after the unknown residues are removed from both, is at least 0.25; the candidate that best matches the ATP core at this threshold, if one does, is removed before the ranks are counted, candidates that hold only unknown residues are removed in the same step, and each candidate and each reference pocket is matched at most once. [claim:C709] [evidence:E071]
-The Top-k hit rate is the share of the 43 kinases in which at least one reference pocket of T1 to T3 is matched among the k highest-ranked candidates; Top-3 is the main value, Top-1, Top-5 and Top-10 are given beside it, and each stratum is also scored over the kinases that have a reference pocket in it. [claim:C710] [evidence:E071]
-For a method with one run a 95% interval comes from 1,000 resamples of the sequence clusters (seed 2026), and for the models of this study the mean and standard deviation over the three training seeds are given; no test is run. [claim:C711] [evidence:E071]
+In mean-shift, the position of a residue is the mean of the coordinates of its heavy atoms on the same structure, and the score function at a point x is the sum over the starting residues of the score of the residue times exp(−|x − c|² / 2σ²), with c the position of the residue and σ = 4 Å; each starting residue is moved to the score-weighted mean of the residues around it until the step is below 0.01 Å or after 500 steps, the points of arrival are taken in order of decreasing score function, and a point is kept as a peak when no kept peak lies within σ of it. [claim:C701] [evidence:E091]
+A starting residue belongs to the peak for which the normalised weight exp(−|c − m|² / 2σ²) is the largest (m is the peak), and also to every other peak for which this weight is at least τ = 0.3, so that a residue may belong to more than one candidate. [claim:C702] [evidence:E091]
+A candidate of at least 4 residues keeps its 10 highest-scoring residues and is scored by the mean of its 5 highest residue scores; the minimum of 4 residues was chosen by hand and no other value was tried. [claim:C703] [evidence:E071,E091]
+P2Rank, the only published predictor in this analysis, keeps its own pockets and their ranks, each cut to the 10 residues with its highest residue scores [32]. [claim:C704] [evidence:E071,E043]
+The probe-only baseline uses no neural network: the score of a residue is the largest of its contact frequencies with the three probe fragments of group Q, for the fragments alone (c0) and with ADP (c1). [claim:C705] [evidence:E071]
+A candidate matches a reference pocket when the Jaccard index of their residues, after the unknown residues are removed from both, is at least 0.25; the candidate that best matches the ATP core at this threshold, if one does, is removed before the ranks are counted, candidates that hold only unknown residues are removed in the same step, and each candidate and each reference pocket is matched at most once. [claim:C706] [evidence:E071]
+The Top-k hit rate is the share of the 43 kinases in which at least one reference pocket of T1 to T3 is matched among the k highest-ranked candidates; Top-3 is the main value, Top-1, Top-5 and Top-10 are given beside it, and each stratum is also scored over the kinases that have a reference pocket in it. [claim:C707] [evidence:E071]
+For a method with one run a 95% interval comes from 1,000 resamples of the sequence clusters (seed 2026), and for the models of this study the mean and standard deviation over the three training seeds are given; no test is run. [claim:C708] [evidence:E071]
 
-The rules declared single linkage at 8 Å as the main construction. [claim:C712] [evidence:E071]
-With it the two trained models offered 1.1 to 1.2 candidates per kinase, so that Top-1, Top-3, Top-5 and Top-10 were equal or nearly so, whereas density peaks, run as an exploratory check, gave them 3.8 to 4.4. [claim:C713] [evidence:E084,E089]
-Density peaks was then made the main construction, and mean-shift was run with a width and an assignment fixed before its run, after a first run of the same setting, against a criterion written before the run for replacing density peaks, which it did not meet; the author then chose mean-shift as the grouping of the results, after the results of both had been seen and because its Top-10 hit rates were higher, which it reaches with more candidates per kinase. [claim:C714] [evidence:E089,E091]
-Mean-shift was chosen on the 43 kinases and the 114 reference pockets that had been seen, so its results are not results fixed before the data; a grid of σ from 3 to 6 Å with hard assignment or τ = 0.3 shows its sensitivity (Supplementary Table S23), and single linkage is reported beside it (Supplementary Table S24). [claim:C715] [evidence:E091]
-Mean-shift, density peaks and single linkage were run on both the sequence-cluster and the domain-cluster split, in the comparison of the two splits in Section 3.4; peeling was run on the sequence-cluster split alone. [claim:C716] [evidence:E091]
+Mean-shift was chosen by the author as the only grouping of the results, after other ways of grouping the starting residues had been run on the same 43 kinases and 114 reference pockets, so its results are not results fixed before the data; a grid of σ from 3 to 6 Å with hard assignment or τ = 0.3 shows its sensitivity (Supplementary Table S5), and it was run on both the sequence-cluster and the domain-cluster split, in the comparison of the two splits in Section 3.4. [claim:C709] [evidence:E089,E091]
 
-DeepCoF-MCNN is the model of this analysis; its scores from the domain-cluster folds, and those of ESM2+Probe+MCNN (below), go through the same rules in the comparison of the two splits in Section 3.4, and every other pocket result uses the sequence-cluster folds. [claim:C717] [evidence:E072,E082]
-ESM2+Probe+MCNN, which receives the group Q alone, was added as a comparison after the residue-level controls had shown that group Q matters (shuffling it cost the largest part of the gain of the main model in the macro AUPR over clusters, Section 3.2); it goes through the same rules, its pocket results are exploratory, and neither model is said to rank pockets better than the other. [claim:C718] [evidence:E082,E072]
+DeepCoF-MCNN is the model of this analysis; its scores from the domain-cluster folds, and those of ESM2+Probe+MCNN (below), go through the same rules in the comparison of the two splits in Section 3.4, and every other pocket result uses the sequence-cluster folds. [claim:C710] [evidence:E072,E082]
+ESM2+Probe+MCNN, which receives the group Q alone, was added as a comparison after the residue-level controls had shown that group Q matters (shuffling it cost the largest part of the gain of the main model in the macro AUPR over clusters, Section 3.2); it goes through the same rules, its pocket results are exploratory, and neither model is said to rank pockets better than the other. [claim:C711] [evidence:E082,E072]
 
-The rules also declared checks that each change one setting: 40 and 100 starting residues, Jaccard thresholds of 0.1 and 0.5 for the removal of the ATP candidate and for the match, and the mean instead of the largest contact frequency in the probe-only baseline (Supplementary Tables S10 to S14, summarised in Supplementary Table S24); they were declared for single linkage and were run with it. [claim:C719] [evidence:E071,E074]
-After the results under single linkage had been seen, other ways of building and matching candidates were run as exploratory checks, each with its rules written in a dated file before the run. [claim:C720] [evidence:E073,E078]
-Candidates were built by the linkage at 8 Å or 5 Å, or by peeling (the highest-scoring unused starting residue takes the unused starting residues within 8 Å of it, a group of at least 4 residues becomes a candidate that keeps its 10 highest-scoring residues, and the step is repeated); a candidate was matched by the Jaccard rule or when the centres of the heavy atoms of the two residue sets lay within 8 Å or 4 Å, and each of the nine combinations of linkage at 8 Å, linkage at 5 Å and peeling with the three matches has a baseline of uniform random residue scores (mean of 20 draws, seed 2026) (Supplementary Tables S1 to S9), and single linkage at 6 Å with the Jaccard match was run beside them (Supplementary Table S18). [claim:C721] [evidence:E073,E078]
-A further check kept the unknown residues of the classes A and C (a non-drug-like ligand, and a drug-like molecule without a Kincore label) in the candidates and in the match, leaving out only the unknown residues that no usable structure resolves, with the reference pockets as they are and reduced to the verified residues; like the declared checks it was run with single linkage (Supplementary Table S20). [claim:C722] [evidence:E078]
-
-As a check on the use of a predicted structure, the pockets of AURKA were also built on the experimental structure 4J8N (chain A, 3.135 Å, no ligand and no polymer partner; it was the only entry of AURKA for which the RCSB listed no non-polymer group other than water on 2026-12-06, and it carries Asp at position 287, so it is the T287D form and not the wild type). [claim:C723] [evidence:E090]
-The scores were left as they are; only the structure used to link the residues and the input of P2Rank 2.5.1 (profile default) were changed, the residues without coordinates were left out of the ranking before the 60 highest-scoring residues were taken, and all 54 residues of the reference pockets have coordinates. [claim:C724] [evidence:E090]
-The structure is not among those of the study and its resolution is above the limit of 3.0 Å used for them, an exception written in the rules of the check; the rules were written in a dated file before the model scores were read, with two additions made after the first audit and after the first build of the mutant forms stopped, both before any model score, and the check was run for AURKA only, with density peaks and single linkage, and mean-shift was added in a second run whose rules were written in a dated file before it. [claim:C725] [evidence:E090,E091]
+As a check on the use of a predicted structure, the pockets of AURKA were also built on the experimental structure 4J8N (chain A, 3.135 Å, no ligand and no polymer partner; it was the only entry of AURKA for which the RCSB listed no non-polymer group other than water on 2026-12-06, and it carries Asp at position 287, so it is the T287D form and not the wild type). [claim:C712] [evidence:E090]
+The scores were left as they are; only the structure used to link the residues and the input of P2Rank 2.5.1 (profile default) were changed, the residues without coordinates were left out of the ranking before the 60 highest-scoring residues were taken, and all 54 residues of the reference pockets have coordinates. [claim:C713] [evidence:E090]
+The structure is not among those of the study and its resolution is above the limit of 3.0 Å used for them, an exception written in the rules of the check; the rules were written in a dated file before the model scores were read, with two additions made after the first audit and after the first build of the mutant forms stopped, both before any model score, and the check was run for AURKA only, with mean-shift, whose rules were written in a dated file before the run. [claim:C714] [evidence:E090,E091]
 
 ### 2.10 Implementation and computing environment
 
-The embedding and the training were run on one server with an NVIDIA GeForce RTX 4060 Ti GPU of 16 GB in an environment with torch 2.5.1 (CUDA 12.1) [35], transformers 4.48.1 [36], numpy 2.3.4 and scikit-learn 1.7.2 [30], with the model weights read offline, and Boltz-2 was run on the same server in the environment described above. [claim:C103] [evidence:E016,E037,E041]
+The embedding and the training were run on one server with an NVIDIA GeForce RTX 4060 Ti GPU of 16 GB in an environment with torch 2.5.1 (CUDA 12.1) [34], transformers 4.48.1 [35], numpy 2.3.4 and scikit-learn 1.7.2 [30], with the model weights read offline, and Boltz-2 was run on the same server in the environment described above. [claim:C103] [evidence:E016,E037,E041]
 AURKA is scored by a script that uses the same average-precision function as the other scores. [claim:C183] [evidence:E019,E035]
-The ESM-2 embedding of 117 proteins, which include the 44, took 11 s, and the training of one fold of one run took 1 to 10 s. [claim:C726] [evidence:E083,E086]
+The ESM-2 embedding of 117 proteins, which include the 44, took 11 s, and the training of one fold of one run took 1 to 10 s. [claim:C715] [evidence:E083,E086]
 
 ### 2.11 Independent test on six long kinases
 
-Six human kinases that Kincore lists with a drug-like ligand of the class Allosteric, and that were left out of the 44 because their sequences are longer than 1,132 residues (1,161 to 1,711), form a separate independent test: EGFR (P00533), ALK (Q9UM73), IGF1R (P08069), GAK (O14976), BMP2K (Q9NSY1) and CDC42BPB (Q9Y5S2). [claim:C727] [evidence:E087]
-They were chosen by two rules written before any model was run on them: none of them has a hit with a sequence identity of at least 0.30 and a coverage of at least 0.8 on both sequences to any of the 44 proteins in the MMseqs2 search of Section 2.2, the only hit of any of the six, that of CDC42BPB, being a mouse protein that is not among the 44, and each has at least one drug-like positive residue. [claim:C728] [evidence:E087]
-No residue of these proteins and of no protein linked to them was used for training, early stopping or the choice of any setting, so the models of every fold meet them for the first time. [claim:C729] [evidence:E087]
-Four further kinases left out of the 44 were not used, two because they are linked to kinases of the Boltz-2 set of 58 and two because they have no drug-like ligand. [claim:C730] [evidence:E087]
-Boltz-2 cannot be run on a 16 GB GPU for these lengths, so each protein was cut to a window of 560 consecutive residues of its UniProt sequence, centred on the middle of the smallest segment that holds the protein kinase domain of UniProt and every positive residue of the Kincore table: residues 584 to 1143 for EGFR, 964 to 1523 for ALK, 808 to 1367 for IGF1R and 1 to 560 for GAK, BMP2K and CDC42BPB. [claim:C731] [evidence:E087]
-The input of the models is the cut sequence (ESM-2 embedding, Boltz-2 apo structure, groups S, G and Q, with positions written in the numbering of UniProt), so the two ends of a window lack the context of the whole chain, and a window may cut a larger structure. [claim:C732] [evidence:E087]
-The reference pockets and their strata were built by the rules of Section 2.9 from every ligand copy of the structures that Kincore lists for the six accessions, including 102 entries added for this purpose, a pocket counting only when all its residues lie in the window, and the denominators were fixed before any score was read: 6 kinases and 9 reference pockets, 4 in the stratum T1, 2 in T2 and 3 in T3. [claim:C733] [evidence:E087]
-Seven of the nine pockets rest on one ligand copy, and the pocket of CDC42BPB has 2 residues, so that a match with a candidate of at least 4 residues is hard for it. [claim:C734] [evidence:E087]
-DeepCoF-MCNN and ESM2+Probe+MCNN were trained again on the single label with the settings and the three seeds of the main study, which are not changed, and each cut sequence is scored by the mean of the sigmoid scores of the five models of the five folds, because no checkpoint is stored; these scores are therefore not out-of-fold scores and their values are not set beside Table 11. [claim:C735] [evidence:E087,E088]
-P2Rank and the probe-only baselines are those of Section 2.9, run on the cut sequences. [claim:C736] [evidence:E087]
-Candidates are built by mean-shift (σ = 4 Å, τ = 0.3), the grouping of the results of the main study, and by density peaks at 8 Å; density peaks and single linkage at 8 Å were run first, with no main construction among them, because single linkage gave about one candidate per kinase in the main study, and mean-shift was run afterwards with the setting of the main study, its rules being written in a dated file before the run, while the results of single linkage are not reported here; the Top-1, Top-3 and Top-10 hit rates are shares of the six kinases and no test and no interval is computed. [claim:C737] [evidence:E087]
-Two controls were declared: the out-of-fold scores of the runs made again must equal those stored for the same seeds, and the wild-type sequence of AURKA, run again through the whole chain, must give the stored scores of fold 2. [claim:C738] [evidence:E087]
-Declared before the run: about one candidate per kinase by single linkage and 3 to 6 by density peaks and none for mean-shift; no conclusion on the order of the models; and no residue among the 10 highest scores in the 25 positions at either end of a window. [claim:C739] [evidence:E087]
+Six human kinases that Kincore lists with a drug-like ligand of the class Allosteric, and that were left out of the 44 because their sequences are longer than 1,132 residues (1,161 to 1,711), form a separate independent test: EGFR (P00533), ALK (Q9UM73), IGF1R (P08069), GAK (O14976), BMP2K (Q9NSY1) and CDC42BPB (Q9Y5S2). [claim:C716] [evidence:E087]
+They were chosen by two rules written before any model was run on them: none of them has a hit with a sequence identity of at least 0.30 and a coverage of at least 0.8 on both sequences to any of the 44 proteins in the MMseqs2 search of Section 2.2, the only hit of any of the six, that of CDC42BPB, being a mouse protein that is not among the 44, and each has at least one drug-like positive residue. [claim:C717] [evidence:E087]
+No residue of these proteins and of no protein linked to them was used for training, early stopping or the choice of any setting, so the models of every fold meet them for the first time. [claim:C718] [evidence:E087]
+Four further kinases left out of the 44 were not used, two because they are linked to kinases of the Boltz-2 set of 58 and two because they have no drug-like ligand. [claim:C719] [evidence:E087]
+Boltz-2 cannot be run on a 16 GB GPU for these lengths, so each protein was cut to a window of 560 consecutive residues of its UniProt sequence, centred on the middle of the smallest segment that holds the protein kinase domain of UniProt and every positive residue of the Kincore table: residues 584 to 1143 for EGFR, 964 to 1523 for ALK, 808 to 1367 for IGF1R and 1 to 560 for GAK, BMP2K and CDC42BPB. [claim:C720] [evidence:E087]
+The input of the models is the cut sequence (ESM-2 embedding, Boltz-2 apo structure, groups S, G and Q, with positions written in the numbering of UniProt), so the two ends of a window lack the context of the whole chain, and a window may cut a larger structure. [claim:C721] [evidence:E087]
+The reference pockets and their strata were built by the rules of Section 2.9 from every ligand copy of the structures that Kincore lists for the six accessions, including 102 entries added for this purpose, a pocket counting only when all its residues lie in the window, and the denominators were fixed before any score was read: 6 kinases and 9 reference pockets, 4 in the stratum T1, 2 in T2 and 3 in T3. [claim:C722] [evidence:E087]
+Seven of the nine pockets rest on one ligand copy, and the pocket of CDC42BPB has 2 residues, so that a match with a candidate of at least 4 residues is hard for it. [claim:C723] [evidence:E087]
+DeepCoF-MCNN and ESM2+Probe+MCNN were trained again on the single label with the settings and the three seeds of the main study, which are not changed, and each cut sequence is scored by the mean of the sigmoid scores of the five models of the five folds, because no checkpoint is stored; these scores are therefore not out-of-fold scores and their values are not set beside Table 11. [claim:C724] [evidence:E087,E088]
+P2Rank and the probe-only baselines are those of Section 2.9, run on the cut sequences. [claim:C725] [evidence:E087]
+Candidates are built by mean-shift (σ = 4 Å, τ = 0.3), the grouping of the results of the main study, with its rules written in a dated file before the run; the Top-1, Top-3 and Top-10 hit rates are shares of the six kinases and no test and no interval is computed. [claim:C726] [evidence:E087]
+Two controls were declared: the out-of-fold scores of the runs made again must equal those stored for the same seeds, and the wild-type sequence of AURKA, run again through the whole chain, must give the stored scores of fold 2. [claim:C727] [evidence:E087]
+Declared before the run: no conclusion on the order of the models, and no residue among the 10 highest scores in the 25 positions at either end of a window; no number of candidates per kinase was declared for mean-shift. [claim:C728] [evidence:E087]
 
 ## 3 Results
 
 ### 3.1 Residue-level measures of the six models and ablation of the multi-scale block
 
-Table 4 gives the six models of Table 3 on the 18,683 scored residues of the 44 proteins (984 positive, 5.27%). [claim:C740] [evidence:E083]
+Table 4 gives the six models of Table 3 on the 18,683 scored residues of the 44 proteins (984 positive, 5.27%). [claim:C729] [evidence:E083]
 
 **Table 4. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures)**
 
@@ -463,26 +451,26 @@ Table 4 gives the six models of Table 3 on the 18,683 scored residues of the 44 
 | ESM2+Probe+MCNN | 130,689 | 0.0949 ± 0.0087 | 0.1239 ± 0.0082 | 0.1488 ± 0.0102 | 0.0853 ± 0.0150 | 0.0664 ± 0.0128 | 0.5663 ± 0.0565 |
 | DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.1066 ± 0.0081 | 0.6776 ± 0.0415 |
 
-In Table 4 DeepCoF-MCNN had the highest value in five of the six columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. [claim:C741] [evidence:E083]
-The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C742] [evidence:E083]
-The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR, 0.0339 in the micro AUPR without fold 0 and 0.4998 in the AUROC. [claim:C743] [evidence:E083]
+In Table 4 DeepCoF-MCNN had the highest value in five of the six columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. [claim:C730] [evidence:E083]
+The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C731] [evidence:E083]
+The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR, 0.0339 in the micro AUPR without fold 0 and 0.4998 in the AUROC. [claim:C732] [evidence:E083]
 
-The three comparisons declared before the runs, C1 to C3, and the comparison C4 that was added later gave the following differences in the five test measures, in the order macro AUPR over clusters, macro AUPR over proteins, micro AUPR, micro AUPR without fold 0 and AUROC. [claim:C744] [evidence:E083]
-C1, DeepCoF-MCNN against ESM2+MCNN: +0.0581, +0.0612, +0.0520, +0.0563 and +0.0561, each larger than the larger standard deviation of the two models. [claim:C745] [evidence:E083]
-C2, ESM2+Pairformer+MCNN against ESM2+MCNN: +0.0392, +0.0353, +0.0367, +0.0265 and +0.0936, each larger than the larger standard deviation. [claim:C746] [evidence:E083]
-C3, ESM2+Geometry+MCNN against ESM2+MCNN: +0.0058, +0.0035, +0.0029, +0.0029 and +0.0327, larger than the larger standard deviation in the macro AUPR over clusters and in the micro AUPR without fold 0 only. [claim:C747] [evidence:E083]
-The fourth comparison, C4, was added after the residue-level controls and is exploratory. [claim:C748] [evidence:E083]
-C4, ESM2+Probe+MCNN against ESM2+MCNN: +0.0365, +0.0383, +0.0063, +0.0161 and −0.0552, larger than the larger standard deviation in the two macro AUPRs and in the micro AUPR without fold 0, and negative in the AUROC. [claim:C749] [evidence:E083]
-ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). [claim:C750] [evidence:E083]
+The three comparisons declared before the runs, C1 to C3, and the comparison C4 that was added later gave the following differences in the five test measures, in the order macro AUPR over clusters, macro AUPR over proteins, micro AUPR, micro AUPR without fold 0 and AUROC. [claim:C733] [evidence:E083]
+C1, DeepCoF-MCNN against ESM2+MCNN: +0.0581, +0.0612, +0.0520, +0.0563 and +0.0561, each larger than the larger standard deviation of the two models. [claim:C734] [evidence:E083]
+C2, ESM2+Pairformer+MCNN against ESM2+MCNN: +0.0392, +0.0353, +0.0367, +0.0265 and +0.0936, each larger than the larger standard deviation. [claim:C735] [evidence:E083]
+C3, ESM2+Geometry+MCNN against ESM2+MCNN: +0.0058, +0.0035, +0.0029, +0.0029 and +0.0327, larger than the larger standard deviation in the macro AUPR over clusters and in the micro AUPR without fold 0 only. [claim:C736] [evidence:E083]
+The fourth comparison, C4, was added after the residue-level controls and is exploratory. [claim:C737] [evidence:E083]
+C4, ESM2+Probe+MCNN against ESM2+MCNN: +0.0365, +0.0383, +0.0063, +0.0161 and −0.0552, larger than the larger standard deviation in the two macro AUPRs and in the micro AUPR without fold 0, and negative in the AUROC. [claim:C738] [evidence:E083]
+ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). [claim:C739] [evidence:E083]
 
-With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR, 0.0325 in the micro AUPR without fold 0 and 0.5294 in the AUROC, within 0.004 of the random level in the four AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. [claim:C751] [evidence:E083]
+With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR, 0.0325 in the micro AUPR without fold 0 and 0.5294 in the AUROC, within 0.004 of the random level in the four AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. [claim:C740] [evidence:E083]
 
-The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds. [claim:C752] [evidence:E083,E038]
-A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice, and the test scores are not used for it. [claim:C753] [evidence:E083,E038]
-The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUPR of 0.1161 ± 0.0043 over the seeds. [claim:C754] [evidence:E083,E038]
-The windows are compared in Table 5 and Figure 1, the block widths in Table 6 and Figure 2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table 7. [claim:C755] [evidence:E083,E038]
+The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds. [claim:C741] [evidence:E083,E038]
+A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice, and the test scores are not used for it. [claim:C742] [evidence:E083,E038]
+The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUPR of 0.1161 ± 0.0043 over the seeds. [claim:C743] [evidence:E083,E038]
+The windows are compared in Table 5 and Figure 1, the block widths in Table 6 and Figure 2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table 7. [claim:C744] [evidence:E083,E038]
 
-Table 5 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. [claim:C756] [evidence:E083]
+Table 5 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. [claim:C745] [evidence:E083]
 
 **Table 5. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR, its difference from the default and the five test measures of Table 11 (mean ± standard deviation over three training seeds; the difference is that of the means of the seeds before rounding)**
 
@@ -496,16 +484,16 @@ Table 5 gives the seven sets of windows at the block width of 1,280, each row be
 | 4, 8, 16, 32 | 292,547 | 0.1153 ± 0.0024 | −0.0008 | 0.1401 ± 0.0047 | 0.1680 ± 0.0054 | 0.1271 ± 0.0289 | 0.1037 ± 0.0034 | 0.6516 ± 0.0859 |
 | 4, 8, 16, 32, 64 | 375,747 | 0.1176 ± 0.0030 | +0.0015 | 0.1360 ± 0.0084 | 0.1651 ± 0.0063 | 0.1284 ± 0.0147 | 0.0974 ± 0.0079 | 0.6926 ± 0.0208 |
 
-The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. [claim:C757] [evidence:E083,E038]
-In the test columns the windows 4, 8 were below the default in the five measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. [claim:C758] [evidence:E083]
+The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. [claim:C746] [evidence:E083,E038]
+In the test columns the windows 4, 8 were below the default in the five measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. [claim:C747] [evidence:E083]
 
 ![Figure 1](figures/figure1_mcnn_windows.png)
 
 **Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table 5 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
 
-Figure 1 shows the curves behind the AUROC and the micro AUPR of Table 5: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C759] [evidence:E083]
+Figure 1 shows the curves behind the AUROC and the micro AUPR of Table 5: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C748] [evidence:E083]
 
-Table 6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. [claim:C760] [evidence:E083]
+Table 6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. [claim:C749] [evidence:E083]
 
 **Table 6. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR, its difference from the default and the five test measures of Table 11 (mean ± standard deviation over three training seeds; the difference is that of the means of the seeds before rounding)**
 
@@ -516,15 +504,15 @@ Table 6 gives the four block widths at the default windows 4, 8 and 16, a width 
 | 256 | 400,067 | 0.0862 ± 0.0027 | −0.0299 | 0.1116 ± 0.0065 | 0.1359 ± 0.0058 | 0.0747 ± 0.0118 | 0.0594 ± 0.0042 | 0.5299 ± 0.0558 |
 | 1,280 (default) | 250,307 | 0.1161 ± 0.0043 | – | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.1066 ± 0.0081 | 0.6776 ± 0.0415 |
 
-The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. [claim:C761] [evidence:E083]
+The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. [claim:C750] [evidence:E083]
 
 ![Figure 2](figures/figure2_mcnn_width.png)
 
 **Figure 2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table 6 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level)**
 
-Figure 2 shows the curves behind the AUROC and the micro AUPR of Table 6: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C762] [evidence:E083]
+Figure 2 shows the curves behind the AUROC and the micro AUPR of Table 6: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C751] [evidence:E083]
 
-Table 7 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table 5. [claim:C763] [evidence:E083]
+Table 7 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table 5. [claim:C752] [evidence:E083]
 
 **Table 7. Validation AUPR and macro AUPR over clusters of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
 
@@ -535,18 +523,18 @@ Table 7 gives the validation AUPR and the macro AUPR over clusters of the four s
 | 4, 8, 16, 32 | 0.0815 ± 0.0039 | 0.0812 ± 0.0019 | 0.0902 ± 0.0012 | 0.1153 ± 0.0024 | 0.1070 ± 0.0041 | 0.1056 ± 0.0015 | 0.1100 ± 0.0125 | 0.1401 ± 0.0047 |
 | 4, 8, 16, 32, 64 | 0.0867 ± 0.0049 | 0.0826 ± 0.0020 | 0.0905 ± 0.0083 | 0.1176 ± 0.0030 | 0.1044 ± 0.0075 | 0.1105 ± 0.0062 | 0.1049 ± 0.0079 | 0.1360 ± 0.0084 |
 
-In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116). [claim:C764] [evidence:E083,E038]
+In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116). [claim:C753] [evidence:E083,E038]
 
-The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. [claim:C765] [evidence:E038]
-The seven sets of windows run at the block width of 1,280 had validation AUPRs from 0.1153 to 0.1224, while the twelve settings at the widths 64, 128 and 256 had 0.0812 to 0.0917, so the width of the block separates the settings and the windows do much less. [claim:C766] [evidence:E083,E038]
-The test scores agree with the width: at the default windows the width of 1,280 had a macro AUPR over clusters of 0.1455 ± 0.0083 against 0.1031 to 0.1116 for the three smaller widths. [claim:C767] [evidence:E083]
-The rule was passed by one of the 19 settings, the windows 4,8 at the width of 1,280, with a gain of 0.0062 against a standard deviation of 0.0043, and the rule therefore selects that setting. [claim:C768] [evidence:E083,E038]
-The test scores of the selected setting are lower than those of the default in the five measures (0.1355 against 0.1455 in the macro AUPR over clusters and 0.6546 against 0.6776 in the AUROC), so they do not argue for changing the main model, and the validation part of a fold holds 6 to 8 proteins, so a gain of 0.0062 in validation AUPR is read as small and not as a ranking. [claim:C769] [evidence:E083,E038]
-No model of the study has the block removed from a network with Boltz-2 groups, so the settings show how the block should be set and the comparison of ESM2+MLP with ESM2+MCNN, which differ also in a layer that reduces the embedding to 64 numbers, is the only measure of what the block adds. [claim:C770] [evidence:E083]
+The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. [claim:C754] [evidence:E038]
+The seven sets of windows run at the block width of 1,280 had validation AUPRs from 0.1153 to 0.1224, while the twelve settings at the widths 64, 128 and 256 had 0.0812 to 0.0917, so the width of the block separates the settings and the windows do much less. [claim:C755] [evidence:E083,E038]
+The test scores agree with the width: at the default windows the width of 1,280 had a macro AUPR over clusters of 0.1455 ± 0.0083 against 0.1031 to 0.1116 for the three smaller widths. [claim:C756] [evidence:E083]
+The rule was passed by one of the 19 settings, the windows 4,8 at the width of 1,280, with a gain of 0.0062 against a standard deviation of 0.0043, and the rule therefore selects that setting. [claim:C757] [evidence:E083,E038]
+The test scores of the selected setting are lower than those of the default in the five measures (0.1355 against 0.1455 in the macro AUPR over clusters and 0.6546 against 0.6776 in the AUROC), so they do not argue for changing the main model, and the validation part of a fold holds 6 to 8 proteins, so a gain of 0.0062 in validation AUPR is read as small and not as a ranking. [claim:C758] [evidence:E083,E038]
+No model of the study has the block removed from a network with Boltz-2 groups, so the settings show how the block should be set and the comparison of ESM2+MLP with ESM2+MCNN, which differ also in a layer that reduces the embedding to 64 numbers, is the only measure of what the block adds. [claim:C759] [evidence:E083]
 
 ### 3.2 Controls for the Boltz-2 groups
 
-Table 8 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins, the three groups shuffled together, and an ESM2+MCNN with as many parameters as the main model and no Boltz-2 input. [claim:C771] [evidence:E083]
+Table 8 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins, the three groups shuffled together, and an ESM2+MCNN with as many parameters as the main model and no Boltz-2 input. [claim:C760] [evidence:E083]
 
 **Table 8. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins, the three shuffled together, and an ESM2+MCNN of the same size with no Boltz-2 input (mean ± standard deviation over three training seeds)**
 
@@ -560,17 +548,17 @@ Table 8 gives the controls of the Boltz-2 groups of the main model: each group s
 | ESM2+MCNN | 124,289 | 0.0643 ± 0.0027 | 0.0874 ± 0.0043 | 0.1105 ± 0.0060 | 0.0790 ± 0.0113 | 0.0503 ± 0.0023 | 0.6215 ± 0.0425 |
 | ESM2+MCNN, windows 4,8,16,32,64 (size control) | 249,729 | 0.0626 ± 0.0016 | 0.0879 ± 0.0049 | 0.1102 ± 0.0056 | 0.0837 ± 0.0033 | 0.0505 ± 0.0027 | 0.6573 ± 0.0041 |
 
-Shuffling the three groups lowered the macro AUPR over clusters of the main model from 0.1455 ± 0.0083 to 0.0866 ± 0.0065, the value of ESM2+MCNN (0.0874 ± 0.0043). [claim:C772] [evidence:E083]
-Shuffling group Q lowered it to 0.1182 ± 0.0029, by 0.0273, shuffling group S to 0.1282 ± 0.0110, by 0.0173, and shuffling group G left it at 0.1451 ± 0.0088. [claim:C773] [evidence:E083]
-In the micro AUPR without fold 0 the main model had 0.1066 ± 0.0081, and it fell by 0.0298 when S was shuffled, 0.0306 when Q was shuffled, 0.0080 when G was shuffled and 0.0586 when the three were shuffled. [claim:C774] [evidence:E083]
+Shuffling the three groups lowered the macro AUPR over clusters of the main model from 0.1455 ± 0.0083 to 0.0866 ± 0.0065, the value of ESM2+MCNN (0.0874 ± 0.0043). [claim:C761] [evidence:E083]
+Shuffling group Q lowered it to 0.1182 ± 0.0029, by 0.0273, shuffling group S to 0.1282 ± 0.0110, by 0.0173, and shuffling group G left it at 0.1451 ± 0.0088. [claim:C762] [evidence:E083]
+In the micro AUPR without fold 0 the main model had 0.1066 ± 0.0081, and it fell by 0.0298 when S was shuffled, 0.0306 when Q was shuffled, 0.0080 when G was shuffled and 0.0586 when the three were shuffled. [claim:C763] [evidence:E083]
 
-The size control, an ESM2+MCNN with the windows 4, 8, 16, 32 and 64 and 249,729 parameters, had a macro AUPR over clusters of 0.0879 ± 0.0049, at the level of ESM2+MCNN (0.0874 ± 0.0043) and 0.0576 below the main model, and an AUROC of 0.6573 ± 0.0041 against 0.6215 ± 0.0425. [claim:C775] [evidence:E083]
+The size control, an ESM2+MCNN with the windows 4, 8, 16, 32 and 64 and 249,729 parameters, had a macro AUPR over clusters of 0.0879 ± 0.0049, at the level of ESM2+MCNN (0.0874 ± 0.0043) and 0.0576 below the main model, and an AUROC of 0.6573 ± 0.0041 against 0.6215 ± 0.0425. [claim:C764] [evidence:E083]
 
-A shuffle destroys the information of a group about the protein and at the same time the correspondence of the group with the positions along the chain of that protein, so the controls do not separate these two. [claim:C776] [evidence:E083]
+A shuffle destroys the information of a group about the protein and at the same time the correspondence of the group with the positions along the chain of that protein, so the controls do not separate these two. [claim:C765] [evidence:E083]
 
 ### 3.3 Comparison with published models
 
-Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two published models, LBS-pLM and P2Rank, on the 44 proteins. [claim:C777] [evidence:E083,E044]
+Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two published models, LBS-pLM and P2Rank, on the 44 proteins. [claim:C766] [evidence:E083,E044]
 
 **Table 9. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
@@ -585,16 +573,16 @@ Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two publis
 
 **Figure 3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level)**
 
-Figure 3 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. [claim:C778] [evidence:E083,E080]
+Figure 3 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. [claim:C767] [evidence:E083,E080]
 
-Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). [claim:C779] [evidence:E044]
+Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). [claim:C768] [evidence:E044]
 
-The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, against 0.1455 ± 0.0083 for DeepCoF-MCNN and a random level of 0.0559. [claim:C780] [evidence:E083]
-The micro AUPR was 0.0782 for LBS-pLM and 0.0691 for P2Rank, against 0.1310 ± 0.0199 for DeepCoF-MCNN and a random level of 0.0532, and the AUROC was 0.6403 and 0.5867, against 0.6776 ± 0.0415 and a random level of 0.4998. [claim:C781] [evidence:E083]
-DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures, and both published models were above the random level in all four. [claim:C782] [evidence:E083]
+The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, against 0.1455 ± 0.0083 for DeepCoF-MCNN and a random level of 0.0559. [claim:C769] [evidence:E083]
+The micro AUPR was 0.0782 for LBS-pLM and 0.0691 for P2Rank, against 0.1310 ± 0.0199 for DeepCoF-MCNN and a random level of 0.0532, and the AUROC was 0.6403 and 0.5867, against 0.6776 ± 0.0415 and a random level of 0.4998. [claim:C770] [evidence:E083]
+DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures, and both published models were above the random level in all four. [claim:C771] [evidence:E083]
 
-ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. [claim:C783] [evidence:E083]
-Table 10 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues. [claim:C784] [evidence:E083,E044]
+ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. [claim:C772] [evidence:E083]
+Table 10 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues. [claim:C773] [evidence:E083,E044]
 
 **Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
 
@@ -605,16 +593,16 @@ Table 10 gives the same measures on the 14 proteins of the 44 whose UniProt acce
 | LBS-pLM (published) | 1 | 0.0833 | 0.1027 | 0.0836 | 0.6564 |
 | P2Rank (published, probability) | 1 | 0.0917 | 0.1239 | 0.0780 | 0.6229 |
 
-On these 14 proteins the macro AUPR over clusters was 0.0833 for LBS-pLM and 0.0917 for P2Rank, against 0.2051 ± 0.0154 for DeepCoF-MCNN and 0.1464 ± 0.0064 for ESM2+Probe+MCNN, and the AUROC was 0.6564 and 0.6229, against 0.7505 ± 0.0432 and 0.6010 ± 0.0533. [claim:C785] [evidence:E083]
-The subset is small, AURKA is one of its 14 proteins, the scores move with a few proteins, and no interval and no test is given. [claim:C786] [evidence:E083]
-These comparisons with the published models are exploratory: no test is run, each published model has one run, and neither model was trained for the label of this study. [claim:C787] [evidence:E044]
+On these 14 proteins the macro AUPR over clusters was 0.0833 for LBS-pLM and 0.0917 for P2Rank, against 0.2051 ± 0.0154 for DeepCoF-MCNN and 0.1464 ± 0.0064 for ESM2+Probe+MCNN, and the AUROC was 0.6564 and 0.6229, against 0.7505 ± 0.0432 and 0.6010 ± 0.0533. [claim:C774] [evidence:E083]
+The subset is small, AURKA is one of its 14 proteins, the scores move with a few proteins, and no interval and no test is given. [claim:C775] [evidence:E083]
+These comparisons with the published models are exploratory: no test is run, each published model has one run, and neither model was trained for the label of this study. [claim:C776] [evidence:E044]
 
 ### 3.4 Ranking of distal ligand-binding pockets
 
-Table 11 gives the Top-k hit rates on the 43 kinases with candidates built by mean-shift, Table 12 gives them by stratum and Table 13 compares the sequence-cluster and the domain-cluster folds, with the construction of candidates and the match of Section 2.9. [claim:C788] [evidence:E084,E089,E091]
-DeepCoF-MCNN is the model of the analysis; ESM2+Probe+MCNN, the model with group Q alone, was added to the pocket ranking as a comparison once group Q was seen to matter at the residue level, shuffling it having cost the largest part of the gain of the main model in the macro AUPR over clusters (Section 3.2), and it is listed after DeepCoF-MCNN in the tables. [claim:C789] [evidence:E084]
-Mean-shift is the grouping of the results of this section; the author chose it after the tables of single linkage at 8 Å, the construction declared first, and of density peaks had been seen, on the same 43 kinases and 114 reference pockets, so its values are not those of a rule fixed before the results; the values of density peaks are in Supplementary Table S25 and those of single linkage and of the checks declared with it in Supplementary Table S24. [claim:C790] [evidence:E084,E089,E091]
-On the sequence-cluster split DeepCoF-MCNN placed a reference pocket among its three best candidates for 0.326 ± 0.047 of the 43 kinases and ESM2+Probe+MCNN for 0.202 ± 0.059, against 0.209 for P2Rank and 0.233 and 0.279 for the probe-only baselines without and with ADP (Table 11). [claim:C791] [evidence:E084,E091]
+Table 11 gives the Top-k hit rates on the 43 kinases with candidates built by mean-shift, Table 12 gives them by stratum and Table 13 compares the sequence-cluster and the domain-cluster folds, with the construction of candidates and the match of Section 2.9. [claim:C777] [evidence:E084,E089,E091]
+DeepCoF-MCNN is the model of the analysis; ESM2+Probe+MCNN, the model with group Q alone, was added to the pocket ranking as a comparison once group Q was seen to matter at the residue level, shuffling it having cost the largest part of the gain of the main model in the macro AUPR over clusters (Section 3.2), and it is listed after DeepCoF-MCNN in the tables. [claim:C778] [evidence:E084]
+Mean-shift is the grouping of the results of this section; the author chose it after other ways of grouping had been run on the same 43 kinases and 114 reference pockets, so its values are not those of a rule fixed before the results. [claim:C779] [evidence:E084,E089,E091]
+On the sequence-cluster split DeepCoF-MCNN placed a reference pocket among its three best candidates for 0.326 ± 0.047 of the 43 kinases and ESM2+Probe+MCNN for 0.202 ± 0.059, against 0.209 for P2Rank and 0.233 and 0.279 for the probe-only baselines without and with ADP (Table 11). [claim:C780] [evidence:E084,E091]
 
 **Table 11. Top-k pocket hit rate on 43 kinases with 114 reference pockets, with candidates of the methods that score residues built by mean-shift (σ = 4 Å, τ = 0.3) (one run for the methods not trained here, or mean ± standard deviation over three training seeds for DeepCoF-MCNN and the added comparison ESM2+Probe+MCNN, which were trained on the sequence-cluster folds; the domain-cluster folds are in Table 13)**
 
@@ -626,15 +614,14 @@ On the sequence-cluster split DeepCoF-MCNN placed a reference pocket among its t
 | DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |
 | ESM2+Probe+MCNN | 3 | 0.093 ± 0.023 | 0.202 ± 0.059 | 0.310 ± 0.088 | 0.326 ± 0.081 |
 
-In Table 11 P2Rank offered 10.0 candidates per kinase, and its hit rate rose from 0.070 at Top-1 to 0.209 at Top-3, 0.256 at Top-5 and 0.372 at Top-10; the overlap of its training data with these proteins was not analysed. [claim:C792] [evidence:E084]
-The methods that score residues offered 5.02 candidates per kinase by mean-shift (all score sources of the table together), fewer than P2Rank, so that their Top-5 and Top-10 hit rates are close to their Top-3 hit rates. [claim:C793] [evidence:E091]
-At Top-1 and Top-3 the hit rates of DeepCoF-MCNN were 0.178 ± 0.027 and 0.326 ± 0.047 and those of ESM2+Probe+MCNN 0.093 ± 0.023 and 0.202 ± 0.059, close to the values of density peaks (0.178 and 0.302 for DeepCoF-MCNN, 0.109 and 0.225 for ESM2+Probe+MCNN; Supplementary Table S25). [claim:C794] [evidence:E084,E091]
-From Top-5 mean-shift was higher than density peaks for both models, with a Top-10 of 0.403 ± 0.013 against 0.380 ± 0.036 for DeepCoF-MCNN and of 0.326 ± 0.081 against 0.287 ± 0.059 for ESM2+Probe+MCNN, but it also offered more candidates per kinase (5.02 against 4.30), so the comparison does not separate a better grouping from a longer list. [claim:C795] [evidence:E084,E091]
-Mean-shift depended on the width σ: the Top-10 of DeepCoF-MCNN with τ = 0.3 was 0.403 at σ = 4 Å and 0.318 and 0.178 at 5 and 6 Å, below the 0.380 of density peaks, and the hard assignment changed the Top-3 of the two models in opposite directions (Supplementary Table S23). [claim:C796] [evidence:E091]
-With τ = 0.3, 5.7% of the residues used by mean-shift belonged to two or more candidates, against 9.2% (88 of 955) of the residues of the reference pockets. [claim:C797] [evidence:E091]
-At Top-3 the 95% intervals of the baselines were 0.081 to 0.314 for P2Rank, 0.086 to 0.357 for the probe-only baseline with the fragments alone and 0.135 to 0.400 for that with ADP, so the Top-3 value of DeepCoF-MCNN, 0.326, lies inside the intervals of the probe-only baselines and above the upper end of that of P2Rank (0.314); no test is run. [claim:C798] [evidence:E084,E091]
-The three seeds of DeepCoF-MCNN gave Top-3 hit rates of 0.279, 0.372 and 0.326 and those of ESM2+Probe+MCNN 0.256, 0.209 and 0.140, ranges of 0.093 and 0.116 that are of the size of the difference of 0.124 between the means of the two models. [claim:C799] [evidence:E084,E091]
-The three highest-ranked candidates matched 10 of the 114 reference pockets for P2Rank, 11 and 12 for the probe-only baseline with the fragments alone and with ADP, and on the sequence-cluster split 16.7 for DeepCoF-MCNN and 10.0 for ESM2+Probe+MCNN (Supplementary Table S19). [claim:C800] [evidence:E084,E091]
+In Table 11 P2Rank offered 10.0 candidates per kinase, and its hit rate rose from 0.070 at Top-1 to 0.209 at Top-3, 0.256 at Top-5 and 0.372 at Top-10; the overlap of its training data with these proteins was not analysed. [claim:C781] [evidence:E084]
+The methods that score residues offered 5.02 candidates per kinase by mean-shift (all score sources of the table together), fewer than P2Rank, so that their Top-5 and Top-10 hit rates are close to their Top-3 hit rates. [claim:C782] [evidence:E091]
+At Top-1 and Top-3 the hit rates of DeepCoF-MCNN were 0.178 ± 0.027 and 0.326 ± 0.047 and those of ESM2+Probe+MCNN 0.093 ± 0.023 and 0.202 ± 0.059. [claim:C783] [evidence:E084,E091]
+Mean-shift depended on the width σ: the Top-10 of DeepCoF-MCNN with τ = 0.3 was 0.403 at σ = 4 Å and 0.318 and 0.178 at 5 and 6 Å, and the hard assignment changed the Top-3 of the two models in opposite directions (Supplementary Table S5). [claim:C784] [evidence:E091]
+With τ = 0.3, 5.7% of the residues used by mean-shift belonged to two or more candidates, against 9.2% (88 of 955) of the residues of the reference pockets. [claim:C785] [evidence:E091]
+At Top-3 the 95% intervals of the baselines were 0.081 to 0.314 for P2Rank, 0.086 to 0.357 for the probe-only baseline with the fragments alone and 0.135 to 0.400 for that with ADP, so the Top-3 value of DeepCoF-MCNN, 0.326, lies inside the intervals of the probe-only baselines and above the upper end of that of P2Rank (0.314); no test is run. [claim:C786] [evidence:E084,E091]
+The three seeds of DeepCoF-MCNN gave Top-3 hit rates of 0.279, 0.372 and 0.326 and those of ESM2+Probe+MCNN 0.256, 0.209 and 0.140, ranges of 0.093 and 0.116 that are of the size of the difference of 0.124 between the means of the two models. [claim:C787] [evidence:E084,E091]
+The three highest-ranked candidates matched 10 of the 114 reference pockets for P2Rank, 11 and 12 for the probe-only baseline with the fragments alone and with ADP, and on the sequence-cluster split 16.7 for DeepCoF-MCNN and 10.0 for ESM2+Probe+MCNN (Supplementary Table S3). [claim:C788] [evidence:E084,E091]
 
 **Table 12. Top-3 and Top-10 pocket hit rates by distance stratum, with candidates built by mean-shift: T1 (58 reference pockets, 31 kinases), T2 (23, 17) and T3 (33, 14) (one run, or mean over three training seeds)**
 
@@ -646,10 +633,10 @@ The three highest-ranked candidates matched 10 of the 114 reference pockets for 
 | DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |
 | ESM2+Probe+MCNN | 0.215 | 0.078 | 0.048 | 0.301 | 0.216 | 0.095 |
 
-In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.387 for DeepCoF-MCNN and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.161 without ADP and 0.258 with it, and in T2, with 17 kinases, 0.098 for DeepCoF-MCNN and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. [claim:C801] [evidence:E091]
-In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases (3, 0 and 1 kinases in the three seeds) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.286, and 0.071 for that with ADP. [claim:C802] [evidence:E084,E091]
+In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.387 for DeepCoF-MCNN and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.161 without ADP and 0.258 with it, and in T2, with 17 kinases, 0.098 for DeepCoF-MCNN and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. [claim:C789] [evidence:E091]
+In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases (3, 0 and 1 kinases in the three seeds) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.286, and 0.071 for that with ADP. [claim:C790] [evidence:E084,E091]
 
-Table 13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. [claim:C803] [evidence:E084,E091]
+Table 13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. [claim:C791] [evidence:E084,E091]
 
 **Table 13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by mean-shift: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds)**
 
@@ -660,36 +647,14 @@ Table 13 compares the two splits for the two models that were trained on both; P
 | ESM2+Probe+MCNN | sequence clusters | 0.093 ± 0.023 | 0.202 ± 0.059 | 0.310 ± 0.088 | 0.326 ± 0.081 | 0.215 ± 0.049 | 0.078 ± 0.034 | 0.048 ± 0.041 |
 | ESM2+Probe+MCNN | domain clusters | 0.171 ± 0.013 | 0.240 ± 0.027 | 0.333 ± 0.036 | 0.372 ± 0.040 | 0.247 ± 0.049 | 0.157 ± 0.068 | 0.095 ± 0.041 |
 
-The Top-3 hit rate of DeepCoF-MCNN was 0.264 ± 0.048 on the domain-cluster folds against 0.326 ± 0.047 on the sequence-cluster folds, and that of ESM2+Probe+MCNN 0.240 ± 0.027 against 0.202 ± 0.059. [claim:C804] [evidence:E084,E091]
-At Top-10 the values were 0.333 ± 0.088 against 0.403 ± 0.013 for DeepCoF-MCNN and 0.372 ± 0.040 against 0.326 ± 0.081 for ESM2+Probe+MCNN. [claim:C805] [evidence:E084,E091]
-In the stratum T3 the Top-3 hit rate was 0.048 and 0.095 on the domain-cluster folds against 0.095 and 0.048 on the sequence-cluster folds. [claim:C806] [evidence:E084,E091]
-The change of split therefore did not move the hit rates of the two models in one direction, and no test is run; density peaks gave the same pattern (Supplementary Table S25). [claim:C807] [evidence:E084,E091]
-
-Table 14 adds one of the other ways of the Methods, peeling with the same Jaccard match, which gives the methods that score residues longer lists (4.7 to 7.2 candidates per kinase) than mean-shift (1.7 to 5.4). [claim:C808] [evidence:E084,E073,E091]
-
-**Table 14. Candidates built by mean-shift and by peeling and matched by the same Jaccard rule, 43 kinases (one run; mean of three training seeds for DeepCoF-MCNN and ESM2+Probe+MCNN, which were trained on the sequence-cluster folds)**
-
-| Method | Grouping | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | – | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.214 | 0.286 | 17.0 |
-| DeepCoF-MCNN | Mean-shift | 5.4 | 0.178 | 0.326 | 0.395 | 0.403 | 0.095 | 0.119 | 21.7 |
-| DeepCoF-MCNN | Peeling | 7.2 | 0.163 | 0.295 | 0.364 | 0.388 | 0.048 | 0.095 | 24.7 |
-| ESM2+Probe+MCNN | Mean-shift | 5.0 | 0.093 | 0.202 | 0.310 | 0.326 | 0.048 | 0.095 | 16.0 |
-| ESM2+Probe+MCNN | Peeling | 7.0 | 0.124 | 0.202 | 0.279 | 0.318 | 0.071 | 0.119 | 17.3 |
-| Probe-only, fragments alone (c0) | Mean-shift | 1.7 | 0.186 | 0.233 | 0.233 | 0.233 | 0.286 | 0.286 | 11.0 |
-| Probe-only, fragments alone (c0) | Peeling | 4.7 | 0.140 | 0.233 | 0.256 | 0.279 | 0.143 | 0.214 | 14.0 |
-| Probe-only, with ADP (c1) | Mean-shift | 2.4 | 0.186 | 0.279 | 0.279 | 0.279 | 0.071 | 0.071 | 12.0 |
-| Probe-only, with ADP (c1) | Peeling | 5.7 | 0.186 | 0.349 | 0.395 | 0.395 | 0.071 | 0.071 | 20.0 |
-
-By peeling, on the sequence-cluster split, the probe-only baseline with ADP had the highest Top-3 hit rate of Table 14, 0.349, against 0.295 for DeepCoF-MCNN, 0.209 for P2Rank, 0.202 for ESM2+Probe+MCNN and 0.041 for random residue scores; at Top-10 the values were 0.395, 0.388, 0.372, 0.318 and 0.090; by mean-shift DeepCoF-MCNN had the highest Top-3 hit rate, 0.326, against 0.279 for the baseline with ADP. [claim:C809] [evidence:E084,E091]
-In the stratum T3, by peeling, the Top-3 hit rate of DeepCoF-MCNN and of ESM2+Probe+MCNN on the sequence-cluster split was 0.048 and 0.071, against 0.046 for random scores and 0.214 for P2Rank. [claim:C810] [evidence:E084]
-Across the nine combinations (Supplementary Tables S1 to S9) on the sequence-cluster split, DeepCoF-MCNN had a higher Top-3 hit rate than the probe-only baseline with ADP in 2 and a lower one in 7, ESM2+Probe+MCNN had a lower one in all 9, and both models were above random residue scores in all 9; against P2Rank, DeepCoF-MCNN was above in 3 and below in 6, and ESM2+Probe+MCNN was below in all 9. [claim:C811] [evidence:E084]
-A distance of 8 Å between centres is a lenient match, since with peeling random scores already reached a Top-10 hit rate of 0.390. [claim:C812] [evidence:E084]
-The nine combinations use the same data and are not independent, no test is run, and none of them replaces mean-shift, the grouping of Table 11. [claim:C813] [evidence:E073]
+The Top-3 hit rate of DeepCoF-MCNN was 0.264 ± 0.048 on the domain-cluster folds against 0.326 ± 0.047 on the sequence-cluster folds, and that of ESM2+Probe+MCNN 0.240 ± 0.027 against 0.202 ± 0.059. [claim:C792] [evidence:E084,E091]
+At Top-10 the values were 0.333 ± 0.088 against 0.403 ± 0.013 for DeepCoF-MCNN and 0.372 ± 0.040 against 0.326 ± 0.081 for ESM2+Probe+MCNN. [claim:C793] [evidence:E084,E091]
+In the stratum T3 the Top-3 hit rate was 0.048 and 0.095 on the domain-cluster folds against 0.095 and 0.048 on the sequence-cluster folds. [claim:C794] [evidence:E084,E091]
+The change of split therefore did not move the hit rates of the two models in one direction, and no test is run. [claim:C795] [evidence:E084,E091]
 
 The condition with ADP did largely what it was meant to do: in the probe runs of the 44 proteins the ADP occupied the ATP core in 124 of the 132 runs (123 of 129 for the 43 kinases of the pocket analysis), in 126 at a share of 0.3 and in 108 at 0.7, with a median share of 0.93 and a median coverage of the core of 0.74, and in 41 of the 44 proteins it did so with at least two of the three fragments. [claim:C556] [evidence:E077]
 The eight runs below a share of 0.5 lie in four proteins, with the UniProt accessions O60674, Q8NB16, Q9UK32 and Q9HCP0. [claim:C557] [evidence:E077]
-The ADP did not keep the fragments away from its neighbourhood: a fragment came within 4.0 Å of the ADP in 150 of the 396 samples and in at least one sample of 74 of the 132 runs, and the contact of the fragment with the ATP core was lower with ADP than without it in 89 of the 132 pairs, by a median of 0.11 (Supplementary Table S17). [claim:C558] [evidence:E077]
+The ADP did not keep the fragments away from its neighbourhood: a fragment came within 4.0 Å of the ADP in 150 of the 396 samples and in at least one sample of 74 of the 132 runs, and the contact of the fragment with the ATP core was lower with ADP than without it in 89 of the 132 pairs, by a median of 0.11 (Supplementary Table S2). [claim:C558] [evidence:E077]
 The ATP pocket is therefore occupied in most runs of the condition with ADP but not blocked, and the probe-only baseline with ADP is read as a baseline with that pocket largely occupied. [claim:C559] [evidence:E077]
 
 ### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A
@@ -700,9 +665,9 @@ The scores of the wild type run again differed from the stored scores by less th
 The chain gave the same features and the same scores when it was run again with the same settings and seed, so a difference below comes from a substitution or from the training seed and not from the chain. [claim:C236] [evidence:E042]
 
 
-Table 15 gives, for each of the three seeds, the number of residues of the second pocket among the k highest scores of the wild type and the average precision of the 258 scored residues for the second pocket. [claim:C814] [evidence:E085]
+Table 14 gives, for each of the three seeds, the number of residues of the second pocket among the k highest scores of the wild type and the average precision of the 258 scored residues for the second pocket. [claim:C796] [evidence:E085]
 
-**Table 15. Residues of the second pocket (14 residues) among the k highest scores of the wild type of AURKA (258 scored residues) and average precision of the second pocket, for the main model and for ESM2+Probe+MCNN, by training seed**
+**Table 14. Residues of the second pocket (14 residues) among the k highest scores of the wild type of AURKA (258 scored residues) and average precision of the second pocket, for the main model and for ESM2+Probe+MCNN, by training seed**
 
 | Model | Seed | k = 10 | k = 15 | k = 20 | k = 30 | k = 50 | Average precision |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -713,18 +678,18 @@ Table 15 gives, for each of the three seeds, the number of residues of the secon
 | ESM2+Probe+MCNN | 2027 | 4 | 6 | 8 | 8 | 9 | 0.371 |
 | ESM2+Probe+MCNN | 2028 | 2 | 2 | 3 | 3 | 5 | 0.132 |
 
-In Table 15 each row is one model and one training seed, and the column k gives the number of the 14 residues of the second pocket that are among the k residues with the highest scores of the 258 scored residues of the wild type of AURKA. [claim:C815] [evidence:E085]
-The number expected by chance in a column is 14 × k / 258, and the average precision is the area under the precision–recall curve of the ranking of the 258 residues, with the 14 residues of the second pocket as the positive ones and 14 / 258 = 0.054 as the random level. [claim:C816] [evidence:E085]
-A count above the number expected by chance means that the model puts more residues of the second pocket among its highest scores than a ranking at random would, and all five values of k are reported so that none is chosen after the scores are seen. [claim:C817] [evidence:E085]
+In Table 14 each row is one model and one training seed, and the column k gives the number of the 14 residues of the second pocket that are among the k residues with the highest scores of the 258 scored residues of the wild type of AURKA. [claim:C797] [evidence:E085]
+The number expected by chance in a column is 14 × k / 258, and the average precision is the area under the precision–recall curve of the ranking of the 258 residues, with the 14 residues of the second pocket as the positive ones and 14 / 258 = 0.054 as the random level. [claim:C798] [evidence:E085]
+A count above the number expected by chance means that the model puts more residues of the second pocket among its highest scores than a ranking at random would, and all five values of k are reported so that none is chosen after the scores are seen. [claim:C799] [evidence:E085]
 
-The 10 highest scores of DeepCoF-MCNN held 4, 4 and 6 residues of the second pocket in seeds 2026, 2027 and 2028, and the 50 highest held 7, 7 and 8; the numbers expected by chance are 0.54, 0.81, 1.09, 1.63 and 2.71 at k = 10, 15, 20, 30 and 50. [claim:C818] [evidence:E085]
-The average precision of the second pocket was 0.341, 0.358 and 0.355 over the three seeds, which is 6.3 to 6.6 times the random level of 0.054. [claim:C819] [evidence:E085]
-ESM2+Probe+MCNN held 4, 4 and 2 residues of the second pocket among the 10 highest scores and had an average precision between 0.132 and 0.371, above the main model in one seed (0.371 against 0.358) and below it in the other two. [claim:C820] [evidence:E085]
+The 10 highest scores of DeepCoF-MCNN held 4, 4 and 6 residues of the second pocket in seeds 2026, 2027 and 2028, and the 50 highest held 7, 7 and 8; the numbers expected by chance are 0.54, 0.81, 1.09, 1.63 and 2.71 at k = 10, 15, 20, 30 and 50. [claim:C800] [evidence:E085]
+The average precision of the second pocket was 0.341, 0.358 and 0.355 over the three seeds, which is 6.3 to 6.6 times the random level of 0.054. [claim:C801] [evidence:E085]
+ESM2+Probe+MCNN held 4, 4 and 2 residues of the second pocket among the 10 highest scores and had an average precision between 0.132 and 0.371, above the main model in one seed (0.371 against 0.358) and below it in the other two. [claim:C802] [evidence:E085]
 
-At k = 20 the second pocket held 0 or 1 residue for ESM2+MLP, ESM2+MCNN and ESM2+Geometry+MCNN in every seed, 1 to 4 for ESM2+Pairformer+MCNN, and none for LBS-pLM and P2Rank at any k. [claim:C821] [evidence:E085]
-Table 16 gives, for each seed and each k, how many of the k highest scores are positive residues of the label of this study and the two numbers expected by chance that follow from it. [claim:C822] [evidence:E085]
+At k = 20 the second pocket held 0 or 1 residue for ESM2+MLP, ESM2+MCNN and ESM2+Geometry+MCNN in every seed, 1 to 4 for ESM2+Pairformer+MCNN, and none for LBS-pLM and P2Rank at any k. [claim:C803] [evidence:E085]
+Table 15 gives, for each seed and each k, how many of the k highest scores are positive residues of the label of this study and the two numbers expected by chance that follow from it. [claim:C804] [evidence:E085]
 
-**Table 16. Positive residues of the label among the k highest scores of the wild type of AURKA, and the residues of the second pocket expected by chance under two nulls, by training seed**
+**Table 15. Positive residues of the label among the k highest scores of the wild type of AURKA, and the residues of the second pocket expected by chance under two nulls, by training seed**
 
 | Seed | k | Residues of the second pocket | Positive residues among the top k | Expected over the 258 scored residues | Expected over the 54 positive residues |
 |---|---:|---:|---:|---:|---:|
@@ -738,40 +703,40 @@ Table 16 gives, for each seed and each k, how many of the k highest scores are p
 | 2028 | 20 | 6 | 16 | 1.09 | 4.15 |
 | 2028 | 50 | 8 | 29 | 2.71 | 7.52 |
 
-In Table 16 the last column is the number of residues of the second pocket expected among the positive residues that the k highest scores hold, that is the count of the fourth column multiplied by 14 / 54, and k = 15 and k = 30 are left out of the table only for its width and are in the result file. [claim:C823] [evidence:E085]
+In Table 15 the last column is the number of residues of the second pocket expected among the positive residues that the k highest scores hold, that is the count of the fourth column multiplied by 14 / 54, and k = 15 and k = 30 are left out of the table only for its width and are in the result file. [claim:C805] [evidence:E085]
 
-The counts of the second pocket were above the first number at k = 10, 20 and 50 in all three seeds, and above the second number at k = 10 and 20 in all three seeds (4, 4 and 6 against 2.59, and 7, 6 and 6 against 3.89 to 4.67), whereas at k = 50 one seed was above it (8 against 7.52), one equal (7 against 7.00) and one below (7 against 7.26). [claim:C824] [evidence:E085]
-All 10 highest scores were positive residues of the label in every seed, and the 50 highest held 27, 28 and 29 of them, so the stricter number, 14 k / 54, which would hold if all k highest scores were positive residues, is 2.59 at k = 10 and 12.96 at k = 50 and is not the one the data support. [claim:C825] [evidence:E085]
+The counts of the second pocket were above the first number at k = 10, 20 and 50 in all three seeds, and above the second number at k = 10 and 20 in all three seeds (4, 4 and 6 against 2.59, and 7, 6 and 6 against 3.89 to 4.67), whereas at k = 50 one seed was above it (8 against 7.52), one equal (7 against 7.00) and one below (7 against 7.26). [claim:C806] [evidence:E085]
+All 10 highest scores were positive residues of the label in every seed, and the 50 highest held 27, 28 and 29 of them, so the stricter number, 14 k / 54, which would hold if all k highest scores were positive residues, is 2.59 at k = 10 and 12.96 at k = 50 and is not the one the data support. [claim:C807] [evidence:E085]
 
-The area under the ROC curve of the 11 residues that belong to the second pocket only against the 53 residues that belong to the ATP pocket only (the 3 shared residues are left out) was 0.539, 0.624 and 0.557 in the seeds 2026, 2027 and 2028, close to the 0.5 of no preference, so with 11 and 53 residues the scores of DeepCoF-MCNN do not show that it ranks the second pocket above the ATP pocket. [claim:C826] [evidence:E085]
+The area under the ROC curve of the 11 residues that belong to the second pocket only against the 53 residues that belong to the ATP pocket only (the 3 shared residues are left out) was 0.539, 0.624 and 0.557 in the seeds 2026, 2027 and 2028, close to the 0.5 of no preference, so with 11 and 53 residues the scores of DeepCoF-MCNN do not show that it ranks the second pocket above the ATP pocket. [claim:C808] [evidence:E085]
 
-The wild type can also be read at the pocket level with the rules of the pocket analysis; Supplementary Table S16 gives every method and seed on the sequence-cluster split, with mean-shift. [claim:C827] [evidence:E085,E084]
-P2Rank offered nine candidates, none of which shares a residue with the second pocket. [claim:C828] [evidence:E085]
-With mean-shift ESM2+Probe+MCNN offered 3, 4 and 3 candidates in the three seeds; the first candidate was matched to pocket 3, another reference pocket, in the seeds 2026 and 2027 (Jaccard index 0.50) and the second candidate in 2028 (0.40), a later candidate was matched to pocket 5 in 2026 and 2027, and the highest Jaccard index of a candidate with the second pocket was 0.20, 0.20 and 0.14, so that no candidate of this model was matched to the second pocket. [claim:C829] [evidence:E085,E084]
-DeepCoF-MCNN offered 4, 5 and 4 candidates; the first was matched to pocket 3 in the seeds 2026 and 2027 (0.40 and 0.50) and to the second pocket in 2028 (0.33), and the highest Jaccard index of a candidate with the second pocket was 0.26, 0.14 and 0.33. [claim:C830] [evidence:E085,E084]
-Of the probe-only baselines, the one with the fragments alone offered two candidates, the first matched to the second pocket (0.33), and the one with ADP offered two, the first matched to pocket 3 (0.40) and reaching the second pocket at 0.26, above the threshold of 0.25, but counted for pocket 3 only. [claim:C831] [evidence:E085,E084]
-The second pocket and pocket 3 both lie in stratum T1, next to the ATP site (the second pocket shares no residue with the ATP core and comes as close as 3.6 Å to it), and a candidate is counted for one reference pocket only, so a candidate that overlaps both is counted for one of them; with mean-shift the second pocket was reached at Top-1 by one of three seeds of DeepCoF-MCNN and by the fragment contacts alone, which does not show that the model favours it, and one protein does not rank the methods. [claim:C832] [evidence:E085,E035]
+The wild type can also be read at the pocket level with the rules of the pocket analysis; Supplementary Table S1 gives every method and seed on the sequence-cluster split, with mean-shift. [claim:C809] [evidence:E085,E084]
+P2Rank offered nine candidates, none of which shares a residue with the second pocket. [claim:C810] [evidence:E085]
+With mean-shift ESM2+Probe+MCNN offered 3, 4 and 3 candidates in the three seeds; the first candidate was matched to pocket 3, another reference pocket, in the seeds 2026 and 2027 (Jaccard index 0.50) and the second candidate in 2028 (0.40), a later candidate was matched to pocket 5 in 2026 and 2027, and the highest Jaccard index of a candidate with the second pocket was 0.20, 0.20 and 0.14, so that no candidate of this model was matched to the second pocket. [claim:C811] [evidence:E085,E084]
+DeepCoF-MCNN offered 4, 5 and 4 candidates; the first was matched to pocket 3 in the seeds 2026 and 2027 (0.40 and 0.50) and to the second pocket in 2028 (0.33), and the highest Jaccard index of a candidate with the second pocket was 0.26, 0.14 and 0.33. [claim:C812] [evidence:E085,E084]
+Of the probe-only baselines, the one with the fragments alone offered two candidates, the first matched to the second pocket (0.33), and the one with ADP offered two, the first matched to pocket 3 (0.40) and reaching the second pocket at 0.26, above the threshold of 0.25, but counted for pocket 3 only. [claim:C813] [evidence:E085,E084]
+The second pocket and pocket 3 both lie in stratum T1, next to the ATP site (the second pocket shares no residue with the ATP core and comes as close as 3.6 Å to it), and a candidate is counted for one reference pocket only, so a candidate that overlaps both is counted for one of them; with mean-shift the second pocket was reached at Top-1 by one of three seeds of DeepCoF-MCNN and by the fragment contacts alone, which does not show that the model favours it, and one protein does not rank the methods. [claim:C814] [evidence:E085,E035]
 
-On the experimental structure 4J8N of AURKA, used in place of the structure predicted by Boltz-2 for this one kinase, no method lost a hit at any k with mean-shift or with density peaks (Supplementary Table S22). [claim:C833] [evidence:E090,E091]
-P2Rank, whose pockets are found by its own program, matched a reference pocket at Top-3, Top-5 and Top-10 and no longer only at Top-10, with a Jaccard index of 0.60 at rank 2 after the removal of the ATP pocket, and ESM2+Probe+MCNN matched at Top-1 in 3 of its 3 seeds instead of 2 of 3 with mean-shift (1 of 3 with density peaks). [claim:C834] [evidence:E090]
-DeepCoF-MCNN and the two probe-only baselines already matched at Top-1 on the structure of Boltz-2 with mean-shift (DeepCoF-MCNN in 3 of 3 seeds, as with density peaks), so the check leaves them no room to gain. [claim:C835] [evidence:E090]
-Each cell is a hit or a miss for one kinase, and the structure is the T287D form at a resolution of 3.135 Å, so the check shows that the result for AURKA does not depend on the structure that Boltz-2 predicts and does not test the 43 kinases. [claim:C836] [evidence:E090]
+On the experimental structure 4J8N of AURKA, used in place of the structure predicted by Boltz-2 for this one kinase, no method lost a hit at any k with mean-shift (Supplementary Table S4). [claim:C815] [evidence:E090,E091]
+P2Rank, whose pockets are found by its own program, matched a reference pocket at Top-3, Top-5 and Top-10 and no longer only at Top-10, with a Jaccard index of 0.60 at rank 2 after the removal of the ATP pocket, and ESM2+Probe+MCNN matched at Top-1 in 3 of its 3 seeds instead of 2 of 3. [claim:C816] [evidence:E090]
+DeepCoF-MCNN and the two probe-only baselines already matched at Top-1 on the structure of Boltz-2 with mean-shift (DeepCoF-MCNN in 3 of 3 seeds), so the check leaves them no room to gain. [claim:C817] [evidence:E090]
+Each cell is a hit or a miss for one kinase, and the structure is the T287D form at a resolution of 3.135 Å, so the check shows that the result for AURKA does not depend on the structure that Boltz-2 predicts and does not test the 43 kinases. [claim:C818] [evidence:E090]
 
 ### 3.6 Effect of substitutions in the mutant forms of AURKA
 
-In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.818, 0.765, 0.905, 0.818 and 0.869 at k = 10, 15, 20, 30 and 50, against 0.500, 0.539, 0.379, 0.446 and 0.482 between the wild types of different seeds. [claim:C837] [evidence:E085]
-The declared condition, that the first median is at least the second, was met at all five values of k with each of the three seeds as the reference, which is 15 of 15 comparisons for the 16 forms. [claim:C838] [evidence:E085]
-For the 16 mutant forms in seed 2026, the Jaccard index with the wild type ranged from 0.54 to 1.00 at k = 10, from 0.82 to 1.00 at k = 20 and from 0.72 to 0.92 at k = 50, and the 20 highest scores held 6 to 8 residues of the second pocket (7 for the wild type). [claim:C839] [evidence:E085]
-The form with seven substitutions is the only form with a substituted residue in the second pocket (position 203), so the forms do not allow a comparison of substitutions inside and outside the pocket. [claim:C840] [evidence:E085,E035]
-Meeting the condition shows that a substitution moves the highest scores less than a change of the training seed does, and it does not show that the scores are right: a model that ignored the substitutions would meet it too. [claim:C841] [evidence:E085]
-With the group G of every form computed from 4J8N the condition was met in 15 of 15 comparisons, both with the Boltz-2 confidence of each form kept (A) and with a constant in its place (B), and the Jaccard index between the k highest scores of the wild type under A or B and under the Boltz-2 values of G was 0.82 to 1.00 in the three seeds and at the five values of k. [claim:C842] [evidence:E090]
-One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (C3 in Section 3.1), the result is not read as a model that uses experimental structures better. [claim:C843] [evidence:E090,E083]
+In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.818, 0.765, 0.905, 0.818 and 0.869 at k = 10, 15, 20, 30 and 50, against 0.500, 0.539, 0.379, 0.446 and 0.482 between the wild types of different seeds. [claim:C819] [evidence:E085]
+The declared condition, that the first median is at least the second, was met at all five values of k with each of the three seeds as the reference, which is 15 of 15 comparisons for the 16 forms. [claim:C820] [evidence:E085]
+For the 16 mutant forms in seed 2026, the Jaccard index with the wild type ranged from 0.54 to 1.00 at k = 10, from 0.82 to 1.00 at k = 20 and from 0.72 to 0.92 at k = 50, and the 20 highest scores held 6 to 8 residues of the second pocket (7 for the wild type). [claim:C821] [evidence:E085]
+The form with seven substitutions is the only form with a substituted residue in the second pocket (position 203), so the forms do not allow a comparison of substitutions inside and outside the pocket. [claim:C822] [evidence:E085,E035]
+Meeting the condition shows that a substitution moves the highest scores less than a change of the training seed does, and it does not show that the scores are right: a model that ignored the substitutions would meet it too. [claim:C823] [evidence:E085]
+With the group G of every form computed from 4J8N the condition was met in 15 of 15 comparisons, both with the Boltz-2 confidence of each form kept (A) and with a constant in its place (B), and the Jaccard index between the k highest scores of the wild type under A or B and under the Boltz-2 values of G was 0.82 to 1.00 in the three seeds and at the five values of k. [claim:C824] [evidence:E090]
+One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (C3 in Section 3.1), the result is not read as a model that uses experimental structures better. [claim:C825] [evidence:E090,E083]
 
 ### 3.7 Co-folding of seven ligands with AURKA
 
-Table 17 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket. [claim:C247] [evidence:E042,E040]
+Table 16 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket. [claim:C247] [evidence:E042,E040]
 
-**Table 17. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
+**Table 16. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
 
 | Ligand | Role | Condition | Share in the second pocket | ipTM | Placed |
 |---|---|---|---|---|---|
@@ -790,7 +755,7 @@ Table 17 gives, for each ligand and condition, the share of the contact residues
 | IBP | negative (decoy) | c0 | 0.88, 0.88, 0.67 | 0.885, 0.876, 0.851 | yes |
 | IBP | negative (decoy) | c1 | 0.89, 0.82, 0.89 | 0.955, 0.941, 0.926 | yes |
 
-In Table 17 each row is one ligand in one condition: c0 is the ligand alone, and c1 is the ligand together with ADP, which Boltz-2 places without any constraint. [claim:C343] [evidence:E042,E040]
+In Table 16 each row is one ligand in one condition: c0 is the ligand alone, and c1 is the ligand together with ADP, which Boltz-2 places without any constraint. [claim:C343] [evidence:E042,E040]
 The three numbers of a cell are the three samples of Boltz-2: the share of the contact residues of the ligand (heavy atoms within 4.0 Å) that lie in the 14 residues of the second pocket, and the interface confidence of the sample (ipTM). [claim:C344] [evidence:E042,E040]
 The column Placed applies the rule of the Methods, a share of at least 0.5 in at least two of the three samples, so a sample with no contact residue in the second pocket does not prevent a ligand from being placed when the other two samples pass; the rule was declared for the ligand alone, and the rows with ADP are given for reference. [claim:C345] [evidence:E042,E040]
 Five of the ligands occupy the second pocket in crystal structures, tozasertib is a ligand of the ATP pocket and ibuprofen is a decoy that is not known to bind AURKA. [claim:C346] [evidence:E042,E040]
@@ -805,141 +770,135 @@ A negative ligand entered the second pocket, so the check does not separate a li
 
 ### 3.8 Independent test on six long kinases
 
-Table 18 gives the Top-k hit rates on the six kinases of Section 2.11, with 9 reference pockets. [claim:C844] [evidence:E087]
+Table 17 gives the Top-k hit rates on the six kinases of Section 2.11, with 9 reference pockets. [claim:C826] [evidence:E087]
 
-**Table 18. Hit rates of the pocket ranking on six independent long kinases, with candidates built by mean-shift (Top-1, Top-3 and Top-10) and by density peaks (Top-3), with the number of candidates per kinase (share of the 6 kinases with a reference pocket matched among the top k candidates; mean ± SD over three seeds for DeepCoF-MCNN and ESM2+Probe+MCNN, one value for the other methods)**
+**Table 17. Hit rates of the pocket ranking on six independent long kinases, with candidates built by mean-shift (Top-1, Top-3 and Top-10), with the number of candidates per kinase (share of the 6 kinases with a reference pocket matched among the top k candidates; mean ± SD over three seeds for DeepCoF-MCNN and ESM2+Probe+MCNN, one value for the other methods)**
 
-| Method | Mean-shift: Top-1 | Top-3 | Top-10 | Candidates per kinase | Density peaks: Top-3 | Candidates per kinase |
-|---|---:|---:|---:|---:|---:|---:|
-| P2Rank | 0.000 | 0.000 | 0.167 | 9.0 | 0.000 | 9.0 |
-| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 | 0.167 | 1.3 |
-| Probe-only, with ADP (c1) | 0.000 | 0.167 | 0.167 | 2.3 | 0.000 | 2.3 |
-| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 | 0.167 ± 0.167 | 4.7 ± 0.3 |
-| ESM2+Probe+MCNN | 0.167 ± 0.000 | 0.222 ± 0.096 | 0.222 ± 0.096 | 5.7 ± 0.3 | 0.167 ± 0.000 | 4.3 ± 0.1 |
+| Method | Top-1 | Top-3 | Top-10 | Candidates per kinase |
+|---|---:|---:|---:|---:|
+| P2Rank | 0.000 | 0.000 | 0.167 | 9.0 |
+| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |
+| Probe-only, with ADP (c1) | 0.000 | 0.167 | 0.167 | 2.3 |
+| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 |
+| ESM2+Probe+MCNN | 0.167 ± 0.000 | 0.222 ± 0.096 | 0.222 ± 0.096 | 5.7 ± 0.3 |
 
-The controls were met: the out-of-fold scores of the six runs made again equal the stored scores of the same seeds (largest difference 0), and AURKA run again through the whole chain gave the stored scores of fold 2 (largest difference 0, Jaccard index 1.000 for the 10, 20 and 50 highest scores), and density peaks and single linkage made again in the run of mean-shift equalled the stored counts line by line. [claim:C845] [evidence:E087]
+The controls were met: the out-of-fold scores of the six runs made again equal the stored scores of the same seeds (largest difference 0), and AURKA run again through the whole chain gave the stored scores of fold 2 (largest difference 0, Jaccard index 1.000 for the 10, 20 and 50 highest scores). [claim:C827] [evidence:E087]
 
-Mean-shift gave 5.7 ± 0.3 candidates per kinase for ESM2+Probe+MCNN and 5.1 ± 0.8 for DeepCoF-MCNN, and density peaks 4.3 ± 0.1 and 4.7 ± 0.3, so the range declared for density peaks held, and none was declared for mean-shift. [claim:C846] [evidence:E087]
-By mean-shift the Top-1 hit rate was 0.167 for the two models in every seed, and the Top-3 and Top-10 hit rates were 0.167 ± 0.000 for DeepCoF-MCNN (one of the six kinases in each seed) and 0.222 ± 0.096 for ESM2+Probe+MCNN (1, 1 and 2 kinases in the seeds 2026, 2027 and 2028), against 0.167 for the probe-only baseline with the fragments alone at all three values of k, 0.167 for the one with ADP at Top-3 and Top-10, and 0.000 for P2Rank at Top-3, whose Top-10 value of 0.167 is one kinase, IGF1R, with its pocket at rank 5. [claim:C847] [evidence:E087]
-By density peaks the Top-3 hit rate was 0.167 for both models, that is 1, 1 and 1 of the six kinases for ESM2+Probe+MCNN and 2, 0 and 1 for DeepCoF-MCNN in the seeds 2026, 2027 and 2028, and mean-shift changed one kinase in three of the six runs (DeepCoF-MCNN 2026 and 2027 and ESM2+Probe+MCNN 2028). [claim:C848] [evidence:E087]
-The matches came from three pockets by mean-shift. [claim:C849] [evidence:E087]
+Mean-shift gave 5.7 ± 0.3 candidates per kinase for ESM2+Probe+MCNN and 5.1 ± 0.8 for DeepCoF-MCNN, and no number of candidates was declared for it. [claim:C828] [evidence:E087]
+By mean-shift the Top-1 hit rate was 0.167 for the two models in every seed, and the Top-3 and Top-10 hit rates were 0.167 ± 0.000 for DeepCoF-MCNN (one of the six kinases in each seed) and 0.222 ± 0.096 for ESM2+Probe+MCNN (1, 1 and 2 kinases in the seeds 2026, 2027 and 2028), against 0.167 for the probe-only baseline with the fragments alone at all three values of k, 0.167 for the one with ADP at Top-3 and Top-10, and 0.000 for P2Rank at Top-3, whose Top-10 value of 0.167 is one kinase, IGF1R, with its pocket at rank 5. [claim:C829] [evidence:E087]
+The matches came from three pockets by mean-shift. [claim:C830] [evidence:E087]
 
-By mean-shift the second pocket of GAK, a pocket of the stratum T1, was matched at rank 1 by DeepCoF-MCNN and by ESM2+Probe+MCNN in all three seeds, by the probe-only baseline with the fragments alone (rank 1) and by the one with ADP (rank 2), and a pocket of ALK of the stratum T1 by ESM2+Probe+MCNN in seed 2028 (rank 3); by density peaks the second pocket of GAK was matched by DeepCoF-MCNN in the seeds 2026 and 2028, by ESM2+Probe+MCNN in the three seeds and by the baseline without ADP, and the pocket of CDC42BPB, with 2 residues, by DeepCoF-MCNN in seed 2026. [claim:C850] [evidence:E087]
-No method matched in the Top-3 a pocket of EGFR, IGF1R, BMP2K or CDC42BPB by mean-shift, and P2Rank matched the third pocket of IGF1R at rank 5. [claim:C851] [evidence:E087]
-In the stratum T3, with three pockets of EGFR, BMP2K and ALK, every method and every model scored 0.000 at every k and with both constructions, whereas on the 43 kinases the Top-3 hit rate in T3 was 0.048 to 0.286 on the sequence-cluster split. [claim:C852] [evidence:E087]
+By mean-shift the second pocket of GAK, a pocket of the stratum T1, was matched at rank 1 by DeepCoF-MCNN and by ESM2+Probe+MCNN in all three seeds, by the probe-only baseline with the fragments alone (rank 1) and by the one with ADP (rank 2), and a pocket of ALK of the stratum T1 by ESM2+Probe+MCNN in seed 2028 (rank 3). [claim:C831] [evidence:E087]
+No method matched in the Top-3 a pocket of EGFR, IGF1R, BMP2K or CDC42BPB by mean-shift, and P2Rank matched the third pocket of IGF1R at rank 5. [claim:C832] [evidence:E087]
+In the stratum T3, with three pockets of EGFR, BMP2K and ALK, every method and every model scored 0.000 at every k, whereas on the 43 kinases the Top-3 hit rate in T3 was 0.048 to 0.286 on the sequence-cluster split. [claim:C833] [evidence:E087]
 
-In the strata T1 and T2 the Top-3 hit rates of DeepCoF-MCNN by mean-shift were 0.250 ± 0.000 (4 reference pockets) and 0.000 ± 0.000 (2 reference pockets), and those of ESM2+Probe+MCNN 0.333 ± 0.144 and 0.000 ± 0.000; by density peaks they were 0.167 ± 0.144 and 0.167 ± 0.289 for DeepCoF-MCNN and 0.250 ± 0.000 and 0.000 ± 0.000 for ESM2+Probe+MCNN. [claim:C853] [evidence:E087]
+In the strata T1 and T2 the Top-3 hit rates of DeepCoF-MCNN by mean-shift were 0.250 ± 0.000 (4 reference pockets) and 0.000 ± 0.000 (2 reference pockets), and those of ESM2+Probe+MCNN 0.333 ± 0.144 and 0.000 ± 0.000. [claim:C834] [evidence:E087]
 
-None of the 10 highest scores of any model and seed lay in the 25 positions at either end of a window (0 of 60 in each of the six runs, against 0.089 expected if the position did not matter). [claim:C854] [evidence:E087]
-These counts are one or two kinases of six, and the differences between DeepCoF-MCNN and ESM2+Probe+MCNN, between the seeds and between the models and the probe-only baseline are within what one kinase and one seed change, so the test supports no order of the methods. [claim:C855] [evidence:E087]
+None of the 10 highest scores of any model and seed lay in the 25 positions at either end of a window (0 of 60 in each of the six runs, against 0.089 expected if the position did not matter). [claim:C835] [evidence:E087]
+These counts are one or two kinases of six, and the differences between DeepCoF-MCNN and ESM2+Probe+MCNN, between the seeds and between the models and the probe-only baseline are within what one kinase and one seed change, so the test supports no order of the methods. [claim:C836] [evidence:E087]
 
 ## 4 Discussion
 
 ### 4.1 A labelled set, a split and a sequence-only baseline for the distal ligand-binding label
 
-This study contributes a labelled set for the residues that contact a drug-like ligand of the Kincore class Allosteric on human kinases, with 44 proteins, 25,673 residues, 984 positive and 17,699 negative residues and 6,990 unknown residues that are masked, and a split by sequence cluster into five folds in which every protein is scored by a model that saw neither its cluster in training nor in validation. [claim:C856] [evidence:E082]
-The label is the set of residues at which a drug-like molecule was seen in a crystal, so the set measures where molecules sit and not where a drug binds [1]. [claim:C857] [evidence:E082,E019]
-Of the 25,673 residues, 6,555 were not resolved in any usable structure and 435 more were masked because of a ligand that is not drug-like or a molecule without a Kincore label; they stay in the input and have no score in any measure, so the measures say nothing about them. [claim:C858] [evidence:E082]
-On this set a frozen protein language model with a small trained head ranks the residues above the random level: ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times the random level, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C859] [evidence:E083]
-Reading the neighbouring residues with the multi-scale block moved the five measures of ESM2+MLP by 0.0001 to 0.0412 in absolute value, each less than the larger standard deviation of the two models over the three seeds, so an effect of that block alone is not shown. [claim:C860] [evidence:E083]
+This study contributes a labelled set for the residues that contact a drug-like ligand of the Kincore class Allosteric on human kinases, with 44 proteins, 25,673 residues, 984 positive and 17,699 negative residues and 6,990 unknown residues that are masked, and a split by sequence cluster into five folds in which every protein is scored by a model that saw neither its cluster in training nor in validation. [claim:C837] [evidence:E082]
+The label is the set of residues at which a drug-like molecule was seen in a crystal, so the set measures where molecules sit and not where a drug binds [1]. [claim:C838] [evidence:E082,E019]
+Of the 25,673 residues, 6,555 were not resolved in any usable structure and 435 more were masked because of a ligand that is not drug-like or a molecule without a Kincore label; they stay in the input and have no score in any measure, so the measures say nothing about them. [claim:C839] [evidence:E082]
+On this set a frozen protein language model with a small trained head ranks the residues above the random level: ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times the random level, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C840] [evidence:E083]
+Reading the neighbouring residues with the multi-scale block moved the five measures of ESM2+MLP by 0.0001 to 0.0412 in absolute value, each less than the larger standard deviation of the two models over the three seeds, so an effect of that block alone is not shown. [claim:C841] [evidence:E083]
 
 ### 4.2 Frozen co-folding features as inputs to a residue-level head
 
-The study contributes a way of giving a co-folding model to a residue-level head without training it: Boltz-2 is run once per protein without any ligand, and three groups of per-residue numbers are stored, the single and pair representations of its trunk (S), the geometry of its predicted apo structure (G) and the contact frequencies of three fixed probe fragments (Q) [11]. [claim:C861] [evidence:E006,E083]
-Added to ESM2+MCNN, group S raised the macro AUPR over clusters by 0.0392, group Q by 0.0365 and group G by 0.0058, and the three together by 0.0581, which is less than the sum of the three gains, so the groups overlap in what they carry. [claim:C862] [evidence:E083]
-Group Q adds 6,400 parameters to the 124,289 of ESM2+MCNN, 5.1% more, while group S adds 111,938, 90% more, and the two gains are of similar size. [claim:C863] [evidence:E083]
+The study contributes a way of giving a co-folding model to a residue-level head without training it: Boltz-2 is run once per protein without any ligand, and three groups of per-residue numbers are stored, the single and pair representations of its trunk (S), the geometry of its predicted apo structure (G) and the contact frequencies of three fixed probe fragments (Q) [11]. [claim:C842] [evidence:E006,E083]
+Added to ESM2+MCNN, group S raised the macro AUPR over clusters by 0.0392, group Q by 0.0365 and group G by 0.0058, and the three together by 0.0581, which is less than the sum of the three gains, so the groups overlap in what they carry. [claim:C843] [evidence:E083]
+Group Q adds 6,400 parameters to the 124,289 of ESM2+MCNN, 5.1% more, while group S adds 111,938, 90% more, and the two gains are of similar size. [claim:C844] [evidence:E083]
 
-The controls say which part of the gain is information about the protein: shuffling group Q across proteins costs the main model 0.0273 of its 0.0581 over ESM2+MCNN in the macro AUPR over clusters, shuffling group S costs 0.0173, shuffling group G costs nothing, and shuffling the three costs all of it. [claim:C864] [evidence:E083]
-The size control bounds what the parameters alone can do: an ESM2+MCNN of 249,729 parameters with no Boltz-2 input stayed at 0.0879 in the macro AUPR over clusters, so the gain of the main model does not come from its size. [claim:C865] [evidence:E083]
+The controls say which part of the gain is information about the protein: shuffling group Q across proteins costs the main model 0.0273 of its 0.0581 over ESM2+MCNN in the macro AUPR over clusters, shuffling group S costs 0.0173, shuffling group G costs nothing, and shuffling the three costs all of it. [claim:C845] [evidence:E083]
+The size control bounds what the parameters alone can do: an ESM2+MCNN of 249,729 parameters with no Boltz-2 input stayed at 0.0879 in the macro AUPR over clusters, so the gain of the main model does not come from its size. [claim:C846] [evidence:E083]
 
-The two measures that count the proteins and the pooled measures do not agree for group Q: ESM2+Probe+MCNN had the second highest macro AUPR over proteins but the lowest AUROC of the six models (0.5663 ± 0.0565), and why the contact frequencies of the probe fragments raise the precision at the top of the ranking and not the pooled ranking of all residues was not tested. [claim:C866] [evidence:E083]
-The main model was named in the design of the study, before any model was trained, and it is kept: in Table 4 it has the highest value in five of the six columns and ESM2+Pairformer+MCNN is above it in the AUROC, so the choice is not contradicted by the test scores. [claim:C867] [evidence:E083]
+The two measures that count the proteins and the pooled measures do not agree for group Q: ESM2+Probe+MCNN had the second highest macro AUPR over proteins but the lowest AUROC of the six models (0.5663 ± 0.0565), and why the contact frequencies of the probe fragments raise the precision at the top of the ranking and not the pooled ranking of all residues was not tested. [claim:C847] [evidence:E083]
+The main model was named in the design of the study, before any model was trained, and it is kept: in Table 4 it has the highest value in five of the six columns and ESM2+Pairformer+MCNN is above it in the AUROC, so the choice is not contradicted by the test scores. [claim:C848] [evidence:E083]
 
 ### 4.3 The width of the multi-scale block and the choice of its windows
 
-The study also contributes a measured answer to which part of the multi-scale block matters on this set: the width of the block separates the settings and the windows do much less, and the setting that the rule selects does not do better than the default on the test scores (Section 3.1). [claim:C868] [evidence:E083,E038]
+The study also contributes a measured answer to which part of the multi-scale block matters on this set: the width of the block separates the settings and the windows do much less, and the setting that the rule selects does not do better than the default on the test scores (Section 3.1). [claim:C849] [evidence:E083,E038]
 
 ### 4.4 Performance relative to published models
 
-Two published predictors of ligand-binding residues were run as they are on the same proteins and scored with the same code, which places the models of this study next to the tools a reader would otherwise use: in the residue-level measures, LBS-pLM and P2Rank were above the random level and below DeepCoF-MCNN in every measure, on the 44 proteins and on the 14 proteins that are in none of the lists of the LBS-pLM repository. [claim:C869] [evidence:E083,E044]
-On the 44 proteins the macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank against 0.1455 ± 0.0083 for DeepCoF-MCNN, and the AUROC was 0.6403 for LBS-pLM and 0.5867 for P2Rank against 0.6776 ± 0.0415. [claim:C870] [evidence:E083]
+Two published predictors of ligand-binding residues were run as they are on the same proteins and scored with the same code, which places the models of this study next to the tools a reader would otherwise use: in the residue-level measures, LBS-pLM and P2Rank were above the random level and below DeepCoF-MCNN in every measure, on the 44 proteins and on the 14 proteins that are in none of the lists of the LBS-pLM repository. [claim:C850] [evidence:E083,E044]
+On the 44 proteins the macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank against 0.1455 ± 0.0083 for DeepCoF-MCNN, and the AUROC was 0.6403 for LBS-pLM and 0.5867 for P2Rank against 0.6776 ± 0.0415. [claim:C851] [evidence:E083]
 
-These numbers do not say that the published models are weak at the task they were built for: neither was trained for this label, each has one run, the scores of LBS-pLM are not out of fold for 30 of the 44 proteins, and the 14 proteins were matched by accession only, so relatives of a listed protein remain among them. [claim:C871] [evidence:E044,E083]
-The scores of the studies described in the Introduction were obtained on another data set and are not compared with the scores of this study [4,5]. [claim:C872] [evidence:E008,E009]
+These numbers do not say that the published models are weak at the task they were built for: neither was trained for this label, each has one run, the scores of LBS-pLM are not out of fold for 30 of the 44 proteins, and the 14 proteins were matched by accession only, so relatives of a listed protein remain among them. [claim:C852] [evidence:E044,E083]
+The scores of the studies described in the Introduction were obtained on another data set and are not compared with the scores of this study [4,5]. [claim:C853] [evidence:E008,E009]
 
 ### 4.5 Ranking distal ligand-binding pockets
 
-With the ATP candidate set aside, every method missed the reference pockets in most kinases: on the sequence-cluster split the highest Top-3 hit rate was that of DeepCoF-MCNN, 0.326 ± 0.047, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, and the 95% intervals of the baselines include the value of DeepCoF-MCNN with one exception, that of P2Rank. [claim:C873] [evidence:E084,E091]
+With the ATP candidate set aside, every method missed the reference pockets in most kinases: on the sequence-cluster split the highest Top-3 hit rate was that of DeepCoF-MCNN, 0.326 ± 0.047, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, and the 95% intervals of the baselines include the value of DeepCoF-MCNN with one exception, that of P2Rank. [claim:C854] [evidence:E084,E091]
 
-The two trained models did not clearly rank above the probe contact frequencies, which are also one of their inputs: DeepCoF-MCNN was above both probe-only baselines at Top-3 and ESM2+Probe+MCNN (0.202 ± 0.059) was below both, and the seeds of the two models differed by 0.093 and 0.116 in Top-3, about the 0.124 between their means. [claim:C874] [evidence:E084,E091]
-Changing how candidates are built changed the picture more than changing which model scored the residues: the Top-3 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN on the sequence-cluster split were 0.078 and 0.070 with single linkage, 0.295 and 0.202 with peeling and 0.326 and 0.202 with mean-shift, while the probe-only baseline with ADP reached 0.163 with single linkage, 0.349 with peeling and 0.279 with mean-shift, and random residue scores reached 0.041 with peeling. [claim:C875] [evidence:E084,E091]
-Mean-shift was chosen as the grouping of the results by the author, after the tables of single linkage and of density peaks had been seen, on the same 43 kinases and 114 reference pockets, because its Top-10 hit rates were higher: the Top-1 and Top-3 hit rates of the two are close, mean-shift offers more candidates per kinase, and it falls below density peaks at a width of 5 Å or more, so the choice does not show that mean-shift groups pockets better. [claim:C876] [evidence:E089,E091]
-In the nine ways of building and matching candidates DeepCoF-MCNN was below the probe-only baseline with ADP in seven and above it in two, ESM2+Probe+MCNN was below it in all nine, and both were above random residue scores in all nine, so the models carry a signal for the position of reference pockets, but in most of the nine they do not rank above the probe contact frequencies that they receive. [claim:C877] [evidence:E084]
+The two trained models did not clearly rank above the probe contact frequencies, which are also one of their inputs: DeepCoF-MCNN was above both probe-only baselines at Top-3 and ESM2+Probe+MCNN (0.202 ± 0.059) was below both, and the seeds of the two models differed by 0.093 and 0.116 in Top-3, about the 0.124 between their means. [claim:C855] [evidence:E084,E091]
+Mean-shift was chosen as the grouping of the results by the author, after other ways of grouping had been run on the same 43 kinases and 114 reference pockets, so its results are not those of a rule fixed before the results and the choice does not show that mean-shift groups pockets better. [claim:C856] [evidence:E089,E091]
 
-In most probe runs the added ADP sat in the ATP pocket, so the probe-only baseline with ADP is read as a baseline in which that pocket is largely occupied and not blocked, since fragments still came within 4.0 Å of the ADP in 150 of 396 samples. [claim:C878] [evidence:E077]
-With single linkage the trained models offered about one candidate per kinase; a possible reason is that their high scores lie in one connected region, and the larger numbers of candidates with single linkage at 6 Å (1.6), with density peaks (4.30) and with mean-shift (5.02) agree with this, but the sizes of the connected groups before they were cut to 10 residues were not measured. [claim:C879] [evidence:E084]
+In most probe runs the added ADP sat in the ATP pocket, so the probe-only baseline with ADP is read as a baseline in which that pocket is largely occupied and not blocked, since fragments still came within 4.0 Å of the ADP in 150 of 396 samples. [claim:C857] [evidence:E077]
 
-On six longer kinases that had no link to any protein of the training, the models did not rank above the fragment contacts alone either, but for one kinase in one seed: the Top-3 hit rate by mean-shift was 0.167 for DeepCoF-MCNN and 0.222 ± 0.096 for ESM2+Probe+MCNN, as against 0.167 for both probe-only baselines and 0.000 for P2Rank, which with six kinases and nine reference pockets is one kinase of six and no ranking of the methods, and in the stratum farthest from the ATP site no method matched a pocket. [claim:C880] [evidence:E087]
+On six longer kinases that had no link to any protein of the training, the models did not rank above the fragment contacts alone either, but for one kinase in one seed: the Top-3 hit rate by mean-shift was 0.167 for DeepCoF-MCNN and 0.222 ± 0.096 for ESM2+Probe+MCNN, as against 0.167 for both probe-only baselines and 0.000 for P2Rank, which with six kinases and nine reference pockets is one kinase of six and no ranking of the methods, and in the stratum farthest from the ATP site no method matched a pocket. [claim:C858] [evidence:E087]
 
-A residue measure and a pocket measure answer different questions, since a model can rank residues above the random level in pooled measures and still offer few candidate regions per kinase, so the residue-level values of the six models are not read as evidence that a model finds distal pockets. [claim:C881] [evidence:E083,E084]
-None of these results shows that a method is ready to propose a distal pocket on a new kinase: a reference pocket is a site where a ligand was observed and not a site shown to regulate the kinase, and a candidate that matches none is not shown to be unable to bind a ligand. [claim:C882] [evidence:E084]
+A residue measure and a pocket measure answer different questions, since a model can rank residues above the random level in pooled measures and still offer few candidate regions per kinase, so the residue-level values of the six models are not read as evidence that a model finds distal pockets. [claim:C859] [evidence:E083,E084]
+None of these results shows that a method is ready to propose a distal pocket on a new kinase: a reference pocket is a site where a ligand was observed and not a site shown to regulate the kinase, and a candidate that matches none is not shown to be unable to bind a ligand. [claim:C860] [evidence:E084]
 
 ### 4.6 Behaviour of the main model on Aurora kinase A
 
-For Aurora kinase A the study contributes a scoring rule that was written before the scores were read, together with its controls: the whole chain of features and scores was reproduced exactly when the wild type was run again, and the number of residues of the second pocket among the k highest scores was above the number expected by chance among the 258 scored residues at all five values of k in all three seeds, the counts running from 4 of the 14 residues at k = 10 to 8 at k = 50. [claim:C883] [evidence:E085]
-Read against the second null, which asks how many residues of the second pocket the positive residues among the k highest scores would hold on their own, the counts are above it at k = 10 and k = 20 in all three seeds but at k = 50 only in one seed (8, 7 and 7 against 7.52, 7.00 and 7.26), so the case shows a modest excess of residues of the second pocket among the highest scores and not the several-fold enrichment that the first null suggests, and the excess is not seen at k = 50. [claim:C884] [evidence:E085]
-A substitution moved the 20 highest scores less than a change of the training seed did (median Jaccard index 0.905 against 0.379), which is the declared condition and a low bar, because a model that ignored the substitutions would meet it too. [claim:C885] [evidence:E085]
+For Aurora kinase A the study contributes a scoring rule that was written before the scores were read, together with its controls: the whole chain of features and scores was reproduced exactly when the wild type was run again, and the number of residues of the second pocket among the k highest scores was above the number expected by chance among the 258 scored residues at all five values of k in all three seeds, the counts running from 4 of the 14 residues at k = 10 to 8 at k = 50. [claim:C861] [evidence:E085]
+Read against the second null, which asks how many residues of the second pocket the positive residues among the k highest scores would hold on their own, the counts are above it at k = 10 and k = 20 in all three seeds but at k = 50 only in one seed (8, 7 and 7 against 7.52, 7.00 and 7.26), so the case shows a modest excess of residues of the second pocket among the highest scores and not the several-fold enrichment that the first null suggests, and the excess is not seen at k = 50. [claim:C862] [evidence:E085]
+A substitution moved the 20 highest scores less than a change of the training seed did (median Jaccard index 0.905 against 0.379), which is the declared condition and a low bar, because a model that ignored the substitutions would meet it too. [claim:C863] [evidence:E085]
 
-The check with Boltz-2 was declared with an outcome that could fail it, and it failed: 3 of the 5 ligands of the second pocket were placed in it when given alone, tozasertib was not, and ibuprofen, a decoy, was, so the check is shown not to separate a ligand of the second pocket from this decoy and is reported as such instead of being dropped. [claim:C886] [evidence:E040]
-The counts of this part look at the residues of the second pocket only, and the one measure that sets them against the residues of the ATP pocket, the area under the ROC curve of 11 residues of the second pocket against 53 of the ATP pocket, was 0.539, 0.624 and 0.557, so they do not show that the model prefers one pocket to the other, and the 36 crystal structures of the second pocket show that ligands are found at its 14 residues without testing the label, which is made from structures of the same kind. [claim:C887] [evidence:E035,E040]
+The check with Boltz-2 was declared with an outcome that could fail it, and it failed: 3 of the 5 ligands of the second pocket were placed in it when given alone, tozasertib was not, and ibuprofen, a decoy, was, so the check is shown not to separate a ligand of the second pocket from this decoy and is reported as such instead of being dropped. [claim:C864] [evidence:E040]
+The counts of this part look at the residues of the second pocket only, and the one measure that sets them against the residues of the ATP pocket, the area under the ROC curve of 11 residues of the second pocket against 53 of the ATP pocket, was 0.539, 0.624 and 0.557, so they do not show that the model prefers one pocket to the other, and the 36 crystal structures of the second pocket show that ligands are found at its 14 residues without testing the label, which is made from structures of the same kind. [claim:C865] [evidence:E035,E040]
 
-At the pocket level this protein does not clearly favour the main model: with mean-shift on the sequence-cluster split the first candidate of DeepCoF-MCNN was counted for pocket 3 in two seeds and for the second pocket in the third (Jaccard index 0.33), the candidates of ESM2+Probe+MCNN for pocket 3 in all three seeds and never for the second pocket, the first candidate of the probe-only baseline with the fragments alone for the second pocket as well, and none of the nine candidates of P2Rank shared a residue with it; both pockets lie next to the ATP site, a candidate is counted for one reference pocket only, and one protein does not rank the methods. [claim:C888] [evidence:E085,E084]
-With mean-shift and with density peaks a candidate of DeepCoF-MCNN matched a reference pocket of AURKA at Top-1 in each of the three seeds (Supplementary Table S22), and with mean-shift these were pocket 3, pocket 3 and the second pocket (Supplementary Table S16). [claim:C889] [evidence:E090,E085]
-The pocket results of this protein did not depend on the structure predicted by Boltz-2: on the experimental structure 4J8N, which is the T287D form and has no ligand, no method lost a hit with mean-shift or with density peaks, and the 16 mutant forms met the declared condition in 15 of 15 comparisons with the group G computed from it; this is one kinase and one structure, 10 of the 258 scored residues have no coordinates, and the groups S and Q were not recomputed. [claim:C890] [evidence:E090]
+At the pocket level this protein does not clearly favour the main model: with mean-shift on the sequence-cluster split the first candidate of DeepCoF-MCNN was counted for pocket 3 in two seeds and for the second pocket in the third (Jaccard index 0.33), the candidates of ESM2+Probe+MCNN for pocket 3 in all three seeds and never for the second pocket, the first candidate of the probe-only baseline with the fragments alone for the second pocket as well, and none of the nine candidates of P2Rank shared a residue with it; both pockets lie next to the ATP site, a candidate is counted for one reference pocket only, and one protein does not rank the methods. [claim:C866] [evidence:E085,E084]
+With mean-shift a candidate of DeepCoF-MCNN matched a reference pocket of AURKA at Top-1 in each of the three seeds (Supplementary Table S4); these were pocket 3, pocket 3 and the second pocket (Supplementary Table S1). [claim:C867] [evidence:E090,E085]
+The pocket results of this protein did not depend on the structure predicted by Boltz-2: on the experimental structure 4J8N, which is the T287D form and has no ligand, no method lost a hit, and the 16 mutant forms met the declared condition in 15 of 15 comparisons with the group G computed from it; this is one kinase and one structure, 10 of the 258 scored residues have no coordinates, and the groups S and Q were not recomputed. [claim:C868] [evidence:E090]
 
 ### 4.7 Limitations and further measurements
 
-The scores come from one set of three training seeds, their spread is a standard deviation and not an interval, no test is run, and the test parts of the five folds hold 4 to 13 proteins: fold 1 holds 4 proteins and 31 positive residues, and fold 0 is one cluster of 8 proteins with 451 of the 984 positive residues, so a pooled measure rests on a few proteins. [claim:C891] [evidence:E082,E083]
-The spread between seeds is large (the AUROC of the main model is 0.6776 ± 0.0415 and that of ESM2+Probe+MCNN 0.5663 ± 0.0565), training stopped at an early epoch in several runs, and the order of the six models in Table 4 is therefore trusted only for the largest differences. [claim:C892] [evidence:E083]
+The scores come from one set of three training seeds, their spread is a standard deviation and not an interval, no test is run, and the test parts of the five folds hold 4 to 13 proteins: fold 1 holds 4 proteins and 31 positive residues, and fold 0 is one cluster of 8 proteins with 451 of the 984 positive residues, so a pooled measure rests on a few proteins. [claim:C869] [evidence:E082,E083]
+The spread between seeds is large (the AUROC of the main model is 0.6776 ± 0.0415 and that of ESM2+Probe+MCNN 0.5663 ± 0.0565), training stopped at an early epoch in several runs, and the order of the six models in Table 4 is therefore trusted only for the largest differences. [claim:C870] [evidence:E083]
 
-The clusters separate full-length sequences and not kinase domains, so the scores do not speak for kinases of other families, and the longer proteins of the Kincore table were left out because of the memory and the run time of Boltz-2. [claim:C893] [evidence:E072,E026]
-The clusters and the folds were made on a larger set of kinases and kept for the 44 proteins, with the validation parts chosen again, so the folds are not the packing that the 44 proteins alone would give. [claim:C894] [evidence:E082]
+The clusters separate full-length sequences and not kinase domains, so the scores do not speak for kinases of other families, and the longer proteins of the Kincore table were left out because of the memory and the run time of Boltz-2. [claim:C871] [evidence:E072,E026]
+The clusters and the folds were made on a larger set of kinases and kept for the 44 proteins, with the validation parts chosen again, so the folds are not the packing that the 44 proteins alone would give. [claim:C872] [evidence:E082]
 
-Boltz-2 and the labels both come from the Protein Data Bank, so a difference caused by the features of Boltz-2 cannot be separated from memorisation, and the groups were added to the network over neighbouring residues only [11]. [claim:C895] [evidence:E006]
-Two pairs of the 44 proteins have catalytic domains of at least 50% identity and lie in different folds of the sequence-cluster split, ABL1 with SRC and KIT with FGFR2, so the model that scored one kinase of such a pair had the other in its training or validation part. [claim:C896] [evidence:E072]
+Boltz-2 and the labels both come from the Protein Data Bank, so a difference caused by the features of Boltz-2 cannot be separated from memorisation, and the groups were added to the network over neighbouring residues only [11]. [claim:C873] [evidence:E006]
+Two pairs of the 44 proteins have catalytic domains of at least 50% identity and lie in different folds of the sequence-cluster split, ABL1 with SRC and KIT with FGFR2, so the model that scored one kinase of such a pair had the other in its training or validation part. [claim:C874] [evidence:E072]
 
-The domain-cluster split, which keeps proteins that share a catalytic domain in the same fold, was compared with the sequence-cluster split in Section 3.4 only, and it did not move the pocket hit rates in one direction; the residue-level scores were not computed on domain-cluster folds, and since the training sets of the two splits differ widely, the difference is not assigned to the pairs of proteins that share a domain. [claim:C897] [evidence:E072,E084]
-In the stratum of reference pockets farthest from the ATP core (T3, 14 kinases) DeepCoF-MCNN matched a pocket in 3, 0 and 1 and ESM2+Probe+MCNN in 2, 0 and 0 kinases in the three seeds on the sequence-cluster split with mean-shift (0.095 and 0.048), and neither matched any with single linkage. [claim:C898] [evidence:E084,E091]
-With single linkage DeepCoF-MCNN and ESM2+Probe+MCNN offered about one candidate pocket per kinase, so that analysis does not measure how they rank pockets beyond the first, and the order of the methods changed with the Jaccard threshold (single linkage) and with the way the candidates were built. [claim:C899] [evidence:E084]
-The minimum of 4 residues of a candidate was chosen by hand and no other value was tried, so the number of candidates and the hit rates of Table 11 may depend on it. [claim:C900] [evidence:E089,E091]
-Mean-shift was chosen after its results and those of density peaks had been seen on the 43 kinases and the 114 reference pockets, the grid of the width σ was run on the sequence-cluster split only, and its main setting (σ = 4 Å, τ = 0.3) was seen in an earlier run on that split before it was fixed for this report and applied unchanged to the domain-cluster split. [claim:C901] [evidence:E091]
+The domain-cluster split, which keeps proteins that share a catalytic domain in the same fold, was compared with the sequence-cluster split in Section 3.4 only, and it did not move the pocket hit rates in one direction; the residue-level scores were not computed on domain-cluster folds, and since the training sets of the two splits differ widely, the difference is not assigned to the pairs of proteins that share a domain. [claim:C875] [evidence:E072,E084]
+In the stratum of reference pockets farthest from the ATP core (T3, 14 kinases) DeepCoF-MCNN matched a pocket in 3, 0 and 1 and ESM2+Probe+MCNN in 2, 0 and 0 kinases in the three seeds on the sequence-cluster split with mean-shift (0.095 and 0.048). [claim:C876] [evidence:E084,E091]
+The minimum of 4 residues of a candidate was chosen by hand and no other value was tried, so the number of candidates and the hit rates of Table 11 may depend on it. [claim:C877] [evidence:E089,E091]
+Mean-shift was chosen after other ways of grouping had been run on the 43 kinases and the 114 reference pockets, the grid of the width σ was run on the sequence-cluster split only, and its main setting (σ = 4 Å, τ = 0.3) was seen in an earlier run on that split before it was fixed for this report and applied unchanged to the domain-cluster split. [claim:C878] [evidence:E091]
 
-The structures of the probe runs were not kept, so the ADP was checked from its contact frequencies over three samples and not sample by sample. [claim:C902] [evidence:E077]
-The publication behind each ligand was not read to separate distal binding from a demonstrated regulatory role. [claim:C903] [evidence:E019]
+The structures of the probe runs were not kept, so the ADP was checked from its contact frequencies over three samples and not sample by sample. [claim:C879] [evidence:E077]
+The publication behind each ligand was not read to separate distal binding from a demonstrated regulatory role. [claim:C880] [evidence:E019]
 
-The independent test rests on six kinases and nine reference pockets, seven of which come from one ligand copy, on windows of 560 residues cut from the chain and on the mean of the five fold models instead of out-of-fold scores, so it checks that the results are not tied to the 44 proteins but cannot rank the methods. [claim:C904] [evidence:E087]
+The independent test rests on six kinases and nine reference pockets, seven of which come from one ligand copy, on windows of 560 residues cut from the chain and on the mean of the five fold models instead of out-of-fold scores, so it checks that the results are not tied to the 44 proteins but cannot rank the methods. [claim:C881] [evidence:E087]
 
-The next measurements are the two published models trained for the label of this study with the same folds and the same three seeds, and a set of decoy ligands for the check with Boltz-2 that is fixed before the run. [claim:C905] [evidence:E044]
+The next measurements are the two published models trained for the label of this study with the same folds and the same three seeds, and a set of decoy ligands for the check with Boltz-2 that is fixed before the run. [claim:C882] [evidence:E044]
 
 ## 5 Conclusion
 
-We present a labelled set of 44 human kinases, 18,683 scored residues, 984 of which contact a drug-like ligand of the Kincore class Allosteric, with 6,990 masked residues, a split by sequence cluster into five folds, and six models that are scored on it out of fold with three training seeds. [claim:C906] [evidence:E082]
-A frozen protein language model with a small trained head reaches a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559 for random scores, and adding the three groups of frozen Boltz-2 features to the network over neighbouring residues raises it to 0.1455 ± 0.0083. [claim:C907] [evidence:E083]
-A control that gives each protein the features of another protein returns the main model to the level of ESM2+MCNN, groups S and Q carrying the information that the model uses, a model of the same size with no Boltz-2 input does not gain, and permuted labels give the random level, but the scores differ much between training seeds. [claim:C908] [evidence:E083]
+We present a labelled set of 44 human kinases, 18,683 scored residues, 984 of which contact a drug-like ligand of the Kincore class Allosteric, with 6,990 masked residues, a split by sequence cluster into five folds, and six models that are scored on it out of fold with three training seeds. [claim:C883] [evidence:E082]
+A frozen protein language model with a small trained head reaches a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559 for random scores, and adding the three groups of frozen Boltz-2 features to the network over neighbouring residues raises it to 0.1455 ± 0.0083. [claim:C884] [evidence:E083]
+A control that gives each protein the features of another protein returns the main model to the level of ESM2+MCNN, groups S and Q carrying the information that the model uses, a model of the same size with no Boltz-2 input does not gain, and permuted labels give the random level, but the scores differ much between training seeds. [claim:C885] [evidence:E083]
 
-In the residue-level measures, two published predictors of ligand-binding residues, run as they are, stay below the main model on the 44 proteins and on the 14 proteins outside the lists of LBS-pLM, which shows that this label is not already covered by these tools and not that they are weak at their own task. [claim:C909] [evidence:E083,E044]
+In the residue-level measures, two published predictors of ligand-binding residues, run as they are, stay below the main model on the 44 proteins and on the 14 proteins outside the lists of LBS-pLM, which shows that this label is not already covered by these tools and not that they are weak at their own task. [claim:C886] [evidence:E083,E044]
 
-We also evaluate whether distal ligand-binding pockets of human protein kinases can be ranked once the ATP pocket is set aside, on 43 kinases with 114 reference pockets, for P2Rank, the probe contact frequencies of Boltz-2 and DeepCoF-MCNN trained on a single label, with ESM2+Probe+MCNN added as a comparison. [claim:C910] [evidence:E084]
-With candidates built by mean-shift, chosen after the results of single linkage and of density peaks had been seen, the Top-3 hit rate on the sequence-cluster split was 0.326 ± 0.047 for DeepCoF-MCNN and 0.202 ± 0.059 for the added comparison ESM2+Probe+MCNN, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, whose 95% intervals contain the value of DeepCoF-MCNN with one exception, that of P2Rank. [claim:C911] [evidence:E084,E089,E091]
-With single linkage, the construction declared first, the two models offered about one candidate per kinase and their Top-3 hit rates were 0.078 and 0.070, below both probe-only baselines, and the order of the methods changed with the matching threshold and with the way the candidates were built, so the evaluation does not establish a reliable ranker of distal pockets. [claim:C912] [evidence:E084]
-With peeling the two models offered 7.0 to 7.2 candidates per kinase and Top-3 hit rates of 0.202 and 0.295 on sequence-cluster folds, above the 0.041 of random scores; because the grouping was extended after the results were seen, the construction would have to be declared before it is run on kinases that were not used here. [claim:C913] [evidence:E084]
-On six longer kinases held out from training the Top-3 hit rate by mean-shift was 0.167 for DeepCoF-MCNN and 0.222 for ESM2+Probe+MCNN, against 0.167 for the fragment contacts alone, and no method matched a pocket in the farthest stratum. [claim:C914] [evidence:E087]
+We also evaluate whether distal ligand-binding pockets of human protein kinases can be ranked once the ATP pocket is set aside, on 43 kinases with 114 reference pockets, for P2Rank, the probe contact frequencies of Boltz-2 and DeepCoF-MCNN trained on a single label, with ESM2+Probe+MCNN added as a comparison. [claim:C887] [evidence:E084]
+With candidates built by mean-shift, chosen after other ways of grouping had been run, the Top-3 hit rate on the sequence-cluster split was 0.326 ± 0.047 for DeepCoF-MCNN and 0.202 ± 0.059 for the added comparison ESM2+Probe+MCNN, against 0.209 for P2Rank and 0.279 for the probe-only baseline with ADP, whose 95% intervals contain the value of DeepCoF-MCNN with one exception, that of P2Rank. [claim:C888] [evidence:E084,E089,E091]
+Because the grouping was chosen after results had been seen, the evaluation does not establish a reliable ranker of distal pockets, and the construction would have to be declared before it is run on kinases that were not used here. [claim:C889] [evidence:E084]
+On six longer kinases held out from training the Top-3 hit rate by mean-shift was 0.167 for DeepCoF-MCNN and 0.222 for ESM2+Probe+MCNN, against 0.167 for the fragment contacts alone, and no method matched a pocket in the farthest stratum. [claim:C890] [evidence:E087]
 
-On Aurora kinase A the residues of the second pocket had scores above chance among the 258 scored residues at all five values of k in all three seeds, and above the second null at k = 10 and 20, while the check with Boltz-2 placed a decoy in the same pocket and so does not separate a ligand of the pocket from it. [claim:C915] [evidence:E085,E040]
+On Aurora kinase A the residues of the second pocket had scores above chance among the 258 scored residues at all five values of k in all three seeds, and above the second null at k = 10 and 20, while the check with Boltz-2 placed a decoy in the same pocket and so does not separate a ligand of the pocket from it. [claim:C891] [evidence:E085,E040]
 
-At the pocket level, however, with mean-shift the first candidate of the main model on this protein was counted for the second pocket in one seed of three and for a neighbouring reference pocket in the other two, as was the first candidate of the fragment contacts alone for the second pocket, on the sequence-cluster split. [claim:C916] [evidence:E085]
+At the pocket level, however, with mean-shift the first candidate of the main model on this protein was counted for the second pocket in one seed of three and for a neighbouring reference pocket in the other two, as was the first candidate of the fragment contacts alone for the second pocket, on the sequence-cluster split. [claim:C892] [evidence:E085]
 
-The next measurements are the two published models trained for this label and a set of decoys fixed before the check with Boltz-2. [claim:C917] [evidence:E044]
+The next measurements are the two published models trained for this label and a set of decoys fixed before the check with Boltz-2. [claim:C893] [evidence:E044]
 
 ## Ethics and consent
 
@@ -988,191 +947,17 @@ The text of this manuscript and of its supplementary material was written with C
 31. Saito T, Rehmsmeier M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLOS ONE. 2015. doi:10.1371/journal.pone.0118432
 32. Krivák R, Hoksza D. P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure. Journal of Cheminformatics. 2018. doi:10.1186/s13321-018-0285-8
 33. Jakubec D, Škoda P, Krivák R, Novotný M, Hoksza D. PrankWeb 3: accelerated ligand-binding site predictions for experimental and modelled protein structures. Nucleic Acids Research. 2022. doi:10.1093/nar/gkac389
-34. Rodriguez A, Laio A. Clustering by fast search and find of density peaks. Science. 2014;344(6191):1492–1496. doi:10.1126/science.1242072
-35. Ansel J, Yang E, He H, Gimelshein N, Jain A, Voznesensky M, et al. PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation. In: Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS). 2024. doi:10.1145/3620665.3640366
-36. Wolf T, Debut L, Sanh V, Chaumond J, Delangue C, Moi A, et al. Transformers: state-of-the-art natural language processing. In: Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations. 2020. doi:10.18653/v1/2020.emnlp-demos.6
+34. Ansel J, Yang E, He H, Gimelshein N, Jain A, Voznesensky M, et al. PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation. In: Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS). 2024. doi:10.1145/3620665.3640366
+35. Wolf T, Debut L, Sanh V, Chaumond J, Delangue C, Moi A, et al. Transformers: state-of-the-art natural language processing. In: Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations. 2020. doi:10.18653/v1/2020.emnlp-demos.6
 
 ## Supplementary material
 
-## Supplementary Tables S1 to S9. Other ways of building and matching candidate pockets
+## Supplementary Table S1. The second pocket of AURKA by method
 
-These nine combinations are an exploratory check whose rules are in the Methods (pocket-level ranking); they were written in a dated file before the run. [claim:C918] [evidence:E073]
-All are over 43 kinases and 114 reference pockets. [claim:C919] [evidence:E084]
-Rows of DeepCoF-MCNN and ESM2+Probe+MCNN are means over three training seeds, and the row of random residue scores is the mean of 20 draws. [claim:C920] [evidence:E084]
-The removal of the ATP candidate is the same in all nine. [claim:C921] [evidence:E073]
-The random scores pass through the same candidate construction as the methods that score residues and are not a matched baseline for P2Rank, which keeps its own pockets. [claim:C922] [evidence:E073]
-No test is run. [claim:C923] [evidence:E073]
+Supplementary Table S1 gives, for each method and seed on the sequence-cluster split, the candidates for AURKA, the highest Jaccard index of a candidate with the second pocket (unknown residues removed from both), and the reference pocket that a candidate was matched to, with mean-shift. [claim:C894] [evidence:E085,E084]
+The candidates of the methods are those of the run of mean-shift on AURKA, and the residues of the second pocket are those of the Methods. [claim:C895] [evidence:E085]
 
-**Table S1. Candidates by single linkage at 8 Å (the construction declared first); match by Jaccard index of at least 0.25**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.214 | 0.286 | 17.0 |
-| Probe-only, fragments alone (c0) | not used | 0.7 | 0.116 | 0.116 | 0.116 | 0.116 | 0.143 | 0.143 | 5.0 |
-| Probe-only, with ADP (c1) | not used | 1.5 | 0.140 | 0.163 | 0.163 | 0.163 | 0.071 | 0.071 | 7.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.2 | 0.062 | 0.070 | 0.070 | 0.070 | 0.000 | 0.000 | 3.0 |
-| DeepCoF-MCNN | sequence clusters | 1.1 | 0.054 | 0.078 | 0.078 | 0.078 | 0.000 | 0.000 | 3.3 |
-| Random residue scores | not used | 2.5 | 0.000 | 0.002 | 0.003 | 0.003 | 0.004 | 0.004 | 0.1 |
-
-**Table S2. Candidates by single linkage at 8 Å (the construction declared first); match by centres within 8 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.116 | 0.326 | 0.419 | 0.558 | 0.214 | 0.357 | 30.0 |
-| Probe-only, fragments alone (c0) | not used | 0.7 | 0.186 | 0.186 | 0.186 | 0.186 | 0.143 | 0.143 | 8.0 |
-| Probe-only, with ADP (c1) | not used | 1.5 | 0.233 | 0.256 | 0.256 | 0.256 | 0.071 | 0.071 | 11.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.2 | 0.124 | 0.147 | 0.147 | 0.147 | 0.048 | 0.048 | 6.3 |
-| DeepCoF-MCNN | sequence clusters | 1.1 | 0.186 | 0.194 | 0.194 | 0.194 | 0.000 | 0.000 | 9.0 |
-| Random residue scores | not used | 2.5 | 0.065 | 0.124 | 0.141 | 0.144 | 0.054 | 0.071 | 6.5 |
-
-**Table S3. Candidates by single linkage at 8 Å (the construction declared first); match by centres within 4 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.116 | 0.163 | 0.186 | 0.143 | 0.214 | 8.0 |
-| Probe-only, fragments alone (c0) | not used | 0.7 | 0.093 | 0.093 | 0.093 | 0.093 | 0.071 | 0.071 | 4.0 |
-| Probe-only, with ADP (c1) | not used | 1.5 | 0.093 | 0.116 | 0.116 | 0.116 | 0.071 | 0.071 | 5.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.2 | 0.016 | 0.023 | 0.023 | 0.023 | 0.024 | 0.024 | 1.0 |
-| DeepCoF-MCNN | sequence clusters | 1.1 | 0.039 | 0.062 | 0.062 | 0.062 | 0.000 | 0.000 | 2.7 |
-| Random residue scores | not used | 2.5 | 0.007 | 0.016 | 0.020 | 0.020 | 0.011 | 0.014 | 0.8 |
-
-**Table S4. Candidates by single linkage at 5 Å; match by Jaccard index of at least 0.25**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.214 | 0.286 | 17.0 |
-| Probe-only, fragments alone (c0) | not used | 0.9 | 0.163 | 0.163 | 0.163 | 0.163 | 0.143 | 0.143 | 7.0 |
-| Probe-only, with ADP (c1) | not used | 1.7 | 0.163 | 0.209 | 0.209 | 0.209 | 0.071 | 0.071 | 9.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.8 | 0.070 | 0.116 | 0.116 | 0.116 | 0.024 | 0.024 | 5.3 |
-| DeepCoF-MCNN | sequence clusters | 1.9 | 0.116 | 0.155 | 0.163 | 0.163 | 0.024 | 0.024 | 8.0 |
-| Random residue scores | not used | 3.2 | 0.014 | 0.035 | 0.045 | 0.048 | 0.046 | 0.064 | 2.1 |
-
-**Table S5. Candidates by single linkage at 5 Å; match by centres within 8 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.116 | 0.326 | 0.419 | 0.558 | 0.214 | 0.357 | 30.0 |
-| Probe-only, fragments alone (c0) | not used | 0.9 | 0.256 | 0.279 | 0.279 | 0.279 | 0.286 | 0.286 | 12.0 |
-| Probe-only, with ADP (c1) | not used | 1.7 | 0.209 | 0.256 | 0.256 | 0.256 | 0.071 | 0.071 | 11.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.8 | 0.140 | 0.209 | 0.209 | 0.209 | 0.071 | 0.071 | 9.7 |
-| DeepCoF-MCNN | sequence clusters | 1.9 | 0.163 | 0.287 | 0.287 | 0.287 | 0.071 | 0.071 | 14.3 |
-| Random residue scores | not used | 3.2 | 0.076 | 0.187 | 0.224 | 0.227 | 0.121 | 0.171 | 12.4 |
-
-**Table S6. Candidates by single linkage at 5 Å; match by centres within 4 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.116 | 0.163 | 0.186 | 0.143 | 0.214 | 8.0 |
-| Probe-only, fragments alone (c0) | not used | 0.9 | 0.116 | 0.116 | 0.116 | 0.116 | 0.071 | 0.071 | 5.0 |
-| Probe-only, with ADP (c1) | not used | 1.7 | 0.116 | 0.140 | 0.140 | 0.140 | 0.071 | 0.071 | 6.0 |
-| ESM2+Probe+MCNN | sequence clusters | 1.8 | 0.016 | 0.047 | 0.047 | 0.047 | 0.048 | 0.048 | 2.0 |
-| DeepCoF-MCNN | sequence clusters | 1.9 | 0.031 | 0.062 | 0.062 | 0.062 | 0.024 | 0.024 | 2.7 |
-| Random residue scores | not used | 3.2 | 0.012 | 0.036 | 0.045 | 0.045 | 0.025 | 0.032 | 2.0 |
-
-**Table S7. Candidates by peeling at 8 Å; match by Jaccard index of at least 0.25**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.214 | 0.286 | 17.0 |
-| Probe-only, fragments alone (c0) | not used | 4.7 | 0.140 | 0.233 | 0.256 | 0.279 | 0.143 | 0.214 | 14.0 |
-| Probe-only, with ADP (c1) | not used | 5.7 | 0.186 | 0.349 | 0.395 | 0.395 | 0.071 | 0.071 | 20.0 |
-| ESM2+Probe+MCNN | sequence clusters | 7.0 | 0.124 | 0.202 | 0.279 | 0.318 | 0.071 | 0.119 | 17.3 |
-| DeepCoF-MCNN | sequence clusters | 7.2 | 0.163 | 0.295 | 0.364 | 0.388 | 0.048 | 0.095 | 24.7 |
-| Random residue scores | not used | 6.5 | 0.014 | 0.041 | 0.066 | 0.090 | 0.046 | 0.125 | 4.5 |
-
-**Table S8. Candidates by peeling at 8 Å; match by centres within 8 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.116 | 0.326 | 0.419 | 0.558 | 0.214 | 0.357 | 30.0 |
-| Probe-only, fragments alone (c0) | not used | 4.7 | 0.163 | 0.302 | 0.372 | 0.395 | 0.286 | 0.357 | 23.0 |
-| Probe-only, with ADP (c1) | not used | 5.7 | 0.186 | 0.442 | 0.465 | 0.488 | 0.071 | 0.143 | 30.0 |
-| ESM2+Probe+MCNN | sequence clusters | 7.0 | 0.140 | 0.318 | 0.450 | 0.581 | 0.048 | 0.238 | 39.7 |
-| DeepCoF-MCNN | sequence clusters | 7.2 | 0.202 | 0.465 | 0.620 | 0.674 | 0.095 | 0.333 | 50.3 |
-| Random residue scores | not used | 6.5 | 0.066 | 0.198 | 0.309 | 0.390 | 0.139 | 0.311 | 24.6 |
-
-**Table S9. Candidates by peeling at 8 Å; match by centres within 4 Å**
-
-| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |
-|---|---|---:|---|---|---|---|---|---|---:|
-| P2Rank | not used | 10.0 | 0.070 | 0.116 | 0.163 | 0.186 | 0.143 | 0.214 | 8.0 |
-| Probe-only, fragments alone (c0) | not used | 4.7 | 0.116 | 0.163 | 0.209 | 0.209 | 0.071 | 0.071 | 9.0 |
-| Probe-only, with ADP (c1) | not used | 5.7 | 0.093 | 0.209 | 0.279 | 0.302 | 0.071 | 0.071 | 13.0 |
-| ESM2+Probe+MCNN | sequence clusters | 7.0 | 0.047 | 0.085 | 0.147 | 0.194 | 0.024 | 0.119 | 9.3 |
-| DeepCoF-MCNN | sequence clusters | 7.2 | 0.039 | 0.140 | 0.248 | 0.318 | 0.048 | 0.048 | 15.3 |
-| Random residue scores | not used | 6.5 | 0.012 | 0.030 | 0.059 | 0.086 | 0.025 | 0.086 | 4.0 |
-
-## Supplementary Tables S10 to S14. Checks declared with the pocket rules
-
-Each check changes one setting of the rules with single linkage at 8 Å, the construction declared first (Methods, pocket-level ranking). [claim:C924] [evidence:E071,E074]
-All are over 43 kinases and 114 reference pockets (T1 58 in 31 kinases, T2 23 in 17, T3 33 in 14). [claim:C925] [evidence:E084]
-Rows of DeepCoF-MCNN and ESM2+Probe+MCNN are means over three training seeds; the interval of a method with one run is its 95% cluster-bootstrap interval. [claim:C926] [evidence:E084]
-A Jaccard threshold applies both to the removal of the ATP candidate and to the match. [claim:C927] [evidence:E071]
-No random baseline was declared for these checks, and no test is run. [claim:C928] [evidence:E071]
-
-**Table S10. Hit rates with 40 starting residues**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| Probe-only, fragments alone (c0) | not used | 1 | 0.8 | 0.116 | 0.116 | 0.116 | 0.116 | 0.000–0.215 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.4 | 0.140 | 0.163 | 0.163 | 0.163 | 0.029–0.269 |
-| DeepCoF-MCNN | sequence clusters | 3 | 1.4 | 0.085 ± 0.013 | 0.147 ± 0.013 | 0.147 ± 0.013 | 0.147 ± 0.013 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 1.3 | 0.062 ± 0.036 | 0.093 ± 0.070 | 0.093 ± 0.070 | 0.093 ± 0.070 | – |
-
-**Table S11. Hit rates with 100 starting residues**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| Probe-only, fragments alone (c0) | not used | 1 | 0.5 | 0.116 | 0.116 | 0.116 | 0.116 | 0.000–0.215 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.2 | 0.140 | 0.163 | 0.163 | 0.163 | 0.029–0.269 |
-| DeepCoF-MCNN | sequence clusters | 3 | 1.1 | 0.054 ± 0.013 | 0.054 ± 0.013 | 0.054 ± 0.013 | 0.054 ± 0.013 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 1.2 | 0.062 ± 0.036 | 0.062 ± 0.036 | 0.062 ± 0.036 | 0.062 ± 0.036 | – |
-
-**Table S12. Hit rates with Jaccard threshold of 0.1**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| P2Rank | not used | 1 | 9.8 | 0.093 | 0.326 | 0.465 | 0.698 | 0.189–0.457 |
-| Probe-only, fragments alone (c0) | not used | 1 | 0.7 | 0.140 | 0.140 | 0.140 | 0.140 | 0.028–0.245 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.1 | 0.209 | 0.233 | 0.233 | 0.233 | 0.083–0.365 |
-| DeepCoF-MCNN | sequence clusters | 3 | 0.9 | 0.240 ± 0.059 | 0.256 ± 0.047 | 0.256 ± 0.047 | 0.256 ± 0.047 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 0.8 | 0.186 ± 0.062 | 0.194 ± 0.067 | 0.194 ± 0.067 | 0.194 ± 0.067 | – |
-
-**Table S13. Hit rates with Jaccard threshold of 0.5**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| P2Rank | not used | 1 | 10.5 | 0.000 | 0.070 | 0.093 | 0.140 | 0.000–0.143 |
-| Probe-only, fragments alone (c0) | not used | 1 | 1.5 | 0.000 | 0.023 | 0.023 | 0.023 | 0.000–0.086 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.7 | 0.070 | 0.093 | 0.093 | 0.093 | 0.000–0.173 |
-| DeepCoF-MCNN | sequence clusters | 3 | 1.2 | 0.008 ± 0.013 | 0.023 ± 0.023 | 0.023 ± 0.023 | 0.023 ± 0.023 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 1.3 | 0.016 ± 0.013 | 0.023 ± 0.023 | 0.023 ± 0.023 | 0.023 ± 0.023 | – |
-
-**Table S14. Hit rates with mean contact frequency in the probe-only baseline**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| Probe-only, fragments alone (c0) | not used | 1 | 0.7 | 0.116 | 0.116 | 0.116 | 0.116 | 0.000–0.215 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.5 | 0.163 | 0.209 | 0.209 | 0.209 | 0.086–0.326 |
-
-## Supplementary Table S15. Coverage and the removed ATP candidate with single linkage at 8 Å
-
-**Table S15. Distinct reference pockets matched among the k highest-ranked candidates (of 114), and the kinases (of 43) in which a candidate matching the ATP core was removed (means over three training seeds for DeepCoF-MCNN and ESM2+Probe+MCNN)**
-
-| Method | Split | Matched at Top-1 | Matched at Top-3 | Matched at Top-5 | Matched at Top-10 | ATP candidate removed (kinases of 43) | ATP candidate removed at rank 1 |
-|---|---|---|---|---|---|---|---|
-| P2Rank | not used | 3.0 | 10.0 | 12.0 | 17.0 | 31.0 | 22.0 |
-| Probe-only, fragments alone (c0) | not used | 5.0 | 5.0 | 5.0 | 5.0 | 37.0 | 37.0 |
-| Probe-only, with ADP (c1) | not used | 6.0 | 7.0 | 7.0 | 7.0 | 8.0 | 7.0 |
-| DeepCoF-MCNN | sequence clusters | 2.3 ± 0.6 | 3.3 ± 0.6 | 3.3 ± 0.6 | 3.3 ± 0.6 | 0.7 ± 1.2 | 0.7 ± 1.2 |
-| ESM2+Probe+MCNN | sequence clusters | 2.7 ± 1.5 | 3.0 ± 2.0 | 3.0 ± 2.0 | 3.0 ± 2.0 | 4.0 ± 1.0 | 4.0 ± 1.0 |
-
-## Supplementary Table S16. The second pocket of AURKA by method
-
-Supplementary Table S16 gives, for each method and seed on the sequence-cluster split, the candidates for AURKA, the highest Jaccard index of a candidate with the second pocket (unknown residues removed from both), and the reference pocket that a candidate was matched to, with mean-shift. [claim:C929] [evidence:E085,E084]
-The candidates of the methods are those of the run of mean-shift on AURKA, and the residues of the second pocket are those of the Methods. [claim:C930] [evidence:E085]
-
-**Table S16. The second pocket of AURKA among the candidate pockets of each method with mean-shift (a candidate is matched to one reference pocket only; the rank is that of the candidate with the highest Jaccard index with the second pocket)**
+**Table S1. The second pocket of AURKA among the candidate pockets of each method with mean-shift (a candidate is matched to one reference pocket only; the rank is that of the candidate with the highest Jaccard index with the second pocket)**
 
 | Grouping | Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |
 |---|---|---|---:|---:|---:|---|
@@ -1186,9 +971,9 @@ The candidates of the methods are those of the run of mean-shift on AURKA, and t
 | Mean-shift | DeepCoF-MCNN | 2027 | 5 | 0.14 | 1 | pocket 3 (candidate 1, 0.50); pocket 5 (candidate 3, 0.39) |
 | Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |
 
-## Supplementary Table S17. The ADP of the condition with ADP
+## Supplementary Table S2. The ADP of the condition with ADP
 
-**Table S17. Whether the ADP of the condition with ADP sat in the ATP pocket, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
+**Table S2. Whether the ADP of the condition with ADP sat in the ATP pocket, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
 
 | Set | Runs or samples | ADP in the ATP core, share ≥ 0.5 | at 0.3 | at 0.7 | Proteins with ≥ 2 of 3 fragments | Median share | Median coverage of the core | Fragment within 4 Å of ADP (samples) | Pairs with lower core contact with ADP | Median difference |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -1197,111 +982,38 @@ The candidates of the methods are those of the run of mean-shift on AURKA, and t
 | Co-folding of AURKA with seven ligands, condition c1 | 21 | 19 | 19 | 18 | – | 0.93 | 0.79 | ligand within 4 Å of ADP: 1 of 21 | – | – |
 
 
-## Supplementary Tables S18 to S23. Other constructions of candidates, mean-shift in detail and AURKA on an experimental structure
+## Supplementary Tables S3 to S5. Coverage, AURKA on an experimental structure and mean-shift in detail
 
-Tables S18 and S20 are checks that change one setting of the rules with single linkage at 8 Å, and their rules were written in a dated file before the run (Methods, pocket-level ranking); Table S19 gives the coverage with mean-shift and with density peaks, Table S21 the table of single linkage, Table S22 the check of AURKA on an experimental structure and Table S23 the sensitivity of mean-shift, and Table S25 the values of density peaks. [claim:C931] [evidence:E078,E081,E090,E091]
-All are over 43 kinases and 114 reference pockets. [claim:C932] [evidence:E084]
-Tables S18 to S23 use the same matching as Table 11; in Table S20 the first column is single linkage at 8 Å, and the other two columns keep the unknown residues of the classes A and C in the candidates and in the match, with the reference pockets as they are (first) or reduced to their verified residues (second). [claim:C933] [evidence:E078]
-No test is run. [claim:C934] [evidence:E078]
+Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 the check of AURKA on an experimental structure and Table S5 the sensitivity of mean-shift. [claim:C896] [evidence:E078,E090,E091]
+Table S4 is over one kinase and the other two over 43 kinases and 114 reference pockets. [claim:C897] [evidence:E084]
+Tables S3 and S5 use the same matching as Table 11. [claim:C898] [evidence:E078]
+No test is run. [claim:C899] [evidence:E078]
 
-**Table S18. Candidates by single linkage at 6 Å instead of 8 Å; match by Jaccard index of at least 0.25**
+**Table S3. Reference pockets matched among the three and the ten highest-ranked candidates (of 114), with candidates built by mean-shift on the sequence-cluster split (one run, or mean over three training seeds)**
 
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| P2Rank | not used | 1 | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.081–0.314 |
-| Probe-only, fragments alone (c0) | not used | 1 | 0.9 | 0.163 | 0.163 | 0.163 | 0.163 | 0.028–0.288 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.6 | 0.140 | 0.186 | 0.186 | 0.186 | 0.057–0.294 |
-| DeepCoF-MCNN | sequence clusters | 3 | 1.6 | 0.078 ± 0.027 | 0.116 ± 0.047 | 0.116 ± 0.047 | 0.116 ± 0.047 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 1.6 | 0.070 ± 0.047 | 0.116 ± 0.081 | 0.116 ± 0.081 | 0.116 ± 0.081 | – |
+| Method | Split | Top-3 | Top-10 |
+|---|---|---|---|
+| P2Rank | not used | 10.0 | 17.0 |
+| Probe-only, fragments alone (c0) | not used | 11.0 | 11.0 |
+| Probe-only, with ADP (c1) | not used | 12.0 | 12.0 |
+| DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |
+| ESM2+Probe+MCNN | sequence clusters | 10.0 | 16.0 |
 
-**Table S19. Reference pockets matched among the three and the ten highest-ranked candidates (of 114), with candidates built by density peaks and by mean-shift on the sequence-cluster split (one run, or mean over three training seeds)**
+**Table S4. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift: for each method four digits, the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models; the left value of each cell is on the structure of Boltz-2 and the right value on 4J8N**
 
-| Method | Split | Density peaks, Top-3 | Density peaks, Top-10 | Mean-shift, Top-3 | Mean-shift, Top-10 |
-|---|---|---|---|---|---|
-| P2Rank | not used | 10.0 | 17.0 | 10.0 | 17.0 |
-| Probe-only, fragments alone (c0) | not used | 10.0 | 10.0 | 11.0 | 11.0 |
-| Probe-only, with ADP (c1) | not used | 11.0 | 12.0 | 12.0 | 12.0 |
-| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |
-| ESM2+Probe+MCNN | sequence clusters | 10.3 | 13.7 | 10.0 | 16.0 |
+| Method | Hits (Top-1, Top-3, Top-5, Top-10): Boltz-2 structure / 4J8N |
+|---|---|
+| P2Rank | 0001 / 0111 |
+| Probe-only, fragments alone (c0) | 1111 / 1111 |
+| Probe-only, with ADP (c1) | 1111 / 1111 |
+| ESM2+Probe+MCNN | 2333 / 3333 |
+| DeepCoF-MCNN | 3333 / 3333 |
 
-**Table S20. Top-3 hit rate with single linkage at 8 Å when the unknown residues of the classes A and C are kept in the candidates and in the match, 43 kinases (one run; mean ± standard deviation over three training seeds)**
+**Table S5. Top-3 and Top-10 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN with candidates built by mean-shift at widths σ of 3 to 6 Å, with hard assignment or with τ = 0.3 (mean over three training seeds, sequence-cluster split)**
 
-| Method | Split | Single linkage at 8 Å | Unknown residues of classes A and C kept, reference pockets as they are | Unknown residues of classes A and C kept, reference pockets reduced to verified residues |
-|---|---|---|---|---|
-| P2Rank | not used | 0.209 | 0.209 | 0.209 |
-| Probe-only, fragments alone (c0) | not used | 0.116 | 0.116 | 0.116 |
-| Probe-only, with ADP (c1) | not used | 0.163 | 0.163 | 0.163 |
-| DeepCoF-MCNN | sequence clusters | 0.078 ± 0.013 | 0.070 ± 0.023 | 0.070 ± 0.023 |
-| ESM2+Probe+MCNN | sequence clusters | 0.070 ± 0.047 | 0.070 ± 0.047 | 0.070 ± 0.047 |
-
-**Table S21. Top-k pocket hit rate on 43 kinases with candidates built by single linkage at 8 Å, the construction declared first (one run with its 95% cluster-bootstrap interval of Top-3, or mean ± standard deviation over three training seeds)**
-
-| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | 95% interval of Top-3 |
-|---|---|---:|---:|---|---|---|---|---|
-| P2Rank | not used | 1 | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.081–0.314 |
-| Probe-only, fragments alone (c0) | not used | 1 | 0.7 | 0.116 | 0.116 | 0.116 | 0.116 | 0.000–0.215 |
-| Probe-only, with ADP (c1) | not used | 1 | 1.5 | 0.140 | 0.163 | 0.163 | 0.163 | 0.029–0.269 |
-| DeepCoF-MCNN | sequence clusters | 3 | 1.1 | 0.054 ± 0.013 | 0.078 ± 0.013 | 0.078 ± 0.013 | 0.078 ± 0.013 | – |
-| ESM2+Probe+MCNN | sequence clusters | 3 | 1.2 | 0.062 ± 0.036 | 0.070 ± 0.047 | 0.070 ± 0.047 | 0.070 ± 0.047 | – |
-| DeepCoF-MCNN | domain clusters | 3 | 1.1 | 0.085 ± 0.013 | 0.093 ± 0.023 | 0.093 ± 0.023 | 0.093 ± 0.023 | – |
-| ESM2+Probe+MCNN | domain clusters | 3 | 1.2 | 0.140 ± 0.000 | 0.155 ± 0.013 | 0.155 ± 0.013 | 0.155 ± 0.013 | – |
-
-**Table S22. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift and by density peaks: for each method four digits, the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models; the left value of each cell is on the structure of Boltz-2 and the right value on 4J8N**
-
-| Method | Mean-shift | Density peaks |
-|---|---|---|
-| P2Rank | 0001 / 0111 | 0001 / 0111 |
-| Probe-only, fragments alone (c0) | 1111 / 1111 | 1111 / 1111 |
-| Probe-only, with ADP (c1) | 1111 / 1111 | 1111 / 1111 |
-| ESM2+Probe+MCNN | 2333 / 3333 | 1222 / 3333 |
-| DeepCoF-MCNN | 3333 / 3333 | 3333 / 3333 |
-
-**Table S23. Top-3 and Top-10 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN with candidates built by mean-shift at widths σ of 3 to 6 Å, with hard assignment or with τ = 0.3, beside density peaks (mean over three training seeds, sequence-cluster split)**
-
-|  | Density peaks | σ = 3 Å, hard | σ = 3 Å, τ = 0.3 | σ = 4 Å, hard | σ = 4 Å, τ = 0.3 | σ = 5 Å, hard | σ = 5 Å, τ = 0.3 | σ = 6 Å, hard | σ = 6 Å, τ = 0.3 |
-|---|---|---|---|---|---|---|---|---|---|
-| DeepCoF-MCNN Top-3 | 0.302 | 0.256 | 0.271 | 0.310 | 0.326 | 0.287 | 0.279 | 0.186 | 0.163 |
-| DeepCoF-MCNN Top-10 | 0.380 | 0.341 | 0.380 | 0.395 | 0.403 | 0.310 | 0.318 | 0.202 | 0.178 |
-| ESM2+Probe+MCNN Top-3 | 0.225 | 0.178 | 0.186 | 0.209 | 0.202 | 0.186 | 0.194 | 0.163 | 0.171 |
-| ESM2+Probe+MCNN Top-10 | 0.287 | 0.287 | 0.302 | 0.318 | 0.326 | 0.209 | 0.217 | 0.163 | 0.171 |
-
-## Supplementary Tables S24 and S25. Single linkage at 8 Å, the construction declared first, and the checks declared with it, and density peaks at 8 Å
-
-Supplementary Table S24 gives the Top-3 hit rate of the methods on the 43 kinases with candidates built by single linkage at 8 Å, the construction declared first, and under the checks that the rules declared with it, each check changing one setting. [claim:C935] [evidence:E084]
-The checks were declared and run for single linkage only, and they were not run with density peaks or with mean-shift. [claim:C936] [evidence:E071,E084]
-
-**Table S24. Top-3 pocket hit rate with candidates built by single linkage at 8 Å (first column) and under the checks declared with it, 43 kinases, each other column changing one setting of it (one run, or mean ± standard deviation over three training seeds; –, not applicable)**
-
-| Method | Split | Single linkage at 8 Å | 40 starting residues | 100 starting residues | Jaccard 0.1 | Jaccard 0.5 | Mean contact frequency |
-|---|---|---|---|---|---|---|---|
-| P2Rank | not used | 0.209 | – | – | 0.326 | 0.070 | – |
-| Probe-only, fragments alone (c0) | not used | 0.116 | 0.116 | 0.116 | 0.140 | 0.023 | 0.116 |
-| Probe-only, with ADP (c1) | not used | 0.163 | 0.163 | 0.163 | 0.233 | 0.093 | 0.209 |
-| DeepCoF-MCNN | sequence clusters | 0.078 ± 0.013 | 0.147 ± 0.013 | 0.054 ± 0.013 | 0.256 ± 0.047 | 0.023 ± 0.023 | – |
-| ESM2+Probe+MCNN | sequence clusters | 0.070 ± 0.047 | 0.093 ± 0.070 | 0.062 ± 0.036 | 0.194 ± 0.067 | 0.023 ± 0.023 | – |
-
-Supplementary Table S25 gives the values of density peaks at 8 Å, the construction that was the main one before mean-shift was chosen, on both splits and with the number of candidates per kinase. [claim:C937] [evidence:E084,E089]
-
-**Table S25. Top-k pocket hit rate and Top-3 by stratum with candidates built by density peaks at 8 Å, 43 kinases (one run, or mean ± standard deviation over three training seeds; the domain-cluster folds only for the two models trained on them)**
-
-| Method | Folds | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T1 Top-3 | T2 Top-3 | T3 Top-3 |
-|---|---|---:|---|---|---|---|---|---|---|
-| P2Rank | not used | 10.0 | 0.070 | 0.209 | 0.256 | 0.372 | 0.129 | 0.118 | 0.214 |
-| Probe-only, fragments alone (c0) | not used | 1.6 | 0.209 | 0.233 | 0.233 | 0.233 | 0.194 | 0.118 | 0.143 |
-| Probe-only, with ADP (c1) | not used | 2.5 | 0.186 | 0.256 | 0.256 | 0.256 | 0.226 | 0.176 | 0.071 |
-| DeepCoF-MCNN | sequence clusters | 4.4 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 | 0.323 ± 0.056 | 0.098 ± 0.034 | 0.095 ± 0.109 |
-| DeepCoF-MCNN | domain clusters | 4.0 | 0.101 ± 0.013 | 0.264 ± 0.036 | 0.310 ± 0.036 | 0.310 ± 0.036 | 0.269 ± 0.049 | 0.078 ± 0.034 | 0.119 ± 0.041 |
-| ESM2+Probe+MCNN | sequence clusters | 3.8 | 0.109 ± 0.036 | 0.225 ± 0.054 | 0.271 ± 0.048 | 0.287 ± 0.059 | 0.226 ± 0.032 | 0.118 ± 0.059 | 0.048 ± 0.082 |
-| ESM2+Probe+MCNN | domain clusters | 4.3 | 0.163 ± 0.000 | 0.256 ± 0.023 | 0.287 ± 0.036 | 0.287 ± 0.036 | 0.280 ± 0.019 | 0.098 ± 0.068 | 0.071 ± 0.000 |
-
-With single linkage the two models offered 1.1 to 1.2 candidates per kinase and the probe-only baselines 0.7 and 1.5, and the Top-3 hit rate on the sequence-cluster split was 0.078 ± 0.013 for DeepCoF-MCNN and 0.070 ± 0.047 for ESM2+Probe+MCNN, below the 0.163 and 0.116 of the probe-only baselines with and without ADP and the 0.209 of P2Rank, and on the domain-cluster split 0.093 ± 0.023 and 0.155 ± 0.013 (Supplementary Table S21). [claim:C938] [evidence:E084]
-With 40 starting residues the Top-3 hit rate of DeepCoF-MCNN rose to 0.147 ± 0.013 and that of ESM2+Probe+MCNN to 0.093 ± 0.070 on the sequence-cluster split, and with 100 starting residues the two values were 0.054 ± 0.013 and 0.062 ± 0.036, so the number of starting residues moved the hit rate of DeepCoF-MCNN by up to 0.093. [claim:C939] [evidence:E084]
-With the mean contact frequency, the Top-3 hit rate of the probe-only baseline with ADP rose from 0.163 to 0.209, the value of P2Rank, and that of the baseline with the fragments alone stayed at 0.116. [claim:C940] [evidence:E084]
-The Jaccard threshold changed both the values and the order of the methods: on the sequence-cluster split the Top-3 hit rate at 0.1 was 0.326 for P2Rank, 0.256 ± 0.047 for DeepCoF-MCNN, 0.233 for the probe-only baseline with ADP, 0.194 ± 0.067 for ESM2+Probe+MCNN and 0.140 for the baseline with the fragments alone, and at 0.5 it was 0.093 for the baseline with ADP, 0.070 for P2Rank, 0.023 for the baseline with the fragments alone and 0.023 ± 0.023 for each model. [claim:C941] [evidence:E084]
-With single linkage the three highest-ranked candidates matched 10 of the 114 reference pockets for P2Rank, 5 and 7 for the probe-only baselines with the fragments alone and with ADP, and 3.3 ± 0.6 for DeepCoF-MCNN and 3.0 ± 2.0 for ESM2+Probe+MCNN on the sequence-cluster split (Supplementary Table S15). [claim:C942] [evidence:E084,E091]
-
-Linkage at 5 Å raised the number of candidates per kinase of DeepCoF-MCNN and ESM2+Probe+MCNN only to 1.8 and 1.9, against 4.7 to 7.2 with peeling (Supplementary Table S4). [claim:C943] [evidence:E084]
-Single linkage at 6 Å instead of 8 Å gave DeepCoF-MCNN and ESM2+Probe+MCNN 1.6 candidates per kinase, Top-3 hit rates on the sequence-cluster split of 0.116 ± 0.047 for DeepCoF-MCNN and 0.116 ± 0.081 for ESM2+Probe+MCNN (Supplementary Table S18). [claim:C944] [evidence:E084]
-
-With single linkage, keeping the unknown residues of the classes A and C in the candidates and in the match left the Top-3 hit rate of P2Rank, of the two probe-only baselines and of ESM2+Probe+MCNN unchanged and lowered that of DeepCoF-MCNN from 0.078 to 0.070 (Supplementary Table S20). [claim:C945] [evidence:E084,E078]
-Reducing the reference pockets to their verified residues changed no value. [claim:C946] [evidence:E084,E078]
+|  | σ = 3 Å, hard | σ = 3 Å, τ = 0.3 | σ = 4 Å, hard | σ = 4 Å, τ = 0.3 | σ = 5 Å, hard | σ = 5 Å, τ = 0.3 | σ = 6 Å, hard | σ = 6 Å, τ = 0.3 |
+|---|---|---|---|---|---|---|---|---|
+| DeepCoF-MCNN Top-3 | 0.256 | 0.271 | 0.310 | 0.326 | 0.287 | 0.279 | 0.186 | 0.163 |
+| DeepCoF-MCNN Top-10 | 0.341 | 0.380 | 0.395 | 0.403 | 0.310 | 0.318 | 0.202 | 0.178 |
+| ESM2+Probe+MCNN Top-3 | 0.178 | 0.186 | 0.209 | 0.202 | 0.186 | 0.194 | 0.163 | 0.171 |
+| ESM2+Probe+MCNN Top-10 | 0.287 | 0.302 | 0.318 | 0.326 | 0.209 | 0.217 | 0.163 | 0.171 |

@@ -204,6 +204,13 @@ def build():
         l = re.sub(r"\bS(1[7-9]|2[0-4])\b", lambda m: "S" + str(int(m.group(1)) - 1), l)
         return re.sub(r"\bS24D\b", "S25", re.sub(r"\bS24N\b", "S24", l))
     L = [shift(l) if not l.startswith("@@") else l for l in L]
+    # 2026-12-07: one grouping only (mean-shift): the supplementary tables that remain are renumbered S1 to S5 and Tables 15 to 18 become 14 to 17 (the old Table 14, peeling, is gone)
+    SUPP_MAP = {"S16": "S1", "S17": "S2", "S19": "S3", "S22": "S4", "S23": "S5"}
+    L = [re.sub(r"\bTable (1[5-8])\b", lambda m: "Table " + str(int(m.group(1)) - 1), re.sub(r"\bS(16|17|19|22|23)\b", lambda m: SUPP_MAP[m.group(0)], l)) if not l.startswith("@@") else l for l in L]
+    # 2026-12-07: density peaks [34] is no longer cited; the reference is dropped and the two after it move up by one
+    L = [l for l in L if not l.startswith("34. Rodriguez A, Laio A.")]
+    cite = lambda m: "[" + re.sub(r"\d+", lambda n: str(int(n.group(0)) - (int(n.group(0)) > 34)), m.group(1)) + "]"
+    L = [re.sub(r"^(3[56])\. ", lambda m: str(int(m.group(1)) - 1) + ". ", re.sub(r"\[(\d+(?:[,–]\d+)*)\]", cite, l)) if not l.startswith("@@") else l for l in L]
     # 2026-12-07: Sections 3.5 and 3.6 become one section; 3.7 to 3.9 move up by one
     L = [l for l in L if l != "### 3.6 Scores of the second-pocket residues in wild-type AURKA"]
     L = [re.sub(r"^### 3\.5 Reproducibility controls for Aurora kinase A", "### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A", l) for l in L]
@@ -298,12 +305,12 @@ def selftest():
     for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "S24D", "T15"):
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
-    assert nums == sorted(nums) == list(range(1, 19)), nums
+    assert nums == sorted(nums) == list(range(1, 18)), nums
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
     assert not miss, miss
-    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 18 in order")
+    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 17 in order")
 
 
 def main():
