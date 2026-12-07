@@ -229,6 +229,14 @@ def build():
     i = ix(L, "Group Q is built in two conditions"); assert L[i - 1] == "", L[i - 1]; del L[i - 1]
     # 2026-12-07: the first paragraph of Section 3.5 and the one that introduces Table 14 become one
     i = ix(L, "Table 14 gives, for each of the three seeds"); assert L[i - 1] == "" == L[i - 2], L[i - 2:i]; del L[i - 2:i]
+    # 2026-12-07: in Sections 1 and 2 the prose paragraphs that follow each other (no table, equation or sub-heading between) become one paragraph
+    prose = lambda l: l != "" and not re.match(r"(\||\*\*|!\[|<p|#|@@|[AB]\. |\d+\. |[-*] )", l)
+    a0, a1 = ix(L, "## 1 Introduction"), ix(L, "## 3 Results")
+    keep = [True] * len(L)
+    for k in range(a0 + 1, a1 - 1):
+        if L[k] == "" and prose(L[k - 1]) and prose(L[k + 1]):
+            keep[k] = False
+    L = [l for l, kp in zip(L, keep) if kp]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
