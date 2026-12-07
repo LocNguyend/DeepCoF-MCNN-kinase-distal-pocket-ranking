@@ -264,6 +264,9 @@ def build():
     k = next(n for n, l in enumerate(L) if l.startswith("![Figure S5]"))
     assert L[k + 1] == "" and L[k + 2].startswith("**Figure S5.") and L[k + 3] == ""
     moved = L[k:k + 4]; del L[k:k + 4]
+    # 2026-12-08: the ATP pocket as the problem of the study is stated at the head of Section 1.4 (refs 4 to 8 are already cited above, so the order of first citation holds)
+    i4 = ix(L, "### 1.4 Aims and study design"); assert L[i4 + 1] == ""
+    L[i4 + 2:i4 + 2] = rd("intro_atp.txt") + [""]
     i2 = ix(L, "## 2 Materials and Methods"); L[i2 + 1:i2 + 1] = [""] + rd("figure2_methods.txt")
     L[i2:i2] = rd("figure1_intro.txt") + [""]
     rep("shows the sensitivity of the hit rates to them (Supplementary Table S5)", "shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S1)")
