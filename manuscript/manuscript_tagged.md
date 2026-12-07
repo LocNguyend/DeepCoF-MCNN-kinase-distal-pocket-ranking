@@ -556,13 +556,10 @@ Table 9 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two publis
 **Figure 3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level)**
 
 Figure 3 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. [claim:C760] [evidence:E083,E080]
-
 Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). [claim:C761] [evidence:E044]
-
 The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, against 0.1455 ± 0.0083 for DeepCoF-MCNN and a random level of 0.0559. [claim:C762] [evidence:E083]
 The micro AUPR was 0.0782 for LBS-pLM and 0.0691 for P2Rank, against 0.1310 ± 0.0199 for DeepCoF-MCNN and a random level of 0.0532, and the AUROC was 0.6403 and 0.5867, against 0.6776 ± 0.0415 and a random level of 0.4998. [claim:C763] [evidence:E083]
 DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures, and both published models were above the random level in all four. [claim:C764] [evidence:E083]
-
 ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. [claim:C765] [evidence:E083]
 Table 10 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues. [claim:C766] [evidence:E083,E044]
 
