@@ -111,17 +111,6 @@ def scores():
     return out
 
 
-def compare():
-    """The four declared comparisons: the differences from ESM2+MCNN in the four measures shown (the stored score file also holds the micro AUPR without fold 0 at index 3, which the text no longer reports), as the text writes them, and whether each is larger than the larger SD of the two models."""
-    sc, res = scores(), {}
-    for name, m in (("C1", "DeepCoF-MCNN"), ("C2", "ESM2+Pairformer+MCNN"), ("C3", "ESM2+Geometry+MCNN"), ("C4", "ESM2+Probe+MCNN")):
-        d = [round(a[0] - b[0], 4) for i, (a, b) in enumerate(zip(sc[m], sc["ESM2+MCNN"])) if i != 3]
-        big = [abs(a[0] - b[0]) > max(a[1], b[1]) for i, (a, b) in enumerate(zip(sc[m], sc["ESM2+MCNN"])) if i != 3]
-        txt = [("+" if x >= 0 else MINUS) + f"{abs(x):.4f}" for x in d]
-        res[name] = (", ".join(txt[:3]) + " and " + txt[3], big)
-    return res
-
-
 X5L6 = MS.parent / "pocket_ranking" / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv"   # the same rows with mean-shift (construction ms) added
 
 
@@ -136,13 +125,10 @@ def long6():
 
 
 def extra_needles():
-    c = compare()
     sc = scores()
     mlp, mcnn = sc["ESM2+MLP"], sc["ESM2+MCNN"]
     dif = [abs(a[0] - b[0]) for i, (a, b) in enumerate(zip(mcnn, mlp)) if i != 3]
-    assert [c[k][1] for k in ("C1", "C2", "C3", "C4")] == [[True] * 4, [True] * 4, [True, False, False, False], [True, True, False, False]]
-    return ["The difference from ESM2+MCNN was larger than the larger standard deviation of the two models in all four measures for DeepCoF-MCNN and ESM2+Pairformer+MCNN, in the macro AUPR over clusters only for ESM2+Geometry+MCNN, and in the two macro AUPRs for ESM2+Probe+MCNN, whose AUROC was lower",
-            f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
+    return [f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
 
 
 def long6_needles():
@@ -159,10 +145,7 @@ def selftest():
     assert f["aurka"] == (403, 54, 258, 204, 145) and f["p2"] == (14, True) and f["long"] == 4 and (f["single"], f["big"], f["bigpos"]) == (32, 8, 451), f
     c4, e4, c16, e16, nruns, one = chain_stats(labels(), draws=20)
     assert abs(c4 - 0.9197) < 1e-3 and abs(c16 - 0.9787) < 1e-3 and nruns == 552 and abs(one - 0.6051) < 1e-3 and 0.5 < e4 < 0.6 and 0.8 < e16 < 0.87
-    c = compare()
-    assert c["C1"][1] == [True] * 4 and c["C2"][1] == [True] * 4 and c["C3"][1] == [True, False, False, False] and c["C4"][1] == [True, True, False, False], c
-    assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
-    assert len(extra_needles()) == 4 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
+    assert len(extra_needles()) == 3 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
     assert spans("1-3,5") == {1, 2, 3, 5}
     print("selftest ok: 44 proteins, 984 positive, 17,699 negative, 18,683 scored, 35 clusters, folds, validation parts, AURKA 403/54/258/204/145 with the 14 residues of the second pocket among its positives")
 

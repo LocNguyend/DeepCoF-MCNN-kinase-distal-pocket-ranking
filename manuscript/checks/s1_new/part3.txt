@@ -51,15 +51,6 @@ Table 8 gives the six models of Table 3 on the 18,683 scored residues of the 44 
 In Table 8 DeepCoF-MCNN had the highest value in four of the five columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. {E083}
 The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. {E083}
 The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. {E083}
-
-Table Z1 gives, in the four test measures, the differences from ESM2+MCNN of the three comparisons declared before the runs and of the comparison that was added later (Section 2.6); an asterisk marks a difference larger than the larger standard deviation of the two models. {E083}
-
-**Table Z1. Differences of the test measures of four models from ESM2+MCNN, the comparisons of Section 2.6 (difference of the means over three training seeds; * the difference is larger than the larger standard deviation of the two models)**
-
-@@TC@@
-
-The difference from ESM2+MCNN was larger than the larger standard deviation of the two models in all four measures for DeepCoF-MCNN and ESM2+Pairformer+MCNN, in the macro AUPR over clusters only for ESM2+Geometry+MCNN, and in the two macro AUPRs for ESM2+Probe+MCNN, whose AUROC was lower. {E083!}
-The comparison of ESM2+Probe+MCNN with ESM2+MCNN was added after the residue-level controls and is exploratory. {E083}
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). {E083}
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. {E083}
 

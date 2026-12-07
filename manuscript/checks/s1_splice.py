@@ -122,7 +122,7 @@ def build():
     sub(L, "The random level of a measure is its mean over 200 draws", [("every residue of the 58 proteins receives", "every scored residue of the 44 proteins receives")], changed)
     sub(L, "Four comparisons of residue-level scores were declared", [
         ("Four comparisons of residue-level scores were declared before the runs, when the ranking of residues by the six models was one of the questions of this study, in this order: DeepCoF-MCNN against ESM2+MCNN (C1), and ESM2+Pairformer+MCNN, ESM2+Geometry+MCNN and ESM2+Probe+MCNN each against ESM2+MCNN (C2 to C4); they are reported with the six models in the Supplementary material.",
-         "Four comparisons of residue-level scores are made, each of a model against ESM2+MCNN, the same network with no Boltz-2 group, so that each model differs from it by its Boltz-2 groups only. Three were declared before the runs, when the ranking of residues by the models was one of the questions of this study, in this order: DeepCoF-MCNN against ESM2+MCNN (the three groups S, G and Q added), ESM2+Pairformer+MCNN against ESM2+MCNN (group S added) and ESM2+Geometry+MCNN against ESM2+MCNN (group G added). The fourth, ESM2+Probe+MCNN against ESM2+MCNN (group Q added), was added after the residue-level controls had shown that group Q matters (Section 3.3), so it is exploratory and is reported beside the declared ones. For each comparison the difference of the means of the four test measures is given in the Results (Table Z1).")], changed)
+         "Four comparisons of residue-level scores are made, each of a model against ESM2+MCNN, the same network with no Boltz-2 group, so that each model differs from it by its Boltz-2 groups only. Three were declared before the runs, when the ranking of residues by the models was one of the questions of this study, in this order: DeepCoF-MCNN against ESM2+MCNN (the three groups S, G and Q added), ESM2+Pairformer+MCNN against ESM2+MCNN (group S added) and ESM2+Geometry+MCNN against ESM2+MCNN (group G added). The fourth, ESM2+Probe+MCNN against ESM2+MCNN (group Q added), was added after the residue-level controls had shown that group Q matters (Section 3.3), so it is exploratory and is reported beside the declared ones.")], changed)
     sub(L, "Two published predictors of ligand-binding residues were scored", [("the same 58 proteins", "the same 44 proteins")], changed)
     sub(L, "A sequence longer than 1,022 residues was read in windows of 1,022 residues with a stride of 511 residues and the score of", [("four of the 58 proteins are longer", "four of the 44 proteins are longer")], changed)
     a = S["S27A"]
@@ -217,8 +217,6 @@ def build():
     L = [l for l in L if l != "### 3.6 Scores of the second-pocket residues in wild-type AURKA"]
     L = [re.sub(r"^### 3\.5 Reproducibility controls for Aurora kinase A", "### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A", l) for l in L]
     L = [re.sub(r"^### 3\.([789]) ", lambda m: "### 3." + str(int(m.group(1)) - 1) + " ", re.sub(r"\bSection 3\.([6789])\b", lambda m: "Section 3." + str(int(m.group(1)) - 1), l)) if not l.startswith("@@") else l for l in L]
-    # 2026-12-07: a table of the four comparisons C1 to C4 (source label Table Z1) is Table 5 of Section 3.1; the tables from 5 on move down by one
-    L = [re.sub(r"\bTable Z1\b", "Table 5", re.sub(r"\bTable (\d+)\b", lambda m: "Table " + str(int(m.group(1)) + (int(m.group(1)) >= 5)), l)) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -309,12 +307,12 @@ def selftest():
     for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "S24D", "T15"):
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
-    assert nums == sorted(nums) == list(range(1, 19)), nums
+    assert nums == sorted(nums) == list(range(1, 18)), nums
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
     assert not miss, miss
-    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 18 in order")
+    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 17 in order")
 
 
 def main():
