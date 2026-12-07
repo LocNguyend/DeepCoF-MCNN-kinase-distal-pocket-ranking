@@ -253,7 +253,7 @@ The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest 
 
 **Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table 5 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
 
-Table 6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block.
+Table 6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. A smaller width first maps the 1,280 numbers of the embedding to that width with a linear layer, which adds 1,281 parameters for each unit of width and is absent at the width of 1,280, so the width of 256 has more parameters (400,067) than the width of 1,280 (250,307).
 
 **Table 6. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
 
