@@ -140,8 +140,8 @@ def extra_needles():
     sc = scores()
     mlp, mcnn = sc["ESM2+MLP"], sc["ESM2+MCNN"]
     dif = [abs(a[0] - b[0]) for i, (a, b) in enumerate(zip(mcnn, mlp)) if i != 3]
-    return [f"C1, DeepCoF-MCNN against ESM2+MCNN: {c['C1'][0]}", f"C2, ESM2+Pairformer+MCNN against ESM2+MCNN: {c['C2'][0]}", f"C3, ESM2+Geometry+MCNN against ESM2+MCNN: {c['C3'][0]}",
-            f"C4, ESM2+Probe+MCNN against ESM2+MCNN: {c['C4'][0]}",
+    assert [c[k][1] for k in ("C1", "C2", "C3", "C4")] == [[True] * 4, [True] * 4, [True, False, False, False], [True, True, False, False]]
+    return ["C1 and C2 were each larger than the larger standard deviation of the two models in all four measures, C3 in the macro AUPR over clusters only, and C4 in the two macro AUPRs, with a negative AUROC",
             f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
 
 
@@ -162,7 +162,7 @@ def selftest():
     c = compare()
     assert c["C1"][1] == [True] * 4 and c["C2"][1] == [True] * 4 and c["C3"][1] == [True, False, False, False] and c["C4"][1] == [True, True, False, False], c
     assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
-    assert len(extra_needles()) == 7 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
+    assert len(extra_needles()) == 4 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
     assert spans("1-3,5") == {1, 2, 3, 5}
     print("selftest ok: 44 proteins, 984 positive, 17,699 negative, 18,683 scored, 35 clusters, folds, validation parts, AURKA 403/54/258/204/145 with the 14 residues of the second pocket among its positives")
 

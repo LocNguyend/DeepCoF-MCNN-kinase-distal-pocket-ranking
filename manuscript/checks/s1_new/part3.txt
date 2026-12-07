@@ -52,12 +52,14 @@ In Table 8 DeepCoF-MCNN had the highest value in four of the five columns, with 
 The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. {E083}
 The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. {E083}
 
-The three comparisons declared before the runs, C1 to C3, and the comparison C4 that was added later (Section 2.6) gave the following differences in the four test measures, in the order macro AUPR over clusters, macro AUPR over proteins, micro AUPR and AUROC. {E083}
-C1, DeepCoF-MCNN against ESM2+MCNN: +0.0581, +0.0612, +0.0520 and +0.0561, each larger than the larger standard deviation of the two models. {E083!}
-C2, ESM2+Pairformer+MCNN against ESM2+MCNN: +0.0392, +0.0353, +0.0367 and +0.0936, each larger than the larger standard deviation. {E083!}
-C3, ESM2+Geometry+MCNN against ESM2+MCNN: +0.0058, +0.0035, +0.0029 and +0.0327, larger than the larger standard deviation in the macro AUPR over clusters only. {E083!}
+Table Z1 gives, in the four test measures, the differences from ESM2+MCNN of the three comparisons declared before the runs, C1 to C3, and of the comparison C4 that was added later (Section 2.6); an asterisk marks a difference larger than the larger standard deviation of the two models. {E083}
+
+**Table Z1. Differences of the test measures from ESM2+MCNN in the four comparisons of Section 2.6, C1 to C3 declared before the runs and C4 added after the residue-level controls and exploratory (difference of the means over three training seeds; * the difference is larger than the larger standard deviation of the two models)**
+
+@@TC@@
+
+C1 and C2 were each larger than the larger standard deviation of the two models in all four measures, C3 in the macro AUPR over clusters only, and C4 in the two macro AUPRs, with a negative AUROC. {E083!}
 The fourth comparison, C4, was added after the residue-level controls and is exploratory. {E083}
-C4, ESM2+Probe+MCNN against ESM2+MCNN: +0.0365, +0.0383, +0.0063 and −0.0552, larger than the larger standard deviation in the two macro AUPRs, and negative in the AUROC. {E083!}
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). {E083}
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. {E083}
 
@@ -67,7 +69,7 @@ The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUP
 The windows are compared in Table N5 and Figure N1, the block widths in Table N6 and Figure N2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table N7. {E083,E038}
 Table N5 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. {E083}
 
-**Table N5. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
+**Table N5. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table N4 (mean ± standard deviation over three training seeds)**
 
 @@S16A@@
 
@@ -81,7 +83,7 @@ Figure N1 shows the curves behind the AUROC and the micro AUPR of Table N5: at a
 
 Table N6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. {E083}
 
-**Table N6. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
+**Table N6. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and the four test measures of Table N4 (mean ± standard deviation over three training seeds)**
 
 @@S16B@@
 
