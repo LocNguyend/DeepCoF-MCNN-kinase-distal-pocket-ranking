@@ -2060,7 +2060,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 212f569bceb10ca4c91051d018180cd9a0246e6091f1684c43ec83702253f302)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a6cae8d2735bd300783d79cdf08a9a8c8b701a3e4a7a1e9fb3d104c68f641b4)",
       "source_type": "other",
       "title": "Project pocket-level counts of the models trained on the single label with candidates built by mean-shift, and the tables made from them",
       "verification": {
@@ -2170,7 +2170,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 212f569bceb10ca4c91051d018180cd9a0246e6091f1684c43ec83702253f302)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a6cae8d2735bd300783d79cdf08a9a8c8b701a3e4a7a1e9fb3d104c68f641b4)",
       "source_type": "other",
       "title": "Project pocket-level construction of candidates by mean-shift: the report of the single-label run on the sequence-cluster split and the code of the tables",
       "verification": {

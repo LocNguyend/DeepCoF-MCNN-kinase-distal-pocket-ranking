@@ -101,17 +101,14 @@ No model of the study has the block removed from a network with Boltz-2 groups, 
 @@SECTION R33@@
 ### 3.3 Controls for the Boltz-2 groups
 
-Table 9 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins, the three groups shuffled together, and an ESM2+MCNN with as many parameters as the main model and no Boltz-2 input. {E083}
+Table 9 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins and the three groups shuffled together, with ESM2+MCNN, which has no Boltz-2 input, for comparison. {E083}
 
-**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins, the three shuffled together, and an ESM2+MCNN of the same size with no Boltz-2 input (mean ± standard deviation over three training seeds)**
+**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds)**
 
 @@T9@@
 
 Shuffling the three groups lowered the macro AUPR over clusters of the main model from 0.1455 ± 0.0083 to 0.0866 ± 0.0065, the value of ESM2+MCNN (0.0874 ± 0.0043). {E083}
 Shuffling group Q lowered it to 0.1182 ± 0.0029, by 0.0273, shuffling group S to 0.1282 ± 0.0110, by 0.0173, and shuffling group G left it at 0.1451 ± 0.0088. {E083}
-
-The size control, an ESM2+MCNN with the windows 4, 8, 16, 32 and 64 and 249,729 parameters, had a macro AUPR over clusters of 0.0879 ± 0.0049, at the level of ESM2+MCNN (0.0874 ± 0.0043) and 0.0576 below the main model, and an AUROC of 0.6573 ± 0.0041 against 0.6215 ± 0.0425. {E083}
-
 A shuffle destroys the information of a group about the protein and at the same time the correspondence of the group with the positions along the chain of that protein, so the controls do not separate these two. {E083}
 
 @@SECTION R34@@

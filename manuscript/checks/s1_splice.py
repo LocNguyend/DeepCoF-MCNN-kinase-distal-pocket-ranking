@@ -146,7 +146,7 @@ def build():
         i = ix(L, prefix); j = L[i].index(" [claim:"); L[i] = body + L[i][j:]
         changed.add(CLAIM.search(L[i]).group(1))
     for pre in ("At a threshold of 0.3, used for the first grouping", "The features of the form with seven substitutions failed", "The SMILES are those of the Chemical Component Dictionary",
-                "The 14 inputs went into one call", "The residues are not merged into sites", "The rule was written before the scores were read; AURKA is one protein", "Its features are made by the same code", "A chain was used when the alignment"):
+                "The 14 inputs went into one call", "The residues are not merged into sites", "The rule was written before the scores were read; AURKA is one protein", "Its features are made by the same code", "A chain was used when the alignment", "In the size control ESM2+MCNN is given two more windows"):
         i = ix(L, pre); del L[i]
     rebody("All 202 entries that the RCSB lists", "All 202 entries that the RCSB lists for O14965 were downloaded as mmCIF files, and not only those that Kincore lists with an Allosteric ligand, because the pockets are defined from every ligand of AURKA, including the nucleotides of the ATP pocket; a chain was used when the alignment of the file maps it to O14965 with at least 0.9 identity over at least 30 residues, as for the labels, and 200 of the 202 entries gave a usable structure.")
     rebody("The sequence of a form is the sequence of UniProt", "The sequence of a form is the sequence of UniProt with its substitutions, read in full (403 residues) with features made by the same code and settings as for the other proteins, and the wild type is run again through the whole chain as a control.")
@@ -164,6 +164,7 @@ def build():
     L[ix(L, "This analysis was added after the residue-level results"):ix(L, "This analysis was added after the residue-level results") + 1] = tick("S29A")
     sub(L, "Three of the five measures are computed on pooled residues", [("Three of the five measures", "Two of the four measures"), ("the micro AUPR, the micro AUPR without fold 0 and the AUROC, the second of them on a subset of the same residues, and two are averages", "the micro AUPR and the AUROC, and two are averages"), ("in all five measures is not above it in five independent measures", "in all four measures is not above it in four independent measures")], changed)
     sub(L, "The micro scores pool the scores of five models", [(", so micro AUPR is also given without fold 0.", ".")], changed)
+    sub(L, "Two controls separate the information in a Boltz-2 group", [("Two controls separate the information in a Boltz-2 group from the inputs and the parameters that the group adds to the network.", "A control separates the information in a Boltz-2 group from the inputs that the group adds to the network.")], changed)
     sub(L, "The pocket analysis uses the five-state label", [("the five-state label", "the single label")], changed)
     L[ix(L, "Part of these checks had first been run"):ix(L, "Part of these checks had first been run") + 1] = tick("S29B")
     block(L, "Because the clusters of the split were built on full sequences", "After all the results above had been seen", tick("S29C") + [""])
