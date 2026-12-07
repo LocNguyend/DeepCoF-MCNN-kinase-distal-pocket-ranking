@@ -248,11 +248,33 @@ def build():
     # 2026-12-07 (review m9): the multi-scale block of Tables 5 to 7 and Figures 1 and 2 moves to the supplement (Tables S6 to S8, Figures S1 and S2); Tables 8 to 17 become 5 to 14 and Figure 3 becomes Figure 1
     def relabel(l):
         l = re.sub(r"\bTable (\d+)\b", lambda m: (f"Table S{int(m.group(1)) + 1}" if 5 <= int(m.group(1)) <= 7 else f"Table {int(m.group(1)) - 3}" if int(m.group(1)) >= 8 else m.group(0)), l)
-        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S1", "2": "Figure S2", "3": "Figure 1"}[m.group(1)], l)
+        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S1", "2": "Figure S2", "3": "Figure S8"}[m.group(1)], l)
     L = [relabel(l) if not l.startswith("@@") else l for l in L]
     # 2026-12-08: Figure 3 (Aurora kinase A in three dimensions, drawn in pocket_ranking/figures_code/f03_aurka_structure3d_one.py) closes Section 3.5; its text is in final numbering and is not renumbered
     j = next(i for i, l in enumerate(L) if l.startswith("### 3.") and "Effect of substitutions in the mutant forms" in l)
     L[j:j] = [x for x in (NEW / "figure3_aurka.txt").read_text(encoding="utf-8").splitlines()] + [""]
+    # 2026-12-08: Figures 1 and 2 (concept, framework) and Figures S3 to S7 (drawn in pocket_ranking/figures_code) are inserted; the curves of the 44 proteins (source Figure 3) become Figure S8 and move to the supplement. Text of the new figures is in final numbering
+    def rep(a, b):
+        k = [n for n, l in enumerate(L) if a in l]
+        assert len(k) == 1 and L[k[0]].count(a) == 1, (a, len(k))
+        L[k[0]] = L[k[0]].replace(a, b)
+        m = CLAIM.search(L[k[0]])
+        if m: changed.add(m.group(1))
+    rd = lambda f: (NEW / f).read_text(encoding="utf-8").splitlines()
+    k = next(n for n, l in enumerate(L) if l.startswith("![Figure S8]"))
+    assert L[k + 1] == "" and L[k + 2].startswith("**Figure S8.") and L[k + 3] == ""
+    moved = L[k:k + 4]; del L[k:k + 4]
+    i2 = ix(L, "## 2 Materials and Methods"); L[i2 + 1:i2 + 1] = [""] + rd("figure2_methods.txt")
+    L[i2:i2] = rd("figure1_intro.txt") + [""]
+    rep("shows the sensitivity of the hit rates to them (Supplementary Table S5)", "shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S7)")
+    rep("by a median of 0.11 (Supplementary Table S2)", "by a median of 0.11 (Supplementary Table S2 and Figure S6)")
+    rep("0.482 between the wild types of different seeds", "0.482 between the wild types of different seeds (Figure S5 shows the 16 forms)")
+    rep("whether the declared rule places the ligand in the second pocket.", "whether the declared rule places the ligand in the second pocket, and Figure S4 draws the same numbers.")
+    L += [""] if L[-1] else []
+    L += ["## Supplementary Figures S3 to S8. Drawings and curves of the analyses of the main text", ""]
+    for l in rd("figures_supp.txt"):
+        L += (moved if l == "@@FIGS8@@" else [l])
+    L += [""]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -345,7 +367,7 @@ def selftest():
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
     assert nums == sorted(nums) == list(range(1, 15)), nums
-    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text
+    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text and all(f"**Figure {k}." in text for k in ("2", "S3", "S4", "S5", "S6", "S7", "S8")) and "figures/figure1_concept.png" in text and "figures/figure3_curves_44.png" in text
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]

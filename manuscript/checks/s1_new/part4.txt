@@ -122,7 +122,7 @@ No test is run. {E078}
 
 ## Supplementary Tables S6 to S8. Windows and block widths of the multi-scale block
 
-Supplementary Tables S6 to S8 and Figures S1 and S2 give the 19 settings of the multi-scale block of DeepCoF-MCNN that the rule of Section 3.1 compares: seven sets of windows at the block width of 1,280 and four sets of windows at four widths. {E083,E038}
+Supplementary Tables S6 to S8 and Figures S1 to S3 give the 19 settings of the multi-scale block of DeepCoF-MCNN that the rule of Section 3.1 compares: seven sets of windows at the block width of 1,280 and four sets of windows at four widths. {E083,E038}
 
 The windows are compared in Table S6 and Figure S1, the block widths in Table S7 and Figure S2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table S8. {E083,E038}
 Table S6 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. {E083}
