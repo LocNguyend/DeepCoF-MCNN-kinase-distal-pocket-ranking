@@ -75,7 +75,6 @@ The next measurements are the two published models trained for the label of this
 We present a labelled set of 44 human kinases, 18,683 scored residues, 984 of which contact a drug-like ligand of the Kincore class Allosteric, with 6,990 masked residues, a split by sequence cluster into five folds, and six models that are scored on it out of fold with three training seeds. {E082}
 A frozen protein language model with a small trained head reaches a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559 for random scores, and adding the three groups of frozen Boltz-2 features to the network over neighbouring residues raises it to 0.1455 ± 0.0083. {E083}
 A control that gives each protein the features of another protein returns the main model to the level of ESM2+MCNN, groups S and Q carrying the information that the model uses, and permuted labels give the random level, but the scores differ much between training seeds. {E083}
-
 In the residue-level measures, two published predictors of ligand-binding residues, run as they are, stay below the main model on the 44 proteins and on the 14 proteins outside the lists of LBS-pLM, which shows that this label is not already covered by these tools and not that they are weak at their own task. {E083,E044}
 
 We also evaluate whether distal ligand-binding pockets of human protein kinases can be ranked once the ATP pocket is set aside, on 43 kinases with 114 reference pockets, for P2Rank, the probe contact frequencies of Boltz-2 and DeepCoF-MCNN trained on a single label, with ESM2+Probe+MCNN added as a comparison. {E084,E091}
@@ -84,7 +83,6 @@ By stratum, its Top-3 hit rate was 0.387 for the pockets next to the ATP pocket 
 On six longer kinases held out from training the Top-3 hit rate by mean-shift was 0.167 for DeepCoF-MCNN and 0.222 for ESM2+Probe+MCNN, against 0.167 for the fragment contacts alone, and no method matched a pocket in the farthest stratum. {E087}
 
 On Aurora kinase A the residues of the second pocket had scores above chance among the 258 scored residues at all five values of k in all three seeds, and above the second null at k = 10 and 20, while the check with Boltz-2 placed a decoy in the same pocket and so does not separate a ligand of the pocket from it. {E085,E040}
-
 At the pocket level, however, with mean-shift the first candidate of the main model on this protein was counted for the second pocket in one seed of three and for a neighbouring reference pocket in the other two, as was the first candidate of the fragment contacts alone for the second pocket, on the sequence-cluster split. {E085}
 
 The next measurements are the two published models trained for this label and a set of decoys fixed before the check with Boltz-2. {E044}
