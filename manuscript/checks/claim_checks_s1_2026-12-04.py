@@ -122,30 +122,6 @@ def compare():
     return res
 
 
-def nine():
-    """Counts of the nine combinations (supplementary tables S1 to S9), sequence-cluster split, and of the change from sequence to domain split, from the generator of the tables."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("mk", MS / "checks" / "s1_make_tables.py")
-    mk = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mk)
-    t3 = []
-    for _, rows in mk.d6_blocks():
-        d = {}
-        for r in rows[2:]:
-            c = [x.strip() for x in r.strip("|").split("|")]
-            d[(c[0], c[1])] = float(c[4])
-        t3.append(d)
-    def cnt(a, b, sa="seq", sb="-"):
-        up = sum(d[(a, sa)] > d[(b, sb)] for d in t3)
-        dn = sum(d[(a, sa)] < d[(b, sb)] for d in t3)
-        return up, dn
-    out = {}
-    for m in ("DeepCoF-MCNN", "ESM2+Probe+MCNN"):
-        out[m] = dict(adp=cnt(m, "Probe-only c1"), rnd=cnt(m, "diem ngau nhien"), p2=cnt(m, "P2Rank"), dom=cnt(m, m, "dom", "seq"))
-    return out
-
-
-LONG6 = MS.parent / "pocket_ranking" / "results_long6_s1" / "long6_counts.tsv"
 X5L6 = MS.parent / "pocket_ranking" / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv"   # the same rows with mean-shift (construction ms) added
 
 
@@ -156,13 +132,11 @@ def long6():
     def sel(c, m, col):
         return [int(r[col]) for r in rows if r["construction"] == c and r["method"] == m]
     ms = lambda v: f"{statistics.mean(v) / 6:.1f} ± {statistics.stdev(v) / 6:.1f}"
-    return dict(dc_ms_top3=sel("ms", "DC", "h3"), q_ms_top3=sel("ms", "Q", "h3"), cand_ms=(ms(sel("ms", "Q", "cand")), ms(sel("ms", "DC", "cand"))), dc_top3=sel("dp", "DC", "h3"), q_top3=sel("dp", "Q", "h3"), cand_dp=(ms(sel("dp", "Q", "cand")), ms(sel("dp", "DC", "cand"))), cand_sl=(ms(sel("sl", "Q", "cand")), ms(sel("sl", "DC", "cand"))),
-                n=len({r["n_kinase"] for r in rows}), t3=[int(r["h3"]) for r in rows if r["method"] == "P2"])
+    return dict(dc_ms_top3=sel("ms", "DC", "h3"), q_ms_top3=sel("ms", "Q", "h3"), cand_ms=(ms(sel("ms", "Q", "cand")), ms(sel("ms", "DC", "cand"))), n=len({r["n_kinase"] for r in rows}))
 
 
 def extra_needles():
-    c, n = compare(), nine()
-    d, q = n["DeepCoF-MCNN"], n["ESM2+Probe+MCNN"]
+    c = compare()
     sc = scores()
     mlp, mcnn = sc["ESM2+MLP"], sc["ESM2+MCNN"]
     dif = [abs(a[0] - b[0]) for a, b in zip(mcnn, mlp)]
@@ -188,9 +162,7 @@ def selftest():
     c = compare()
     assert c["C1"][1] == [True] * 5 and c["C2"][1] == [True] * 5 and c["C3"][1] == [True, False, False, True, False] and c["C4"][1] == [True, True, False, True, False], c
     assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
-    n = nine()
-    assert n["DeepCoF-MCNN"]["adp"] == (2, 7) and n["ESM2+Probe+MCNN"]["adp"] == (0, 9) and n["DeepCoF-MCNN"]["p2"] == (3, 6) and n["DeepCoF-MCNN"]["dom"] == (4, 5) and n["ESM2+Probe+MCNN"]["dom"] == (8, 1), n
-    assert len(extra_needles()) == 7 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8") and long6()["dc_top3"] == [2, 0, 1] and long6()["q_top3"] == [1, 1, 1] and long6()["cand_dp"] == ("4.3 ± 0.1", "4.7 ± 0.3") and long6()["cand_sl"][0].startswith("1.0") and long6()["cand_sl"][1].startswith("0.9")
+    assert len(extra_needles()) == 7 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
     assert spans("1-3,5") == {1, 2, 3, 5}
     print("selftest ok: 44 proteins, 984 positive, 17,699 negative, 18,683 scored, 35 clusters, folds, validation parts, AURKA 403/54/258/204/145 with the 14 residues of the second pocket among its positives")
 

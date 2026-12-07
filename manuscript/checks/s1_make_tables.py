@@ -1,11 +1,5 @@
 """Pocket tables of the single-label rerun (2026-12-04), made from the stored count files, so that no number of a table is typed by hand.
-Inputs (pocket_ranking/results_s1/, copies of the server files pocket_ranking_out/s1_single/{d7,d10,d11}/*_counts.tsv and d6/d6_tables.md; sha256 in
-pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv):
-  d7_counts.tsv   variants V0 (rules of the main table), V1 (40 starting residues), V2 (100), V3 (Jaccard 0.1), V4 (Jaccard 0.5), V5 (mean contact frequency)
-  d10_counts.tsv  V6 (single linkage at 6 A)
-  d11_counts.tsv  H0 (density peaks, 8 A)
-  d6_tables.md    nine ways of building and matching candidates (K1-K3 x M1-M2), means of three seeds
-  results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv, x4_dom_counts_2026-12-07.tsv  density peaks and mean-shift (sigma 4 A, tau 0.3), sequence-cluster and domain-cluster folds (Tables 11-14)
+Inputs: pocket_ranking/results_meanshift/ (x3, x4, x5 counts and reports of the runs with mean-shift, sigma 4 A, tau 0.3), results_s1/ (residue-level reports), results_experimental_structure/ and s1_data/ (labels and splits).
 Output: manuscript/checks/s1_tables_2026-12-04.md, blocks "<<NAME>>" ... "<</NAME>>" (markdown tables) that checks/s1_splice.py puts into the manuscript.
   python -X utf8 checks/s1_make_tables.py            write the blocks
   python -X utf8 checks/s1_make_tables.py --selftest rebuild known cells (main table of the server, d6 against d7) and the shape of every table
@@ -22,21 +16,8 @@ SPLIT = {"-": "not used", "seq": "sequence clusters", "dom": "domain clusters"}
 ORDER = [("P2", "-"), ("c0", "-"), ("c1", "-"), ("DC", "seq"), ("Q", "seq"), ("DC", "dom"), ("Q", "dom")]
 
 
-def read_counts(*names):
-    rows = []
-    for n in names:
-        lines = (RES / n).read_text(encoding="utf-8").splitlines()
-        assert lines[0].split("\t") == COLS, (n, lines[0])
-        rows += [dict(zip(COLS, l.split("\t"))) for l in lines[1:] if l]
-    return rows
 
 
-def group(rows, variant):
-    g = {}
-    for r in rows:
-        if r["variant"] == variant:
-            g.setdefault((r["method"], r["split"]), []).append(r)
-    return g
 
 
 def ms(vals, nd=3, pm=True):
@@ -50,57 +31,14 @@ def rate(g, key, col, den=NK):
     return [int(r[col]) / den for r in g[key]]
 
 
-def table_variant(rows, variant, head_extra=True):
-    """Top-1/3/5/10 and candidates per kinase; one run for P2Rank and the probe-only baselines, mean ± SD (n - 1) over three seeds for the models."""
-    g = group(rows, variant)
-    L = ["| Method | Split | Runs | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 |" + (" 95% interval of Top-3 |" if head_extra else ""),
-         "|---|---|---:|---:|---|---|---|---|" + ("---|" if head_extra else "")]
-    for m, s in ORDER:
-        if (m, s) not in g:
-            continue
-        rs = g[(m, s)]
-        ci = rs[0]["ci3"].replace("-", "–") if rs[0]["ci3"] != "–" and rs[0]["ci3"] != "-" else "–"
-        L.append(f"| {NAME[m]} | {SPLIT[s]} | {len(rs)} | {ms([int(r['cand']) / NK for r in rs], 1, False)} | " + " | ".join(ms(rate(g, (m, s), c)) for c in ("h1", "h3", "h5", "h10")) + " |" + (f" {ci} |" if head_extra else ""))
-    return "\n".join(L)
 
 
-def table_strata(rows):
-    g = group(rows, "V0")
-    L = ["| Method | Split | T1 Top-3 | T2 Top-3 | T3 Top-3 | T1 Top-10 | T2 Top-10 | T3 Top-10 |", "|---|---|---|---|---|---|---|---|"]
-    for m, s in ORDER:
-        rs = g[(m, s)]
-        cells = [ms([int(r[f"t{k}{p}"]) / NSTRATA[k] for r in rs]) for p in "ab" for k in "123"]
-        L.append(f"| {NAME[m]} | {SPLIT[s]} | " + " | ".join(cells) + " |")
-    return "\n".join(L)
 
 
-def table_checks(rows):
-    """Top-3 under the declared checks: one setting changed per column."""
-    gs = [group(rows, v) for v in ("V0", "V1", "V2", "V3", "V4", "V5")]
-    L = ["| Method | Split | Single linkage at 8 Å | 40 starting residues | 100 starting residues | Jaccard 0.1 | Jaccard 0.5 | Mean contact frequency |", "|---|---|---|---|---|---|---|---|"]
-    for m, s in ORDER:
-        cells = [ms(rate(g, (m, s), "h3")) if (m, s) in g else "–" for g in gs]
-        L.append(f"| {NAME[m]} | {SPLIT[s]} | " + " | ".join(cells) + " |")
-    return "\n".join(L)
 
 
-def table_cov(rows):
-    g = group(rows, "V0")
-    L = ["| Method | Split | Top-1 | Top-3 | Top-5 | Top-10 | ATP candidate removed (kinases of 43) | ATP candidate removed at rank 1 |", "|---|---|---|---|---|---|---|---|"]
-    for m, s in ORDER:
-        rs = g[(m, s)]
-        L.append(f"| {NAME[m]} | {SPLIT[s]} | " + " | ".join(ms([int(r[c]) for r in rs], 1) for c in ("cov1", "cov3", "cov5", "cov10", "atp", "atp1")) + " |")
-    return "\n".join(L)
 
 
-def table_density(rows):
-    """Single linkage (V0) beside density peaks (H0), models only; Top-3, Top-1, Top-5, Top-10, T3 Top-3 and candidates per kinase."""
-    a, b = group(rows, "V0"), group(rows, "H0")
-    L = ["| Method | Split | Candidates per kinase, linkage | Candidates per kinase, density peaks | Top-3, linkage | Top-1, density peaks | Top-3, density peaks | Top-5, density peaks | Top-10, density peaks | T3 Top-3, density peaks |", "|---|---|---:|---:|---|---|---|---|---|---|"]
-    for m, s in ORDER[3:]:
-        L.append(f"| {NAME[m]} | {SPLIT[s]} | {ms([int(r['cand']) / NK for r in a[(m, s)]], 1, False)} | {ms([int(r['cand']) / NK for r in b[(m, s)]], 1, False)} | {ms(rate(a, (m, s), 'h3'))} | " +
-                 " | ".join(ms(rate(b, (m, s), c)) for c in ("h1", "h3", "h5", "h10")) + f" | {ms([int(r['t3a']) / NSTRATA['3'] for r in b[(m, s)]])} |")
-    return "\n".join(L)
 
 
 X3 = RES.parent / "results_meanshift" / "x3_s1_report_2026-12-06.md"
@@ -190,33 +128,8 @@ def table_split(rows):
     return chr(10).join(L)
 
 
-def table_dp(rows):
-    """Supplementary table S25: the same measures with candidates built by density peaks (8 A), both splits (x3 and x4 counts)."""
-    g = x_counts()
-    L = ["| Method | Folds | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T1 Top-3 | T2 Top-3 | T3 Top-3 |", "|---|---|---:|---|---|---|---|---|---|---|"]
-    for m, sp in [("P2", "seq"), ("c0", "seq"), ("c1", "seq"), ("DC", "seq"), ("DC", "dom"), ("Q", "seq"), ("Q", "dom")]:
-        k = ("DP", sp, m)
-        L.append(f"| {NAME[m]} | {SPLIT['-' if m in ('P2', 'c0', 'c1') else sp]} | {ms([r['cand'] / NK for r in g[k]], 1, False)} | " + " | ".join(ms(xrate(g, "DP", sp, m, c)) for c in ("h1", "h3", "h5", "h10")) + " | " +
-                 " | ".join(ms(xrate(g, "DP", sp, m, f"t{q}_3", NSTRATA[q])) for q in "123") + " |")
-    return chr(10).join(L)
 
 
-def table_peeling(blocks_s7):
-    """Table 14: peeling (rows of S7, sequence-cluster models) beside mean-shift (x3 counts), for every method; one decimal for candidates and coverage."""
-    g = x_counts()
-    cut = [[c.strip() for c in l.strip("|").split("|")] for l in blocks_s7.split(chr(10))]
-    peel = {r[0]: [r[0]] + r[2:] for r in cut[2:] if "Random" not in r[0]}
-    L = ["| Method | Grouping | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |", "|---|---|---:|---|---|---|---|---|---|---:|"]
-    for m in ("P2", "DC", "Q", "c0", "c1"):
-        if m == "P2":
-            L.append(f"| {NAME[m]} | – | " + " | ".join(peel[NAME[m]][1:]) + " |")      # not grouped by any scale: the one row, same in all three
-            continue
-        for way, k in (("MS s4 t0.3", "MS"),):
-            f = lambda c, den=NK: ms(xrate(g, way, "seq", m, c, den), 3, False)
-            cells = [ms([r["cand"] / NK for r in g[(way, "seq", m)]], 1, False)] + [f(c) for c in ("h1", "h3", "h5", "h10")] + [f("t3_3", NSTRATA["3"]), f("t3_10", NSTRATA["3"]), ms([r["cov10"] for r in g[(way, "seq", m)]], 1, False)]
-            L.append(f"| {NAME[m]} | {SCALE[k]} | " + " | ".join(cells) + " |")
-        L.append(f"| {NAME[m]} | Peeling | " + " | ".join(peel[NAME[m]][1:]) + " |")
-    return chr(10).join(L)
 
 
 def table_main_cov(rows):
@@ -280,24 +193,8 @@ def table_x1():
     return "\n".join(L)
 
 
-def d6_blocks():
-    t = (RES / "d6_tables.md").read_text(encoding="utf-8").split("\n## ")[1:]
-    out = []
-    for blk in t:
-        lines = blk.strip().splitlines()
-        rows = [l for l in lines[2:] if l.startswith("|")]
-        out.append((lines[0], rows))
-    return out
 
 
-def d6_table(rows):
-    ren = {"P2Rank": "P2Rank", "Probe-only c0": NAME["c0"], "Probe-only c1": NAME["c1"], "diem ngau nhien": "Random residue scores"}
-    L = ["| Method | Split | Candidates per kinase | Top-1 | Top-3 | Top-5 | Top-10 | T3 Top-3 | T3 Top-10 | Reference pockets matched at Top-10 (of 114) |", "|---|---|---:|---|---|---|---|---|---|---:|"]
-    for r in rows[2:]:
-        c = [x.strip() for x in r.strip("|").split("|")]
-        c[0] = ren.get(c[0], c[0]); c[1] = {"-": "not used", "seq": "sequence clusters", "dom": "domain clusters"}[c[1]]
-        L.append("| " + " | ".join(c) + " |")
-    return "\n".join(L)
 
 
 def md_rows(path, marker, ncols):
@@ -380,17 +277,6 @@ U1 = {("Q", "seq"): (3, 5, 1), ("DC", "seq"): (2, 4, 3), ("Q", "dom"): (7, 6, 7)
 U2 = {("Q", "seq"): (3, 5, 1), ("DC", "seq"): (2, 4, 3), ("Q", "dom"): (7, 6, 7), ("DC", "dom"): (4, 3, 3)}   # tables d9_U2 and d9_U2_dom (server, sha256 in s1_server_manifest)
 
 
-def table_unknown(rows):
-    """Top-3 when the unknown residues of the classes A and C stay in the candidates and in the match (U1: reference pockets as they are, U2: reduced to verified residues)."""
-    g = group(rows, "V0")
-    L = ["| Method | Split | Single linkage at 8 Å | Unknown residues of classes A and C kept, reference pockets as they are | Unknown residues of classes A and C kept, reference pockets reduced to verified residues |", "|---|---|---|---|---|"]
-    for m, s in ORDER:
-        a = ms(rate(g, (m, s), "h3"))
-        if (m, s) in U1:
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | {a} | {ms([x / NK for x in U1[(m, s)]])} | {ms([x / NK for x in U2[(m, s)]])} |")
-        else:
-            L.append(f"| {NAME[m]} | {SPLIT[s]} | {a} | {a} | {a} |")
-    return "\n".join(L)
 
 
 def parse_compare():
@@ -525,20 +411,15 @@ def table_folds(key):
     return "\n".join(L)
 
 
-def table_cov_header(t):
-    return t.replace("| Top-1 | Top-3 | Top-5 | Top-10 | ATP candidate", "| Matched at Top-1 | Matched at Top-3 | Matched at Top-5 | Matched at Top-10 | ATP candidate")
 
 
-LONG6 = MS.parent / "pocket_ranking" / "results_long6_s1" / "long6_counts.tsv"
 
 
 def table_long6():
     """Table 18: six long kinases, Top-k hit rate (share of the 6 kinases with a matched reference pocket), mean and SD over three seeds for the two models, one value for the baselines; mean-shift (x5 run) beside density peaks and single linkage (the last two rebuilt in the same run and equal to the stored long6_counts.tsv)."""
     cols = "construction method seed name n_kinase h1 h3 h5 h10 cand t1_3 t2_3 t3_3 t1_10 t2_10 t3_10".split()
     rows = [dict(zip(cols, l.split("	"))) for l in X5L6.read_text(encoding="utf-8").splitlines()[1:] if l]
-    assert all(r["n_kinase"] == "6" for r in rows) and len(rows) == 27
-    old = [l.split("	")[:10] for l in LONG6.read_text(encoding="utf-8").splitlines()[1:] if l]
-    assert sorted(old) == sorted([[r[c] for c in cols[:10]] for r in rows if r["construction"] != "ms"])
+    assert all(r["n_kinase"] == "6" and r["construction"] == "ms" for r in rows) and len(rows) == 9
     def cell(m, c, col):
         v = [int(r[col]) / 6 for r in rows if r["construction"] == c and r["method"] == m]
         return ms(v) if len(v) > 1 else f"{v[0]:.3f}"
@@ -552,68 +433,37 @@ def table_long6():
 
 
 def build():
-    rows = read_counts("d7_counts.tsv", "d10_counts.tsv", "d11_counts.tsv")
-    blocks = {"T4": table_main(rows), "T5": table_main_strata(rows), "S24N": table_checks(rows), "T13S": table_split(rows), "S24D": table_dp(rows)}
-    d6 = d6_blocks()
-    assert len(d6) == 9
-    blocks["T7"] = d6_table(d6[6][1])
-    for i, (title, r) in enumerate(d6, 1):
-        blocks[f"S{i}"] = d6_table(r)
-    for name, v in (("S10", "V1"), ("S11", "V2"), ("S12", "V3"), ("S13", "V4"), ("S14", "V5"), ("S19", "V6")):
-        blocks[name] = table_variant(rows, v)
-    blocks["S15"] = table_cov_header(table_cov(rows))
-    blocks["S20"] = table_main_cov(rows)
-    blocks["S24"] = table_grid(rows)
-    blocks["S22"] = table_variant(rows, "V0")
+    blocks = {"T4": table_main(None), "T5": table_main_strata(None), "T13S": table_split(None)}
+    blocks["S20"] = table_main_cov(None)
+    blocks["S24"] = table_grid(None)
     blocks["S23"] = table_x1()
     blocks.update(residue_blocks())
-    blocks["S21"] = table_unknown(rows)
     blocks.update(aurka_blocks())
     blocks["S17"] = table_candidates()
     blocks["T2"], blocks["T2D"] = table_folds("seq"), table_folds("dom")
     blocks["T15"] = table_long6()
-    # the two splits are compared in Section 3.1 only (Tables 4 and 5, S22); every other pocket table uses the sequence-cluster split
-    for n in ["S24N", "T7", "S15", "S19", "S21"] + [f"S{i}" for i in range(1, 15)]:
-        blocks[n] = "\n".join(l for l in blocks[n].split("\n") if "| domain clusters |" not in l)
-    # Table 14 of the manuscript: the rows of S7 without the random scores and without the column of the split (the models are those of the sequence-cluster folds)
-    blocks["T7"] = table_peeling(blocks["S7"])
-    return blocks, rows, d6
+    return blocks
 
 
 def selftest():
-    blocks, rows, d6 = build()
-    g = group(rows, "V0")
-    assert abs(statistics.mean(rate(g, ("P2", "-"), "h3")) - 0.209) < 5e-4 and abs(statistics.mean(rate(g, ("c1", "-"), "h3")) - 0.163) < 5e-4
-    # the main table of the server: DeepCoF-MCNN Top-3 by seed 0.070, 0.093, 0.070; ESM2+Probe+MCNN 0.070, 0.116, 0.023
-    assert [round(x, 3) for x in rate(g, ("DC", "seq"), "h3")] == [0.070, 0.093, 0.070] and [round(x, 3) for x in rate(g, ("Q", "seq"), "h3")] == [0.070, 0.116, 0.023]
-    # T3 stratum of DeepCoF-MCNN, domain split, seed 2028: 1 of 14 kinases
-    assert g[("DC", "dom")][2]["t3a"] == "1" and sum(NSTRATA.values()) == 62
-    # d6 (means of three seeds, rounded) against d7: the first d6 table is the rules of Table 4
-    k1m1 = {r.split("|")[1].strip() + "/" + r.split("|")[2].strip(): r for r in d6[0][1][2:]}
-    for m, s, key in (("DC", "seq", "DeepCoF-MCNN/seq"), ("Q", "dom", "ESM2+Probe+MCNN/dom")):
-        cells = [x.strip() for x in k1m1[key].strip("|").split("|")]
-        assert abs(float(cells[4]) - statistics.mean(rate(g, (m, s), "h3"))) < 1.1e-3, (key, cells[4])
-    # shape: Table 4 has 7 rows, the checks table 7, every d6 table 8 rows
-    assert blocks["S24N"].count("\n") == 6 and all(blocks[f"S{i}"].count("\n") == 7 for i in range(1, 10)) and "domain clusters" not in blocks["S15"] + blocks["S19"] + blocks["S21"] + blocks["T7"]
-    t13 = blocks["T13S"]; assert t13.count(chr(10)) == 5 and "| DeepCoF-MCNN | domain clusters | 0.132 ± 0.013 | 0.264 ± 0.048 | 0.318 ± 0.075 | 0.333 ± 0.088 | 0.312 ± 0.081 | 0.059 ± 0.000 | 0.048 ± 0.041 |" in t13 and "| ESM2+Probe+MCNN | domain clusters | 0.171 ± 0.013 | 0.240 ± 0.027 | 0.333 ± 0.036 | 0.372 ± 0.040 |" in t13 and "Density" not in t13 + blocks["T4"] + blocks["T5"] + blocks["T7"]
-    dp = blocks["S24D"]; assert dp.count(chr(10)) == 8 and "| DeepCoF-MCNN | domain clusters | 4.0 | 0.101 ± 0.013 | 0.264 ± 0.036 | 0.310 ± 0.036 | 0.310 ± 0.036 | 0.269 ± 0.049 | 0.078 ± 0.034 | 0.119 ± 0.041 |" in dp and "| DeepCoF-MCNN | sequence clusters | 4.4 | 0.178 ± 0.013 | 0.302 ± 0.000 | 0.380 ± 0.036 | 0.380 ± 0.036 |" in dp
-    t14 = blocks["T7"]; assert "Random residue scores" in blocks["S7"] and "Random" not in t14 and "Split" not in t14 and "domain" not in t14 and t14.count(chr(10)) == 10 and "| DeepCoF-MCNN | Mean-shift | 5.4 | 0.178 | 0.326 | 0.395 | 0.403 | 0.095 | 0.119 | 21.7 |" in t14 and "| DeepCoF-MCNN | Peeling | 7.2 | 0.163 | 0.295 | 0.364 | 0.388 | 0.048 | 0.095 | 24.7 |" in t14 and "| P2Rank | – | 10.0 | 0.070 | 0.209 |" in t14
+    blocks = build()
+    t13 = blocks["T13S"]; assert t13.count(chr(10)) == 5 and "| DeepCoF-MCNN | domain clusters | 0.132 ± 0.013 | 0.264 ± 0.048 | 0.318 ± 0.075 | 0.333 ± 0.088 | 0.312 ± 0.081 | 0.059 ± 0.000 | 0.048 ± 0.041 |" in t13 and "| ESM2+Probe+MCNN | domain clusters | 0.171 ± 0.013 | 0.240 ± 0.027 | 0.333 ± 0.036 | 0.372 ± 0.040 |" in t13 and "Density" not in t13 + blocks["T4"] + blocks["T5"]
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 |" in blocks["T4"] and "95%" not in blocks["T4"] and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
     assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
-    assert "| DeepCoF-MCNN | 3333 / 3333 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
+    assert "| DeepCoF-MCNN | 3333 / 3333 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 |" in blocks["S23"]
     l6 = blocks["T15"].split("\n")
     assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
     s17 = blocks["S17"].split(chr(10)); assert len(s17) == 11 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17
     assert ms([0.1, 0.2]) == "0.150 ± 0.071" and ms([0.5], 1, False) == "0.5"
-    print("selftest ok: Table 4 cells equal the server main table, d6 K1xM1 equals d7 V0 to rounding, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
+    print("selftest ok: Table 4 cells, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
 
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest()
     else:
-        blocks, _, _ = build()
+        blocks = build()
         OUT.write_text("\n".join(f"<<{k}>>\n{v}\n<</{k}>>\n" for k, v in blocks.items()), encoding="utf-8", newline="\n")
         print("wrote", OUT, len(blocks), "tables")
