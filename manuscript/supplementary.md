@@ -30,7 +30,7 @@ Supplementary Table S1 gives, for each method and seed on the sequence-cluster s
 
 ## Supplementary Tables S3 to S5. Coverage, AURKA on an experimental structure and mean-shift in detail
 
-Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 the check of AURKA on an experimental structure and Table S5 the sensitivity of mean-shift. Table S4 is over one kinase and the other two over 43 kinases and 114 reference pockets. Tables S3 and S5 use the same matching as Table 11. No test is run.
+Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 the check of AURKA on an experimental structure and Table S5 the sensitivity of mean-shift. Table S4 is over one kinase and the other two over 43 kinases and 114 reference pockets. Tables S3 and S5 use the same matching as Table 12. No test is run.
 
 **Table S3. Reference pockets matched among the three and the ten highest-ranked candidates (of 114), with candidates built by mean-shift on the sequence-cluster split (one run, or mean over three training seeds)**
 
