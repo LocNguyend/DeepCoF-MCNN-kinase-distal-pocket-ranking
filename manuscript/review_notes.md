@@ -472,3 +472,4 @@ Open: C030 to C032 (numbers of refs 4 and 5 were copied from the published paper
 - 2026-12-07 theo Lộc ('3.3 cũng thu gọn số paragraph'): mục 3.3 gộp bốn đoạn chữ sau Hình 3 thành một (từ 6 đoạn xuống 3), không đổi câu nào. Bản trước: checks/s1_new_bak_before_reorder/part3_before_33merge.txt.
 - 2026-12-07 theo Lộc ('3.4 cũng gộp paragraph lại'): mục 3.4 từ 7 đoạn chữ xuống 3: hai đoạn phân tầng và câu giới thiệu Bảng 13 chuyển lên đoạn kết quả trước Bảng 12, đoạn ADP gộp vào đoạn sau Bảng 13; không đổi câu nào. Bản trước: checks/s1_new_bak_before_reorder/part3_before_34merge.txt.
 - 2026-12-07 theo Lộc ('thêm câu đó đi'): đoạn ADP cuối mục 3.4 mở bằng câu nêu mục tiêu (nhóm Q có điều kiện có ADP và baseline probe-only có ADP giả định ADP chiếm túi ATP, nên kiểm bằng quy tắc ở mục 2.4).
+- 2026-12-07: sửa tham chiếu sai ở mục 2.9 ('comparison of the two splits in Section 3.3' thành 3.4).
