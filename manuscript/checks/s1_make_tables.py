@@ -4,7 +4,7 @@ Output: manuscript/checks/s1_tables_2026-12-04.md, blocks "<<NAME>>" ... "<</NAM
   python -X utf8 checks/s1_make_tables.py            write the blocks
   python -X utf8 checks/s1_make_tables.py --selftest rebuild known cells (main table of the server, d6 against d7) and the shape of every table
 """
-import pathlib, re, statistics, sys
+import decimal, pathlib, re, statistics, sys
 
 MS = pathlib.Path(__file__).resolve().parent.parent
 RES = MS.parent / "pocket_ranking" / "results_s1"
@@ -71,16 +71,30 @@ def x3_tables():
 SCALE = {"DP": "Density peaks", "MS": "Mean-shift"}
 
 
+X8 = RES.parent / "results_meanshift" / "x8_pocket_selected_2026-12-07.tsv"
+
+
+def x8_cell(split, m, metric):
+    """-> (mean, 95% interval, difference DeepCoF-MCNN minus m with its interval) from x8 (cluster bootstrap of the kinases); the column names of the file are in tools/x8_pocket_boot_budget.py."""
+    f = lambda v: str(decimal.Decimal(v).quantize(decimal.Decimal("0.001"), rounding=decimal.ROUND_HALF_UP)).replace("-", "−")   # the file keeps 4 decimals, so a tie such as 0.3125 rounds up
+    for l in X8.read_text(encoding="utf-8").splitlines()[1:]:
+        d = l.split(chr(9))
+        if d[0] == split and d[1] == m and d[2] == metric:
+            return d[3], ("–" if d[5] == "NA" else f"{f(d[5])} to {f(d[6])}"), ("–" if d[7] == "NA" else f"{f(d[7])} ({f(d[8])} to {f(d[9])})")
+    raise KeyError((split, m, metric))
+
+
 def table_main(rows):
     """Table 11: mean-shift, the grouping of the results (x3 report, sequence-cluster split); density peaks is in table_dp, the domain-cluster split in table_split."""
     x = x3_tables()
-    L = ["| Method | Runs | Top-1 | Top-3 | Top-5 | Top-10 |", "|---|---:|---|---|---|---|"]
+    L = ["| Method | Runs | Top-1 | Top-3 | Top-5 | Top-10 | Top-3, 95% interval | Top-3, DeepCoF-MCNN minus method (95% interval) | Candidates per kinase |", "|---|---:|---|---|---|---|---|---|---|"]
     for m, s in ORDER:
         if s == "dom":
             continue
         v = x["top"][m]
         j = 0 if m == "P2" else 1
-        L.append(f"| {NAME[m]} | {1 if m in ('P2', 'c0', 'c1') else 3} | " + " | ".join(v[i + j] for i in (0, 2, 4, 6)) + " |")
+        _, iv, df = x8_cell("seq", m, "h3")
+        L.append(f"| {NAME[m]} | {1 if m in ('P2', 'c0', 'c1') else 3} | " + " | ".join(v[i + j] for i in (0, 2, 4, 6)) + f" | {iv} | {df} | {x8_cell('seq', m, 'n_cand')[0]} |")
     return chr(10).join(L)
 
 
@@ -121,10 +135,10 @@ def xrate(g, way, sp, m, col, den=NK):
 def table_split(rows):
     """Table 13: the two trained models on the sequence-cluster and on the domain-cluster folds, candidates by mean-shift (x3 and x4 counts)."""
     g = x_counts()
-    L = ["| Method | Folds | Top-1 | Top-3 | Top-5 | Top-10 | T1 Top-3 | T2 Top-3 | T3 Top-3 |", "|---|---|---|---|---|---|---|---|---|"]
+    L = ["| Method | Folds | Top-1 | Top-3 | Top-5 | Top-10 | T1 Top-3 | T2 Top-3 | T3 Top-3 | Top-3, 95% interval |", "|---|---|---|---|---|---|---|---|---|---|"]
     for m, sp in [("DC", "seq"), ("DC", "dom"), ("Q", "seq"), ("Q", "dom")]:
         L.append(f"| {NAME[m]} | {SPLIT[sp]} | " + " | ".join(ms(xrate(g, MSW, sp, m, c)) for c in ("h1", "h3", "h5", "h10")) + " | " +
-                 " | ".join(ms(xrate(g, MSW, sp, m, f"t{q}_3", NSTRATA[q])) for q in "123") + " |")
+                 " | ".join(ms(xrate(g, MSW, sp, m, f"t{q}_3", NSTRATA[q])) for q in "123") + f" | {x8_cell(sp, m, 'h3')[1]} |")
     return chr(10).join(L)
 
 
@@ -215,28 +229,50 @@ W0 = 6   # column of "Micro AUPR without fold 0" in the rows of the files; the t
 keep = lambda c: c[:W0] + c[W0 + 1:]
 
 
+X7 = RES / "x7_residue_selected_2026-12-07.tsv"
+
+
+def x7_cols(split, arm, ref=7):
+    """Two cells from x7 (cluster bootstrap of the macro AUPR over clusters): 95% interval, and the difference from ESM2+MCNN with its interval."""
+    f = lambda v: f"{float(v):.4f}".replace("-", "−")
+    for l in X7.read_text(encoding="utf-8").splitlines()[1:]:
+        d = l.split(chr(9))
+        if d[0] == split and d[1] == arm and d[2] == "mc":
+            iv = f"{f(d[5])} to {f(d[6])}"
+            return iv, ("–" if d[ref] == "NA" else f"{f(d[ref])} ({f(d[ref + 1])} to {f(d[ref + 2])})")
+    raise KeyError((split, arm))
+
+
+XH = " | 95% interval of the macro AUPR over clusters | Model minus ESM2+MCNN (95% interval) |"
+XHD = XH.replace("Model minus ESM2+MCNN", "Model minus DeepCoF-MCNN")
+
+
 def residue_blocks():
     six = {r[0]: r for r in md_rows("s1_family_2026-12-04.md", "The six models at the default", 8)}
     test = {r[0]: r for r in md_rows("s1_test_scores_2026-12-04.md", "Single-label test scores", 6)}
     assert set(six) == set(MODELS6)
-    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + " |", "|---|---:|---|---|---|---|---|"]
+    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XH, "|---|---:|---|---|---|---|---|---|---|"]
     for m in MODELS6:
-        r = six[m]; L.append(f"| {m} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " |")
+        r = six[m]; L.append(f"| {m} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + " | ".join(x7_cols("seq44", m)) + " |")
     perm = test["DeepCoF-MCNN, labels permuted (seed 2026)"]; rnd = test["random scores (mean of 200 draws)"]
     out = {"T8": "\n".join(L)}
     sh = md_rows("s1_shuf_2026-12-04.md", "Shuffled Boltz-2 groups", 8)
-    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + " |", "|---|---:|---|---|---|---|---|"]
+    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XH, "|---|---:|---|---|---|---|---|---|---|"]
+    arm9 = {"DeepCoF-MCNN": "DeepCoF-MCNN", "ESM2+MCNN": "ESM2+MCNN"}
+    for g in "SGQ": arm9[f"DeepCoF-MCNN, {g} shuffled"] = f"DeepCoF-MCNN_{g}_shuffled"
+    arm9["DeepCoF-MCNN, SGQ shuffled"] = "DeepCoF-MCNN_three_groups_shuffled"
     for r in (r for r in sh if "size control" not in r[0]):
-        L.append(f"| {r[0].replace(' shuffled', ' shuffled across proteins')} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " |")
+        L.append(f"| {r[0].replace(' shuffled', ' shuffled across proteins')} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + " | ".join(x7_cols("seq44", arm9[r[0]])) + " |")
     out["T9"] = "\n".join(L)
     for key, marker in (("T10", "Own models and published"), ("T11", "Same models on the subset")):
         rows = sorted(md_rows("s1_external_2026-12-04.md", marker, 6), key=lambda r: {"DeepCoF-MCNN": 0, "ESM2+Probe+MCNN": 1}.get(r[0], 2))
-        L = ["| Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |", "|---|---|---|---|---|---|"]
+        L = ["| Model | Runs | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC" + XHD, "|---|---|---|---|---|---|---|---|"]
         for r in rows:
             if r[0] in ("ESM2+MLP", "ESM2+MCNN", "ESM2+Pairformer+MCNN", "ESM2+Geometry+MCNN", "random scores"):
                 continue
             name = {"random scores": "Random scores"}.get(r[0], r[0])
-            L.append(f"| {name} | {r[1].replace('seeds', 'seeds').replace('draws', 'draws')} | " + " | ".join(r[2:]) + " |")
+            arm = {"LBS-pLM (published)": "LBS-pLM", "P2Rank (published, probability)": "P2Rank"}.get(name, name)
+            L.append(f"| {name} | {r[1]} | " + " | ".join(r[2:]) + " | " + " | ".join(x7_cols("seq44" if key == "T10" else "seq14", arm, 10)) + " |")
         out[key] = "\n".join(L)
     g = md_rows("s1_family_2026-12-04.md", "DeepCoF-MCNN, MCNN settings", 8)
     assert len(g) == 19
@@ -452,12 +488,13 @@ def selftest():
     t13 = blocks["T13S"]; assert t13.count(chr(10)) == 5 and "| DeepCoF-MCNN | domain clusters | 0.132 ± 0.013 | 0.264 ± 0.048 | 0.318 ± 0.075 | 0.333 ± 0.088 | 0.312 ± 0.081 | 0.059 ± 0.000 | 0.048 ± 0.041 |" in t13 and "| ESM2+Probe+MCNN | domain clusters | 0.171 ± 0.013 | 0.240 ± 0.027 | 0.333 ± 0.036 | 0.372 ± 0.040 |" in t13 and "Density" not in t13 + blocks["T4"] + blocks["T5"]
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 7 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | 0.1355 ± 0.0017 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
-    assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 |" in blocks["T4"] and "95%" not in blocks["T4"] and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
+    assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | 0.198 to 0.429 | – | 5.36 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 | 0.081 to 0.313 | 0.116 (−0.027 to 0.250) | 9.98 |" in blocks["T4"] and "| Probe-only, with ADP (c1) | 1 | 0.186 | 0.279 | 0.279 | 0.279 | 0.135 to 0.400 | 0.047 (−0.064 to 0.152) | 2.42 |" in blocks["T4"] and "95%" not in blocks["T4"].split(chr(10))[0].replace("95% interval", "").replace("(95% interval)", "") and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
     assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
     assert "| DeepCoF-MCNN | 3333 / 3333 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 |" in blocks["S23"]
     l6 = blocks["T15"].split("\n")
     assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
     s17 = blocks["S17"].split(chr(10)); assert len(s17) == 11 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17
+    assert "| 0.1053 to 0.1903 | 0.0581 (0.0357 to 0.0825) |" in blocks["T8"] and "| 0.0657 to 0.1115 | −0.0008 (−0.0107 to 0.0101) |" in blocks["T9"] and "| 0.0550 to 0.1031 | −0.0674 (−0.1039 to −0.0360) |" in blocks["T10"] and "| 0.1249 to 0.2934 | – |" in blocks["T11"] and "| 0.126 to 0.374 |" in t13   # intervals of x7 and x8
     assert ms([0.1, 0.2]) == "0.150 ± 0.071" and ms([0.5], 1, False) == "0.5"
     print("selftest ok: Table 4 cells, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
 

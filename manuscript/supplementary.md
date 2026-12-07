@@ -30,7 +30,7 @@ Supplementary Table S1 gives, for each method and seed on the sequence-cluster s
 
 ## Supplementary Tables S3 to S5. Coverage, AURKA on an experimental structure and mean-shift in detail
 
-Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 the check of AURKA on an experimental structure and Table S5 the sensitivity of mean-shift. Table S4 is over one kinase and the other two over 43 kinases and 114 reference pockets. Tables S3 and S5 use the same matching as Table 11. No test is run.
+Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 the check of AURKA on an experimental structure and Table S5 the sensitivity of mean-shift. Table S4 is over one kinase and the other two over 43 kinases and 114 reference pockets. Tables S3 and S5 use the same matching as Table 8. No test is run.
 
 **Table S3. Reference pockets matched among the three and the ten highest-ranked candidates (of 114), with candidates built by mean-shift on the sequence-cluster split (one run, or mean over three training seeds)**
 
@@ -60,3 +60,55 @@ Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 t
 | DeepCoF-MCNN Top-10 | 0.341 | 0.380 | 0.395 | 0.403 | 0.310 | 0.318 | 0.202 | 0.178 |
 | ESM2+Probe+MCNN Top-3 | 0.178 | 0.186 | 0.209 | 0.202 | 0.186 | 0.194 | 0.163 | 0.171 |
 | ESM2+Probe+MCNN Top-10 | 0.287 | 0.302 | 0.318 | 0.326 | 0.209 | 0.217 | 0.163 | 0.171 |
+
+## Supplementary Tables S6 to S8. Windows and block widths of the multi-scale block
+
+Supplementary Tables S6 to S8 and Figures S1 and S2 give the 19 settings of the multi-scale block of DeepCoF-MCNN that the rule of Section 3.4 compares: seven sets of windows at the block width of 1,280 and four sets of windows at four widths.
+
+The windows are compared in Table S6 and Figure S1, the block widths in Table S7 and Figure S2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table S8. Table S6 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding.
+
+**Table S6. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
+
+| Windows | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
+|---|---:|---|---|---|---|---|
+| 4, 8 | 228,547 | 0.1224 ± 0.0024 | 0.1355 ± 0.0017 | 0.1656 ± 0.0026 | 0.1289 ± 0.0149 | 0.6546 ± 0.0450 |
+| 2, 4, 8 | 232,387 | 0.1180 ± 0.0022 | 0.1384 ± 0.0103 | 0.1678 ± 0.0106 | 0.1259 ± 0.0248 | 0.6577 ± 0.0876 |
+| 4, 8, 16 (default) | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 |
+| 8, 16, 32 | 286,147 | 0.1164 ± 0.0019 | 0.1350 ± 0.0052 | 0.1644 ± 0.0064 | 0.1157 ± 0.0336 | 0.6264 ± 0.0955 |
+| 16, 32, 64 | 357,827 | 0.1162 ± 0.0016 | 0.1400 ± 0.0082 | 0.1672 ± 0.0079 | 0.1254 ± 0.0234 | 0.6427 ± 0.0563 |
+| 4, 8, 16, 32 | 292,547 | 0.1153 ± 0.0024 | 0.1401 ± 0.0047 | 0.1680 ± 0.0054 | 0.1271 ± 0.0289 | 0.6516 ± 0.0859 |
+| 4, 8, 16, 32, 64 | 375,747 | 0.1176 ± 0.0030 | 0.1360 ± 0.0084 | 0.1651 ± 0.0063 | 0.1284 ± 0.0147 | 0.6926 ± 0.0208 |
+
+The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. In the test columns the windows 4, 8 were below the default in the four measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. Figure S1 shows the curves behind the AUROC and the micro AUPR of Table S6: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641.
+
+![Figure S1](figures/figure1_mcnn_windows.png)
+
+**Figure S1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table S6 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one set differs between its highest and lowest seed by 0.041 to 0.183 across the seven sets)**
+
+Table S7 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. A smaller width first maps the 1,280 numbers of the embedding to that width with a linear layer, which adds 1,281 parameters for each unit of width and is absent at the width of 1,280, so the width of 256 has more parameters (400,067) than the width of 1,280 (250,307).
+
+**Table S7. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
+
+| Block width | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
+|---:|---:|---|---|---|---|---|
+| 64 | 120,707 | 0.0828 ± 0.0032 | 0.1061 ± 0.0022 | 0.1266 ± 0.0066 | 0.0841 ± 0.0104 | 0.6359 ± 0.0750 |
+| 128 | 213,827 | 0.0832 ± 0.0053 | 0.1031 ± 0.0028 | 0.1255 ± 0.0038 | 0.0854 ± 0.0174 | 0.6237 ± 0.0923 |
+| 256 | 400,067 | 0.0862 ± 0.0027 | 0.1116 ± 0.0065 | 0.1359 ± 0.0058 | 0.0747 ± 0.0118 | 0.5299 ± 0.0558 |
+| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 |
+
+The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. Figure S2 shows the curves behind the AUROC and the micro AUPR of Table S7: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. Table S8 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table S6.
+
+![Figure S2](figures/figure2_mcnn_width.png)
+
+**Figure S2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table S7 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one width differs between its highest and lowest seed by 0.078 to 0.184)**
+
+**Table S8. Validation AUPR and macro AUPR over clusters of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
+
+| Windows | Validation AUPR, width 64 | Validation AUPR, width 128 | Validation AUPR, width 256 | Validation AUPR, width 1,280 | Macro AUPR over clusters, width 64 | Macro AUPR over clusters, width 128 | Macro AUPR over clusters, width 256 | Macro AUPR over clusters, width 1,280 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4, 8 | 0.0875 ± 0.0021 | 0.0850 ± 0.0058 | 0.0917 ± 0.0014 | 0.1224 ± 0.0024 | 0.1002 ± 0.0052 | 0.1067 ± 0.0048 | 0.1108 ± 0.0106 | 0.1355 ± 0.0017 |
+| 4, 8, 16 (default) | 0.0828 ± 0.0032 | 0.0832 ± 0.0053 | 0.0862 ± 0.0027 | 0.1161 ± 0.0043 | 0.1061 ± 0.0022 | 0.1031 ± 0.0028 | 0.1116 ± 0.0065 | 0.1455 ± 0.0083 |
+| 4, 8, 16, 32 | 0.0815 ± 0.0039 | 0.0812 ± 0.0019 | 0.0902 ± 0.0012 | 0.1153 ± 0.0024 | 0.1070 ± 0.0041 | 0.1056 ± 0.0015 | 0.1100 ± 0.0125 | 0.1401 ± 0.0047 |
+| 4, 8, 16, 32, 64 | 0.0867 ± 0.0049 | 0.0826 ± 0.0020 | 0.0905 ± 0.0083 | 0.1176 ± 0.0030 | 0.1044 ± 0.0075 | 0.1105 ± 0.0062 | 0.1049 ± 0.0079 | 0.1360 ± 0.0084 |
+
+In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116).

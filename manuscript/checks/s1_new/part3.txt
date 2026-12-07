@@ -6,33 +6,39 @@ DeepCoF-MCNN is the model of the analysis; ESM2+Probe+MCNN, the model with group
 Mean-shift is the grouping of the results of this section; σ and τ were set on the same 43 kinases and 114 reference pockets that are reported, with no held-out set, so the hit rates are not an independent estimate of how well pockets are ranked on other kinases. {E084,E089,E091}
 On the sequence-cluster split DeepCoF-MCNN placed a reference pocket among its three best candidates for 0.326 ± 0.047 of the 43 kinases and ESM2+Probe+MCNN for 0.202 ± 0.059, against 0.209 for P2Rank and 0.233 and 0.279 for the probe-only baselines without and with ADP (Table 4). {E084,E091}
 
-**Table 4. Top-k pocket hit rate on 43 kinases with 114 reference pockets, with candidates of the methods that score residues built by mean-shift (σ = 4 Å, τ = 0.3) (one run for the methods not trained here, or mean ± standard deviation over three training seeds for DeepCoF-MCNN and the added comparison ESM2+Probe+MCNN, which were trained on the sequence-cluster folds; the domain-cluster folds are in Table N13)**
+**Table 4. Top-k pocket hit rate on 43 kinases with 114 reference pockets, with candidates of the methods that score residues built by mean-shift (σ = 4 Å, τ = 0.3) (one run for the methods not trained here, or mean ± standard deviation over three training seeds for DeepCoF-MCNN and the added comparison ESM2+Probe+MCNN, which were trained on the sequence-cluster folds; the domain-cluster folds are in Table N13; the interval is the 95% percentile interval of a bootstrap over the sequence clusters of the 43 kinases, 1,000 resamples, and the difference is DeepCoF-MCNN minus the method on the same resamples; candidates per kinase is the mean number built by mean-shift)**
 
 @@T4@@
 
-In Table 4 P2Rank offered 10.0 candidates per kinase, and its hit rate rose from 0.070 at Top-1 to 0.209 at Top-3, 0.256 at Top-5 and 0.372 at Top-10; the overlap of its training data with these proteins was not analysed. {E084}
-The methods that score residues offered 5.02 candidates per kinase by mean-shift (all score sources of the table together), fewer than P2Rank, so that their Top-5 and Top-10 hit rates are close to their Top-3 hit rates. {E091}
+In Table 4 P2Rank offered 9.98 candidates per kinase, and its hit rate rose from 0.070 at Top-1 to 0.209 at Top-3, 0.256 at Top-5 and 0.372 at Top-10; the overlap of its training data with these proteins was not analysed, and it was run on the structures predicted by Boltz-2, the structures from which the candidates of the other methods are also built, whereas on the experimental structure 4J8N of AURKA its hit moved from Top-10 to Top-3 (Supplementary Table S4), so its hit rates here may be lower than on experimental structures. {E084}
+Mean-shift offered 5.36 candidates per kinase for DeepCoF-MCNN and 5.02 for ESM2+Probe+MCNN on the sequence-cluster folds, against 9.98 for P2Rank, so that the Top-5 and Top-10 hit rates of the two models are close to their Top-3 hit rates. {E091,E092}
+When the number of candidates offered is counted (the mean over kinases of the smaller of k and the number of candidates of the kinase), P2Rank offered 4.86 candidates at Top-5 and hit 0.256, against 4.64 and 0.395 for DeepCoF-MCNN, and at Top-10 P2Rank offered 8.09 candidates and hit 0.372, against 5.36 and 0.403 for DeepCoF-MCNN; the Top-10 of P2Rank thus uses about 3 more candidates per kinase than DeepCoF-MCNN. {E091,E092}
 At Top-1 and Top-3 the hit rates of DeepCoF-MCNN were 0.178 ± 0.027 and 0.326 ± 0.047 and those of ESM2+Probe+MCNN 0.093 ± 0.023 and 0.202 ± 0.059. {E084,E091}
 Mean-shift depended on the width σ: the Top-10 of DeepCoF-MCNN with τ = 0.3 was 0.403 at σ = 4 Å and 0.318 and 0.178 at 5 and 6 Å, and the hard assignment changed the Top-3 of the two models in opposite directions (Supplementary Table S24). {E091}
 With τ = 0.3, 5.7% of the residues used by mean-shift belonged to two or more candidates, against 9.2% (88 of 955) of the residues of the reference pockets. {E091}
-At Top-3 the 95% intervals of the baselines were 0.081 to 0.314 for P2Rank, 0.086 to 0.357 for the probe-only baseline with the fragments alone and 0.135 to 0.400 for that with ADP, so the Top-3 value of DeepCoF-MCNN, 0.326, lies inside the intervals of the probe-only baselines and above the upper end of that of P2Rank (0.314); no test is run. {E084,E091}
+All intervals in this section are 95% percentile intervals of one cluster bootstrap (the clusters of the kinases are resampled with replacement, 1,000 times, seed 2026, the same resamples for every method; for a model trained with three seeds the hit rate is computed per seed and averaged within each resample), and a difference is taken on the same resamples; they describe the sampling of the 43 kinases that were seen, not the choice of σ and τ made on these kinases. {E091,E092}
+At Top-3 the 95% intervals were 0.198 to 0.429 for DeepCoF-MCNN, 0.081 to 0.313 for P2Rank, 0.086 to 0.357 for the probe-only baseline with the fragments alone and 0.135 to 0.400 for that with ADP, so the Top-3 value of DeepCoF-MCNN, 0.326, lies inside the intervals of the probe-only baselines and above the upper end of that of P2Rank (0.313) by 0.013, which is about half of the 0.023 of one kinase of 43; no test is run, and one of the three seeds (0.279) is below that end. {E084,E091,E092}
+The difference of Top-3 between DeepCoF-MCNN and the other methods was 0.116 (−0.027 to 0.250) against P2Rank, 0.093 (−0.029 to 0.228) and 0.047 (−0.064 to 0.152) against the probe-only baselines without and with ADP, and 0.124 (0.038 to 0.200) against ESM2+Probe+MCNN. {E091,E092}
 The three seeds of DeepCoF-MCNN gave Top-3 hit rates of 0.279, 0.372 and 0.326 and those of ESM2+Probe+MCNN 0.256, 0.209 and 0.140, ranges of 0.093 and 0.116 that are of the size of the difference of 0.124 between the means of the two models. {E084,E091}
 The three highest-ranked candidates matched 10 of the 114 reference pockets for P2Rank, 11 and 12 for the probe-only baseline with the fragments alone and with ADP, and on the sequence-cluster split 16.7 for DeepCoF-MCNN and 10.0 for ESM2+Probe+MCNN (Supplementary Table S20). {E084,E091}
 The strata of Section 2.9 place a reference pocket by its distance from the core of the ATP pocket, the smallest distance between heavy atoms of the two: T1 is a pocket that shares residues with the core or lies less than 5 Å from it, T2 a pocket 5 Å to less than 10 Å from it, and T3 a pocket 10 Å or more from it, and a pocket with at least half of its residues in the core (stratum T0) is not counted. {E070}
 In the stratum T1, with 31 kinases, the Top-3 hit rate on the sequence-cluster split was 0.387 for DeepCoF-MCNN and 0.215 for ESM2+Probe+MCNN, against 0.129 for P2Rank and, for the probe-only baselines, 0.161 without ADP and 0.258 with it, and in T2, with 17 kinases, 0.098 for DeepCoF-MCNN and 0.078 for ESM2+Probe+MCNN, against 0.118 for P2Rank and 0.118 and 0.176 for the baselines. {E091}
 In the stratum T3, with 14 kinases, DeepCoF-MCNN matched a reference pocket of 0.095 of the kinases (3, 0 and 1 kinases in the three seeds) and ESM2+Probe+MCNN of 0.048, against 0.214 for P2Rank (3 kinases) and, for the probe-only baseline with the fragments alone, 0.286, and 0.071 for that with ADP. {E084,E091}
+The 95% intervals of the Top-3 hit rate of DeepCoF-MCNN were 0.260 to 0.520 in T1, 0.000 to 0.191 in T2 and 0.000 to 0.154 in T3; in T1 its difference was 0.258 (0.123 to 0.404) against P2Rank, 0.226 (0.111 to 0.389) and 0.129 (0.020 to 0.286) against the probe-only baselines without and with ADP, and 0.172 (0.073 to 0.286) against ESM2+Probe+MCNN, and in T2 and T3 the intervals of all these differences include zero or end at zero. {E091,E092}
 Table N13 compares the two splits for the two models that were trained on both; P2Rank and the probe-only baselines are not trained, so the split does not apply to them. {E084,E091}
 
 **Table 5. Top-3 and Top-10 pocket hit rates by distance stratum, with candidates built by mean-shift: T1 (pocket sharing residues with the ATP core or less than 5 Å from it; 58 reference pockets, 31 kinases), T2 (5 Å to less than 10 Å; 23, 17) and T3 (10 Å or more; 33, 14) (one run, or mean over three training seeds)**
 
 @@T5@@
 
-**Table N13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by mean-shift: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds)**
+**Table N13. DeepCoF-MCNN and ESM2+Probe+MCNN trained on the sequence-cluster folds and on the domain-cluster folds, 43 kinases, with candidates built by mean-shift: Top-1, Top-3, Top-5 and Top-10 and Top-3 by stratum (mean ± standard deviation over three training seeds; the interval is the 95% percentile interval of the Top-3 of a bootstrap over the clusters of the 43 kinases)**
 
 @@T13S@@
 
 The Top-3 hit rate of DeepCoF-MCNN was 0.264 ± 0.048 on the domain-cluster folds against 0.326 ± 0.047 on the sequence-cluster folds, and that of ESM2+Probe+MCNN 0.240 ± 0.027 against 0.202 ± 0.059. {E084,E091}
 At Top-10 the values were 0.333 ± 0.088 against 0.403 ± 0.013 for DeepCoF-MCNN and 0.372 ± 0.040 against 0.326 ± 0.081 for ESM2+Probe+MCNN. {E084,E091}
+On the domain-cluster folds the 95% intervals of the Top-3 hit rate were 0.126 to 0.374 for DeepCoF-MCNN and 0.094 to 0.360 for ESM2+Probe+MCNN, and the difference between the two was 0.023 (−0.049 to 0.114), against 0.124 (0.038 to 0.200) on the sequence-cluster folds. {E091,E092}
+The four residue measures were also computed on the domain-cluster folds, with ESM2+MCNN trained on these folds for this purpose (three seeds, same recipe). The macro AUPR over clusters was 0.1092 ± 0.0056 for ESM2+MCNN, 0.1481 ± 0.0069 for ESM2+Probe+MCNN and 0.1426 ± 0.0023 for DeepCoF-MCNN, against a random level of 0.0692 on these clusters, and the AUROC 0.6215 ± 0.0220, 0.6872 ± 0.0097 and 0.7304 ± 0.0072. DeepCoF-MCNN was above ESM2+MCNN by 0.033 (0.014 to 0.058) in the macro AUPR over clusters and by 0.109 (0.067 to 0.161) in the AUROC, and it did not differ from ESM2+Probe+MCNN in the macro AUPR over clusters (−0.006, −0.025 to 0.010), while its AUROC was above that of ESM2+Probe+MCNN by 0.043 (0.0001 to 0.076). {E092}
 In the stratum T3 the Top-3 hit rate was 0.048 and 0.095 on the domain-cluster folds against 0.095 and 0.048 on the sequence-cluster folds. {E084,E091}
 The change of split therefore did not move the hit rates of the two models in one direction, and no test is run. {E084,E091}
 
@@ -43,59 +49,26 @@ The change of split therefore did not move the hit rates of the two models in on
 
 Table 8 gives the six models of Table 3 on the 18,683 scored residues of the 44 proteins (984 positive, 5.27%). {E083}
 
-**Table 8. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures)**
+**Table 8. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, 1,000 resamples, the difference being the model minus ESM2+MCNN on the same resamples)**
 
 @@T8@@
 
-In Table 8 DeepCoF-MCNN had the highest value in four of the five columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. {E083}
+The macro AUPR over clusters is the primary measure of the residue level, since every cluster counts once whatever its number of residues, and the order of the models depends on the measure. In Table 8 DeepCoF-MCNN had the highest value in four of the five columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. {E083}
+The 95% interval of the macro AUPR over clusters of DeepCoF-MCNN was 0.105 to 0.190 (bootstrap over the 35 sequence clusters, 1,000 resamples, seed 2026; for each resample the three seeds are scored and averaged), and its difference from ESM2+MCNN was 0.058 (0.036 to 0.083); the same difference was 0.039 (0.022 to 0.058) for ESM2+Pairformer+MCNN, 0.037 (0.009 to 0.075) for ESM2+Probe+MCNN, 0.006 (−0.002 to 0.014) for ESM2+Geometry+MCNN and −0.0005 (−0.010 to 0.009) for ESM2+MLP. {E083,E092}
 The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. {E083}
 The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. {E083}
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). {E083}
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. {E083}
 
-The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds. {E083,E038}
-A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice, and the test scores are not used for it. {E083,E038}
+The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds, given in Supplementary Tables S6 to S8 and Figures S1 and S2. {E083,E038}
+A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice. {E083,E038}
 The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUPR of 0.1161 ± 0.0043 over the seeds. {E083,E038}
-The windows are compared in Table N5 and Figure N1, the block widths in Table N6 and Figure N2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table N7. {E083,E038}
-Table N5 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. {E083}
-
-**Table N5. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table N4 (mean ± standard deviation over three training seeds)**
-
-@@S16A@@
-
-The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. {E083,E038}
-In the test columns the windows 4, 8 were below the default in the four measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. {E083}
-Figure N1 shows the curves behind the AUROC and the micro AUPR of Table N5: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. {E083}
-
-![Figure N1](figures/figure1_mcnn_windows.png)
-
-**Figure N1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table N5 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
-
-Table N6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. {E083}
-A smaller width first maps the 1,280 numbers of the embedding to that width with a linear layer, which adds 1,281 parameters for each unit of width and is absent at the width of 1,280, so the width of 256 has more parameters (400,067) than the width of 1,280 (250,307). {E083,E066}
-
-**Table N6. Four block widths of the multi-scale block of DeepCoF-MCNN at the default set of windows (4, 8 and 16), evaluated by validation AUPR and the four test measures of Table N4 (mean ± standard deviation over three training seeds)**
-
-@@S16B@@
-
-The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. {E083}
-Figure N2 shows the curves behind the AUROC and the micro AUPR of Table N6: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. {E083}
-Table N7 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table N5. {E083}
-
-![Figure N2](figures/figure2_mcnn_width.png)
-
-**Figure N2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table N6 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level)**
-
-**Table N7. Validation AUPR and macro AUPR over clusters of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
-
-@@S16C@@
-
-In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116). {E083,E038}
-The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. {E038}
+The rule uses the validation AUPR alone; the test columns are given so that the reader can see them. {E038}
 The seven sets of windows run at the block width of 1,280 had validation AUPRs from 0.1153 to 0.1224, while the twelve settings at the widths 64, 128 and 256 had 0.0812 to 0.0917, so the width of the block separates the settings and the windows do much less. {E083,E038}
 The test scores agree with the width: at the default windows the width of 1,280 had a macro AUPR over clusters of 0.1455 ± 0.0083 against 0.1031 to 0.1116 for the three smaller widths. {E083}
 The rule was passed by one of the 19 settings, the windows 4,8 at the width of 1,280, with a gain of 0.0062 against a standard deviation of 0.0043, and the rule therefore selects that setting. {E083,E038}
-The test scores of the selected setting are lower than those of the default in the four measures (0.1355 against 0.1455 in the macro AUPR over clusters and 0.6546 against 0.6776 in the AUROC), so they do not argue for changing the main model, and the validation part of a fold holds 6 to 8 proteins, so a gain of 0.0062 in validation AUPR is read as small and not as a ranking. {E083,E038}
+The default was kept, and this was decided after the test scores of the selected setting had been seen: they are lower than those of the default in the four measures (0.1355 against 0.1455 in the macro AUPR over clusters and 0.6546 against 0.6776 in the AUROC), so they do not argue for changing the main model, and the validation part of a fold holds 6 to 8 proteins, so a gain of 0.0062 in validation AUPR is read as small and not as a ranking. {E083,E038}
+The macro AUPR over clusters of the default, 0.1455 ± 0.0083, is the highest of the 19 settings (the other 18 had 0.1002 to 0.1401), so it is the best of 19 settings that were run on the same folds and is read with that selection in mind. {E083,E038}
 No model of the study has the block removed from a network with Boltz-2 groups, so the settings show how the block should be set and the comparison of ESM2+MLP with ESM2+MCNN, which differ also in a layer that reduces the embedding to 64 numbers, is the only measure of what the block adds. {E083}
 
 @@SECTION R33@@
@@ -103,12 +76,15 @@ No model of the study has the block removed from a network with Boltz-2 groups, 
 
 Table 9 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins and the three groups shuffled together, with ESM2+MCNN, which has no Boltz-2 input, for comparison. {E083}
 
-**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds)**
+**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, the difference being the model minus ESM2+MCNN)**
 
 @@T9@@
 
 Shuffling the three groups lowered the macro AUPR over clusters of the main model from 0.1455 ± 0.0083 to 0.0866 ± 0.0065, the value of ESM2+MCNN (0.0874 ± 0.0043). {E083}
 Shuffling group Q lowered it to 0.1182 ± 0.0029, by 0.0273, shuffling group S to 0.1282 ± 0.0110, by 0.0173, and shuffling group G left it at 0.1451 ± 0.0088. {E083}
+The drop caused by shuffling, as the difference from the main model on the same resamples, was −0.027 (−0.049 to −0.010) for Q, −0.017 (−0.036 to 0.002) for S, −0.0004 (−0.009 to 0.007) for G and −0.059 (−0.087 to −0.033) for the three groups together, so that the interval of the drop for S includes zero. {E083,E092}
+The permuted-label run had a macro AUPR over clusters of 0.0599 with an interval of 0.042 to 0.083, which includes the random level of 0.0559. {E083,E092}
+A further variant, ESM2+MCNN with the groups S and Q and without G (five folds, three seeds, same recipe; run after the comparison above and not a model of the study), had a macro AUPR over clusters of 0.1520 ± 0.0093 (0.110 to 0.200) and an AUROC of 0.6751 ± 0.0736, that is 0.0065 above DeepCoF-MCNN (−0.0009 to 0.0144) and 0.0646 above ESM2+MCNN (0.041 to 0.089), so that the groups S and Q alone gave the value of the three groups and group G added nothing that these measures can see. {E083,E092}
 A shuffle destroys the information of a group about the protein and at the same time the correspondence of the group with the positions along the chain of that protein, so the controls do not separate these two. {E083}
 
 @@SECTION R34@@
@@ -116,28 +92,29 @@ A shuffle destroys the information of a group about the protein and at the same 
 
 Table 10 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two published models, LBS-pLM and P2Rank, on the 44 proteins. {E083,E044}
 
-**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
+**Table 10. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, the difference being the model minus DeepCoF-MCNN on the same resamples)**
 
 @@T10@@
 
 ![Figure 1](figures/figure3_curves_44.png)
 
-**Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level)**
+**Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds was 0.647, 0.661 and 0.725 for DeepCoF-MCNN and 0.501, 0.600 and 0.598 for ESM2+Probe+MCNN)**
 
 Figure 1 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. {E083,E080}
 Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). {E044}
 The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, against 0.1455 ± 0.0083 for DeepCoF-MCNN and a random level of 0.0559. {E083}
 The micro AUPR was 0.0782 for LBS-pLM and 0.0691 for P2Rank, against 0.1310 ± 0.0199 for DeepCoF-MCNN and a random level of 0.0532, and the AUROC was 0.6403 and 0.5867, against 0.6776 ± 0.0415 and a random level of 0.4998. {E083}
 DeepCoF-MCNN was above LBS-pLM and P2Rank in all four measures, and both published models were above the random level in all four. {E083}
+The 95% intervals of the macro AUPR over clusters were 0.049 to 0.097 for LBS-pLM and 0.055 to 0.103 for P2Rank, and the difference of DeepCoF-MCNN from them was 0.075 (0.042 to 0.109) and 0.067 (0.036 to 0.104); in the AUROC it was 0.037 (0.005 to 0.119) and 0.091 (0.046 to 0.162), and from ESM2+Probe+MCNN 0.022 (−0.008 to 0.045) in the macro AUPR over clusters and 0.111 (0.043 to 0.142) in the AUROC. {E083,E092}
 ESM2+Probe+MCNN was above both published models in the two macro AUPRs (0.1239 ± 0.0082 and 0.1488 ± 0.0102) and in the micro AUPR (0.0853 ± 0.0150), but its AUROC, 0.5663 ± 0.0565, was below that of both and 0.0665 above the random level. {E083}
 Table 11 gives the same measures on the 14 proteins of the 44 whose UniProt accession is in none of the lists of the LBS-pLM repository (Methods): 12 clusters, 5,521 scored residues and 292 positive residues. {E083,E044}
 
-**Table 11. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model)**
+**Table 11. Comparison of DeepCoF-MCNN and ESM2+Probe+MCNN with two published models on the 14 proteins that are in none of the lists of the LBS-pLM repository (mean ± standard deviation over three training seeds for the models of this study; one run for each published model; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 12 clusters of these proteins, the difference being the model minus DeepCoF-MCNN)**
 
 @@T11@@
 
 On these 14 proteins the macro AUPR over clusters was 0.0833 for LBS-pLM and 0.0917 for P2Rank, against 0.2051 ± 0.0154 for DeepCoF-MCNN and 0.1464 ± 0.0064 for ESM2+Probe+MCNN, and the AUROC was 0.6564 and 0.6229, against 0.7505 ± 0.0432 and 0.6010 ± 0.0533. {E083}
-The subset is small, AURKA is one of its 14 proteins, the scores move with a few proteins, and no interval and no test is given. {E083}
+The subset is small, AURKA is one of its 14 proteins, the scores move with a few proteins, and the intervals, from 12 clusters, are wide: 0.125 to 0.293 for DeepCoF-MCNN, whose difference was 0.122 (0.059 to 0.179) from LBS-pLM, 0.114 (0.049 to 0.175) from P2Rank and 0.059 (0.027 to 0.088) from ESM2+Probe+MCNN. {E083,E092}
 These comparisons with the published models are exploratory: no test is run, each published model has one run, and neither model was trained for the label of this study. {E044}
 
 @@SECTION R36@@
@@ -189,7 +166,7 @@ With the group G of every form computed from 4J8N the condition was met in 15 of
 One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (the comparison of ESM2+Geometry+MCNN with ESM2+MCNN in Section 3.2), the result is not read as a model that uses experimental structures better. {E090,E083}
 
 @@SECTION R38@@
-### 3.9 Independent test on six long kinases
+### 3.9 Held-out check on six long kinases
 
 Table 15 gives the Top-k hit rates on the six kinases of Section 2.11, with 9 reference pockets. {E087}
 

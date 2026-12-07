@@ -80,13 +80,14 @@ def build():
     sub(L, "### 2.2 Dataset construction", [("sequence-cluster cross-validation", "sequence-cluster cross-validation, with a domain-cluster split as a test")], changed)
     sub(L, "No interval is computed and no test is run: models", [("No interval is computed and no test is run:", "At the residue level no interval is computed and no test is run:")], changed)
     sub(L, "[[TODO: insert only verified approvals", [("[[TODO: insert only verified approvals, identifiers, consent language, or a verified not-applicable statement]]", 'This study used only public data on protein sequences and crystal structures [21,24] and published software, and it involved no human participants, animals, human tissue or personal data, so no ethical approval and no consent were needed.')], changed)
-    sub(L, "[[TODO: state actual access", [("[[TODO: state actual access conditions, repositories, persistent identifiers and limits]]", 'The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the scores of the models and the code that produced the tables of this paper are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the rules of each analysis written in dated files before its run; the repository leaves out the PDB structure files, which can be downloaded again.')], changed)
+    sub(L, "[[TODO: state actual access", [("[[TODO: state actual access conditions, repositories, persistent identifiers and limits]]", 'The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the code, the rules of each analysis (written in dated files before its run) and the result tables that the tables of this paper were made from are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the SHA-256 of the result files that were copied from the compute server in pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv; the repository leaves out the PDB structure files, which can be downloaded again. The out-of-fold scores of each residue for each model and seed, the stored Boltz-2 features, the per-kinase hit tables and the lists of candidate pockets are on the compute server and are not in the repository, and the environment is described by the versions of Section 2.10 and not by a lock file.')], changed)
     del L[ix(L, "## Funding"):ix(L, "## Ethics and consent")]  # 2026-12-07: the funding and competing-interests statements are left out at the author's request
     sub(L, "[[TODO: the authors decide", [("[[TODO: the authors decide the disclosure according to the target journal's policy]]", 'The text of this manuscript and of its supplementary material was written with Claude (Anthropic), used through Claude Code. Claude was also used to write and run the scripts that build the tables from the result files and that check the numbers of the text against those files, and to organise the files of the project. The experiments were designed and decided by the author, who is responsible for the content of the work.')], changed)
+    sub(L, "For each residue, condition and fragment the frequency", [("two conditions times two summaries.", "two conditions times two summaries. The frequency of one fragment in one condition can take only the values 0, 1/3, 2/3 and 1, the three samples come from one Boltz-2 seed, and no second seed and no second set of fragments was run, so the sampling noise of group Q is not measured here (Section 4.7).")], changed)
     sub(L, "### 2.4 Frozen Boltz-2 features", [("Frozen Boltz-2 features and their combination with ESM-2", "Frozen Boltz-2 features")], changed)
     sub(L, "### 2.5 Network architecture", [("Network architecture and model variants", "Network architectures, combination of ESM-2 and Boltz-2 features, and model variants")], changed)
     sub(L, "### 2.8 Pockets, scoring rule", [("Pockets, scoring rule and mutant forms of Aurora kinase A", "Aurora kinase A: pockets, scoring rule, mutant forms and co-folding check")], changed)
-    sub(L, "### 2.9 Pocket-level ranking", [("Pocket-level ranking of distal ligand-binding sites", "Pocket-level ranking of distal ligand-binding sites at two grouping scales")], changed)
+    sub(L, "### 2.9 Pocket-level ranking", [("Pocket-level ranking of distal ligand-binding sites", "Pocket-level ranking of distal ligand-binding sites")], changed)
     sub(L, "Second, for AURKA, a kinase of the 58", [("a kinase of the 58 that", "a kinase of the 44 that")], changed)
     sub(L, "First, with the ATP pocket set aside", [("how do DeepCoF-MCNN, ESM2+Probe+MCNN, the probe", "how do DeepCoF-MCNN, the probe")], changed)
     sub(L, "The main model, DeepCoF-MCNN, is a network", [("; ESM2+Probe+MCNN receives the group Q alone.", ".")], changed)
@@ -174,7 +175,7 @@ def build():
     sub(L, "The rules of Table 4, single linkage at 8", [("Supplementary Tables S23 and S24", "Supplementary Tables S19 and S20")], changed)
     sub(L, "A third check kept the unknown residues", [("(Supplementary Table S25)", "(Supplementary Table S21)")], changed)
     block(L, "The main question is answered by ranking", "### 2.10", tick("S29N") + [""])
-    L[ix(L, "The ESM-2 embedding of 117 proteins"):ix(L, "The ESM-2 embedding of 117 proteins") + 1] = tick("S210") + ["", "### 2.11 Independent test on six long kinases", ""] + tick("S211")
+    L[ix(L, "The ESM-2 embedding of 117 proteins"):ix(L, "The ESM-2 embedding of 117 proteins") + 1] = tick("S210") + ["", "### 2.11 Held-out check on six long kinases", ""] + tick("S211")
     # results
     j = ix(L, "The condition with ADP did largely")
     k = j
@@ -221,7 +222,7 @@ def build():
     sub(L, "The condition with ADP did largely what it was meant to do", [("The condition with ADP did largely", "Group Q is built in two conditions, with the fragment alone and with ADP, and the condition with ADP, like the probe-only baseline with ADP, assumes that the ADP occupies the ATP pocket, so this was checked with the rule of Section 2.4. The condition with ADP did largely")], changed)
     # 2026-12-07: Sections 3.6 (substitutions) and 3.7 (co-folding of seven ligands) become Section 3.6; the long kinases move from 3.8 to 3.7
     L = [l for l in L if l != "### 3.7 Co-folding of seven ligands with AURKA"]
-    L = [l.replace("### 3.6 Effect of substitutions in the mutant forms of AURKA", "### 3.6 Effect of substitutions in the mutant forms and co-folding of seven ligands with AURKA").replace("### 3.8 Independent test", "### 3.7 Independent test") if not l.startswith("@@") else l for l in L]
+    L = [l.replace("### 3.6 Effect of substitutions in the mutant forms of AURKA", "### 3.6 Effect of substitutions in the mutant forms and co-folding of seven ligands with AURKA").replace("### 3.8 Held-out check", "### 3.7 Held-out check") if not l.startswith("@@") else l for l in L]
     i = ix(L, "Given alone, 3 of the 5 ligands of the second pocket")
     while L[i - 1] == "":
         del L[i - 1]; i -= 1
@@ -237,6 +238,17 @@ def build():
         if L[k] == "" and prose(L[k - 1]) and prose(L[k + 1]):
             keep[k] = False
     L = [l for l, kp in zip(L, keep) if kp]
+    # 2026-12-07 (review m9): the recitation of the numbers of references 4 to 6, 10 and 15 in Sections 1.1 and 1.2 is cut (every reference stays cited)
+    for pre in ("In the first study the AUROC is 0.968", "The second study reports the same ordering", "The first study states that the link between frustration"):
+        i = ix(L, pre); del L[i]
+    sub(L, "LIGYSIS is a resource", [(" of proteins of every family, in which a site is defined by aggregating the protein–ligand interfaces of the biological assemblies of one protein, and its web version holds 65,000 sites across 25,000 proteins", " of proteins of every family")], changed)
+    sub(L, "The zPocket study", [("an overall per-target area under the precision–recall curve (AUPR) of 0.745, against 0.598 and 0.595 for the strongest baselines retrained on the same split and 0.477 for P2Rank", "an overall per-target area under the precision–recall curve (AUPR) above those of the strongest baselines retrained on the same split and of P2Rank")], changed)
+    sub(L, "A pocket that is not open", [(", and it reports an AUROC of 0.87 on a set of 39 experimentally confirmed cryptic pockets", "")], changed)
+    # 2026-12-07 (review m9): the multi-scale block of Tables 5 to 7 and Figures 1 and 2 moves to the supplement (Tables S6 to S8, Figures S1 and S2); Tables 8 to 17 become 5 to 14 and Figure 3 becomes Figure 1
+    def relabel(l):
+        l = re.sub(r"\bTable (\d+)\b", lambda m: (f"Table S{int(m.group(1)) + 1}" if 5 <= int(m.group(1)) <= 7 else f"Table {int(m.group(1)) - 3}" if int(m.group(1)) >= 8 else m.group(0)), l)
+        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S1", "2": "Figure S2", "3": "Figure 1"}[m.group(1)], l)
+    L = [relabel(l) if not l.startswith("@@") else l for l in L]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -286,11 +298,12 @@ def evidence():
            ("E083", "Project residue-level test scores of the models trained on the single label, the controls, the published models, the setting grid and the curves (copies of server files, sha256 in s1_server_manifest_2026-12-04.tsv)", [R / "s1_test_scores_2026-12-04.md", R / "s1_shuf_2026-12-04.md", R / "s1_external_2026-12-04.md", R / "s1_family_2026-12-04.md", R / "s1_curves_single_label.json", R / "s1_curves_family.json"]),
            ("E084", "Project pocket-level counts of the models trained on the single label with candidates built by mean-shift, and the tables made from them", [P / "results_meanshift" / "x3_s1_main_cells_counts_2026-12-06.tsv", P / "results_meanshift" / "x4_dom_counts_2026-12-07.tsv", P / "results_meanshift" / "x3_s1_report_2026-12-06.md", CK / "s1_make_tables.py"]),
            ("E085", "Project AURKA case on the single label: scores of the second pocket, the second null, the six-model comparison, the mutant forms", [R / "s1_case_report.txt", R / "s1_m5_null_report.txt", R / "s1_model_compare.txt"]),
-           ("E087", "Project independent test on six long kinases: rules written before the run, scores of the models of the single label, hit rates, controls, and the MMseqs2 hits that show no link to the 44 proteins", [P / "13_rules_long6_single_label_2026-12-04.md", P / "24_rules_meanshift_long6_aurka_2026-12-07.md", P / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv", P / "results_long6_s1" / "long6_controls_2026-12-04.txt", MS.parent / "dataset_v2" / "mmseqs_hits_fullrule_117.tsv"]),
-           ("E088", "Project code of the independent test on six long kinases: trainer with the scores of all five folds, build of the score root, evaluation", [P / "tools" / "s1_long6_make_trainer.py", P / "tools" / "s1_long6_scores.py", P / "tools" / "s1_long6_mk_eval.py", P / "tools" / "s1_long6_eval.py"]),
+           ("E087", "Project held-out check on six long kinases: rules written before the run, scores of the models of the single label, hit rates, controls, and the MMseqs2 hits that show no link to the 44 proteins", [P / "13_rules_long6_single_label_2026-12-04.md", P / "24_rules_meanshift_long6_aurka_2026-12-07.md", P / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv", P / "results_long6_s1" / "long6_controls_2026-12-04.txt", MS.parent / "dataset_v2" / "mmseqs_hits_fullrule_117.tsv"]),
+           ("E088", "Project code of the held-out check on six long kinases: trainer with the scores of all five folds, build of the score root, evaluation", [P / "tools" / "s1_long6_make_trainer.py", P / "tools" / "s1_long6_scores.py", P / "tools" / "s1_long6_mk_eval.py", P / "tools" / "s1_long6_eval.py"]),
            ("E089", "Project pocket-level construction of candidates by mean-shift: the report of the single-label run on the sequence-cluster split and the code of the tables", [P / "results_meanshift" / "x3_s1_report_2026-12-06.md", CK / "s1_make_tables.py"]),
            ("E090", "Project AURKA on the experimental structure 4J8N (T287D form): rules written before the run, hits of the pocket ranking and of the mutant forms with the group G computed from the structure", [P / "16_rules_experimental_structure_2026-12-06.md", P / "18_rules_aurka_mutants_experimental_structure_2026-12-06.md", P / "results_experimental_structure" / "x1_aurka_report_2026-12-06.md", P / "results_experimental_structure" / "x2_aurka_mutants_report_2026-12-06.md"]),
            ("E091", "Project mean-shift grouping of candidate pockets: rules written before the runs and the report of the single-label run on the sequence-cluster split", [P / "19_rules_meanshift_overlap_pockets_2026-12-06.md", P / "21_rules_two_grouping_measures_2026-12-06.md", P / "22_rules_meanshift_domain_2026-12-07.md", P / "results_meanshift" / "x3_s1_report_2026-12-06.md"]),
+           ("E092", "Project additional analyses of the review of 2026-12-07: rules written before the runs, code and selected results of the bootstrap intervals, the candidates offered, the residue scores on the domain-cluster folds and the variant with the groups S and Q", [P / "26_rules_review_q1_extra_analyses_2026-12-07.md", P / "tools" / "x6_pocket_per_kinase.py", P / "tools" / "x7_residue_boot_domain.py", P / "tools" / "x8_pocket_boot_budget.py", P / "results_s1" / "x7_residue_selected_2026-12-07.tsv", P / "results_meanshift" / "x8_pocket_selected_2026-12-07.tsv"]),
            ("E086", "Project code of the single-label rerun: training, scoring, curves, tables, splice and claim checks", [P / "tools" / "s1_train_single_label.py", P / "tools" / "s1_curves_single_label.py", P / "tools" / "s1_curves_family.py", CK / "s1_make_figures_family.py", P / "tools" / "s1_case_single_label.py", P / "tools" / "s1_external_single_label.py", CK / "claim_checks_s1_2026-12-04.py"])]
     base = MS.parent.name
     return [{"authors": [], "confidentiality": "public", "evidence_id": e, "identifiers": {"doi": "", "isbn": "", "pmcid": "", "pmid": "", "url": ""},
@@ -327,12 +340,13 @@ def selftest():
     for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "S24D", "T15"):
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
-    assert nums == sorted(nums) == list(range(1, 18)), nums
+    assert nums == sorted(nums) == list(range(1, 15)), nums
+    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
     assert not miss, miss
-    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 17 in order")
+    print("selftest ok:", len(ids), "claims,", len(ok), "checked by claim_checks_s1,", len(lines), "lines, tables 1 to 14 and S6 to S8 in order")
 
 
 def main():
@@ -360,7 +374,7 @@ def main():
         w.writeheader()
         w.writerows(keep)
     man = json.loads(read(BAK / "source_manifest.json"))
-    man["sources"] = [s for s in man["sources"] if s["evidence_id"] not in ("E082", "E083", "E084", "E085", "E086", "E087", "E088", "E089", "E090", "E091")] + evidence()
+    man["sources"] = [s for s in man["sources"] if s["evidence_id"] not in ("E082", "E083", "E084", "E085", "E086", "E087", "E088", "E089", "E090", "E091", "E092")] + evidence()
     (MS / "source_manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"claims: {len(rows)} before, {len(keep)} after, {len(rows) - len([r for r in rows if r['claim_id'] in sec])} removed, {len(sec) - len(have & set(sec))} new, {len(ok)} checked by claim_checks_s1, {len(changed)} old lines patched")
 

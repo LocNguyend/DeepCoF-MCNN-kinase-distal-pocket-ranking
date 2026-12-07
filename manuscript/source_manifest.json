@@ -2060,7 +2060,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a6cae8d2735bd300783d79cdf08a9a8c8b701a3e4a7a1e9fb3d104c68f641b4)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 852d756c7a70798ce467c18c485a3a8616f9d762d603b89c4e918a39f9e8f924)",
       "source_type": "other",
       "title": "Project pocket-level counts of the models trained on the single label with candidates built by mean-shift, and the tables made from them",
       "verification": {
@@ -2128,7 +2128,7 @@
       },
       "locator": "boltz_direction/pocket_ranking/13_rules_long6_single_label_2026-12-04.md (sha256 01d7fb8b675c40b1ddc34a35282ceeb4e2c4b559243687f3dd9003f3b56eb6ec); boltz_direction/pocket_ranking/24_rules_meanshift_long6_aurka_2026-12-07.md (sha256 30d7b66ddccfe188381dd7585fdbdb60753e2e6c83666625e93afc5a29fbb7d8); boltz_direction/pocket_ranking/results_meanshift/x5_long6_counts_2026-12-07.tsv (sha256 9a7f5474637f8840e9313affc4c34db7679c2a29d0ff3d91535f690a51f0624e); boltz_direction/pocket_ranking/results_long6_s1/long6_controls_2026-12-04.txt (sha256 bf19662faa30614b10ebc33feb4ee719f3adbc586d15fa57acaf39a1c303de85); boltz_direction/dataset_v2/mmseqs_hits_fullrule_117.tsv (sha256 d56622627429b8f678c407db6d55adcb55489fd4f200336dc5120345e9faf2cb)",
       "source_type": "other",
-      "title": "Project independent test on six long kinases: rules written before the run, scores of the models of the single label, hit rates, controls, and the MMseqs2 hits that show no link to the 44 proteins",
+      "title": "Project held-out check on six long kinases: rules written before the run, scores of the models of the single label, hit rates, controls, and the MMseqs2 hits that show no link to the 44 proteins",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2150,7 +2150,7 @@
       },
       "locator": "boltz_direction/pocket_ranking/tools/s1_long6_make_trainer.py (sha256 e335b86a7049190b4ded8297e13e4d73a55e61fd21291d60576f03657171e8ab); boltz_direction/pocket_ranking/tools/s1_long6_scores.py (sha256 3d825d464e38eae513b891e81b64aaf2b3ba59b501eff97bac10227f25ddb3c7); boltz_direction/pocket_ranking/tools/s1_long6_mk_eval.py (sha256 981172269f51ae1e5783094e214c2349407d36f72de155196b04c0b8e0b19d63); boltz_direction/pocket_ranking/tools/s1_long6_eval.py (sha256 e05fbaa47bab988c339056a4f5e73768868c0ab4de39f588c3481aca95d5aa00)",
       "source_type": "other",
-      "title": "Project code of the independent test on six long kinases: trainer with the scores of all five folds, build of the score root, evaluation",
+      "title": "Project code of the held-out check on six long kinases: trainer with the scores of all five folds, build of the score root, evaluation",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2170,7 +2170,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a6cae8d2735bd300783d79cdf08a9a8c8b701a3e4a7a1e9fb3d104c68f641b4)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 852d756c7a70798ce467c18c485a3a8616f9d762d603b89c4e918a39f9e8f924)",
       "source_type": "other",
       "title": "Project pocket-level construction of candidates by mean-shift: the report of the single-label run on the sequence-cluster split and the code of the tables",
       "verification": {
@@ -2217,6 +2217,28 @@
       "locator": "boltz_direction/pocket_ranking/19_rules_meanshift_overlap_pockets_2026-12-06.md (sha256 5c28f5cc6f67280856fa4c8134557188a6a19a792fc4377b06bd3e76d2a2c35f); boltz_direction/pocket_ranking/21_rules_two_grouping_measures_2026-12-06.md (sha256 1dbb0070a134f8199c661daadf19d1e697f101ff1b7b25c39d99a82aad854fa6); boltz_direction/pocket_ranking/22_rules_meanshift_domain_2026-12-07.md (sha256 3d77ac57d6416fa13c191c98866bfda4647362ada1af5ed977be3624f57c9f47); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84)",
       "source_type": "other",
       "title": "Project mean-shift grouping of candidate pockets: rules written before the runs and the report of the single-label run on the sequence-cluster split",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      },
+      "year": null
+    },
+    {
+      "authors": [],
+      "confidentiality": "public",
+      "evidence_id": "E092",
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "boltz_direction/pocket_ranking/26_rules_review_q1_extra_analyses_2026-12-07.md (sha256 32396321872b93fc59798ef2f8c6d1943dbf542a4686b9e48e13a1f6dc44b545); boltz_direction/pocket_ranking/tools/x6_pocket_per_kinase.py (sha256 d67a32f78456636350a2128d18e8f0d0eba24ed1a5030941f519e7ae846b6570); boltz_direction/pocket_ranking/tools/x7_residue_boot_domain.py (sha256 9d3533a4867a6dd7bb686e198114958e98a6cd51a76e3544f2ee389185b501a7); boltz_direction/pocket_ranking/tools/x8_pocket_boot_budget.py (sha256 94588a90bde188db80aac86ac52fd352b55b9368682f506d52a52702d6430939); boltz_direction/pocket_ranking/results_s1/x7_residue_selected_2026-12-07.tsv (sha256 42b58c4a5e07b3773cda6e7681ef218c502b642df19a1fb2ea02c8c477dfc4b0); boltz_direction/pocket_ranking/results_meanshift/x8_pocket_selected_2026-12-07.tsv (sha256 1966d02a842b1d70ba965eb9ff64ef9722a09f733efceb8ad1607c1fb1d6a872)",
+      "source_type": "other",
+      "title": "Project additional analyses of the review of 2026-12-07: rules written before the runs, code and selected results of the bootstrap intervals, the candidates offered, the residue scores on the domain-cluster folds and the variant with the groups S and Q",
       "verification": {
         "source_opened": false,
         "status": "unverified",
