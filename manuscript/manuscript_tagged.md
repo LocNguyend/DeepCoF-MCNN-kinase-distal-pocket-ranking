@@ -455,21 +455,19 @@ In Table 4 DeepCoF-MCNN had the highest value in four of the five columns, with 
 The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C731] [evidence:E083]
 The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. [claim:C732] [evidence:E083]
 
-The three comparisons declared before the runs, C1 to C3, and the comparison C4 that was added later gave the following differences in the four test measures, in the order macro AUPR over clusters, macro AUPR over proteins, micro AUPR and AUROC. [claim:C733] [evidence:E083]
+The three comparisons declared before the runs, C1 to C3, and the comparison C4 that was added later (Section 2.6) gave the following differences in the four test measures, in the order macro AUPR over clusters, macro AUPR over proteins, micro AUPR and AUROC. [claim:C733] [evidence:E083]
 C1, DeepCoF-MCNN against ESM2+MCNN: +0.0581, +0.0612, +0.0520 and +0.0561, each larger than the larger standard deviation of the two models. [claim:C734] [evidence:E083]
 C2, ESM2+Pairformer+MCNN against ESM2+MCNN: +0.0392, +0.0353, +0.0367 and +0.0936, each larger than the larger standard deviation. [claim:C735] [evidence:E083]
 C3, ESM2+Geometry+MCNN against ESM2+MCNN: +0.0058, +0.0035, +0.0029 and +0.0327, larger than the larger standard deviation in the macro AUPR over clusters only. [claim:C736] [evidence:E083]
 The fourth comparison, C4, was added after the residue-level controls and is exploratory. [claim:C737] [evidence:E083]
 C4, ESM2+Probe+MCNN against ESM2+MCNN: +0.0365, +0.0383, +0.0063 and −0.0552, larger than the larger standard deviation in the two macro AUPRs, and negative in the AUROC. [claim:C738] [evidence:E083]
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). [claim:C739] [evidence:E083]
-
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. [claim:C740] [evidence:E083]
 
 The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds. [claim:C741] [evidence:E083,E038]
 A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice, and the test scores are not used for it. [claim:C742] [evidence:E083,E038]
 The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUPR of 0.1161 ± 0.0043 over the seeds. [claim:C743] [evidence:E083,E038]
 The windows are compared in Table 5 and Figure 1, the block widths in Table 6 and Figure 2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table 7. [claim:C744] [evidence:E083,E038]
-
 Table 5 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. [claim:C745] [evidence:E083]
 
 **Table 5. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table 11 (mean ± standard deviation over three training seeds)**
@@ -486,12 +484,11 @@ Table 5 gives the seven sets of windows at the block width of 1,280, each row be
 
 The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. [claim:C746] [evidence:E083,E038]
 In the test columns the windows 4, 8 were below the default in the four measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. [claim:C747] [evidence:E083]
+Figure 1 shows the curves behind the AUROC and the micro AUPR of Table 5: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C748] [evidence:E083]
 
 ![Figure 1](figures/figure1_mcnn_windows.png)
 
 **Figure 1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table 5 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level)**
-
-Figure 1 shows the curves behind the AUROC and the micro AUPR of Table 5: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C748] [evidence:E083]
 
 Table 6 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. [claim:C749] [evidence:E083]
 
@@ -505,14 +502,12 @@ Table 6 gives the four block widths at the default windows 4, 8 and 16, a width 
 | 1,280 (default) | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 |
 
 The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. [claim:C750] [evidence:E083]
+Figure 2 shows the curves behind the AUROC and the micro AUPR of Table 6: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C751] [evidence:E083]
+Table 7 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table 5. [claim:C752] [evidence:E083]
 
 ![Figure 2](figures/figure2_mcnn_width.png)
 
 **Figure 2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table 6 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level)**
-
-Figure 2 shows the curves behind the AUROC and the micro AUPR of Table 6: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C751] [evidence:E083]
-
-Table 7 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table 5. [claim:C752] [evidence:E083]
 
 **Table 7. Validation AUPR and macro AUPR over clusters of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
 
@@ -524,7 +519,6 @@ Table 7 gives the validation AUPR and the macro AUPR over clusters of the four s
 | 4, 8, 16, 32, 64 | 0.0867 ± 0.0049 | 0.0826 ± 0.0020 | 0.0905 ± 0.0083 | 0.1176 ± 0.0030 | 0.1044 ± 0.0075 | 0.1105 ± 0.0062 | 0.1049 ± 0.0079 | 0.1360 ± 0.0084 |
 
 In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116). [claim:C753] [evidence:E083,E038]
-
 The choice between the settings uses the validation AUPR alone; the test columns are given so that the reader can see them, and they are not used for the choice. [claim:C754] [evidence:E038]
 The seven sets of windows run at the block width of 1,280 had validation AUPRs from 0.1153 to 0.1224, while the twelve settings at the widths 64, 128 and 256 had 0.0812 to 0.0917, so the width of the block separates the settings and the windows do much less. [claim:C755] [evidence:E083,E038]
 The test scores agree with the width: at the default windows the width of 1,280 had a macro AUPR over clusters of 0.1455 ± 0.0083 against 0.1031 to 0.1116 for the three smaller widths. [claim:C756] [evidence:E083]
