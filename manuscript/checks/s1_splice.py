@@ -81,8 +81,7 @@ def build():
     sub(L, "No interval is computed and no test is run: models", [("No interval is computed and no test is run:", "At the residue level no interval is computed and no test is run:")], changed)
     sub(L, "[[TODO: insert only verified approvals", [("[[TODO: insert only verified approvals, identifiers, consent language, or a verified not-applicable statement]]", 'This study used only public data on protein sequences and crystal structures [21,24] and published software, and it involved no human participants, animals, human tissue or personal data, so no ethical approval and no consent were needed.')], changed)
     sub(L, "[[TODO: state actual access", [("[[TODO: state actual access conditions, repositories, persistent identifiers and limits]]", 'The crystal structures, sequences and kinase annotations come from public sources: the Protein Data Bank [21], from whose file server the mmCIF files were downloaded and each recorded with its SHA-256, UniProt [24] and the Kincore tables [1]. The models and programs that were run as they are are public: ESM-2 [12], Boltz-2 version 2.2.1 [11], P2Rank version 2.5.1 [32], the code and the released weights of LBS-pLM [4,5] and MMseqs2 [25]. The labels, the folds, the scores of the models and the code that produced the tables of this paper are in the public repository https://github.com/LocNguyend/DeepCoF-MCNN-kinase-distal-pocket-ranking (first commit 30f267b), with the rules of each analysis written in dated files before its run; the repository leaves out the PDB structure files, which can be downloaded again.')], changed)
-    sub(L, "[[TODO: insert a verified funding", [("[[TODO: insert a verified funding statement or a verified not-applicable statement]]", 'This research received no external funding.')], changed)
-    sub(L, "[[TODO: insert a verified disclosure", [("[[TODO: insert a verified disclosure or a verified not-applicable statement]]", 'The author declares no competing interests.')], changed)
+    del L[ix(L, "## Funding"):ix(L, "## Ethics and consent")]  # 2026-12-07: the funding and competing-interests statements are left out at the author's request
     sub(L, "[[TODO: the authors decide", [("[[TODO: the authors decide the disclosure according to the target journal's policy]]", 'The text of this manuscript and of its supplementary material was written with Claude (Anthropic), used through Claude Code. Claude was also used to write and run the scripts that build the tables from the result files and that check the numbers of the text against those files, and to organise the files of the project. The experiments were designed and decided by the author, who is responsible for the content of the work.')], changed)
     sub(L, "### 2.4 Frozen Boltz-2 features", [("Frozen Boltz-2 features and their combination with ESM-2", "Frozen Boltz-2 features")], changed)
     sub(L, "### 2.5 Network architecture", [("Network architecture and model variants", "Network architectures, combination of ESM-2 and Boltz-2 features, and model variants")], changed)
@@ -186,7 +185,7 @@ def build():
     block(L, "### 3.1 Ranking of distal ligand-binding pockets", "## 4 Discussion", res)
     block(L, "## 4 Discussion", "## Author contributions", tick("DISCUSSION") + [""] + tick("CONCLUSION") + [""])
     i = ix(L, "[[TODO: insert only the human-approved statement")
-    assert L[i - 2] == "## Author contributions" and L[i + 1] == "" and L[i + 2] == "## Funding", (L[i - 2], L[i + 1], L[i + 2])
+    assert L[i - 2] == "## Author contributions" and L[i + 1] == "" and L[i + 2] == "## Ethics and consent", (L[i - 2], L[i + 1], L[i + 2])
     del L[i - 2:i + 2]
     supp = []
     for x in tick("SUPP"):

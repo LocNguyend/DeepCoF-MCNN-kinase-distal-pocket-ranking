@@ -175,7 +175,7 @@ def extra_needles():
 
 def long6_needles():
     l = long6()
-    return [f"Mean-shift gave {l['cand_ms'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_ms'][1]} for DeepCoF-MCNN, density peaks {l['cand_dp'][0]} and {l['cand_dp'][1]}, and single linkage {l['cand_sl'][0][:3]} and {l['cand_sl'][1][:3]}",
+    return [f"Mean-shift gave {l['cand_ms'][0]} candidates per kinase for ESM2+Probe+MCNN and {l['cand_ms'][1]} for DeepCoF-MCNN, and density peaks {l['cand_dp'][0]} and {l['cand_dp'][1]}",
             f"for ESM2+Probe+MCNN ({l['q_ms_top3'][0]}, {l['q_ms_top3'][1]} and {l['q_ms_top3'][2]} kinases in the seeds 2026, 2027 and 2028)",
             f"that is {l['q_top3'][0]}, {l['q_top3'][1]} and {l['q_top3'][2]} of the six kinases for ESM2+Probe+MCNN and {l['dc_top3'][0]}, {l['dc_top3'][1]} and {l['dc_top3'][2]} for DeepCoF-MCNN"]
 

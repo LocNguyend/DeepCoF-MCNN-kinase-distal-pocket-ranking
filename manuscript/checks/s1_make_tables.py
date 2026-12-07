@@ -274,9 +274,9 @@ def table_x1():
     assert set(rows) == {"single linkage", "density peaks"}
     cols = [("P2", 1), ("c0", 2), ("c1", 3), ("Q", 6), ("DC", 7)]   # P2Rank, c0, c1, ESM2+Probe+MCNN (S1), DeepCoF-MCNN (S1)
     msd = x5_digits()
-    L = ["| Method | Mean-shift | Density peaks | Single linkage |", "|---|---|---|---|"]
+    L = ["| Method | Mean-shift | Density peaks |", "|---|---|---|"]
     for m, i in cols:
-        L.append(f"| {NAME[m]} | {msd[m]} | " + " | ".join(rows[k][i].replace(" → ", " / ") for k in ("density peaks", "single linkage")) + " |")
+        L.append(f"| {NAME[m]} | {msd[m]} | " + " | ".join(rows[k][i].replace(" → ", " / ") for k in ("density peaks",)) + " |")
     return "\n".join(L)
 
 
@@ -474,7 +474,7 @@ def table_candidates():
     unk, p2 = span(UNK), span(POCKET2) - span(UNK)
     L = ["| Grouping | Method | Seed | Candidates | Highest Jaccard index of a candidate with the second pocket | Rank of that candidate | Reference pocket matched by a candidate |", "|---|---|---|---:|---:|---:|---|"]
     names = {"P2Rank": "P2Rank", "c0": NAME["c0"], "c1": NAME["c1"], "Q": "ESM2+Probe+MCNN", "DC": "DeepCoF-MCNN"}
-    for gname, src in (("Mean-shift", x5_cands()), ("Single linkage", CAND)):
+    for gname, src in (("Mean-shift", x5_cands()),):
         for key, cands in src.items():
             meth = "Q" if key.startswith("Q") else "DC" if key.startswith("DC") else key
             seed = key[-4:] if meth in ("Q", "DC") else "–"
@@ -545,9 +545,9 @@ def table_long6():
     def cand(m, c):
         v = [int(r["cand"]) / 6 for r in rows if r["construction"] == c and r["method"] == m]
         return ms(v, 1) if len(v) > 1 else f"{v[0]:.1f}"
-    L = ["| Method | Mean-shift: Top-1 | Top-3 | Top-10 | Candidates per kinase | Density peaks: Top-3 | Candidates per kinase | Single linkage: Top-3 | Candidates per kinase |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    L = ["| Method | Mean-shift: Top-1 | Top-3 | Top-10 | Candidates per kinase | Density peaks: Top-3 | Candidates per kinase |", "|---|---:|---:|---:|---:|---:|---:|"]
     for m in ("P2", "c0", "c1", "DC", "Q"):
-        L.append(f"| {NAME[m]} | {cell(m, 'ms', 'h1')} | {cell(m, 'ms', 'h3')} | {cell(m, 'ms', 'h10')} | {cand(m, 'ms')} | {cell(m, 'dp', 'h3')} | {cand(m, 'dp')} | {cell(m, 'sl', 'h3')} | {cand(m, 'sl')} |")
+        L.append(f"| {NAME[m]} | {cell(m, 'ms', 'h1')} | {cell(m, 'ms', 'h3')} | {cell(m, 'ms', 'h10')} | {cand(m, 'ms')} | {cell(m, 'dp', 'h3')} | {cand(m, 'dp')} |")
     return "\n".join(L)
 
 
@@ -602,10 +602,10 @@ def selftest():
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | +0.0062 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 |" in blocks["T4"] and "95%" not in blocks["T4"] and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
     assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 14.3 | 19.3 | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
-    assert "| DeepCoF-MCNN | 3333 / 3333 | 3333 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 | 1222 / 3333 | 2222 / 2222 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
+    assert "| DeepCoF-MCNN | 3333 / 3333 | 3333 / 3333 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 | 1222 / 3333 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 | 0001 / 0111 |" in blocks["S23"] and blocks["S22"].count("\n") == 8
     l6 = blocks["T15"].split("\n")
-    assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 | 0.167 ± 0.167 | 4.7 ± 0.3 | 0.056 ± 0.096 | 0.9 ± 0.1 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
-    s17 = blocks["S17"].split(chr(10)); assert len(s17) == 20 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17 and "| Single linkage | DeepCoF-MCNN | 2028 | 1 | 0.26 | 1 | pocket 3 (0.33) |" in s17
+    assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 | 0.167 ± 0.167 | 4.7 ± 0.3 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
+    s17 = blocks["S17"].split(chr(10)); assert len(s17) == 11 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17
     assert ms([0.1, 0.2]) == "0.150 ± 0.071" and ms([0.5], 1, False) == "0.5"
     print("selftest ok: Table 4 cells equal the server main table, d6 K1xM1 equals d7 V0 to rounding, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
 
