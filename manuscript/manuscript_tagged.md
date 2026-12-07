@@ -691,7 +691,7 @@ P2Rank, whose pockets are found by its own program, matched a reference pocket a
 DeepCoF-MCNN and the two probe-only baselines already matched at Top-1 on the structure of Boltz-2 with mean-shift (DeepCoF-MCNN in 3 of 3 seeds), so the check leaves them no room to gain. [claim:C811] [evidence:E090]
 Each cell is a hit or a miss for one kinase, and the structure is the T287D form at a resolution of 3.135 Å, so the check shows that the result for AURKA does not depend on the structure that Boltz-2 predicts and does not test the 43 kinases. [claim:C812] [evidence:E090]
 
-### 3.6 Effect of substitutions in the mutant forms of AURKA
+### 3.6 Effect of substitutions in the mutant forms and co-folding of seven ligands with AURKA
 
 In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.818, 0.765, 0.905, 0.818 and 0.869 at k = 10, 15, 20, 30 and 50, against 0.500, 0.539, 0.379, 0.446 and 0.482 between the wild types of different seeds. [claim:C813] [evidence:E085]
 The declared condition, that the first median is at least the second, was met at all five values of k with each of the three seeds as the reference, which is 15 of 15 comparisons for the 16 forms. [claim:C814] [evidence:E085]
@@ -701,7 +701,6 @@ Meeting the condition shows that a substitution moves the highest scores less th
 With the group G of every form computed from 4J8N the condition was met in 15 of 15 comparisons, both with the Boltz-2 confidence of each form kept (A) and with a constant in its place (B), and the Jaccard index between the k highest scores of the wild type under A or B and under the Boltz-2 values of G was 0.82 to 1.00 in the three seeds and at the five values of k. [claim:C818] [evidence:E090]
 One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (the comparison of ESM2+Geometry+MCNN with ESM2+MCNN in Section 3.1), the result is not read as a model that uses experimental structures better. [claim:C819] [evidence:E090,E083]
 
-### 3.7 Co-folding of seven ligands with AURKA
 
 Table 16 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket. [claim:C247] [evidence:E042,E040]
 
@@ -728,7 +727,6 @@ In Table 16 each row is one ligand in one condition: c0 is the ligand alone, and
 The three numbers of a cell are the three samples of Boltz-2: the share of the contact residues of the ligand (heavy atoms within 4.0 Å) that lie in the 14 residues of the second pocket, and the interface confidence of the sample (ipTM). [claim:C344] [evidence:E042,E040]
 The column Placed applies the rule of the Methods, a share of at least 0.5 in at least two of the three samples, so a sample with no contact residue in the second pocket does not prevent a ligand from being placed when the other two samples pass; the rule was declared for the ligand alone, and the rows with ADP are given for reference. [claim:C345] [evidence:E042,E040]
 Five of the ligands occupy the second pocket in crystal structures, tozasertib is a ligand of the ATP pocket and ibuprofen is a decoy that is not known to bind AURKA. [claim:C346] [evidence:E042,E040]
-
 Given alone, 3 of the 5 ligands of the second pocket (5DN, JRW and A5W) were placed in it, and the other two (T4O and A6H) had no contact residue in the second pocket in any of the three samples. [claim:C248] [evidence:E042,E040]
 JRW was placed by two of its three samples, and the other sample had no contact residue in the second pocket. [claim:C249] [evidence:E042,E040]
 Together with ADP, all 5 ligands of the second pocket were placed in it, with shares between 0.77 and 1.00. [claim:C250] [evidence:E042,E040]
@@ -737,7 +735,7 @@ Tozasertib, a ligand of the ATP pocket, was not placed in the second pocket in e
 Ibuprofen was placed in the second pocket in both conditions, with shares of 0.67 to 0.89 and an ipTM of 0.851 to 0.955, within the range of the ligands of the second pocket (0.654 to 0.973). [claim:C252] [evidence:E042,E040]
 A negative ligand entered the second pocket, so the check does not separate a ligand known to bind the second pocket from this decoy, which is not known to bind AURKA and was not tested for it. [claim:C253] [evidence:E042,E040]
 
-### 3.8 Independent test on six long kinases
+### 3.7 Independent test on six long kinases
 
 Table 17 gives the Top-k hit rates on the six kinases of Section 2.11, with 9 reference pockets. [claim:C820] [evidence:E087]
 
