@@ -250,6 +250,9 @@ def build():
         l = re.sub(r"\bTable (\d+)\b", lambda m: (f"Table S{int(m.group(1)) + 1}" if 5 <= int(m.group(1)) <= 7 else f"Table {int(m.group(1)) - 3}" if int(m.group(1)) >= 8 else m.group(0)), l)
         return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S1", "2": "Figure S2", "3": "Figure 1"}[m.group(1)], l)
     L = [relabel(l) if not l.startswith("@@") else l for l in L]
+    # 2026-12-08: Figure 3 (Aurora kinase A in three dimensions, drawn in pocket_ranking/figures_code/f03_aurka_structure3d_one.py) closes Section 3.5; its text is in final numbering and is not renumbered
+    j = next(i for i, l in enumerate(L) if l.startswith("### 3.") and "Effect of substitutions in the mutant forms" in l)
+    L[j:j] = [x for x in (NEW / "figure3_aurka.txt").read_text(encoding="utf-8").splitlines()] + [""]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -342,7 +345,7 @@ def selftest():
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
     assert nums == sorted(nums) == list(range(1, 15)), nums
-    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text
+    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
