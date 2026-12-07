@@ -226,14 +226,14 @@ def residue_blocks():
     out = {"T8": "\n".join(L)}
     # TC: the four comparisons of Section 2.6, difference of the printed means from ESM2+MCNN; * when larger than the larger SD of the two models
     num = lambda c: tuple(float(x) for x in c.split(" ± "))
-    L = ["| Comparison | Model | Against | Status | " + " | ".join(H5) + " |", "|---|---|---|---|---|---|---|---|"]
-    for cid, m, st in (("C1", "DeepCoF-MCNN", "declared before the runs"), ("C2", "ESM2+Pairformer+MCNN", "declared before the runs"), ("C3", "ESM2+Geometry+MCNN", "declared before the runs"), ("C4", "ESM2+Probe+MCNN", "added later, exploratory")):
+    L = ["| Model | Against | Boltz-2 groups added | Status | " + " | ".join(H5) + " |", "|---|---|---|---|---|---|---|---|"]
+    for m, gr, st in (("DeepCoF-MCNN", "S, G and Q", "declared before the runs"), ("ESM2+Pairformer+MCNN", "S", "declared before the runs"), ("ESM2+Geometry+MCNN", "G", "declared before the runs"), ("ESM2+Probe+MCNN", "Q", "added later, exploratory")):
         cells = []
         for x, y in zip(keep(six[m])[3:], keep(six["ESM2+MCNN"])[3:]):
             (ma, sa), (mb, sb) = num(x), num(y)
             d = round(ma - mb, 4)
             cells.append(("+" if d >= 0 else chr(0x2212)) + f"{abs(d):.4f}" + ("*" if abs(ma - mb) > max(sa, sb) else ""))
-        L.append(f"| {cid} | {m} | ESM2+MCNN | {st} | " + " | ".join(cells) + " |")
+        L.append(f"| {m} | ESM2+MCNN | {gr} | {st} | " + " | ".join(cells) + " |")
     out["TC"] = "\n".join(L)
     sh = md_rows("s1_shuf_2026-12-04.md", "Shuffled Boltz-2 groups", 8)
     L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + " |", "|---|---:|---|---|---|---|---|"]
@@ -461,7 +461,7 @@ def build():
 def selftest():
     blocks = build()
     t13 = blocks["T13S"]; assert t13.count(chr(10)) == 5 and "| DeepCoF-MCNN | domain clusters | 0.132 ± 0.013 | 0.264 ± 0.048 | 0.318 ± 0.075 | 0.333 ± 0.088 | 0.312 ± 0.081 | 0.059 ± 0.000 | 0.048 ± 0.041 |" in t13 and "| ESM2+Probe+MCNN | domain clusters | 0.171 ± 0.013 | 0.240 ± 0.027 | 0.333 ± 0.036 | 0.372 ± 0.040 |" in t13 and "Density" not in t13 + blocks["T4"] + blocks["T5"]
-    assert "| C1 | DeepCoF-MCNN | ESM2+MCNN | declared before the runs | +0.0581* | +0.0612* | +0.0520* | +0.0561* |" in blocks["TC"] and blocks["TC"].count(chr(10)) == 5 and chr(0x2212) + "0.0552 |" in blocks["TC"]
+    assert "| DeepCoF-MCNN | ESM2+MCNN | S, G and Q | declared before the runs | +0.0581* | +0.0612* | +0.0520* | +0.0561* |" in blocks["TC"] and blocks["TC"].count(chr(10)) == 5 and chr(0x2212) + "0.0552 |" in blocks["TC"]
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 8 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | 0.1355 ± 0.0017 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 |" in blocks["T4"] and "95%" not in blocks["T4"] and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]

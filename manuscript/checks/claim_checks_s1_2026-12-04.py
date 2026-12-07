@@ -141,7 +141,7 @@ def extra_needles():
     mlp, mcnn = sc["ESM2+MLP"], sc["ESM2+MCNN"]
     dif = [abs(a[0] - b[0]) for i, (a, b) in enumerate(zip(mcnn, mlp)) if i != 3]
     assert [c[k][1] for k in ("C1", "C2", "C3", "C4")] == [[True] * 4, [True] * 4, [True, False, False, False], [True, True, False, False]]
-    return ["C1 and C2 were each larger than the larger standard deviation of the two models in all four measures, C3 in the macro AUPR over clusters only, and C4 in the two macro AUPRs, with a negative AUROC",
+    return ["The difference from ESM2+MCNN was larger than the larger standard deviation of the two models in all four measures for DeepCoF-MCNN and ESM2+Pairformer+MCNN, in the macro AUPR over clusters only for ESM2+Geometry+MCNN, and in the two macro AUPRs for ESM2+Probe+MCNN, whose AUROC was lower",
             f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
 
 

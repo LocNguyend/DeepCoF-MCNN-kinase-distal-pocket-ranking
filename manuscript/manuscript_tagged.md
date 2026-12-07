@@ -89,7 +89,7 @@ The main model, DeepCoF-MCNN, is a network over neighbouring residues that recei
 To answer them we use the crystal structures that Kincore lists with an Allosteric ligand on a human kinase and keep the ligands that are drug-like. [claim:C616] [evidence:E082,E070]
 The single label has 984 positive and 17,699 negative residues of 44 kinases in 35 sequence clusters, and 6,990 further residues of these kinases are unknown and masked in training and in every measure. [claim:C617] [evidence:E082]
 The clusters are assigned to five folds, every protein is scored once by a model trained on other clusters, and three training seeds are run. [claim:C618] [evidence:E082]
-The three declared comparisons of residue-level scores (C1 to C3) were written before the models of this study were trained on this label and were run unchanged, and the rules for reference pockets and for matching were written before the scores were read; the grouping of residues into candidate pockets is mean-shift (Section 2.9). [claim:C619] [evidence:E082,E071,E089,E091]
+The three declared comparisons of residue-level scores (DeepCoF-MCNN, ESM2+Pairformer+MCNN and ESM2+Geometry+MCNN, each against ESM2+MCNN; Section 2.6) were written before the models of this study were trained on this label and were run unchanged, and the rules for reference pockets and for matching were written before the scores were read; the grouping of residues into candidate pockets is mean-shift (Section 2.9). [claim:C619] [evidence:E082,E071,E089,E091]
 The rule for the second question concerns AURKA only and is declared in the Methods. [claim:C620] [evidence:E035]
 Six kinases that are too long to be run as whole sequences and are not linked to any of the 44 form a separate independent test of the pocket ranking (Section 2.11). [claim:C621] [evidence:E087,E088]
 At the residue level we also place two published predictors of ligand-binding residues, the fine-tuned ESM-2 of the two studies above (LBS-pLM) and P2Rank, next to DeepCoF-MCNN as an exploratory comparison. [claim:C622] [evidence:E044]
@@ -322,7 +322,7 @@ The micro scores pool the scores of five models, one per fold, whose scales may 
 The random level of a measure is its mean over 200 draws, in each of which every scored residue of the 44 proteins receives a score drawn uniformly at random, with seed 2026. [claim:C192] [evidence:E019,E029]
 The figures show the ROC curve and the precision–recall curve of the pooled out-of-fold scores, written at fixed false-positive rates and fixed recall levels, and the curve of a model with three seeds is the mean of its three curves at the same points. [claim:C315] [evidence:E045]
 At the residue level no interval is computed and no test is run: models are compared by placing their scores side by side, and the spread between training runs is shown as the standard deviation over three seeds, which are too few to give an interval. [claim:C100] [evidence:E005,E029]
-Three comparisons of residue-level scores were declared before the runs, when the ranking of residues by the models was one of the questions of this study, in this order: DeepCoF-MCNN against ESM2+MCNN (C1), and ESM2+Pairformer+MCNN and ESM2+Geometry+MCNN each against ESM2+MCNN (C2 and C3); they are reported with the six models in the Results (Table 5). A fourth comparison, ESM2+Probe+MCNN against ESM2+MCNN (C4), was added after the residue-level controls had shown that group Q matters (Section 3.2), so it is exploratory and is reported beside the declared ones. [claim:C101] [evidence:E005,E028]
+Four comparisons of residue-level scores are made, each of a model against ESM2+MCNN, the same network with no Boltz-2 group, so that each model differs from it by its Boltz-2 groups only. Three were declared before the runs, when the ranking of residues by the models was one of the questions of this study, in this order: DeepCoF-MCNN against ESM2+MCNN (the three groups S, G and Q added), ESM2+Pairformer+MCNN against ESM2+MCNN (group S added) and ESM2+Geometry+MCNN against ESM2+MCNN (group G added). The fourth, ESM2+Probe+MCNN against ESM2+MCNN (group Q added), was added after the residue-level controls had shown that group Q matters (Section 3.2), so it is exploratory and is reported beside the declared ones. For each comparison the difference of the means of the four test measures is given in the Results (Table 5). [claim:C101] [evidence:E005,E028]
 The ranking by ESM2+MLP is set next to the random level of each measure, and no comparison is declared for it. [claim:C102] [evidence:E005,E035]
 The question about AURKA is answered by the rule for AURKA, which was written before the scores of AURKA were read. [claim:C209] [evidence:E005,E035]
 Every other comparison is exploratory, and no adjustment for the number of comparisons is made because no test is run. [claim:C210] [evidence:E005,E035]
@@ -455,19 +455,19 @@ In Table 4 DeepCoF-MCNN had the highest value in four of the five columns, with 
 The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. [claim:C731] [evidence:E083]
 The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. [claim:C732] [evidence:E083]
 
-Table 5 gives, in the four test measures, the differences from ESM2+MCNN of the three comparisons declared before the runs, C1 to C3, and of the comparison C4 that was added later (Section 2.6); an asterisk marks a difference larger than the larger standard deviation of the two models. [claim:C733] [evidence:E083]
+Table 5 gives, in the four test measures, the differences from ESM2+MCNN of the three comparisons declared before the runs and of the comparison that was added later (Section 2.6); an asterisk marks a difference larger than the larger standard deviation of the two models. [claim:C733] [evidence:E083]
 
-**Table 5. Differences of the test measures from ESM2+MCNN in the four comparisons of Section 2.6, C1 to C3 declared before the runs and C4 added after the residue-level controls and exploratory (difference of the means over three training seeds; * the difference is larger than the larger standard deviation of the two models)**
+**Table 5. Differences of the test measures of four models from ESM2+MCNN, the comparisons of Section 2.6 (difference of the means over three training seeds; * the difference is larger than the larger standard deviation of the two models)**
 
-| Comparison | Model | Against | Status | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
+| Model | Against | Boltz-2 groups added | Status | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC |
 |---|---|---|---|---|---|---|---|
-| C1 | DeepCoF-MCNN | ESM2+MCNN | declared before the runs | +0.0581* | +0.0612* | +0.0520* | +0.0561* |
-| C2 | ESM2+Pairformer+MCNN | ESM2+MCNN | declared before the runs | +0.0392* | +0.0353* | +0.0367* | +0.0936* |
-| C3 | ESM2+Geometry+MCNN | ESM2+MCNN | declared before the runs | +0.0058* | +0.0035 | +0.0029 | +0.0327 |
-| C4 | ESM2+Probe+MCNN | ESM2+MCNN | added later, exploratory | +0.0365* | +0.0383* | +0.0063 | −0.0552 |
+| DeepCoF-MCNN | ESM2+MCNN | S, G and Q | declared before the runs | +0.0581* | +0.0612* | +0.0520* | +0.0561* |
+| ESM2+Pairformer+MCNN | ESM2+MCNN | S | declared before the runs | +0.0392* | +0.0353* | +0.0367* | +0.0936* |
+| ESM2+Geometry+MCNN | ESM2+MCNN | G | declared before the runs | +0.0058* | +0.0035 | +0.0029 | +0.0327 |
+| ESM2+Probe+MCNN | ESM2+MCNN | Q | added later, exploratory | +0.0365* | +0.0383* | +0.0063 | −0.0552 |
 
-C1 and C2 were each larger than the larger standard deviation of the two models in all four measures, C3 in the macro AUPR over clusters only, and C4 in the two macro AUPRs, with a negative AUROC. [claim:C734] [evidence:E083]
-The fourth comparison, C4, was added after the residue-level controls and is exploratory. [claim:C735] [evidence:E083]
+The difference from ESM2+MCNN was larger than the larger standard deviation of the two models in all four measures for DeepCoF-MCNN and ESM2+Pairformer+MCNN, in the macro AUPR over clusters only for ESM2+Geometry+MCNN, and in the two macro AUPRs for ESM2+Probe+MCNN, whose AUROC was lower. [claim:C734] [evidence:E083]
+The comparison of ESM2+Probe+MCNN with ESM2+MCNN was added after the residue-level controls and is exploratory. [claim:C735] [evidence:E083]
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). [claim:C736] [evidence:E083]
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. [claim:C737] [evidence:E083]
 
@@ -730,7 +730,7 @@ For the 16 mutant forms in seed 2026, the Jaccard index with the wild type range
 The form with seven substitutions is the only form with a substituted residue in the second pocket (position 203), so the forms do not allow a comparison of substitutions inside and outside the pocket. [claim:C818] [evidence:E085,E035]
 Meeting the condition shows that a substitution moves the highest scores less than a change of the training seed does, and it does not show that the scores are right: a model that ignored the substitutions would meet it too. [claim:C819] [evidence:E085]
 With the group G of every form computed from 4J8N the condition was met in 15 of 15 comparisons, both with the Boltz-2 confidence of each form kept (A) and with a constant in its place (B), and the Jaccard index between the k highest scores of the wild type under A or B and under the Boltz-2 values of G was 0.82 to 1.00 in the three seeds and at the five values of k. [claim:C820] [evidence:E090]
-One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (C3 in Section 3.1), the result is not read as a model that uses experimental structures better. [claim:C821] [evidence:E090,E083]
+One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (the comparison of ESM2+Geometry+MCNN with ESM2+MCNN in Section 3.4), the result is not read as a model that uses experimental structures better. [claim:C821] [evidence:E090,E083]
 
 ### 3.7 Co-folding of seven ligands with AURKA
 
