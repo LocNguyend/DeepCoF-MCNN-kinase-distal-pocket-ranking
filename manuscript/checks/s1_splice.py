@@ -221,6 +221,8 @@ def build():
     sub(L, "The condition with ADP did largely what it was meant to do", [("The condition with ADP did largely", "Group Q is built in two conditions, with the fragment alone and with ADP, and the condition with ADP, like the probe-only baseline with ADP, assumes that the ADP occupies the ATP pocket, so this was checked with the rule of Section 2.4. The condition with ADP did largely")], changed)
     # 2026-12-07: the paragraph on the ADP condition joins the paragraph before it in Section 3.4
     i = ix(L, "Group Q is built in two conditions"); assert L[i - 1] == "", L[i - 1]; del L[i - 1]
+    # 2026-12-07: the first paragraph of Section 3.5 and the one that introduces Table 14 become one
+    i = ix(L, "Table 14 gives, for each of the three seeds"); assert L[i - 1] == "" == L[i - 2], L[i - 2:i]; del L[i - 2:i]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
