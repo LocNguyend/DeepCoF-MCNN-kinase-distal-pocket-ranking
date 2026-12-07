@@ -384,7 +384,7 @@ The probe-only baseline uses no neural network: the score of a residue is the la
 A candidate matches a reference pocket when the Jaccard index of their residues, after the unknown residues are removed from both, is at least 0.25; the candidate that best matches the ATP core at this threshold, if one does, is removed before the ranks are counted, candidates that hold only unknown residues are removed in the same step, and each candidate and each reference pocket is matched at most once. [claim:C701] [evidence:E071]
 The Top-k hit rate is the share of the 43 kinases in which at least one reference pocket of T1 to T3 is matched among the k highest-ranked candidates; Top-3 is the main value, Top-1, Top-5 and Top-10 are given beside it, and each stratum is also scored over the kinases that have a reference pocket in it. [claim:C702] [evidence:E071]
 For a method with one run a 95% interval comes from 1,000 resamples of the sequence clusters (seed 2026), and for the models of this study the mean and standard deviation over the three training seeds are given; no test is run. [claim:C703] [evidence:E071]
-σ = 4 Å and τ = 0.3 were set on the 43 kinases and the 114 reference pockets that are reported, with no held-out set, and a grid of σ from 3 to 6 Å with hard assignment or τ = 0.3 shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S7); mean-shift was run on both the sequence-cluster and the domain-cluster split, in the comparison of the two splits in Section 3.4. [claim:C704] [evidence:E089,E091]
+σ = 4 Å and τ = 0.3 were set on the 43 kinases and the 114 reference pockets that are reported, with no held-out set, and a grid of σ from 3 to 6 Å with hard assignment or τ = 0.3 shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S1); mean-shift was run on both the sequence-cluster and the domain-cluster split, in the comparison of the two splits in Section 3.4. [claim:C704] [evidence:E089,E091]
 DeepCoF-MCNN is the model of this analysis; its scores from the domain-cluster folds, and those of ESM2+Probe+MCNN (below), go through the same rules in the comparison of the two splits in Section 3.4, and every other pocket result uses the sequence-cluster folds. [claim:C705] [evidence:E072,E082]
 ESM2+Probe+MCNN, which receives the group Q alone, was added as a comparison after the residue-level controls had shown that group Q matters (shuffling it cost the largest part of the gain of the main model in the macro AUPR over clusters, Section 3.2); it goes through the same rules, its pocket results are exploratory, and neither model is said to rank pockets better than the other. [claim:C706] [evidence:E082,E072]
 As a check on the use of a predicted structure, the pockets of AURKA were also built on the experimental structure 4J8N (chain A, 3.135 Å, no ligand and no polymer partner; it was the only entry of AURKA for which the RCSB listed no non-polymer group other than water on 2026-12-06, and it carries Asp at position 287, so it is the T287D form and not the wild type). [claim:C707] [evidence:E090]
@@ -437,7 +437,7 @@ The random level, the mean of 200 draws of uniform random scores, was 0.0559 in 
 ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). [claim:C729] [evidence:E083]
 With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels. [claim:C730] [evidence:E083]
 
-The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds, given in Supplementary Tables S6 to S8 and Figures S1 to S3. [claim:C731] [evidence:E083,E038]
+The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of windows (2,4,8; 4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64; 8,16,32; 16,32,64) at the block width of 1,280, and four of them (4,8; 4,8,16; 4,8,16,32; 4,8,16,32,64) also at the widths 64, 128 and 256, each trained on the same five folds with the same three seeds and recipe, which makes 57 trained runs of five folds, given in Supplementary Tables S6 to S8 and Figures S2 to S4. [claim:C731] [evidence:E083,E038]
 A rule fixed before the comparison decides whether a setting replaces the default: its mean validation AUPR must exceed that of the default by more than the standard deviation of the default over the seeds; the main model was fixed before any model was trained and keeps the windows 4, 8 and 16, so the rule is a check of this choice. [claim:C732] [evidence:E083,E038]
 The default, the windows 4, 8 and 16 at the width of 1,280, had a validation AUPR of 0.1161 ± 0.0043 over the seeds. [claim:C733] [evidence:E083,E038]
 The rule uses the validation AUPR alone; the test columns are given so that the reader can see them. [claim:C734] [evidence:E038]
@@ -483,7 +483,7 @@ Table 6 gives four measures for DeepCoF-MCNN, ESM2+Probe+MCNN and the two publis
 | LBS-pLM (published) | 1 | 0.0708 | 0.1002 | 0.0782 | 0.6403 | 0.0485 to 0.0969 | −0.0746 (−0.1093 to −0.0416) |
 | P2Rank (published, probability) | 1 | 0.0781 | 0.1144 | 0.0691 | 0.5867 | 0.0550 to 0.1031 | −0.0674 (−0.1039 to −0.0360) |
 
-Figure S8 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. [claim:C749] [evidence:E083,E080]
+Figure S5 shows the curves of the four models: the ROC curve of DeepCoF-MCNN was above the curves of both published models at 17 of the 18 inner false-positive rates of the grid and its precision–recall curve at 17 of the 18 recall levels, and the curves of ESM2+Probe+MCNN were above both at 10 of 18 and 10 of 18. [claim:C749] [evidence:E083,E080]
 Each published model was run once, because it was not trained here and no training seed applies to it, and the scores of LBS-pLM are not out of fold for the proteins that are in its lists (Methods). [claim:C750] [evidence:E044]
 The macro AUPR over clusters was 0.0708 for LBS-pLM and 0.0781 for P2Rank, against 0.1455 ± 0.0083 for DeepCoF-MCNN and a random level of 0.0559. [claim:C751] [evidence:E083]
 The micro AUPR was 0.0782 for LBS-pLM and 0.0691 for P2Rank, against 0.1310 ± 0.0199 for DeepCoF-MCNN and a random level of 0.0532, and the AUROC was 0.6403 and 0.5867, against 0.6776 ± 0.0415 and a random level of 0.4998. [claim:C752] [evidence:E083]
@@ -566,7 +566,7 @@ In the stratum T3 the Top-3 hit rate was 0.048 and 0.095 on the domain-cluster f
 The change of split therefore did not move the hit rates of the two models in one direction, and no test is run. [claim:C785] [evidence:E084,E091]
 Group Q is built in two conditions, with the fragment alone and with ADP, and the condition with ADP, like the probe-only baseline with ADP, assumes that the ADP occupies the ATP pocket, so this was checked with the rule of Section 2.4. The condition with ADP did largely what it was meant to do: in the probe runs of the 44 proteins the ADP occupied the ATP core in 124 of the 132 runs (123 of 129 for the 43 kinases of the pocket analysis), in 126 at a share of 0.3 and in 108 at 0.7, with a median share of 0.93 and a median coverage of the core of 0.74, and in 41 of the 44 proteins it did so with at least two of the three fragments. [claim:C556] [evidence:E077]
 The eight runs below a share of 0.5 lie in four proteins, with the UniProt accessions O60674, Q8NB16, Q9UK32 and Q9HCP0. [claim:C557] [evidence:E077]
-The ADP did not keep the fragments away from its neighbourhood: a fragment came within 4.0 Å of the ADP in 150 of the 396 samples and in at least one sample of 74 of the 132 runs, and the contact of the fragment with the ATP core was lower with ADP than without it in 89 of the 132 pairs, by a median of 0.11 (Supplementary Table S2 and Figure S6). [claim:C558] [evidence:E077]
+The ADP did not keep the fragments away from its neighbourhood: a fragment came within 4.0 Å of the ADP in 150 of the 396 samples and in at least one sample of 74 of the 132 runs, and the contact of the fragment with the ATP core was lower with ADP than without it in 89 of the 132 pairs, by a median of 0.11 (Supplementary Tables S2A and S2B and Figure S6). [claim:C558] [evidence:E077]
 The ATP pocket is therefore occupied in most runs of the condition with ADP but not blocked, and the probe-only baseline with ADP is read as a baseline with that pocket largely occupied. [claim:C559] [evidence:E077]
 
 ### 3.5 Reproducibility controls and scores of the second-pocket residues in Aurora kinase A
@@ -634,7 +634,7 @@ Figure 3 shows the six reference pockets of AURKA and the three highest-ranked c
 
 ### 3.6 Effect of substitutions in the mutant forms and co-folding of seven ligands with AURKA
 
-In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.818, 0.765, 0.905, 0.818 and 0.869 at k = 10, 15, 20, 30 and 50, against 0.500, 0.539, 0.379, 0.446 and 0.482 between the wild types of different seeds (Figure S5 shows the 16 forms). [claim:C811] [evidence:E085]
+In seed 2026, the reference, the median Jaccard index between the k highest scores of a mutant form and of the wild type was 0.818, 0.765, 0.905, 0.818 and 0.869 at k = 10, 15, 20, 30 and 50, against 0.500, 0.539, 0.379, 0.446 and 0.482 between the wild types of different seeds (Figure S7 shows the 16 forms). [claim:C811] [evidence:E085]
 The declared condition, that the first median is at least the second, was met at all five values of k with each of the three seeds as the reference, which is 15 of 15 comparisons for the 16 forms. [claim:C812] [evidence:E085]
 For the 16 mutant forms in seed 2026, the Jaccard index with the wild type ranged from 0.54 to 1.00 at k = 10, from 0.82 to 1.00 at k = 20 and from 0.72 to 0.92 at k = 50, and the 20 highest scores held 6 to 8 residues of the second pocket (7 for the wild type). [claim:C813] [evidence:E085]
 The form with seven substitutions is the only form with a substituted residue in the second pocket (position 203), so the forms do not allow a comparison of substitutions inside and outside the pocket. [claim:C814] [evidence:E085,E035]
@@ -643,7 +643,7 @@ With the group G of every form computed from 4J8N the condition was met in 15 of
 One structure, with Asp at position 287, gives the coordinates of every form, 10 of the 258 scored residues have none, and the groups S and Q still come from Boltz-2, so this is not a run with the structure of each form; since the group G added 0.0058 to the macro AUPR over clusters (the comparison of ESM2+Geometry+MCNN with ESM2+MCNN in Section 3.1), the result is not read as a model that uses experimental structures better. [claim:C817] [evidence:E090,E083]
 
 
-Table 13 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket, and Figure S4 draws the same numbers. [claim:C247] [evidence:E042,E040]
+Table 13 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket, and Figure S8 draws the same numbers. [claim:C247] [evidence:E042,E040]
 
 **Table 13. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
 
@@ -859,15 +859,23 @@ The candidates of the methods are those of the run of mean-shift on AURKA, and t
 | Mean-shift | DeepCoF-MCNN | 2027 | 5 | 0.14 | 1 | pocket 3 (candidate 1, 0.50); pocket 5 (candidate 3, 0.39) |
 | Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |
 
-## Supplementary Table S2. The ADP of the condition with ADP
+## Supplementary Tables S2A and S2B. The ADP of the condition with ADP
 
-**Table S2. Whether the ADP of the condition with ADP sat in the ATP pocket, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
+**Table S2A. Whether the ADP of the condition with ADP sat in the ATP core, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
 
-| Set | Runs or samples | ADP in the ATP core, share ≥ 0.5 | at 0.3 | at 0.7 | Proteins with ≥ 2 of 3 fragments | Median share | Median coverage of the core | Fragment within 4 Å of ADP (samples) | Pairs with lower core contact with ADP | Median difference |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Probe runs, 44 proteins | 132 | 124 | 126 | 108 | 41 of 44 | 0.93 | 0.74 | 150 of 396 | 89 of 132 | -0.11 |
-| Probe runs, 43 kinases of the pocket analysis | 129 | 123 | 125 | 107 | 41 of 43 | 0.93 | 0.74 | 146 of 387 | 89 of 129 | -0.13 |
-| Co-folding of AURKA with seven ligands, condition c1 | 21 | 19 | 19 | 18 | – | 0.93 | 0.79 | ligand within 4 Å of ADP: 1 of 21 | – | – |
+| Set | Runs or samples | Share ≥ 0.3 | Share ≥ 0.5 | Share ≥ 0.7 | Median share |
+|---|---:|---:|---:|---:|---:|
+| Probe runs, 44 proteins | 132 | 126 | 124 | 108 | 0.93 |
+| Probe runs, 43 kinases of the pocket analysis | 129 | 125 | 123 | 107 | 0.93 |
+| Co-folding of AURKA with seven ligands, condition c1 | 21 | 19 | 19 | 18 | 0.93 |
+
+**Table S2B. Coverage of the ATP core, and contact of the fragments and of the ligands with the ADP, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
+
+| Set | Proteins with ≥ 2 of 3 fragments | Median coverage of the core | Fragment within 4 Å of ADP (samples) | Pairs with lower core contact with ADP | Median difference |
+|---|---:|---:|---:|---:|---:|
+| Probe runs, 44 proteins | 41 of 44 | 0.74 | 150 of 396 | 89 of 132 | -0.11 |
+| Probe runs, 43 kinases of the pocket analysis | 41 of 43 | 0.74 | 146 of 387 | 89 of 129 | -0.13 |
+| Co-folding of AURKA with seven ligands, condition c1 | – | 0.79 | ligand within 4 Å of ADP: 1 of 21 | – | – |
 
 
 ## Supplementary Tables S3 to S5. Coverage, AURKA on an experimental structure and mean-shift in detail
@@ -887,30 +895,39 @@ No test is run. [claim:C891] [evidence:E078]
 | DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |
 | ESM2+Probe+MCNN | sequence clusters | 10.0 | 16.0 |
 
-**Table S4. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift: for each method four digits, the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models; the left value of each cell is on the structure of Boltz-2 and the right value on 4J8N**
+**Table S4. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift: the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models**
 
-| Method | Hits (Top-1, Top-3, Top-5, Top-10): Boltz-2 structure / 4J8N |
-|---|---|
-| P2Rank | 0001 / 0111 |
-| Probe-only, fragments alone (c0) | 1111 / 1111 |
-| Probe-only, with ADP (c1) | 1111 / 1111 |
-| ESM2+Probe+MCNN | 2333 / 3333 |
-| DeepCoF-MCNN | 3333 / 3333 |
+| Method | Structure | Top-1 | Top-3 | Top-5 | Top-10 |
+|---|---|---|---|---|---|
+| P2Rank | Boltz-2 | 0 | 0 | 0 | 1 |
+| P2Rank | 4J8N | 0 | 1 | 1 | 1 |
+| Probe-only, fragments alone (c0) | Boltz-2 | 1 | 1 | 1 | 1 |
+| Probe-only, fragments alone (c0) | 4J8N | 1 | 1 | 1 | 1 |
+| Probe-only, with ADP (c1) | Boltz-2 | 1 | 1 | 1 | 1 |
+| Probe-only, with ADP (c1) | 4J8N | 1 | 1 | 1 | 1 |
+| ESM2+Probe+MCNN | Boltz-2 | 2 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| ESM2+Probe+MCNN | 4J8N | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| DeepCoF-MCNN | Boltz-2 | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| DeepCoF-MCNN | 4J8N | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 **Table S5. Top-3 and Top-10 hit rates of DeepCoF-MCNN and ESM2+Probe+MCNN with candidates built by mean-shift at widths σ of 3 to 6 Å, with hard assignment or with τ = 0.3 (mean over three training seeds, sequence-cluster split)**
 
-|  | σ = 3 Å, hard | σ = 3 Å, τ = 0.3 | σ = 4 Å, hard | σ = 4 Å, τ = 0.3 | σ = 5 Å, hard | σ = 5 Å, τ = 0.3 | σ = 6 Å, hard | σ = 6 Å, τ = 0.3 |
-|---|---|---|---|---|---|---|---|---|
-| DeepCoF-MCNN Top-3 | 0.256 | 0.271 | 0.310 | 0.326 | 0.287 | 0.279 | 0.186 | 0.163 |
-| DeepCoF-MCNN Top-10 | 0.341 | 0.380 | 0.395 | 0.403 | 0.310 | 0.318 | 0.202 | 0.178 |
-| ESM2+Probe+MCNN Top-3 | 0.178 | 0.186 | 0.209 | 0.202 | 0.186 | 0.194 | 0.163 | 0.171 |
-| ESM2+Probe+MCNN Top-10 | 0.287 | 0.302 | 0.318 | 0.326 | 0.209 | 0.217 | 0.163 | 0.171 |
+| Setting | DeepCoF-MCNN Top-3 | DeepCoF-MCNN Top-10 | ESM2+Probe+MCNN Top-3 | ESM2+Probe+MCNN Top-10 |
+|---|---|---|---|---|
+| σ = 3 Å, hard | 0.256 | 0.341 | 0.178 | 0.287 |
+| σ = 3 Å, τ = 0.3 | 0.271 | 0.380 | 0.186 | 0.302 |
+| σ = 4 Å, hard | 0.310 | 0.395 | 0.209 | 0.318 |
+| σ = 4 Å, τ = 0.3 | 0.326 | 0.403 | 0.202 | 0.326 |
+| σ = 5 Å, hard | 0.287 | 0.310 | 0.186 | 0.209 |
+| σ = 5 Å, τ = 0.3 | 0.279 | 0.318 | 0.194 | 0.217 |
+| σ = 6 Å, hard | 0.186 | 0.202 | 0.163 | 0.163 |
+| σ = 6 Å, τ = 0.3 | 0.163 | 0.178 | 0.171 | 0.171 |
 
 ## Supplementary Tables S6 to S8. Windows and block widths of the multi-scale block
 
-Supplementary Tables S6 to S8 and Figures S1 to S3 give the 19 settings of the multi-scale block of DeepCoF-MCNN that the rule of Section 3.4 compares: seven sets of windows at the block width of 1,280 and four sets of windows at four widths. [claim:C892] [evidence:E083,E038]
+Supplementary Tables S6 to S8 and Figures S2 to S4 give the 19 settings of the multi-scale block of DeepCoF-MCNN that the rule of Section 3.4 compares: seven sets of windows at the block width of 1,280 and four sets of windows at four widths. [claim:C892] [evidence:E083,E038]
 
-The windows are compared in Table S6 and Figure S1, the block widths in Table S7 and Figure S2, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table S8. [claim:C893] [evidence:E083,E038]
+The windows are compared in Table S6 and Figure S2, the block widths in Table S7 and Figure S3, and the twelve settings at the smaller widths together with the four sets of windows that were run at every width in Table S8. [claim:C893] [evidence:E083,E038]
 Table S6 gives the seven sets of windows at the block width of 1,280, each row being one set of windows, a window being the number of consecutive residues that one convolution of the block reads, so that the set 4, 8, 16 holds three convolutions that read 4, 8 and 16 residues, and the width of 1,280 being the width of the ESM-2 embedding. [claim:C894] [evidence:E083]
 
 **Table S6. Seven sets of windows of the multi-scale block of DeepCoF-MCNN at the block width of 1,280, evaluated by validation AUPR and the four test measures of Table 4 (mean ± standard deviation over three training seeds)**
@@ -927,11 +944,7 @@ Table S6 gives the seven sets of windows at the block width of 1,280, each row b
 
 The validation AUPR of the seven rows ranged from 0.1153 to 0.1224, the highest being the windows 4, 8 and the default having 0.1161 ± 0.0043, a gain of 0.0062 against the standard deviation of 0.0043 of the default. [claim:C895] [evidence:E083,E038]
 In the test columns the windows 4, 8 were below the default in the four measures, the macro AUPR over clusters of the seven rows ranged from 0.1350 to 0.1455, and the highest was that of the default, 0.1455 ± 0.0083. [claim:C896] [evidence:E083]
-Figure S1 shows the curves behind the AUROC and the micro AUPR of Table S6: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C897] [evidence:E083]
-
-![Figure S1](figures/figure1_mcnn_windows.png)
-
-**Figure S1. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table S6 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one set differs between its highest and lowest seed by 0.041 to 0.183 across the seven sets)**
+Figure S2 shows the curves behind the AUROC and the micro AUPR of Table S6: at a recall of 0.005 the precision of the seven sets ranged from 0.4338 to 0.7778, the lowest being that of the default, at a recall of 0.10 from 0.2021 to 0.2439, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.4062 to 0.4641. [claim:C897] [evidence:E083]
 
 Table S7 gives the four block widths at the default windows 4, 8 and 16, a width being the number of numbers that the block keeps for each residue, so that a width of 1,280 keeps the width of the ESM-2 embedding and a smaller width reads the embedding through a narrower block. [claim:C898] [evidence:E083]
 A smaller width first maps the 1,280 numbers of the embedding to that width with a linear layer, which adds 1,281 parameters for each unit of width and is absent at the width of 1,280, so the width of 256 has more parameters (400,067) than the width of 1,280 (250,307). [claim:C899] [evidence:E083,E066]
@@ -946,12 +959,8 @@ A smaller width first maps the 1,280 numbers of the embedding to that width with
 | 1,280 (default) | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 |
 
 The width of 1,280 had the highest validation AUPR (0.1161 ± 0.0043 against 0.0828 to 0.0862) and the highest macro AUPR over clusters (0.1455 ± 0.0083 against 0.1031 to 0.1116), and the AUROC of the width 256 was 0.5299 ± 0.0558 against 0.6776 ± 0.0415 at the width 1,280. [claim:C900] [evidence:E083]
-Figure S2 shows the curves behind the AUROC and the micro AUPR of Table S7: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C901] [evidence:E083]
+Figure S3 shows the curves behind the AUROC and the micro AUPR of Table S7: at a recall of 0.005 the precision of the four widths ranged from 0.1350 to 0.4338, at a recall of 0.10 from 0.1049 to 0.2374, and at a false-positive rate of 0.2 the true-positive rate ranged from 0.2822 to 0.4461, the highest value of each being that of the width 1,280. [claim:C901] [evidence:E083]
 Table S8 gives the validation AUPR and the macro AUPR over clusters of the four sets of windows that were run at every width, each row being one set of windows and each column one block width; the columns of the width 1,280 hold the values of four rows of Table S6. [claim:C902] [evidence:E083]
-
-![Figure S2](figures/figure2_mcnn_width.png)
-
-**Figure S2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table S7 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one width differs between its highest and lowest seed by 0.078 to 0.184)**
 
 **Table S8. Validation AUPR and macro AUPR over clusters of four block widths for each of the four sets of windows that were run at every width (mean ± standard deviation over three training seeds)**
 
@@ -964,31 +973,38 @@ Table S8 gives the validation AUPR and the macro AUPR over clusters of the four 
 
 In each of the four sets of windows the width of 1,280 had the highest validation AUPR and the highest macro AUPR over clusters, and the four validation AUPRs at that width (0.1153 to 0.1224) were above the twelve values at the widths 64, 128 and 256 (0.0812 to 0.0917), as were the macro AUPRs over clusters (0.1355 to 0.1455 against 0.1002 to 0.1116). [claim:C903] [evidence:E083,E038]
 
-## Supplementary Figures S3 to S8. Drawings and curves of the analyses of the main text
+## Supplementary Figures S1 to S8. Drawings and curves of the analyses of the main text
 
-Figures S3 to S8 belong to the analyses of the main text: the 19 settings of the multi-scale block (S3), the co-folding of seven ligands with Aurora kinase A (S4), the mutant forms of Aurora kinase A (S5), the ADP in the ATP core (S6), the sensitivity of the pocket candidates to the width of mean-shift (S7) and the curves of the models on the 44 proteins (S8).
+Figures S1 to S8 belong to the analyses of the main text: the sensitivity of the pocket candidates to the width of mean-shift (S1), the curves of the seven sets of windows (S2) and of the four block widths (S3) and the 19 settings of the multi-scale block (S4), the curves of the models on the 44 proteins (S5), the ADP in the ATP core (S6), the mutant forms of Aurora kinase A (S7) and the co-folding of seven ligands with Aurora kinase A (S8).
 
-![Figure S3](figures/figure_s3_mcnn_settings.png)
+![Figure S1](figures/figure_s1_meanshift_sensitivity.png)
 
-**Figure S3. The 19 settings of the multi-scale block of DeepCoF-MCNN.** (A) Validation AUPR (mean of the five folds) of each of the three training seeds (dots) and their mean (bar). (B) Macro AUPR over clusters on the test folds, mean ± standard deviation over the three seeds (n − 1; the single-seed test values were not stored). The upper group is the seven sets of windows at 1,280 filters (Table S6) and the lower group is four sets of windows at the widths of 64, 128 and 256 filters (Tables S7 and S8; the width of 1,280 of these four sets is in the upper group). The dashed line is the default setting (windows 4, 8 and 16, 1,280 filters); the setting with the highest validation AUPR was the windows 4 and 8 at 1,280 filters.
+**Figure S1. Sensitivity of the pocket candidates to the width σ of mean-shift.** Top-3 (A) and Top-10 (B) hit rate of DeepCoF-MCNN and ESM2+Probe+MCNN on 43 kinases and 114 reference pockets (mean over three training seeds, sequence-cluster split), with hard assignment or with τ = 0.3 at σ = 3, 4, 5 and 6 Å (Table S5). The frame marks the setting of the analysis. Colour is the hue of the model, darker for higher, on the same scale in both panels.
 
-![Figure S4](figures/figure_s4_cofold_aurka.png)
+![Figure S2](figures/figure1_mcnn_windows.png)
 
-**Figure S4. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket. (B) ipTM. (C) Whether the rule written before the run places the ligand in the second pocket (a share of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both.
+**Figure S2. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the seven sets of windows of Table S6 on the 44 proteins (mean of the curves of three training seeds; the seven sets differ in colour and in line style; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one set differs between its highest and lowest seed by 0.041 to 0.183 across the seven sets)**
 
-![Figure S5](figures/figure_s5_aurka_mutants.png)
+![Figure S3](figures/figure2_mcnn_width.png)
 
-**Figure S5. Jaccard index between the highest scores of the 16 mutant forms of AURKA and of the wild type.** Seed 2026; condition with the group G of each form from its Boltz-2 apo structure. One dot is one form, for the k = 10, 20 and 50 highest scores; the solid line is the median of the 16 forms and the dashed line the median Jaccard index between wild types of different seeds (Section 3.6). The right column is the number of residues of the second pocket among the 20 highest scores (7 for the wild type). The form in bold is the only form with a substituted residue in the second pocket; the name of its seven substitutions is K124A, Q154N, A203S, R251K, T287A, T288A and E336D. The Jaccard index of the wild type with itself is 1 by definition and is not drawn.
+**Figure S3. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of the four block widths of Table S7 on the 44 proteins (mean of the curves of three training seeds; grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds of one width differs between its highest and lowest seed by 0.078 to 0.184)**
+
+![Figure S4](figures/figure_s4_mcnn_settings.png)
+
+**Figure S4. The 19 settings of the multi-scale block of DeepCoF-MCNN.** (A) Validation AUPR (mean of the five folds) of each of the three training seeds (dots) and their mean (bar). (B) Macro AUPR over clusters on the test folds, mean ± standard deviation over the three seeds (n − 1; the single-seed test values were not stored). The upper group is the seven sets of windows at 1,280 filters (Table S6) and the lower group is four sets of windows at the widths of 64, 128 and 256 filters (Tables S7 and S8; the width of 1,280 of these four sets is in the upper group). The dashed line is the default setting (windows 4, 8 and 16, 1,280 filters); the setting with the highest validation AUPR was the windows 4 and 8 at 1,280 filters.
+
+![Figure S5](figures/figure3_curves_44.png)
+
+**Figure S5. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds was 0.647, 0.661 and 0.725 for DeepCoF-MCNN and 0.501, 0.600 and 0.598 for ESM2+Probe+MCNN)**
 
 ![Figure S6](figures/figure_s6_adp_atp_core.png)
 
-**Figure S6. Share of the footprint of the ADP that lies in the ATP core in the probe runs of the condition with ADP.** One run is one protein and one probe fragment (44 proteins, 3 fragments, 132 runs); the footprint of the ADP is the residues that touch it in at least two of three samples. Dashed lines are the thresholds 0.3, 0.5 and 0.7 with the number of runs at or above them, and the solid line is the median (Table S2).
+**Figure S6. Share of the footprint of the ADP that lies in the ATP core in the probe runs of the condition with ADP.** One run is one protein and one probe fragment (44 proteins, 3 fragments, 132 runs); the footprint of the ADP is the residues that touch it in at least two of three samples. Dashed lines are the thresholds 0.3, 0.5 and 0.7 with the number of runs at or above them, and the solid line is the median (Table S2A).
 
-![Figure S7](figures/figure_s7_meanshift_sensitivity.png)
+![Figure S7](figures/figure_s7_aurka_mutants.png)
 
-**Figure S7. Sensitivity of the pocket candidates to the width σ of mean-shift.** Top-3 (A) and Top-10 (B) hit rate of DeepCoF-MCNN and ESM2+Probe+MCNN on 43 kinases and 114 reference pockets (mean over three training seeds, sequence-cluster split), with hard assignment or with τ = 0.3 at σ = 3, 4, 5 and 6 Å (Table S5). The frame marks the setting of the analysis. Colour is the hue of the model, darker for higher, on the same scale in both panels.
+**Figure S7. Jaccard index between the highest scores of the 16 mutant forms of AURKA and of the wild type.** Seed 2026; condition with the group G of each form from its Boltz-2 apo structure. One dot is one form, for the k = 10, 20 and 50 highest scores; the solid line is the median of the 16 forms and the dashed line the median Jaccard index between wild types of different seeds (Section 3.6). The right column is the number of residues of the second pocket among the 20 highest scores (7 for the wild type). The form in bold is the only form with a substituted residue in the second pocket; the name of its seven substitutions is K124A, Q154N, A203S, R251K, T287A, T288A and E336D. The Jaccard index of the wild type with itself is 1 by definition and is not drawn.
 
-![Figure S8](figures/figure3_curves_44.png)
+![Figure S8](figures/figure_s8_cofold_aurka.png)
 
-**Figure S8. ROC curve (A) and precision–recall curve (B) of the pooled out-of-fold scores of DeepCoF-MCNN and ESM2+Probe+MCNN (mean of the curves of three training seeds) and of two published models (one run each) on the 44 proteins (grey dashed line, random level; the curves of the single seeds are not drawn, and the AUROC of the three seeds was 0.647, 0.661 and 0.725 for DeepCoF-MCNN and 0.501, 0.600 and 0.598 for ESM2+Probe+MCNN)**
-
+**Figure S8. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket. (B) ipTM. (C) Whether the rule written before the run places the ligand in the second pocket (a share of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both.

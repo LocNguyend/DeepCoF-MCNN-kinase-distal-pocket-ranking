@@ -164,7 +164,8 @@ def table_grid(rows):
     head = [""] + [f"σ = {s} Å, {a}" for s in (3, 4, 5, 6) for a in ("hard", "τ = 0.3")]
     assert len(head) + 1 == len(g[0]) and g[0][1] == "DP", g[0]
     g = [head] + [[r[0]] + r[2:] for r in g[1:]]
-    return "\n".join(["| " + " | ".join(r) + " |" for r in g[:1]] + ["|" + "---|" * len(g[0])] + ["| " + " | ".join(r) + " |" for r in g[1:]])
+    g = [["Setting"] + [r[0] for r in g[1:]]] + [[g[0][j]] + [r[j] for r in g[1:]] for j in range(1, len(g[0]))]   # one row per setting, one column per model and k
+    return "\n".join(["| " + " | ".join(r) + " |" for r in g[:1]] + ["|---|" + "---|" * (len(g[0]) - 1)] + ["| " + " | ".join(r) + " |" for r in g[1:]])
 
 
 X1 = RES.parent / "results_experimental_structure" / "x1_aurka_report_2026-12-06.md"
@@ -201,9 +202,10 @@ def table_x1():
     assert set(rows) == {"single linkage", "density peaks"}
     cols = [("P2", 1), ("c0", 2), ("c1", 3), ("Q", 6), ("DC", 7)]   # P2Rank, c0, c1, ESM2+Probe+MCNN (S1), DeepCoF-MCNN (S1)
     msd = x5_digits()
-    L = ["| Method | Hits (Top-1, Top-3, Top-5, Top-10): Boltz-2 structure / 4J8N |", "|---|---|"]
+    L = ["| Method | Structure | Top-1 | Top-3 | Top-5 | Top-10 |", "|---|---|---|---|---|---|"]
     for m, i in cols:
-        L.append(f"| {NAME[m]} | {msd[m]} |")
+        for st, d in zip(("Boltz-2", "4J8N"), msd[m].split(" / ")):
+            L.append(f"| {NAME[m]} | {st} | " + " | ".join(f"{x} of 3" if m in ("Q", "DC") else x for x in d) + " |")
     return "\n".join(L)
 
 
@@ -489,8 +491,8 @@ def selftest():
     r8 = blocks["T8"].split("\n"); assert len(r8) == 8 and "| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 |" in blocks["T8"] and "permuted" not in blocks["T8"] and "Random" not in blocks["T8"]
     assert blocks["T9"].count("\n") == 7 and blocks["T10"].count("\n") == 5 and blocks["T11"].count("\n") == 5 and "Random" not in blocks["T10"] + blocks["T11"] and blocks["S16A"].count(chr(10)) == 8 and blocks["S16B"].count(chr(10)) == 5 and blocks["S16C"].count(chr(10)) == 5 and "| 4, 8 | 228,547 | 0.1224 ± 0.0024 | 0.1355 ± 0.0017 |" in blocks["S16A"] and "| 1,280 (default) | 250,307 | 0.1161 ± 0.0043 |" in blocks["S16B"] and "0.0812 ± 0.0019" in blocks["S16C"]
     assert "| DeepCoF-MCNN | 3 | 0.178 ± 0.027 | 0.326 ± 0.047 | 0.395 ± 0.023 | 0.403 ± 0.013 | 0.198 to 0.429 | – | 5.36 |" in blocks["T4"] and "| P2Rank | 1 | 0.070 | 0.209 | 0.256 | 0.372 | 0.081 to 0.313 | 0.116 (−0.027 to 0.250) | 9.98 |" in blocks["T4"] and "| Probe-only, with ADP (c1) | 1 | 0.186 | 0.279 | 0.279 | 0.279 | 0.135 to 0.400 | 0.047 (−0.064 to 0.152) | 2.42 |" in blocks["T4"] and "95%" not in blocks["T4"].split(chr(10))[0].replace("95% interval", "").replace("(95% interval)", "") and "none" not in blocks["T4"] + blocks["T5"] and blocks["T4"].count(chr(10)) == 6 and "domain" not in blocks["T4"] + blocks["T5"]
-    assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 5
-    assert "| DeepCoF-MCNN | 3333 / 3333 |" in blocks["S23"] and "| ESM2+Probe+MCNN | 2333 / 3333 |" in blocks["S23"] and "| P2Rank | 0001 / 0111 |" in blocks["S23"]
+    assert "| DeepCoF-MCNN | 0.387 | 0.098 | 0.095 | 0.473 | 0.157 | 0.119 |" in blocks["T5"] and "| DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |" in blocks["S20"] and blocks["S24"].count(chr(10)) == 9 and "| σ = 4 Å, τ = 0.3 | 0.326 | 0.403 | 0.202 | 0.326 |" in blocks["S24"]
+    assert blocks["S23"].count(chr(10)) == 11 and "| DeepCoF-MCNN | 4J8N | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |" in blocks["S23"] and "| ESM2+Probe+MCNN | Boltz-2 | 2 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |" in blocks["S23"] and "| P2Rank | Boltz-2 | 0 | 0 | 0 | 1 |" in blocks["S23"] and "| P2Rank | 4J8N | 0 | 1 | 1 | 1 |" in blocks["S23"]
     l6 = blocks["T15"].split("\n")
     assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
     s17 = blocks["S17"].split(chr(10)); assert len(s17) == 11 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17

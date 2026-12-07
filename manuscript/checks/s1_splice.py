@@ -248,7 +248,7 @@ def build():
     # 2026-12-07 (review m9): the multi-scale block of Tables 5 to 7 and Figures 1 and 2 moves to the supplement (Tables S6 to S8, Figures S1 and S2); Tables 8 to 17 become 5 to 14 and Figure 3 becomes Figure 1
     def relabel(l):
         l = re.sub(r"\bTable (\d+)\b", lambda m: (f"Table S{int(m.group(1)) + 1}" if 5 <= int(m.group(1)) <= 7 else f"Table {int(m.group(1)) - 3}" if int(m.group(1)) >= 8 else m.group(0)), l)
-        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S1", "2": "Figure S2", "3": "Figure S8"}[m.group(1)], l)
+        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S2", "2": "Figure S3", "3": "Figure S5"}[m.group(1)], l)
     L = [relabel(l) if not l.startswith("@@") else l for l in L]
     # 2026-12-08: Figure 3 (Aurora kinase A in three dimensions, drawn in pocket_ranking/figures_code/f03_aurka_structure3d_one.py) closes Section 3.5; its text is in final numbering and is not renumbered
     j = next(i for i, l in enumerate(L) if l.startswith("### 3.") and "Effect of substitutions in the mutant forms" in l)
@@ -261,20 +261,32 @@ def build():
         m = CLAIM.search(L[k[0]])
         if m: changed.add(m.group(1))
     rd = lambda f: (NEW / f).read_text(encoding="utf-8").splitlines()
-    k = next(n for n, l in enumerate(L) if l.startswith("![Figure S8]"))
-    assert L[k + 1] == "" and L[k + 2].startswith("**Figure S8.") and L[k + 3] == ""
+    k = next(n for n, l in enumerate(L) if l.startswith("![Figure S5]"))
+    assert L[k + 1] == "" and L[k + 2].startswith("**Figure S5.") and L[k + 3] == ""
     moved = L[k:k + 4]; del L[k:k + 4]
     i2 = ix(L, "## 2 Materials and Methods"); L[i2 + 1:i2 + 1] = [""] + rd("figure2_methods.txt")
     L[i2:i2] = rd("figure1_intro.txt") + [""]
-    rep("shows the sensitivity of the hit rates to them (Supplementary Table S5)", "shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S7)")
-    rep("by a median of 0.11 (Supplementary Table S2)", "by a median of 0.11 (Supplementary Table S2 and Figure S6)")
-    rep("0.482 between the wild types of different seeds", "0.482 between the wild types of different seeds (Figure S5 shows the 16 forms)")
-    rep("whether the declared rule places the ligand in the second pocket.", "whether the declared rule places the ligand in the second pocket, and Figure S4 draws the same numbers.")
+    rep("shows the sensitivity of the hit rates to them (Supplementary Table S5)", "shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S1)")
+    rep("by a median of 0.11 (Supplementary Table S2)", "by a median of 0.11 (Supplementary Tables S2A and S2B and Figure S6)")
+    rep("0.482 between the wild types of different seeds", "0.482 between the wild types of different seeds (Figure S7 shows the 16 forms)")
+    rep("whether the declared rule places the ligand in the second pocket.", "whether the declared rule places the ligand in the second pocket, and Figure S8 draws the same numbers.")
     L += [""] if L[-1] else []
-    L += ["## Supplementary Figures S3 to S8. Drawings and curves of the analyses of the main text", ""]
+    L += ["## Supplementary Figures S1 to S8. Drawings and curves of the analyses of the main text", ""]
     for l in rd("figures_supp.txt"):
-        L += (moved if l == "@@FIGS8@@" else [l])
+        L += (moved if l == "@@FIGROC@@" else [l])
     L += [""]
+    # 2026-12-08: Table S2 becomes S2A (share of the footprint of the ADP in the ATP core) and S2B (contact with the ADP); the cells are those of the old table, only regrouped
+    h = ix(L, "## Supplementary Table S2. The ADP of the condition with ADP")
+    c = next(n for n in range(h, h + 6) if L[n].startswith("**Table S2. Whether the ADP"))
+    cells = [[x.strip() for x in l.strip().strip("|").split("|")] for l in L[c + 2:c + 7]]
+    assert len(cells) == 5 and all(len(r) == 11 for r in cells) and L[c + 7] == "" and cells[0][2].startswith("ADP in the ATP core, share"), cells
+    foot = L[c][L[c].index("(footprint"):-2]
+    pick = lambda cols, head: [head] + [[r[j] for j in cols] for r in cells[2:]]
+    md = lambda rows: ["| " + " | ".join(rows[0]) + " |", "|---|" + "---:|" * (len(rows[0]) - 1)] + ["| " + " | ".join(r) + " |" for r in rows[1:]]
+    a = pick([0, 1, 3, 2, 4, 6], ["Set", "Runs or samples", "Share ≥ 0.3", "Share ≥ 0.5", "Share ≥ 0.7", "Median share"])
+    b = pick([0, 5, 7, 8, 9, 10], ["Set", "Proteins with ≥ 2 of 3 fragments", "Median coverage of the core", "Fragment within 4 Å of ADP (samples)", "Pairs with lower core contact with ADP", "Median difference"])
+    L[h] = "## Supplementary Tables S2A and S2B. The ADP of the condition with ADP"
+    L[c:c + 7] = ["**Table S2A. Whether the ADP of the condition with ADP sat in the ATP core, in the probe runs and in the co-folding of AURKA " + foot + "**", ""] + md(a) + ["", "**Table S2B. Coverage of the ATP core, and contact of the fragments and of the ligands with the ADP, in the probe runs and in the co-folding of AURKA " + foot + "**", ""] + md(b)
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -367,7 +379,7 @@ def selftest():
         assert f"<<{t}>>" not in text
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
     assert nums == sorted(nums) == list(range(1, 15)), nums
-    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S1." in text and "Figure S2." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text and all(f"**Figure {k}." in text for k in ("2", "S3", "S4", "S5", "S6", "S7", "S8")) and "figures/figure1_concept.png" in text and "figures/figure3_curves_44.png" in text
+    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S2." in text and "Figure S3." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text and all(f"**Figure {k}." in text for k in ("2", "S1", "S4", "S5", "S6", "S7", "S8")) and "figures/figure1_concept.png" in text and "figures/figure3_curves_44.png" in text
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]
