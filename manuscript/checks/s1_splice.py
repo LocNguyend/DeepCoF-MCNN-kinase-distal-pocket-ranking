@@ -162,6 +162,8 @@ def build():
     block(L, "AURKA (UniProt O14965, 403 residues) is the protein", "### 2.9", tick("S28N") + [""])
     # 2.9, 2.10
     L[ix(L, "This analysis was added after the residue-level results"):ix(L, "This analysis was added after the residue-level results") + 1] = tick("S29A")
+    sub(L, "Three of the five measures are computed on pooled residues", [("Three of the five measures", "Two of the four measures"), ("the micro AUPR, the micro AUPR without fold 0 and the AUROC, the second of them on a subset of the same residues, and two are averages", "the micro AUPR and the AUROC, and two are averages"), ("in all five measures is not above it in five independent measures", "in all four measures is not above it in four independent measures")], changed)
+    sub(L, "The micro scores pool the scores of five models", [(", so micro AUPR is also given without fold 0.", ".")], changed)
     sub(L, "The pocket analysis uses the five-state label", [("the five-state label", "the single label")], changed)
     L[ix(L, "Part of these checks had first been run"):ix(L, "Part of these checks had first been run") + 1] = tick("S29B")
     block(L, "Because the clusters of the split were built on full sequences", "After all the results above had been seen", tick("S29C") + [""])

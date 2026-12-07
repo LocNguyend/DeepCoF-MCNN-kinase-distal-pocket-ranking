@@ -112,13 +112,13 @@ def scores():
 
 
 def compare():
-    """The four declared comparisons: the differences from ESM2+MCNN in the five measures, as the text writes them, and whether each is larger than the larger SD of the two models."""
+    """The four declared comparisons: the differences from ESM2+MCNN in the four measures shown (the stored score file also holds the micro AUPR without fold 0 at index 3, which the text no longer reports), as the text writes them, and whether each is larger than the larger SD of the two models."""
     sc, res = scores(), {}
     for name, m in (("C1", "DeepCoF-MCNN"), ("C2", "ESM2+Pairformer+MCNN"), ("C3", "ESM2+Geometry+MCNN"), ("C4", "ESM2+Probe+MCNN")):
-        d = [round(a[0] - b[0], 4) for a, b in zip(sc[m], sc["ESM2+MCNN"])]
-        big = [abs(a[0] - b[0]) > max(a[1], b[1]) for a, b in zip(sc[m], sc["ESM2+MCNN"])]
+        d = [round(a[0] - b[0], 4) for i, (a, b) in enumerate(zip(sc[m], sc["ESM2+MCNN"])) if i != 3]
+        big = [abs(a[0] - b[0]) > max(a[1], b[1]) for i, (a, b) in enumerate(zip(sc[m], sc["ESM2+MCNN"])) if i != 3]
         txt = [("+" if x >= 0 else MINUS) + f"{abs(x):.4f}" for x in d]
-        res[name] = (", ".join(txt[:4]) + " and " + txt[4], big)
+        res[name] = (", ".join(txt[:3]) + " and " + txt[3], big)
     return res
 
 
@@ -139,7 +139,7 @@ def extra_needles():
     c = compare()
     sc = scores()
     mlp, mcnn = sc["ESM2+MLP"], sc["ESM2+MCNN"]
-    dif = [abs(a[0] - b[0]) for a, b in zip(mcnn, mlp)]
+    dif = [abs(a[0] - b[0]) for i, (a, b) in enumerate(zip(mcnn, mlp)) if i != 3]
     return [f"C1, DeepCoF-MCNN against ESM2+MCNN: {c['C1'][0]}", f"C2, ESM2+Pairformer+MCNN against ESM2+MCNN: {c['C2'][0]}", f"C3, ESM2+Geometry+MCNN against ESM2+MCNN: {c['C3'][0]}",
             f"C4, ESM2+Probe+MCNN against ESM2+MCNN: {c['C4'][0]}",
             f"by {min(dif):.4f} to {max(dif):.4f} in absolute value"] + long6_needles()
@@ -160,7 +160,7 @@ def selftest():
     c4, e4, c16, e16, nruns, one = chain_stats(labels(), draws=20)
     assert abs(c4 - 0.9197) < 1e-3 and abs(c16 - 0.9787) < 1e-3 and nruns == 552 and abs(one - 0.6051) < 1e-3 and 0.5 < e4 < 0.6 and 0.8 < e16 < 0.87
     c = compare()
-    assert c["C1"][1] == [True] * 5 and c["C2"][1] == [True] * 5 and c["C3"][1] == [True, False, False, True, False] and c["C4"][1] == [True, True, False, True, False], c
+    assert c["C1"][1] == [True] * 4 and c["C2"][1] == [True] * 4 and c["C3"][1] == [True, False, False, False] and c["C4"][1] == [True, True, False, False], c
     assert c["C4"][0].endswith(MINUS + "0.0552") and c["C1"][0].startswith("+0.0581, +0.0612"), c
     assert len(extra_needles()) == 7 and long6()["dc_ms_top3"] == [1, 1, 1] and long6()["q_ms_top3"] == [1, 1, 2] and long6()["cand_ms"] == ("5.7 ± 0.3", "5.1 ± 0.8")
     assert spans("1-3,5") == {1, 2, 3, 5}

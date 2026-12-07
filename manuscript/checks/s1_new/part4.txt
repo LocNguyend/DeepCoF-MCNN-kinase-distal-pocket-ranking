@@ -7,7 +7,7 @@ This study contributes a labelled set for the residues that contact a drug-like 
 The label is the set of residues at which a drug-like molecule was seen in a crystal, so the set measures where molecules sit and not where a drug binds [1]. {E082,E019}
 Of the 25,673 residues, 6,555 were not resolved in any usable structure and 435 more were masked because of a ligand that is not drug-like or a molecule without a Kincore label; they stay in the input and have no score in any measure, so the measures say nothing about them. {E082}
 On this set a frozen protein language model with a small trained head ranks the residues above the random level: ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times the random level, and an AUROC of 0.6627 ± 0.0124 against 0.4998. {E083}
-Reading the neighbouring residues with the multi-scale block moved the five measures of ESM2+MLP by 0.0001 to 0.0412 in absolute value, each less than the larger standard deviation of the two models over the three seeds, so an effect of that block alone is not shown. {E083!}
+Reading the neighbouring residues with the multi-scale block moved the four measures of ESM2+MLP by 0.0001 to 0.0412 in absolute value, each less than the larger standard deviation of the two models over the three seeds, so an effect of that block alone is not shown. {E083!}
 
 ### 4.2 Frozen co-folding features as inputs to a residue-level head
 
@@ -19,7 +19,7 @@ The controls say which part of the gain is information about the protein: shuffl
 The size control bounds what the parameters alone can do: an ESM2+MCNN of 249,729 parameters with no Boltz-2 input stayed at 0.0879 in the macro AUPR over clusters, so the gain of the main model does not come from its size. {E083}
 
 The two measures that count the proteins and the pooled measures do not agree for group Q: ESM2+Probe+MCNN had the second highest macro AUPR over proteins but the lowest AUROC of the six models (0.5663 ± 0.0565), and why the contact frequencies of the probe fragments raise the precision at the top of the ranking and not the pooled ranking of all residues was not tested. {E083}
-The main model was named in the design of the study, before any model was trained, and it is kept: in Table 8 it has the highest value in five of the six columns and ESM2+Pairformer+MCNN is above it in the AUROC, so the choice is not contradicted by the test scores. {E083}
+The main model was named in the design of the study, before any model was trained, and it is kept: in Table 8 it has the highest value in four of the five columns and ESM2+Pairformer+MCNN is above it in the AUROC, so the choice is not contradicted by the test scores. {E083}
 
 ### 4.3 The width of the multi-scale block and the choice of its windows
 
