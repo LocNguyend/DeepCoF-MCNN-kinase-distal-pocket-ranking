@@ -1,0 +1,19 @@
+{
+ "figure": "S4, co-folding of seven ligands with AURKA",
+ "script": "f05_s4_cofold.py",
+ "inputs": {
+  "aurka_cofold_report_2026-11-28.txt": {
+   "path": "experiments\\results\\aurka_cofold_report_2026-11-28.txt",
+   "sha256": "d26c3cdba2cfdeda4b152a1db905038195157bdb7f8abd79064f70fe61ace8d3"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "notes": [
+  "values parsed from the report; the three cells of a ligand and condition are the three Boltz-2 samples of seed 2026",
+  "rule: fracT >= 0.5 in at least 2 of 3 samples",
+  "ibuprofen (decoy) is placed in the second pocket in both conditions"
+ ]
+}

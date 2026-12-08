@@ -1,0 +1,130 @@
+{
+ "figure": "AURKA structure figure (reference pockets and candidates)",
+ "script": "f03_aurka_structure.py",
+ "versions": {
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "c6": {
+   "path": "results\\c6_all_kinases_2026-12-01.json",
+   "sha256": "7f58a393a15fbddd9f888ddf9d22d1f43166ff3419a7690416ef457bccc2c234"
+  },
+  "pockets": {
+   "path": "results\\b1_pockets_2026-12-01_res3.tsv",
+   "sha256": "850d3c9164f9bbb73358a440dda9ec3c041bb15c11fb13d54205b10ea7438328"
+  },
+  "labels": {
+   "path": "s1_data\\s1_labels_single_2026-12-04.tsv",
+   "sha256": "18e3d326fe13b11fc285e28501d021fe1f48a476299cb0d4ba6e12a1be565eb9"
+  },
+  "scores": {
+   "path": "results\\c4_aurka_scores_2026-12-01.json",
+   "sha256": "df96b6c3a6e87cbe678399e4e3f0e95dc569cc07460ff8625f246a3f9bd29004"
+  },
+  "compare": {
+   "path": "results_s1\\s1_model_compare.txt",
+   "sha256": "65135da501de630937be67f8b7336819bef271c7e54f71a37aec138f1c5c72ed"
+  },
+  "null": {
+   "path": "results_s1\\s1_m5_null_report.txt",
+   "sha256": "37e689a46e0a07b673a7276b6b7cfb376bebe7e7851aecdca546ab5746ce68be"
+  },
+  "cands": {
+   "path": "results_meanshift\\x5_aurka_ms_candidates_apo_2026-12-07.tsv",
+   "sha256": "7f706eaec74ee1906599fb527b71e461ac8b63c4b00e94f19c27501aafe546a9"
+  }
+ },
+ "notes": [
+  "orthographic projection of the Boltz-2 apo structure (C-alpha only), one view for every panel, chosen from 4000 random rotations (seed 2026) to spread the pocket centroids; overlaps in the picture are projections; the window is cut to the ATP pocket, the reference pockets and the drawn candidates",
+  "candidates are those of mean-shift in x5_aurka_ms_candidates_apo; only ranks 1 to 3 are drawn, later matches are written as text",
+  "reference pockets are the six of Section 2.8 (unknown residues removed); pocket numbers are those of the manuscript",
+  "LBS-pLM is not drawn: no pocket candidates and no residue scores for AURKA in the repository",
+  "result files of the pocket analysis have no recorded hash in the repository manifest; hashes were computed at drawing time"
+ ],
+ "panels": {
+  "P2|-": {
+   "candidates": 9,
+   "top3": [
+    "1: –",
+    "2: –",
+    "3: –"
+   ],
+   "later": [
+    "7: p6 0.30"
+   ]
+  },
+  "c0|-": {
+   "candidates": 2,
+   "top3": [
+    "1: p2 0.33",
+    "2: –"
+   ],
+   "later": []
+  },
+  "c1|-": {
+   "candidates": 2,
+   "top3": [
+    "1: p3 0.40",
+    "2: –"
+   ],
+   "later": []
+  },
+  "DC|2026": {
+   "candidates": 4,
+   "top3": [
+    "1: p3 0.40",
+    "2: –",
+    "3: –"
+   ],
+   "later": []
+  },
+  "DC|2027": {
+   "candidates": 5,
+   "top3": [
+    "1: p3 0.50",
+    "2: –",
+    "3: p5 0.39"
+   ],
+   "later": []
+  },
+  "DC|2028": {
+   "candidates": 4,
+   "top3": [
+    "1: p2 0.33",
+    "2: p7 0.39",
+    "3: –"
+   ],
+   "later": []
+  },
+  "Q|2026": {
+   "candidates": 3,
+   "top3": [
+    "1: p3 0.50",
+    "2: p5 0.27",
+    "3: –"
+   ],
+   "later": []
+  },
+  "Q|2027": {
+   "candidates": 4,
+   "top3": [
+    "1: p3 0.50",
+    "2: –",
+    "3: p5 0.50"
+   ],
+   "later": []
+  },
+  "Q|2028": {
+   "candidates": 3,
+   "top3": [
+    "1: –",
+    "2: p3 0.40",
+    "3: –"
+   ],
+   "later": []
+  }
+ }
+}

@@ -186,16 +186,16 @@ Six human kinases that Kincore lists with a drug-like ligand of the class Allost
 
 Table 4 gives the six models of Table 3 on the 18,683 scored residues of the 44 proteins (984 positive, 5.27%).
 
-**Table 4. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, 1,000 resamples, the difference being the model minus ESM2+MCNN on the same resamples)**
+**Table 4. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures; the interval is that of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, 1,000 resamples)**
 
-| Model | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC | 95% interval of the macro AUPR over clusters | Model minus ESM2+MCNN (95% interval) |
-|---|---:|---|---|---|---|---|---|---|
-| ESM2+MLP | 86,337 | 0.0658 ± 0.0049 | 0.0869 ± 0.0045 | 0.1104 ± 0.0043 | 0.0874 ± 0.0049 | 0.6627 ± 0.0124 | 0.0649 to 0.1116 | −0.0005 (−0.0101 to 0.0094) |
-| ESM2+MCNN | 124,289 | 0.0643 ± 0.0027 | 0.0874 ± 0.0043 | 0.1105 ± 0.0060 | 0.0790 ± 0.0113 | 0.6215 ± 0.0425 | 0.0642 to 0.1180 | – |
-| ESM2+Pairformer+MCNN | 236,227 | 0.0918 ± 0.0096 | 0.1266 ± 0.0100 | 0.1458 ± 0.0087 | 0.1157 ± 0.0180 | 0.7151 ± 0.0431 | 0.0931 to 0.1660 | 0.0392 (0.0218 to 0.0578) |
-| ESM2+Geometry+MCNN | 131,969 | 0.0670 ± 0.0010 | 0.0932 ± 0.0024 | 0.1140 ± 0.0027 | 0.0819 ± 0.0059 | 0.6542 ± 0.0180 | 0.0713 to 0.1207 | 0.0058 (−0.0015 to 0.0141) |
-| ESM2+Probe+MCNN | 130,689 | 0.0949 ± 0.0087 | 0.1239 ± 0.0082 | 0.1488 ± 0.0102 | 0.0853 ± 0.0150 | 0.5663 ± 0.0565 | 0.0823 to 0.1751 | 0.0365 (0.0088 to 0.0750) |
-| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 | 0.1053 to 0.1903 | 0.0581 (0.0357 to 0.0825) |
+| Model | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC | 95% interval of the macro AUPR over clusters |
+|---|---:|---|---|---|---|---|---|
+| ESM2+MLP | 86,337 | 0.0658 ± 0.0049 | 0.0869 ± 0.0045 | 0.1104 ± 0.0043 | 0.0874 ± 0.0049 | 0.6627 ± 0.0124 | 0.0649 to 0.1116 |
+| ESM2+MCNN | 124,289 | 0.0643 ± 0.0027 | 0.0874 ± 0.0043 | 0.1105 ± 0.0060 | 0.0790 ± 0.0113 | 0.6215 ± 0.0425 | 0.0642 to 0.1180 |
+| ESM2+Pairformer+MCNN | 236,227 | 0.0918 ± 0.0096 | 0.1266 ± 0.0100 | 0.1458 ± 0.0087 | 0.1157 ± 0.0180 | 0.7151 ± 0.0431 | 0.0931 to 0.1660 |
+| ESM2+Geometry+MCNN | 131,969 | 0.0670 ± 0.0010 | 0.0932 ± 0.0024 | 0.1140 ± 0.0027 | 0.0819 ± 0.0059 | 0.6542 ± 0.0180 | 0.0713 to 0.1207 |
+| ESM2+Probe+MCNN | 130,689 | 0.0949 ± 0.0087 | 0.1239 ± 0.0082 | 0.1488 ± 0.0102 | 0.0853 ± 0.0150 | 0.5663 ± 0.0565 | 0.0823 to 0.1751 |
+| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 | 0.1053 to 0.1903 |
 
 The macro AUPR over clusters is the primary measure of the residue level, since every cluster counts once whatever its number of residues, and the order of the models depends on the measure. In Table 4 DeepCoF-MCNN had the highest value in four of the five columns, with a macro AUPR over clusters of 0.1455 ± 0.0083 against a random level of 0.0559, which is 2.6 times; in the AUROC ESM2+Pairformer+MCNN was highest, with 0.7151 ± 0.0431 against 0.6776 ± 0.0415. The 95% interval of the macro AUPR over clusters of DeepCoF-MCNN was 0.105 to 0.190 (bootstrap over the 35 sequence clusters, 1,000 resamples, seed 2026; for each resample the three seeds are scored and averaged), and its difference from ESM2+MCNN was 0.058 (0.036 to 0.083); the same difference was 0.039 (0.022 to 0.058) for ESM2+Pairformer+MCNN, 0.037 (0.009 to 0.075) for ESM2+Probe+MCNN, 0.006 (−0.002 to 0.014) for ESM2+Geometry+MCNN and −0.0005 (−0.010 to 0.009) for ESM2+MLP. The sequence-only model ESM2+MLP had a macro AUPR over clusters of 0.0869 ± 0.0045 against 0.0559, which is 1.6 times, and an AUROC of 0.6627 ± 0.0124 against 0.4998. The random level, the mean of 200 draws of uniform random scores, was 0.0559 in the macro AUPR over clusters, 0.0766 in the macro AUPR over proteins, 0.0532 in the micro AUPR and 0.4998 in the AUROC. ESM2+Probe+MCNN had the second highest macro AUPR over proteins (0.1488 ± 0.0102) and the lowest AUROC of the six models (0.5663 ± 0.0565). With the labels of the training and validation proteins permuted among their scored residues (seed 2026, one run), the main model had 0.0599 in the macro AUPR over clusters, 0.0805 in the macro AUPR over proteins, 0.0523 in the micro AUPR and 0.5294 in the AUROC, within 0.004 of the random level in the three AUPRs and 0.030 above it in the AUROC, and far below the 0.1455 ± 0.0083 of the macro AUPR over clusters with the true labels.
 
@@ -205,16 +205,16 @@ The multi-scale block of DeepCoF-MCNN was tested in 19 settings: seven sets of w
 
 Table 5 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins and the three groups shuffled together, with ESM2+MCNN, which has no Boltz-2 input, for comparison.
 
-**Table 5. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, the difference being the model minus ESM2+MCNN)**
+**Table 5. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds; the interval is that of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters)**
 
-| Model | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC | 95% interval of the macro AUPR over clusters | Model minus ESM2+MCNN (95% interval) |
-|---|---:|---|---|---|---|---|---|---|
-| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 | 0.1053 to 0.1903 | 0.0581 (0.0357 to 0.0825) |
-| DeepCoF-MCNN, S shuffled across proteins | 250,307 | 0.0980 ± 0.0076 | 0.1282 ± 0.0110 | 0.1548 ± 0.0099 | 0.1015 ± 0.0250 | 0.6015 ± 0.0390 | 0.0894 to 0.1764 | 0.0408 (0.0158 to 0.0705) |
-| DeepCoF-MCNN, G shuffled across proteins | 250,307 | 0.1177 ± 0.0064 | 0.1451 ± 0.0088 | 0.1717 ± 0.0042 | 0.1148 ± 0.0178 | 0.6111 ± 0.0252 | 0.1065 to 0.1921 | 0.0577 (0.0351 to 0.0825) |
-| DeepCoF-MCNN, Q shuffled across proteins | 250,307 | 0.0877 ± 0.0066 | 0.1182 ± 0.0029 | 0.1375 ± 0.0076 | 0.1072 ± 0.0211 | 0.6826 ± 0.0923 | 0.0863 to 0.1551 | 0.0308 (0.0154 to 0.0473) |
-| DeepCoF-MCNN, SGQ shuffled across proteins | 250,307 | 0.0658 ± 0.0025 | 0.0866 ± 0.0065 | 0.1085 ± 0.0086 | 0.0692 ± 0.0185 | 0.5711 ± 0.1098 | 0.0657 to 0.1115 | −0.0008 (−0.0107 to 0.0101) |
-| ESM2+MCNN | 124,289 | 0.0643 ± 0.0027 | 0.0874 ± 0.0043 | 0.1105 ± 0.0060 | 0.0790 ± 0.0113 | 0.6215 ± 0.0425 | 0.0642 to 0.1180 | – |
+| Model | Parameters | Validation AUPR | Macro AUPR over clusters | Macro AUPR over proteins | Micro AUPR | AUROC | 95% interval of the macro AUPR over clusters |
+|---|---:|---|---|---|---|---|---|
+| DeepCoF-MCNN | 250,307 | 0.1161 ± 0.0043 | 0.1455 ± 0.0083 | 0.1717 ± 0.0060 | 0.1310 ± 0.0199 | 0.6776 ± 0.0415 | 0.1053 to 0.1903 |
+| DeepCoF-MCNN, S shuffled across proteins | 250,307 | 0.0980 ± 0.0076 | 0.1282 ± 0.0110 | 0.1548 ± 0.0099 | 0.1015 ± 0.0250 | 0.6015 ± 0.0390 | 0.0894 to 0.1764 |
+| DeepCoF-MCNN, G shuffled across proteins | 250,307 | 0.1177 ± 0.0064 | 0.1451 ± 0.0088 | 0.1717 ± 0.0042 | 0.1148 ± 0.0178 | 0.6111 ± 0.0252 | 0.1065 to 0.1921 |
+| DeepCoF-MCNN, Q shuffled across proteins | 250,307 | 0.0877 ± 0.0066 | 0.1182 ± 0.0029 | 0.1375 ± 0.0076 | 0.1072 ± 0.0211 | 0.6826 ± 0.0923 | 0.0863 to 0.1551 |
+| DeepCoF-MCNN, SGQ shuffled across proteins | 250,307 | 0.0658 ± 0.0025 | 0.0866 ± 0.0065 | 0.1085 ± 0.0086 | 0.0692 ± 0.0185 | 0.5711 ± 0.1098 | 0.0657 to 0.1115 |
+| ESM2+MCNN | 124,289 | 0.0643 ± 0.0027 | 0.0874 ± 0.0043 | 0.1105 ± 0.0060 | 0.0790 ± 0.0113 | 0.6215 ± 0.0425 | 0.0642 to 0.1180 |
 
 Shuffling the three groups lowered the macro AUPR over clusters of the main model from 0.1455 ± 0.0083 to 0.0866 ± 0.0065, the value of ESM2+MCNN (0.0874 ± 0.0043). Shuffling group Q lowered it to 0.1182 ± 0.0029, by 0.0273, shuffling group S to 0.1282 ± 0.0110, by 0.0173, and shuffling group G left it at 0.1451 ± 0.0088. The drop caused by shuffling, as the difference from the main model on the same resamples, was −0.027 (−0.049 to −0.010) for Q, −0.017 (−0.036 to 0.002) for S, −0.0004 (−0.009 to 0.007) for G and −0.059 (−0.087 to −0.033) for the three groups together, so that the interval of the drop for S includes zero. The permuted-label run had a macro AUPR over clusters of 0.0599 with an interval of 0.042 to 0.083, which includes the random level of 0.0559. A further variant, ESM2+MCNN with the groups S and Q and without G (five folds, three seeds, same recipe; run after the comparison above and not a model of the study), had a macro AUPR over clusters of 0.1520 ± 0.0093 (0.110 to 0.200) and an AUROC of 0.6751 ± 0.0736, that is 0.0065 above DeepCoF-MCNN (−0.0009 to 0.0144) and 0.0646 above ESM2+MCNN (0.041 to 0.089), so that the groups S and Q alone gave the value of the three groups and group G added nothing that these measures can see. A shuffle destroys the information of a group about the protein and at the same time the correspondence of the group with the positions along the chain of that protein, so the controls do not separate these two.
 
@@ -448,7 +448,7 @@ The text of this manuscript and of its supplementary material was written with C
 27. Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. Journal of Molecular Biology. 1973. doi:10.1016/0022-2836(73)90011-9
 28. Hanks SK, Hunter T. Protein kinases 6. The eukaryotic protein kinase superfamily: kinase (catalytic) domain structure and classification. The FASEB Journal. 1995. doi:10.1096/fasebj.9.8.7768349
 29. Rogers D, Hahn M. Extended-connectivity fingerprints. Journal of Chemical Information and Modeling. 2010. doi:10.1021/ci100050t
-30. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825–2830.
+30. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825–2830. arXiv:1201.0490
 31. Saito T, Rehmsmeier M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLOS ONE. 2015. doi:10.1371/journal.pone.0118432
 32. Krivák R, Hoksza D. P2Rank: machine learning based tool for rapid and accurate prediction of ligand binding sites from protein structure. Journal of Cheminformatics. 2018. doi:10.1186/s13321-018-0285-8
 33. Jakubec D, Škoda P, Krivák R, Novotný M, Hoksza D. PrankWeb 3: accelerated ligand-binding site predictions for experimental and modelled protein structures. Nucleic Acids Research. 2022. doi:10.1093/nar/gkac389

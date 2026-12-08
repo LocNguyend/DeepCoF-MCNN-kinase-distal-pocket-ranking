@@ -1,0 +1,26 @@
+=== springer_nature
+main.tex: pdf=NO pages=None
+  error: LaTeX Error: File `cuted.sty' not found.
+  missing file: cuted.sty
+supplementary.tex: pdf=NO pages=None
+  error: LaTeX Error: File `cuted.sty' not found.
+  missing file: cuted.sty
+=== cell_press
+main.tex: pdf=yes pages=42
+  overfull box wider than limit: 100.0 pt (worst of 19)
+supplementary.tex: pdf=yes pages=11
+  overfull box wider than limit: 32.4 pt (worst of 3)
+=== aaas_science
+main.tex: pdf=NO pages=None
+  error: LaTeX Error: File `scicite.sty' not found.
+  missing file: scicite.sty
+supplementary.tex: pdf=NO pages=None
+  error: LaTeX Error: File `scicite.sty' not found.
+  missing file: scicite.sty
+=== pnas
+main.tex: pdf=NO pages=None
+  error: LaTeX Error: File `pnas-new.cls' not found.
+  missing file: pnas-new.cls
+supplementary.tex: pdf=NO pages=None
+  error: LaTeX Error: File `pnas-new.cls' not found.
+  missing file: pnas-new.cls

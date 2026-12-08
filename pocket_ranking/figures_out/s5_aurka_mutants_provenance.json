@@ -1,0 +1,23 @@
+{
+ "figure": "S5, 16 mutant forms of AURKA",
+ "script": "f05_s5_mutants.py",
+ "inputs": {
+  "s1_case_report.txt": {
+   "path": "pocket_ranking\\results_s1\\s1_case_report.txt",
+   "sha256": "2fdebbe7cfc4fa3cbd5b81764c6790ac6348a006017b2daec7704969b8dbac89"
+  },
+  "x2_aurka_mutants_report_2026-12-06.md": {
+   "path": "pocket_ranking\\results_experimental_structure\\x2_aurka_mutants_report_2026-12-06.md",
+   "sha256": "c98452a9df19cba34d1649da6dc80e04c5fa65378488ee1d0d9e37e343a72a75"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "notes": [
+  "seed 2026 is the reference; condition C0 (group G from the Boltz-2 apo structure of each form)",
+  "the Jaccard index of a form is against the wild type of the same seed; the wild type is 1 by definition and is not drawn",
+  "the dashed reference is the median Jaccard between wild types of different seeds, from the declared check of Section 3.6"
+ ]
+}

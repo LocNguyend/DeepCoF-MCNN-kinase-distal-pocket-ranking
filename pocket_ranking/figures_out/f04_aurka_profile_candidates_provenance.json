@@ -1,0 +1,83 @@
+{
+ "figure": "AURKA score profile and candidate Jaccard",
+ "script": "f04_aurka_profile_candidates.py",
+ "versions": {
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "c6": {
+   "path": "results\\c6_all_kinases_2026-12-01.json",
+   "sha256": "7f58a393a15fbddd9f888ddf9d22d1f43166ff3419a7690416ef457bccc2c234"
+  },
+  "pockets": {
+   "path": "results\\b1_pockets_2026-12-01_res3.tsv",
+   "sha256": "850d3c9164f9bbb73358a440dda9ec3c041bb15c11fb13d54205b10ea7438328"
+  },
+  "labels": {
+   "path": "s1_data\\s1_labels_single_2026-12-04.tsv",
+   "sha256": "18e3d326fe13b11fc285e28501d021fe1f48a476299cb0d4ba6e12a1be565eb9"
+  },
+  "scores": {
+   "path": "results\\c4_aurka_scores_2026-12-01.json",
+   "sha256": "df96b6c3a6e87cbe678399e4e3f0e95dc569cc07460ff8625f246a3f9bd29004"
+  },
+  "compare": {
+   "path": "results_s1\\s1_model_compare.txt",
+   "sha256": "65135da501de630937be67f8b7336819bef271c7e54f71a37aec138f1c5c72ed"
+  },
+  "null": {
+   "path": "results_s1\\s1_m5_null_report.txt",
+   "sha256": "37e689a46e0a07b673a7276b6b7cfb376bebe7e7851aecdca546ab5746ce68be"
+  },
+  "cands": {
+   "path": "results_meanshift\\x5_aurka_ms_candidates_apo_2026-12-07.tsv",
+   "sha256": "7f706eaec74ee1906599fb527b71e461ac8b63c4b00e94f19c27501aafe546a9"
+  }
+ },
+ "notes": [
+  "scores in c4_aurka_scores are rounded and the file has a value at every position; unknown residues are masked as gaps",
+  "highest Jaccard index recomputed from the candidate residues (unknown residues removed from both sets) and equal to Table S1",
+  "result files of the pocket analysis have no recorded hash in the repository manifest; hashes were computed at drawing time"
+ ],
+ "panel_B": {
+  "P2|-": {
+   "jaccard": 0.0,
+   "status": "below"
+  },
+  "c0|-": {
+   "jaccard": 0.333,
+   "status": "matched"
+  },
+  "c1|-": {
+   "jaccard": 0.263,
+   "status": "other"
+  },
+  "DC|2026": {
+   "jaccard": 0.263,
+   "status": "other"
+  },
+  "DC|2027": {
+   "jaccard": 0.143,
+   "status": "below"
+  },
+  "DC|2028": {
+   "jaccard": 0.333,
+   "status": "matched"
+  },
+  "Q|2026": {
+   "jaccard": 0.2,
+   "status": "below"
+  },
+  "Q|2027": {
+   "jaccard": 0.2,
+   "status": "below"
+  },
+  "Q|2028": {
+   "jaccard": 0.143,
+   "status": "below"
+  }
+ }
+}

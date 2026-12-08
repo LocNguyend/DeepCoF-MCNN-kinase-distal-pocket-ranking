@@ -1,0 +1,22 @@
+{
+ "figure": "S6, ADP in the ATP core in the probe runs",
+ "script": "f05_s6_adp.py",
+ "inputs": {
+  "d8_q_runs_2026-12-01.tsv": {
+   "path": "pocket_ranking\\results\\d8_q_runs_2026-12-01.tsv",
+   "sha256": "091b2a11c8924ef037ada0b0e6fdd31f2b58860de814050522259ccb1d7ff18e"
+  },
+  "d8_summary_2026-12-01.txt": {
+   "path": "pocket_ranking\\results\\d8_summary_2026-12-01.txt",
+   "sha256": "19b2f6ef2c425b5bd1ce336cbfc9e4b8cde5e4e48e2142de862da6cdf50f0b29"
+  },
+  "supplementary.md (read only)": {
+   "path": "manuscript\\supplementary.md",
+   "sha256": "c726e6c8a223aba439737e3ade8531634e45f5270c0cf97237a0c0598d226961"
+  }
+ },
+ "notes": [
+  "one run is one protein and one fragment (44 proteins, 3 fragments); the bars count runs, not proteins",
+  "no value is typed in the script"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "figure": "S8, co-folding of seven ligands with AURKA, version 4 (one row: A second pocket, B pockets 3 to 7 without the residues shared with pocket 2, C ipTM, D rule)",
+ "script": "f05_s4_cofold_v4.py",
+ "inputs": {
+  "aurka_cofold_report_2026-11-28.txt": {
+   "path": "experiments\\results\\aurka_cofold_report_2026-11-28.txt",
+   "sha256": "d26c3cdba2cfdeda4b152a1db905038195157bdb7f8abd79064f70fe61ace8d3"
+  },
+  "x10_cofold_shares_2026-12-08.tsv": {
+   "path": "pocket_ranking\\results_s1\\x10_cofold_shares_2026-12-08.tsv",
+   "sha256": "bd25240ec495e66eb785791b2d295a62cad9b3a457111af7d2aaf3075667e0ca"
+  },
+  "x10_cofold_contacts_2026-12-08.tsv": {
+   "path": "pocket_ranking\\results_s1\\x10_cofold_contacts_2026-12-08.tsv",
+   "sha256": "e0e8d1cbae425914cff8611205a7298be71d3c7086e830d5aaf0c2fd590eca0a"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "a8495f0a43fb839aced274f4328d3dd1b56aff18d668dcfb7f9f5d0b96e78086"
+  }
+ },
+ "notes": [
+  "fracT = pocket 2; panel B = reference pockets 3 to 7 minus the residues shared with pocket 2 (computed from the contact sets)",
+  "pockets overlap, so shares of different pockets do not add up",
+  "the three cells of a ligand and condition are the three Boltz-2 samples of seed 2026",
+  "rule: fracT >= 0.5 in at least 2 of 3 samples",
+  "the ATP pocket panel of version 3 is dropped on request"
+ ]
+}

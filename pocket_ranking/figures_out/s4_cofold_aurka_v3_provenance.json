@@ -1,0 +1,25 @@
+{
+ "figure": "S8, co-folding of seven ligands with AURKA, version 3 (two rows; B share in pockets 2 to 7, C share in the ATP pocket alone)",
+ "script": "f05_s4_cofold_v3.py",
+ "inputs": {
+  "aurka_cofold_report_2026-11-28.txt": {
+   "path": "experiments\\results\\aurka_cofold_report_2026-11-28.txt",
+   "sha256": "d26c3cdba2cfdeda4b152a1db905038195157bdb7f8abd79064f70fe61ace8d3"
+  },
+  "x10_cofold_shares_2026-12-08.tsv": {
+   "path": "pocket_ranking\\results_s1\\x10_cofold_shares_2026-12-08.tsv",
+   "sha256": "bd25240ec495e66eb785791b2d295a62cad9b3a457111af7d2aaf3075667e0ca"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "a8495f0a43fb839aced274f4328d3dd1b56aff18d668dcfb7f9f5d0b96e78086"
+  }
+ },
+ "notes": [
+  "fracT = pocket 2, fracU = union of reference pockets 2 to 7, fracA = ATP pocket without the residues shared with pocket 2 (53 residues)",
+  "pockets overlap, so shares of different pockets do not add up",
+  "the three cells of a ligand and condition are the three Boltz-2 samples of seed 2026",
+  "rule: fracT >= 0.5 in at least 2 of 3 samples",
+  "panel C is grey as the ATP pocket residues of Figure 3"
+ ]
+}

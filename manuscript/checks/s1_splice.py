@@ -310,6 +310,8 @@ def build():
     L[j:j] = ["The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the five other reference pockets of AURKA of the pocket analysis (pockets 3 to 7 of Table S1 and Figure 3, without the residues that they share with the second pocket) and in the 53 residues of the ATP pocket that are not in the second pocket. {E093}",
               "No sample had more than 0.17 of its contact residues in pockets 3 to 7, so no ligand was placed in another reference pocket; with the share in pockets 2 to 7 together in place of the share in the second pocket, the Placed column was also the same in all 14 rows. {E093}",
               "The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in pockets 3 to 7, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. {E093}"]
+    # 2026-12-08 (Loc): reference 30 (scikit-learn; JMLR gives no DOI) carries its arXiv number
+    sub(L, "30. Pedregosa F", [("2011;12:2825–2830.", "2011;12:2825–2830. arXiv:1201.0490")], changed)
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))

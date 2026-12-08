@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.0",
+  "review_id": "SELF-REVIEW-Q1-2026-12-07",
+  "material": {"status": "unpublished_confidential", "contains_personal_or_sensitive_data": false},
+  "authorization": {"basis": "author_request", "documented": true, "local_processing_authorized": true, "external_processing_authorized": true},
+  "reviewer": {
+    "capacity": "author_requested_reader",
+    "human_accountable": true,
+    "competence_areas": ["computational_biology", "machine_learning", "kinase_structural_biology"],
+    "competence_limits": ["no_live_check_of_journal_instructions", "no_rerun_of_experiments"],
+    "conflict_status": "none_identified",
+    "conflicts": []
+  },
+  "venue_policy": {"checked": true, "peer_review_model": "open", "confidential_editor_notes_supported": false},
+  "ai_use": {"policy": "permitted_with_disclosure", "planned": "approved_ai_assistance", "permission_confirmed": true, "disclosure_planned": true},
+  "handling": {"local_only": true, "external_service_use": false, "data_reuse_permitted": false, "retention_rule": "retain_per_venue_policy", "deletion_or_retention_record_planned": true},
+  "scope": {
+    "manuscript_type": "computational_method_and_benchmark",
+    "requested_focus": ["claims", "methods", "statistics", "reproducibility", "novelty", "q1_readiness"],
+    "out_of_scope": ["journal_formatting_compliance"],
+    "specialist_review_needed": []
+  }
+}

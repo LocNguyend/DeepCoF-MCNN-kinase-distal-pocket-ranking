@@ -1,0 +1,19 @@
+{
+ "figure": "S3, the 19 MCNN settings",
+ "script": "f05_s3_mcnn_settings.py",
+ "inputs": {
+  "s1_family_2026-12-04.md": {
+   "path": "pocket_ranking\\results_s1\\s1_family_2026-12-04.md",
+   "sha256": "c6540b289fd01576267ba12047f68ca1a6058670480ef9651a9da49f60872ea2"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "notes": [
+  "panel A: per-seed validation AUPR (mean of 5 folds) from the 'per seed' column",
+  "panel B: mean +- SD (n - 1) over three seeds, macro AUPR by cluster on the test folds; single-seed test values are not in the repository",
+  "no value is typed in the script"
+ ]
+}

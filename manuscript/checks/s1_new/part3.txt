@@ -49,7 +49,7 @@ The change of split therefore did not move the hit rates of the two models in on
 
 Table 8 gives the six models of Table 3 on the 18,683 scored residues of the 44 proteins (984 positive, 5.27%). {E083}
 
-**Table 8. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, 1,000 resamples, the difference being the model minus ESM2+MCNN on the same resamples)**
+**Table 8. The six models of Table 3 on the single label, 18,683 scored residues of 44 proteins, evaluated by AUPR and AUROC (mean ± standard deviation over three training seeds; the validation AUPR is that of the validation parts of the folds and is not on the same proteins as the test measures; the interval is that of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, 1,000 resamples)**
 
 @@T8@@
 
@@ -76,7 +76,7 @@ No model of the study has the block removed from a network with Boltz-2 groups, 
 
 Table 9 gives the controls of the Boltz-2 groups of the main model: each group shuffled across proteins and the three groups shuffled together, with ESM2+MCNN, which has no Boltz-2 input, for comparison. {E083}
 
-**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds; the interval and the difference are those of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters, the difference being the model minus ESM2+MCNN)**
+**Table 9. Controls for the Boltz-2 groups of DeepCoF-MCNN: each group shuffled across proteins and the three shuffled together, with ESM2+MCNN as the model with no Boltz-2 input (mean ± standard deviation over three training seeds; the interval is that of the macro AUPR over clusters, from a bootstrap over the 35 sequence clusters)**
 
 @@T9@@
 

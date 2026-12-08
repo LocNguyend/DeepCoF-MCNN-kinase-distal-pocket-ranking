@@ -245,26 +245,26 @@ def x7_cols(split, arm, ref=7):
     raise KeyError((split, arm))
 
 
-XH = " | 95% interval of the macro AUPR over clusters | Model minus ESM2+MCNN (95% interval) |"
-XHD = XH.replace("Model minus ESM2+MCNN", "Model minus DeepCoF-MCNN")
+XI = " | 95% interval of the macro AUPR over clusters |"   # 2026-12-08 (Loc): Tables 4 and 5 (T8, T9) no longer give the difference from ESM2+MCNN
+XHD = XI + " Model minus DeepCoF-MCNN (95% interval) |"
 
 
 def residue_blocks():
     six = {r[0]: r for r in md_rows("s1_family_2026-12-04.md", "The six models at the default", 8)}
     test = {r[0]: r for r in md_rows("s1_test_scores_2026-12-04.md", "Single-label test scores", 6)}
     assert set(six) == set(MODELS6)
-    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XH, "|---|---:|---|---|---|---|---|---|---|"]
+    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XI, "|---|---:|---|---|---|---|---|---|"]
     for m in MODELS6:
-        r = six[m]; L.append(f"| {m} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + " | ".join(x7_cols("seq44", m)) + " |")
+        r = six[m]; L.append(f"| {m} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + x7_cols("seq44", m)[0] + " |")
     perm = test["DeepCoF-MCNN, labels permuted (seed 2026)"]; rnd = test["random scores (mean of 200 draws)"]
     out = {"T8": "\n".join(L)}
     sh = md_rows("s1_shuf_2026-12-04.md", "Shuffled Boltz-2 groups", 8)
-    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XH, "|---|---:|---|---|---|---|---|---|---|"]
+    L = ["| Model | Parameters | Validation AUPR | " + " | ".join(H5) + XI, "|---|---:|---|---|---|---|---|---|"]
     arm9 = {"DeepCoF-MCNN": "DeepCoF-MCNN", "ESM2+MCNN": "ESM2+MCNN"}
     for g in "SGQ": arm9[f"DeepCoF-MCNN, {g} shuffled"] = f"DeepCoF-MCNN_{g}_shuffled"
     arm9["DeepCoF-MCNN, SGQ shuffled"] = "DeepCoF-MCNN_three_groups_shuffled"
     for r in (r for r in sh if "size control" not in r[0]):
-        L.append(f"| {r[0].replace(' shuffled', ' shuffled across proteins')} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + " | ".join(x7_cols("seq44", arm9[r[0]])) + " |")
+        L.append(f"| {r[0].replace(' shuffled', ' shuffled across proteins')} | {int(r[1]):,} | " + " | ".join(keep(r)[2:]) + " | " + x7_cols("seq44", arm9[r[0]])[0] + " |")
     out["T9"] = "\n".join(L)
     for key, marker in (("T10", "Own models and published"), ("T11", "Same models on the subset")):
         rows = sorted(md_rows("s1_external_2026-12-04.md", marker, 6), key=lambda r: {"DeepCoF-MCNN": 0, "ESM2+Probe+MCNN": 1}.get(r[0], 2))
@@ -496,7 +496,7 @@ def selftest():
     l6 = blocks["T15"].split("\n")
     assert len(l6) == 7 and l6[5] == "| DeepCoF-MCNN | 0.167 ± 0.000 | 0.167 ± 0.000 | 0.167 ± 0.000 | 5.1 ± 0.8 |" and l6[3].startswith("| Probe-only, fragments alone (c0) | 0.167 | 0.167 | 0.167 | 1.2 |"), l6
     s17 = blocks["S17"].split(chr(10)); assert len(s17) == 11 and "| Mean-shift | DeepCoF-MCNN | 2028 | 4 | 0.33 | 1 | pocket 2 (candidate 1, 0.33); pocket 7 (candidate 2, 0.39) |" in s17
-    assert "| 0.1053 to 0.1903 | 0.0581 (0.0357 to 0.0825) |" in blocks["T8"] and "| 0.0657 to 0.1115 | −0.0008 (−0.0107 to 0.0101) |" in blocks["T9"] and "| 0.0550 to 0.1031 | −0.0674 (−0.1039 to −0.0360) |" in blocks["T10"] and "| 0.1249 to 0.2934 | – |" in blocks["T11"] and "| 0.126 to 0.374 |" in t13   # intervals of x7 and x8
+    assert "| 0.1053 to 0.1903 |" in blocks["T8"] and "| 0.0657 to 0.1115 |" in blocks["T9"] and "minus" not in blocks["T8"] + blocks["T9"] and all(l.count("|") == 9 for l in (blocks["T8"] + "\n" + blocks["T9"]).split("\n")) and "| 0.0550 to 0.1031 | −0.0674 (−0.1039 to −0.0360) |" in blocks["T10"] and "| 0.1249 to 0.2934 | – |" in blocks["T11"] and "| 0.126 to 0.374 |" in t13   # intervals of x7 and x8
     assert ms([0.1, 0.2]) == "0.150 ± 0.071" and ms([0.5], 1, False) == "0.5"
     print("selftest ok: Table 4 cells, strata denominators 31 + 17 + 14, shapes of", len(blocks), "tables")
 

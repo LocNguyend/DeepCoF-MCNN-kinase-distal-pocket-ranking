@@ -1,0 +1,27 @@
+{
+ "figure": "Concept figure (kinase, ATP pocket, ligand types, ranking problem, AURKA), draft 1",
+ "script": "f01_concept.py",
+ "renderer": "headless Microsoft Edge",
+ "inputs": {
+  "PDB 5DPV chain A (downloaded from files.rcsb.org, 2026-12-08)": {
+   "path": "pocket_ranking\\figures_data\\5DPV.pdb",
+   "sha256": "7f120d45384883dc26f8fe07064f4bb57eed2beedacfee88cca55ce3b4e5dd5c"
+  },
+  "pocket residues (AURKA)": {
+   "path": "pocket_ranking\\results\\b1_pockets_2026-12-01_res3.tsv",
+   "sha256": "850d3c9164f9bbb73358a440dda9ec3c041bb15c11fb13d54205b10ea7438328"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "ligand_to_pocket_distance_A": {
+  "SKE_to_ATP_pocket": 4.7,
+  "ligand_5DN_to_second_pocket": 6.1
+ },
+ "notes": [
+  "protein drawn from coordinates; zone 2 is geometry only; zone 3 positions are an illustration, not model output",
+  "no result numbers are drawn"
+ ]
+}

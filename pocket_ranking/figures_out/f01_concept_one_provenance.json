@@ -1,0 +1,32 @@
+{
+ "figure": "Concept figure in one frame, draft 2",
+ "script": "f01_concept_one.py",
+ "renderer": "headless Microsoft Edge",
+ "inputs": {
+  "PDB 5DPV chain A (files.rcsb.org, downloaded 2026-12-08)": {
+   "path": "pocket_ranking\\figures_data\\5DPV.pdb",
+   "sha256": "7f120d45384883dc26f8fe07064f4bb57eed2beedacfee88cca55ce3b4e5dd5c"
+  },
+  "RCSB assembly image of 5DPV (cdn.rcsb.org, downloaded 2026-12-08)": {
+   "path": "pocket_ranking\\figures_data\\5dpv_assembly-1.jpeg",
+   "sha256": "1965eb09802a9e4ebe9a6e5b7bb07f93fe0937e719122884e99e384f80dd926f"
+  },
+  "pocket residues (AURKA)": {
+   "path": "pocket_ranking\\results\\b1_pockets_2026-12-01_res3.tsv",
+   "sha256": "850d3c9164f9bbb73358a440dda9ec3c041bb15c11fb13d54205b10ea7438328"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "ligand_to_pocket_distance_A": {
+  "SKE_to_ATP_pocket": 4.7,
+  "ligand_5DN_to_second_pocket": 6.1
+ },
+ "notes": [
+  "protein drawn from coordinates",
+  "candidate positions (rings 1, 2, 3) are an illustration, not model output",
+  "no result numbers are drawn"
+ ]
+}

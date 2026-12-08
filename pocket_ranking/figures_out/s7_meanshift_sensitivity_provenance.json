@@ -1,0 +1,23 @@
+{
+ "figure": "S7, sensitivity of mean-shift to sigma and tau",
+ "script": "f05_s7_meanshift.py",
+ "inputs": {
+  "x3_s1_report_2026-12-06.md": {
+   "path": "pocket_ranking\\results_meanshift\\x3_s1_report_2026-12-06.md",
+   "sha256": "4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84"
+  },
+  "supplementary.md (read only)": {
+   "path": "manuscript\\supplementary.md",
+   "sha256": "c726e6c8a223aba439737e3ade8531634e45f5270c0cf97237a0c0598d226961"
+  },
+  "manuscript.md (read only)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  }
+ },
+ "notes": [
+  "mean over three training seeds, 43 kinases, 114 reference pockets, sequence-cluster split",
+  "the density-peaks column of the report is not drawn",
+  "colour scale 0 to 0.45 is the same in both panels; hue is the model hue"
+ ]
+}

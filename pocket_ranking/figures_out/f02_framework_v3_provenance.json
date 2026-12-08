@@ -1,0 +1,71 @@
+{
+ "figure": "Framework and data (schematic), version 3, Ou-lab workflow style",
+ "script": "f02_framework_v3.py",
+ "renderer": "headless Microsoft Edge",
+ "inputs": {
+  "manuscript.md (read only; numbers checked)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "94985c71dc8139111a3d4a3e6e5cf4ae89611be1f1ad53540fccfbd3d1855dba"
+  },
+  "split_sequence": {
+   "path": "pocket_ranking\\s1_data\\s1_split_single_2026-12-04.tsv",
+   "sha256": "e2d559d2e87b5877d61ce0cb466da0e4fd9a26ee2590145f57aea7922714b837"
+  },
+  "split_domain": {
+   "path": "pocket_ranking\\s1_data\\s1_split_domain_2026-12-04.tsv",
+   "sha256": "ea8bfdec17408b740fb6decdf0301ab26d800ce38b643f6306038ae2663f270d"
+  }
+ },
+ "numbers_checked_in_manuscript": [
+  "835",
+  "403",
+  "44",
+  "35",
+  "18,683",
+  "4.0",
+  "0.30",
+  "0.50",
+  "1,280",
+  "384",
+  "250,307",
+  "0.3",
+  "60 highest",
+  "4 Å",
+  "4, 8 and 16",
+  "Kincore"
+ ],
+ "fold_sizes_test_validation_train": [
+  [
+   8,
+   7,
+   29
+  ],
+  [
+   4,
+   8,
+   32
+  ],
+  [
+   9,
+   7,
+   28
+  ],
+  [
+   13,
+   6,
+   25
+  ],
+  [
+   10,
+   7,
+   27
+  ]
+ ],
+ "style_reference": "layout read from the workflow figures of CFTR_TL, CaBind_MCNN, DeepEpiIL13, MCNN_MC, NA_mCNN (viewed only; nothing copied)",
+ "notes": [
+  "schematic: matrices, residue states and pocket drawings are illustrations, not data",
+  "window boxes drawn 16:32:64 for lengths 4, 8, 16",
+  "no result numbers are drawn",
+  "no evaluation section"
+ ]
+}
