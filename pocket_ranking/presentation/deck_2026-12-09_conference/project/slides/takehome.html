@@ -1,0 +1,10 @@
+<section id="takehome" class="dark" data-transition="fade">
+<p class="dark-eyebrow">Part 5 · Conclusion</p>
+<p class="q-text">Frozen Boltz-2 features add residue-level information about distal ligand binding, but the evidence does not yet support a reliable ranker of distal kinase pockets.</p>
+<div class="anchors">
+<div class="anchor"><p class="dark-eyebrow">Residue level</p><p class="anchor-big">0.1455</p><p class="body-dark">Macro AUPR of DeepCoF-MCNN, above ESM2+MCNN (0.0874) and the two published models as released, LBS-pLM (0.0708) and P2Rank (0.0781).</p></div>
+<div class="anchor"><p class="dark-eyebrow">Pocket level, T1</p><p class="anchor-big">0.387</p><p class="body-dark">Top-3 hit rate next to the ATP site, above P2Rank (0.129) and the probe-only baselines (0.161, and 0.258 with ADP).</p></div>
+<div class="anchor"><p class="dark-eyebrow">Pocket level, T2 and T3</p><p class="anchor-big">0.098</p><p class="body-dark">Top-3 in T2, and 0.095 in T3, below P2Rank (0.118 and 0.214): no advantage in the distal pockets.</p></div>
+</div>
+<aside>Time: 1 min. At the residue level the main model has a macro AUPR over clusters of 0.1455, above ESM2+MCNN, the same network without Boltz-2 features (0.0874), and above the two published models applied as released, LBS-pLM (0.0708) and P2Rank (0.0781). At the pocket level the Top-3 hit rate next to the ATP site, the stratum T1, is 0.387, above P2Rank (0.129) and the probe-only baselines (0.161, and 0.258 with ADP). In the two farther strata, T2 and T3, it is 0.098 and 0.095, below P2Rank (0.118 and 0.214), so the evidence does not yet support a reliable ranker of distal kinase pockets. The mean-shift settings were set on the kinases that are reported, so the hit rates are not independent estimates.</aside>
+</section>

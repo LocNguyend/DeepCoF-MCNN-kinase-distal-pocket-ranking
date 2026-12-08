@@ -2016,7 +2016,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/12_rules_single_label_2026-12-04.md (sha256 3894fdfffcd01c1795d8f580ac39cbf849ade4ae53f737cb35e24cee153a1b5b); boltz_direction/pocket_ranking/s1_data/s1_labels_single_2026-12-04.tsv (sha256 18e3d326fe13b11fc285e28501d021fe1f48a476299cb0d4ba6e12a1be565eb9); boltz_direction/pocket_ranking/s1_data/s1_split_single_2026-12-04.tsv (sha256 e2d559d2e87b5877d61ce0cb466da0e4fd9a26ee2590145f57aea7922714b837); boltz_direction/pocket_ranking/s1_data/s1_split_domain_2026-12-04.tsv (sha256 ea8bfdec17408b740fb6decdf0301ab26d800ce38b643f6306038ae2663f270d); boltz_direction/pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv (sha256 16d27de07e9eecb499baabdd4423c23eeeb563df207deac68cd94cecadaf8e28)",
+      "locator": "boltz_direction/pocket_ranking/12_rules_single_label_2026-12-04.md (sha256 3894fdfffcd01c1795d8f580ac39cbf849ade4ae53f737cb35e24cee153a1b5b); boltz_direction/pocket_ranking/s1_data/s1_labels_single_2026-12-04.tsv (sha256 18e3d326fe13b11fc285e28501d021fe1f48a476299cb0d4ba6e12a1be565eb9); boltz_direction/pocket_ranking/s1_data/s1_split_single_2026-12-04.tsv (sha256 e2d559d2e87b5877d61ce0cb466da0e4fd9a26ee2590145f57aea7922714b837); boltz_direction/pocket_ranking/s1_data/s1_split_domain_2026-12-04.tsv (sha256 ea8bfdec17408b740fb6decdf0301ab26d800ce38b643f6306038ae2663f270d); boltz_direction/pocket_ranking/s1_data/s1_server_manifest_2026-12-04.tsv (sha256 5b5a01fcf81617e2b6e77bc7d19d11ab5c0945b6ff1b240f0d3c6cd3749439c3)",
       "source_type": "other",
       "title": "Project single-label rules, data and splits: the log of the rerun, the labels, the sequence-cluster and domain-cluster splits",
       "verification": {
@@ -2038,7 +2038,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_s1/s1_test_scores_2026-12-04.md (sha256 615223b6ab235f69cdef64475d89456e7c92bdc04165081e31ba01613f551793); boltz_direction/pocket_ranking/results_s1/s1_shuf_2026-12-04.md (sha256 c881a1b724e7cec08dbbb289757df55dbdb7ffdace3011f51e554b736b9cea5d); boltz_direction/pocket_ranking/results_s1/s1_external_2026-12-04.md (sha256 ff730d184d255339a23119ee15af709abe23dbc09af0856a2b6ad9006ba633b9); boltz_direction/pocket_ranking/results_s1/s1_family_2026-12-04.md (sha256 c6540b289fd01576267ba12047f68ca1a6058670480ef9651a9da49f60872ea2); boltz_direction/pocket_ranking/results_s1/s1_curves_single_label.json (sha256 4c0a77e311bd84812204eee9a32a170187856d86917fc9b254b868ec97784a20); boltz_direction/pocket_ranking/results_s1/s1_curves_family.json (sha256 f5655e6e7d693b4c41b46c27f09f12da811595ede4f672b8c20a06052d988f1b)",
+      "locator": "boltz_direction/pocket_ranking/results_s1/s1_test_scores_2026-12-04.md (sha256 615223b6ab235f69cdef64475d89456e7c92bdc04165081e31ba01613f551793); boltz_direction/pocket_ranking/results_s1/s1_shuf_2026-12-04.md (sha256 c881a1b724e7cec08dbbb289757df55dbdb7ffdace3011f51e554b736b9cea5d); boltz_direction/pocket_ranking/results_s1/s1_external_2026-12-04.md (sha256 ff730d184d255339a23119ee15af709abe23dbc09af0856a2b6ad9006ba633b9); boltz_direction/pocket_ranking/results_s1/s1_family_2026-12-04.md (sha256 c6540b289fd01576267ba12047f68ca1a6058670480ef9651a9da49f60872ea2); boltz_direction/pocket_ranking/results_s1/s1_curves_single_label.json (sha256 4c0a77e311bd84812204eee9a32a170187856d86917fc9b254b868ec97784a20); boltz_direction/pocket_ranking/results_s1/s1_curves_family.json (sha256 f5655e6e7d693b4c41b46c27f09f12da811595ede4f672b8c20a06052d988f1b); boltz_direction/pocket_ranking/results_s1/s1_curves_models.json (sha256 49875508c648c579bace8814bf3a84a8edd07bdaee340e2c0c19322b01307d44)",
       "source_type": "other",
       "title": "Project residue-level test scores of the models trained on the single label, the controls, the published models, the setting grid and the curves (copies of server files, sha256 in s1_server_manifest_2026-12-04.tsv)",
       "verification": {
@@ -2060,7 +2060,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a1eb9f4a45452f4414d2668fcc9fdb5c748955b3b30cb611a9298542cb32d88)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_main_cells_counts_2026-12-06.tsv (sha256 d6e7fc1248d3319981829c2bf916f9219ac59d5525e322be0bede305acd4b6ea); boltz_direction/pocket_ranking/results_meanshift/x4_dom_counts_2026-12-07.tsv (sha256 2ca68d08b49b378da2060fd77052e00440348b60ff6d2543109ad114ced2d59a); boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 815491e70b8f44f5b805e198ee0a44dcd5a2ca0275a24392ba3e76a3176b386a)",
       "source_type": "other",
       "title": "Project pocket-level counts of the models trained on the single label with candidates built by mean-shift, and the tables made from them",
       "verification": {
@@ -2170,7 +2170,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 1a1eb9f4a45452f4414d2668fcc9fdb5c748955b3b30cb611a9298542cb32d88)",
+      "locator": "boltz_direction/pocket_ranking/results_meanshift/x3_s1_report_2026-12-06.md (sha256 4ba794214de381dbbe74d4f76d5dd05df9ebbba7d57b6975378521ae720a4c84); boltz_direction/manuscript/checks/s1_make_tables.py (sha256 815491e70b8f44f5b805e198ee0a44dcd5a2ca0275a24392ba3e76a3176b386a)",
       "source_type": "other",
       "title": "Project pocket-level construction of candidates by mean-shift: the report of the single-label run on the sequence-cluster split and the code of the tables",
       "verification": {

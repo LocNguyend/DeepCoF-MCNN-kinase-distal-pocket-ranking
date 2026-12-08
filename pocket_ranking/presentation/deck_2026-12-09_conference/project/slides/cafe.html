@@ -1,0 +1,22 @@
+<section id="cafe">
+<p class="eyebrow">Part 1 · Introduction</p>
+<h2>CAFE: fragments plus an ATP blocker reveal other pockets</h2>
+<div class="cols">
+<div style="flex:11"><div class="rows">
+<div class="ag" style="padding:14px 40px"><p class="ag-n">1</p><div class="ag-t"><h3>Co-fold a small fragment</h3><p class="body">Boltz-2 places the fragment on the kinase.</p></div></div>
+<div class="ag" style="padding:14px 40px"><p class="ag-n">2</p><div class="ag-t"><h3>Without help it goes to the ATP pocket</h3><p class="body">Simple fragments default to the canonical site.</p></div></div>
+<div class="ag" style="padding:14px 40px"><p class="ag-n">3</p><div class="ag-t"><h3>Add ADP as a blocker</h3><p class="body">ADP fills the ATP pocket and diverts fragments.</p></div></div>
+</div></div>
+<div style="flex:9">
+<p class="label-slate">Away from the ATP site</p>
+<div class="hb" style="gap:26px;margin-top:22px">
+<div class="hb-row"><p class="hb-name" style="width:230px">No blocker</p><div class="hb-bar" style="width:33px;background:#9FB3B8"></div><p class="hb-val">11.7%</p></div>
+<div class="hb-row"><p class="hb-name" style="width:230px">ADP blocker</p><div class="hb-bar" style="width:238px;background:#0F7C6D"></div><p class="hb-val">85.0%</p></div>
+</div>
+<p class="note" style="margin-top:22px">Mean rate of fragments placed away, over the five kinases tested. A fragment counts as away when its centre lies at least 5 Å from the centre of the ATP site. CAFE trains no model.</p>
+</div>
+</div>
+<div class="strip"><p class="label-lt">Why it matters here</p><p class="body-dark">A pocket away from the ATP site is called distal. To find one, the ATP pocket has to be set aside, as the ADP blocker does in CAFE. We set it aside too: in the label, in the pocket ranking and in our Boltz-2 probe runs.</p></div>
+<p class="source">Source: Purnomo, Sun and Head-Gordon, CAFE, bioRxiv 2026 (manuscript ref 8)</p>
+<aside>Time: 1 min. To find pockets away from the ATP site we need to know how a co-folding model behaves on a kinase. The CAFE study, by Purnomo, Sun and Head-Gordon, co-folds small fragments with a kinase in Boltz-2, ten diffusion samples for each fragment. Without help, chemically simple fragments default to the canonical orthosteric site, which for a kinase is the ATP pocket. CAFE adds ADP as a competitive blocker, so that the fragments are diverted to other sites. Over the kinases tested the mean rate of fragments placed away from the orthosteric site, at least 5 angstrom from its centre, rose from 11.7 percent without a blocker to 85.0 percent with ADP. In some kinases the fragments landed in the known allosteric site more often with the blocker, in others, such as CDK2, almost never. CAFE tests five kinases, trains no model and gives no label per residue. For us this makes two points. A distal pocket is a pocket away from the ATP pocket. And the ATP pocket has to be set aside, otherwise a pose or a score that finds the ATP pocket again is not evidence for a new pocket. We set it aside in three places, which I show later: in the label, in the pocket ranking, and in our Boltz-2 probe runs, where ADP is added as in CAFE. [The numbers are from the full text of the preprint as noted in sources/CAFE_full_text_notes_2026-11-24.md; the manuscript itself cites CAFE only for the memorisation of simple fragments and for the ADP blocker.]</aside>
+</section>

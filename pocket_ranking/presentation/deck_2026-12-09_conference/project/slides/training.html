@@ -1,0 +1,15 @@
+<section id="training">
+<p class="eyebrow">Part 3 · Model</p>
+<h2>Training: one label, five folds, three seeds</h2>
+<div class="row3">
+<div class="pcard"><p class="label">Loss</p><p class="body">Binary cross-entropy with the positive class weighted. Unknown residues are masked.</p></div>
+<div class="pcard"><p class="label">Optimiser</p><p class="body">AdamW, learning rate 1e-3, at most 100 epochs, stopped after 10 epochs without a gain in validation AUPR.</p></div>
+<div class="pcard"><p class="label">Regularisation</p><p class="body">Dropout 0.3. The Boltz-2 terms of a whole protein are set to zero with probability 0.2.</p></div>
+</div>
+<div class="row3">
+<div class="pcard"><p class="label">Out of fold</p><p class="body">Each protein is scored once by a model that saw neither its cluster in training nor in validation.</p></div>
+<div class="pcard"><p class="label">Seeds</p><p class="body">Three training seeds (2026, 2027, 2028) per model; the spread is a standard deviation over seeds.</p></div>
+<div class="pcard"><p class="label">Controls</p><p class="body">Boltz-2 features shuffled across proteins, and a run on permuted labels.</p></div>
+</div>
+<aside>Time: 1 min. Training is deliberately plain. The loss is binary cross-entropy with the positive class weighted, and the unknown residues are masked. We use AdamW with learning rate 1e-3 and stop when the validation AUPR has not improved for 10 epochs. Dropout is 0.3, and the Boltz-2 terms of a whole protein are zeroed with probability 0.2 so that the network does not depend on them for every protein. Every protein is scored once, by a model that saw neither its cluster in training nor in validation. Every model is trained with three seeds, and the spread over seeds is reported as a standard deviation.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="ref-pockets">
+<p class="eyebrow">Part 2 · Data</p>
+<h2>How reference pockets are built and how they are checked</h2>
+<div class="flow" style="align-items:stretch">
+<div class="fbox" style="flex:1"><p class="label-slate">Source</p><p class="ftitle">PDB structures</p><p class="ftext">Kincore-listed entries of the kinase, all ligand classes. Kincore gives each ligand's class.</p></div>
+<p class="arw" style="align-self:center">→</p>
+<div class="fbox" style="flex:1"><p class="label-slate">Ligand copies</p><p class="ftitle">Contact residues</p><p class="ftext">Each ligand copy, whatever its size; the residues of its chain within 4.0 Å.</p></div>
+<p class="arw" style="align-self:center">→</p>
+<div class="fbox" style="flex:1"><p class="label-slate">Grouping</p><p class="ftitle">One pocket</p><p class="ftext">Two copies are joined when they share at least half of the residues they touch (Jaccard 0.5).</p></div>
+<p class="arw" style="align-self:center">→</p>
+<div class="fbox-new" style="flex:1"><p class="label">Reference pocket</p><p class="ftitle">Drug-like Allosteric</p><p class="ftext">A pocket with at least one drug-like copy of the class Allosteric.</p></div>
+</div>
+<p class="label-slate">Checked</p>
+<div class="row3">
+<div class="pcard"><p class="label-slate">Observed</p><p class="body">Each ligand was seen in a PDB crystal structure; Kincore gives its class.</p></div>
+<div class="pcard"><p class="label-slate">Fixed in advance</p><p class="body">Rules were written in dated files before the pockets and before any model score.</p></div>
+<div class="pcard-teal"><p class="label">Papers read</p><p class="body">For AURKA, the paper behind each of the 52 entries was read. Next slide.</p></div>
+</div>
+<aside>Time: 1.5 min. The pocket-level question needs an answer key, and this is where it comes from; the top row is how it is built and the bottom row is how it is checked. Built: we take the Kincore-listed PDB entries of a kinase with all their ligand classes, not only those with an Allosteric ligand, so that the nucleotides of the ATP pocket are in too. Every ligand copy, whatever its size, is a group of heavy atoms that is not part of a polymer chain, and its contact residues are the residues of its chain with a heavy atom within 4.0 angstrom, numbered in the UniProt sequence. Two copies are joined when the Jaccard index of their contact residues is at least 0.5, and joined copies form one pocket. The pocket with the most nucleotide copies is the ATP pocket and is set aside. A pocket that holds at least one drug-like copy of the Kincore class Allosteric is a reference pocket: this is the answer key. The other pockets hold only ATP-site, Type 3 or non-drug-like ligands and are not reference pockets. Checked: first, every ligand was observed in an experimental crystal structure of the PDB, and Kincore gives its class; the pockets themselves are built here from the structures. Second, the rules were written in dated files before the pockets were built and before any model score. Third, for one kinase, AURKA, we read the paper behind every PDB entry of its reference pockets; the next slide lists them. [Manuscript section 2.9, grouping without the limit of 15 heavy atoms that section 2.8 uses for the AURKA case; entry source from pocket_ranking/tools/b1_reference_pockets.py; paper check from pocket_ranking/results_ligand_papers/aurka_report_2026-12-08.md.]</aside>
+</section>

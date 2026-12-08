@@ -1,0 +1,27 @@
+<section id="evaluation">
+<p class="eyebrow">Part 4 · Experiments</p>
+<h2>How the models are evaluated</h2>
+<div class="vs">
+<div class="vs-card-old">
+<p class="label-slate">Residue level</p>
+<ul class="pts">
+<li>Out-of-fold scores of 18,683 residues, three seeds</li>
+<li>Macro AUPR over clusters is the primary measure</li>
+<li>Also macro AUPR over proteins, micro AUPR and AUROC</li>
+<li>Random level of the primary measure: 0.0559</li>
+</ul>
+</div>
+<div class="vs-card-new">
+<p class="label">Pocket level</p>
+<ul class="pts">
+<li>Top-k hit rate per kinase, k = 1, 3, 5 and 10</li>
+<li>43 kinases, 114 reference pockets</li>
+<li>Baselines: P2Rank and probe-only contact frequencies, alone or with ADP</li>
+<li>Hit: Jaccard index of at least 0.25</li>
+</ul>
+</div>
+</div>
+<div class="strip"><p class="label-lt">How to read the numbers</p><p class="body-dark">Values are means over three training seeds on held-out folds. No test of significance is run at the residue level, so a small difference between two runs describes them and does not establish an order.</p></div>
+<p class="source">Source: manuscript sections 2.6 and 2.9</p>
+<aside>Time: 1.5 min. At the residue level every model scores the 18,683 residues out of fold, with no threshold, so all measures are threshold-free. The primary measure is the macro AUPR over clusters, where each of the 35 clusters counts once; because only 5.3 percent of residues are positive we read precision-recall before ROC. The random level of the primary measure is 0.0559. At the pocket level the measure is the Top-k hit rate per kinase on 43 kinases and 114 reference pockets, against P2Rank and two probe-only baselines that use no neural network. Values are means over three seeds and no test is run at the residue level, so small differences between runs are descriptions and do not establish an order.</aside>
+</section>

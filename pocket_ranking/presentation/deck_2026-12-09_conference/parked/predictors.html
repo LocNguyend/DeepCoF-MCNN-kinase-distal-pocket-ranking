@@ -1,0 +1,25 @@
+<section id="predictors">
+<p class="eyebrow">Part 1 · Introduction</p>
+<h2>Published predictors score far lower for distal ligands</h2>
+<div class="cols">
+<div style="flex:8"><div class="card">
+<p class="label">The published models</p>
+<p class="body"><b>LBS-pLM:</b> ESM-2 (650M) fine-tuned on ligand-binding residues of the LIGYSIS data set. It reads the sequence only.</p>
+<p class="body"><b>P2Rank:</b> a structure-based pocket finder.</p>
+<p class="body">Both rank residues of ATP-competitive ligands well and those of allosteric ligands worse.</p>
+</div></div>
+<div style="flex:12">
+<p class="label-slate">AUPR of LBS-pLM by ligand type on Kincore</p>
+<div class="hb" style="gap:26px;margin-top:22px">
+<div class="hb-row"><p class="hb-name" style="width:260px">Types I, I.5, II</p><div style="display:flex"><div class="hb-bar" style="width:236px;height:56px;background:#5E6E75"></div><div class="hb-bar" style="width:45px;height:56px;background:#5E6E75;opacity:0.45;border-radius:0 8px 8px 0"></div></div><p class="hb-val">0.629 to 0.749</p></div>
+<div class="hb-row"><p class="hb-name" style="width:260px">Type III</p><div style="display:flex"><div class="hb-bar" style="width:136px;height:56px;background:#9FB3B8"></div></div><p class="hb-val">0.363</p></div>
+<div class="hb-row"><p class="hb-name" style="width:260px">Type IV, distal</p><div style="display:flex"><div class="hb-bar" style="width:29px;height:56px;background:#0F7C6D"></div></div><p class="hb-val">0.077</p></div>
+<div class="hb-row"><p class="hb-name" style="width:260px">Random, type IV</p><div style="display:flex"><div class="hb-bar" style="width:12px;height:56px;background:#B9C6C2"></div></div><p class="hb-val">0.032</p></div>
+</div>
+<p class="note" style="margin-top:22px">AUPR is the area under the precision-recall curve, from 0 to 1. A random ranking scores the share of positive residues, 3.22% for type IV.</p>
+</div>
+</div>
+<div class="strip"><p class="label-lt">What an experimental team needs</p><p class="body-dark">For a kinase whose ATP pocket is known, a short ranked list of other pockets. The question of this study is whether a distal pocket is among the three best candidates.</p></div>
+<p class="source">Source: Riedlová et al. 2026 (ref 4), values as reported and not re-measured; manuscript section 1.1</p>
+<aside>Time: 1 min. So where are these pockets, and how well do current predictors find them? The two studies we build on, refs 4 and 5 of the manuscript, take ESM-2 with 650 million parameters, fine-tune it on ligand-binding residues of the LIGYSIS data set and score human kinases of Kincore. We call this model LBS-pLM. It reads the sequence only. For ligands in the ATP pocket, types I, I.5 and II, the AUPR is 0.629 to 0.749. For type III it is 0.363, and for the distal type IV ligands it is 0.077, where a random ranking would score about 0.032, the share of positive residues of that type, 3.22 percent. The first study reports the same contrast for the structure-based method P2Rank. These are published values and were not re-measured. An experimental team that knows the ATP pocket of its kinase needs a short list of other pockets, so the question of this study is whether a distal pocket is among the three best candidates. On our own folds I show later that both published models also score low.</aside>
+</section>

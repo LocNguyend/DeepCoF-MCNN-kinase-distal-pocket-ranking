@@ -1,0 +1,31 @@
+<section id="res-macro">
+<p class="eyebrow">Part 3 · Model</p>
+<h2>Micro and macro: how many proteins become one number</h2>
+<div class="row3" style="align-items:stretch">
+<div class="pcard">
+<p class="label-slate">Micro</p>
+<div style="display:flex;height:64px;border-radius:10px;overflow:hidden">
+<div style="flex:600;background:#0F7C6D;color:#FFFFFF;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">P1</div>
+<div style="flex:200;background:#6FD6C3;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">P2</div>
+<div style="flex:100;background:#F0B25E;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">P3</div>
+</div>
+<p class="body">Pool all 900 residues in one list and compute one AUPR. Long proteins count most: P1 holds two thirds.</p>
+</div>
+<div class="pcard">
+<p class="label-slate">Macro over proteins</p>
+<div style="display:flex;gap:10px"><div style="flex:1;height:64px;border-radius:10px;background:#0F7C6D;color:#FFFFFF;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P1 · 0.40</div><div style="flex:1;height:64px;border-radius:10px;background:#6FD6C3;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P2 · 0.20</div><div style="flex:1;height:64px;border-radius:10px;background:#F0B25E;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P3 · 0.10</div></div>
+<p class="body">One AUPR per protein, then the mean: (0.40 + 0.20 + 0.10) / 3 = <b>0.23</b>. Each protein counts once.</p>
+</div>
+<div class="pcard-teal">
+<p class="label">Macro over clusters</p>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<div style="flex:2;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;border:3px dashed #5E6E75;border-radius:12px;padding:6px"><div style="flex:1;height:64px;border-radius:10px;background:#0F7C6D;color:#FFFFFF;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P1 · 0.40</div><div style="flex:1;height:64px;border-radius:10px;background:#6FD6C3;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P2 · 0.20</div></div><p class="note" style="text-align:center">A: 0.30</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;border:3px dashed #5E6E75;border-radius:12px;padding:6px"><div style="flex:1;height:64px;border-radius:10px;background:#F0B25E;color:#12262E;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap">P3 · 0.10</div></div><p class="note" style="text-align:center">B: 0.10</p></div>
+</div>
+<p class="body">Mean inside each cluster, then over clusters: (0.30 + 0.10) / 2 = <b>0.20</b>. Each cluster counts once.</p>
+</div>
+</div>
+<div class="strip"><p class="label-lt">In the study</p><p class="body-dark">44 proteins in 35 sequence clusters. The primary measure is the macro AUPR over clusters, so a group of similar kinases does not outweigh a lone one.</p></div>
+<p class="source">Toy example with 3 proteins; source: manuscript section 2.6</p>
+<aside>Time: 1 min. One protein gives one AUPR, but we score 44 proteins, so we need a rule to turn many proteins into one number. The toy example has three proteins: P1 with 600 residues and an AUPR of 0.40, P2 with 200 residues and 0.20, and P3 with 100 residues and 0.10; P1 and P2 are similar proteins in cluster A and P3 is alone in cluster B. Micro AUPR pools all residues of all proteins into one list and computes one AUPR, so each residue counts once and the long proteins dominate; in the toy example P1 holds two thirds of the residues. Macro AUPR over proteins computes one AUPR per protein and takes the mean, so each protein counts once: 0.40 plus 0.20 plus 0.10, divided by 3, is 0.23. Macro AUPR over clusters first takes the mean of the proteins inside each cluster, 0.30 for cluster A and 0.10 for cluster B, and then the mean over the clusters, 0.20, so each cluster counts once. This is our primary measure: our 44 proteins fall in 35 sequence clusters, and a group of similar kinases should not outweigh a lone kinase. The micro value pools the scores of five models, one per fold, whose scales may differ, which is another reason to put the macro values first. The numbers of the toy example are made up for the talk. [Manuscript section 2.6.]</aside>
+</section>

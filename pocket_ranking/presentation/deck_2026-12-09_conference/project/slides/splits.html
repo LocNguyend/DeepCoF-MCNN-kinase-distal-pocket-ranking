@@ -1,0 +1,19 @@
+<section id="splits">
+<p class="eyebrow">Part 2 · Data</p>
+<h2>Two splits: one for the results, one to compare the models</h2>
+<div class="vs">
+<div class="vs-card-new">
+<p class="label">sequence clusters</p>
+<p class="body">The main split. MMseqs2 identity of at least 0.30 and coverage of at least 0.8: 35 clusters packed into five folds.</p>
+<div class="vg-bars"><div class="vb"><p class="vb-val">451</p><div class="vb-bar" style="width:62px;height:206px;background:#0F7C6D"></div></div><div class="vb"><p class="vb-val">31</p><div class="vb-bar" style="width:62px;height:14px;background:#0F7C6D"></div></div><div class="vb"><p class="vb-val">151</p><div class="vb-bar" style="width:62px;height:69px;background:#0F7C6D"></div></div><div class="vb"><p class="vb-val">182</p><div class="vb-bar" style="width:62px;height:83px;background:#0F7C6D"></div></div><div class="vb"><p class="vb-val">169</p><div class="vb-bar" style="width:62px;height:77px;background:#0F7C6D"></div></div></div>
+<p class="note">Positive residues in the test part of folds 0 to 4. Fold 0 is one cluster of 8 proteins.</p>
+</div>
+<div class="vs-card-old">
+<p class="label-slate">domain clusters</p>
+<p class="body">A stricter split. Proteins with a catalytic-domain identity of at least 0.50 stay in one fold. DeepCoF-MCNN and ESM2+Probe+MCNN are trained again on these folds, and their scores are set against the main split.</p>
+<div class="vg-bars"><div class="vb"><p class="vb-val">180</p><div class="vb-bar" style="width:62px;height:82px;background:#5E6E75"></div></div><div class="vb"><p class="vb-val">232</p><div class="vb-bar" style="width:62px;height:106px;background:#5E6E75"></div></div><div class="vb"><p class="vb-val">99</p><div class="vb-bar" style="width:62px;height:45px;background:#5E6E75"></div></div><div class="vb"><p class="vb-val">227</p><div class="vb-bar" style="width:62px;height:104px;background:#5E6E75"></div></div><div class="vb"><p class="vb-val">246</p><div class="vb-bar" style="width:62px;height:112px;background:#5E6E75"></div></div></div>
+<p class="note">Positive residues in the test part of folds 0 to 4 of the domain split.</p>
+</div>
+</div>
+<aside>Time: 1 min. Kinases of the same family share sequence, so a random split would leak. The main split groups the 44 proteins into 35 clusters by MMseqs2, identity of at least 0.30 and coverage of at least 0.8, and packs the clusters into five folds so that no cluster is in two parts. Fold 0 is one cluster of 8 proteins holding 451 of the 984 positives, and fold 1 holds only 31, so the folds are very uneven. Every result comes from this split unless it is marked. The second split is stricter and is used to compare the models. It clusters the proteins on the catalytic domain at 50 percent identity, so that proteins that share a domain stay in one fold; it keeps together two pairs that the main split leaves in different folds, ABL1 with SRC and KIT with FGFR2. DeepCoF-MCNN and ESM2+Probe+MCNN are trained again on these folds, three seeds each, and ESM2+MCNN too for the residue-level measures, so that a model without Boltz-2 is also compared. We then read the same measures on the two splits: whether a model keeps its score, and whether the order of the models holds, when similar kinases are kept together. The results are in Part 4. [Manuscript section 2.2 and Table 2B; the manuscript calls the domain split a test of the main split.]</aside>
+</section>

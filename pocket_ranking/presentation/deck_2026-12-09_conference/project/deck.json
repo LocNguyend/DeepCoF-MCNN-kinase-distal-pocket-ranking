@@ -1,0 +1,108 @@
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-08T09:28:54Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    },
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "agenda",
+    "kinase",
+    "kinase-drugs",
+    "two-problems",
+    "cafe",
+    "aurka-intro",
+    "question",
+    "div-data",
+    "data-pipeline",
+    "label",
+    "splits",
+    "ref-pockets",
+    "ref-papers",
+    "ref-trust",
+    "ref-census",
+    "div-model",
+    "framework",
+    "groups",
+    "mcnn",
+    "six-models",
+    "training",
+    "res-eval",
+    "res-macro",
+    "ranking",
+    "pocket-eval",
+    "div-exp",
+    "res-ladder",
+    "res-ladder-curves",
+    "res-groups",
+    "res-groups-curves",
+    "res-controls",
+    "res-controls-curves",
+    "set-windows",
+    "set-windows-curves",
+    "set-widths",
+    "set-widths-curves",
+    "set-grid",
+    "published",
+    "published-curves",
+    "pocket-topk",
+    "strata",
+    "domain",
+    "heldout",
+    "aurka-fig",
+    "aurka-res",
+    "aurka-mut",
+    "aurka-cofold",
+    "summary",
+    "limits",
+    "takehome",
+    "future",
+    "thanks"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Opening: title and overview.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Part 1, introduction: what a kinase does, kinase drugs, the two problems that remain, finding new pockets with CAFE, the AURKA example and the questions.",
+      "start": "kinase"
+    },
+    "s3": {
+      "description": "Part 2, data: Kincore entries, the residue label, folds and reference pockets.",
+      "start": "div-data"
+    },
+    "s4": {
+      "description": "Part 3, model: frozen encoders, the three Boltz-2 groups, the multi-scale head and pocket ranking.",
+      "start": "div-model"
+    },
+    "s5": {
+      "description": "Part 4, experiments: residue level, pocket level and Aurora kinase A.",
+      "start": "div-exp"
+    },
+    "s6": {
+      "description": "Part 5, conclusion: evidence, limits and next measurements.",
+      "start": "summary"
+    }
+  },
+  "title": "DeepCoF-MCNN conference talk (draft)"
+}

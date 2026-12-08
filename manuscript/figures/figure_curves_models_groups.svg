@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600"><rect width="1120" height="600" fill="white"/>
+<text x="18" y="26" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">A</text>
+<line x1="70" y1="400.0" x2="460" y2="400.0" stroke="#e6e6e6"/><text x="62" y="404.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.0</text>
+<line x1="70" y1="328.0" x2="460" y2="328.0" stroke="#e6e6e6"/><text x="62" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.2</text>
+<line x1="70" y1="256.0" x2="460" y2="256.0" stroke="#e6e6e6"/><text x="62" y="260.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.4</text>
+<line x1="70" y1="184.0" x2="460" y2="184.0" stroke="#e6e6e6"/><text x="62" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.6</text>
+<line x1="70" y1="112.0" x2="460" y2="112.0" stroke="#e6e6e6"/><text x="62" y="116.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.8</text>
+<line x1="70" y1="40.0" x2="460" y2="40.0" stroke="#e6e6e6"/><text x="62" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">1.0</text>
+<line x1="70.0" y1="40" x2="70.0" y2="400" stroke="#e6e6e6"/><text x="70.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.0</text>
+<line x1="148.0" y1="40" x2="148.0" y2="400" stroke="#e6e6e6"/><text x="148.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.2</text>
+<line x1="226.0" y1="40" x2="226.0" y2="400" stroke="#e6e6e6"/><text x="226.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.4</text>
+<line x1="304.0" y1="40" x2="304.0" y2="400" stroke="#e6e6e6"/><text x="304.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.6</text>
+<line x1="382.0" y1="40" x2="382.0" y2="400" stroke="#e6e6e6"/><text x="382.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.8</text>
+<line x1="460.0" y1="40" x2="460.0" y2="400" stroke="#e6e6e6"/><text x="460.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">1.0</text>
+<rect x="70" y="40" width="390" height="360" fill="none" stroke="#333"/>
+<text x="265.0" y="442" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle">False-positive rate</text>
+<text transform="translate(24,220.0) rotate(-90)" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle">True-positive rate</text>
+<line x1="70" y1="400.0" x2="460" y2="40.0" stroke="#555" stroke-dasharray="5 4"/>
+<polyline points="70.0,400.0 70.4,399.7 70.8,399.6 72.0,398.5 73.9,395.7 77.8,389.6 81.7,382.3 89.5,366.8 99.2,348.1 109.0,328.6 128.5,297.0 148.0,268.9 187.0,223.9 226.0,188.9 265.0,159.6 304.0,133.3 343.0,104.4 382.0,79.7 421.0,56.8 460.0,40.0" fill="none" stroke="#56b4e9" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="70.0,399.9 70.4,398.3 70.8,395.9 72.0,393.3 73.9,387.7 77.8,377.9 81.7,366.8 89.5,346.6 99.2,320.8 109.0,296.7 128.5,257.9 148.0,227.1 187.0,178.8 226.0,141.1 265.0,111.6 304.0,88.3 343.0,70.2 382.0,55.7 421.0,44.8 460.0,40.0" fill="none" stroke="#009e73" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="70.0,400.0 70.4,400.0 70.8,399.9 72.0,399.4 73.9,397.3 77.8,390.5 81.7,383.8 89.5,368.6 99.2,348.5 109.0,328.3 128.5,294.3 148.0,267.7 187.0,212.2 226.0,172.9 265.0,143.6 304.0,112.8 343.0,87.1 382.0,60.5 421.0,43.1 460.0,40.0" fill="none" stroke="#e69f00" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="70.0,400.0 70.4,396.3 70.8,394.9 72.0,391.0 73.9,386.4 77.8,377.1 81.7,370.2 89.5,354.5 99.2,341.2 109.0,325.8 128.5,302.8 148.0,281.6 187.0,246.8 226.0,217.3 265.0,191.7 304.0,165.7 343.0,136.8 382.0,106.5 421.0,76.0 460.0,40.0" fill="none" stroke="#cc79a7" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="70.0,399.9 70.4,395.4 70.8,391.7 72.0,383.7 73.9,375.1 77.8,361.9 81.7,351.2 89.5,332.0 99.2,309.3 109.0,292.8 128.5,261.5 148.0,239.4 187.0,198.9 226.0,166.8 265.0,138.9 304.0,113.7 343.0,89.1 382.0,67.3 421.0,51.8 460.0,40.0" fill="none" stroke="#d55e00" stroke-width="3.2" stroke-opacity="1" stroke-linejoin="round"/>
+<text x="588" y="26" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">B</text>
+<line x1="640" y1="400.0" x2="1030" y2="400.0" stroke="#e6e6e6"/><text x="632" y="404.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.0</text>
+<line x1="640" y1="256.0" x2="1030" y2="256.0" stroke="#e6e6e6"/><text x="632" y="260.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.2</text>
+<line x1="640" y1="112.0" x2="1030" y2="112.0" stroke="#e6e6e6"/><text x="632" y="116.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">0.4</text>
+<line x1="640.0" y1="40" x2="640.0" y2="400" stroke="#e6e6e6"/><text x="640.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.0</text>
+<line x1="718.0" y1="40" x2="718.0" y2="400" stroke="#e6e6e6"/><text x="718.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.2</text>
+<line x1="796.0" y1="40" x2="796.0" y2="400" stroke="#e6e6e6"/><text x="796.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.4</text>
+<line x1="874.0" y1="40" x2="874.0" y2="400" stroke="#e6e6e6"/><text x="874.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.6</text>
+<line x1="952.0" y1="40" x2="952.0" y2="400" stroke="#e6e6e6"/><text x="952.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">0.8</text>
+<line x1="1030.0" y1="40" x2="1030.0" y2="400" stroke="#e6e6e6"/><text x="1030.0" y="418" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle">1.0</text>
+<rect x="640" y="40" width="390" height="360" fill="none" stroke="#333"/>
+<text x="835.0" y="442" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle">Recall</text>
+<text transform="translate(594,220.0) rotate(-90)" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle">Precision</text>
+<line x1="640" y1="362.1" x2="1030" y2="362.1" stroke="#555" stroke-dasharray="5 4"/>
+<polyline points="642.0,366.1 643.9,356.2 647.8,346.9 651.7,346.4 659.5,339.4 669.2,336.2 679.0,332.6 698.5,329.4 718.0,327.1 737.5,329.2 757.0,329.7 796.0,334.6 835.0,339.5 874.0,346.6 913.0,351.4 952.0,355.2 991.0,358.2 1030.0,361.3" fill="none" stroke="#56b4e9" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="642.0,165.8 643.9,222.3 647.8,273.2 651.7,279.3 659.5,291.4 669.2,290.8 679.0,295.4 698.5,295.7 718.0,297.0 737.5,300.4 757.0,303.2 796.0,311.2 835.0,317.2 874.0,322.2 913.0,329.0 952.0,338.4 991.0,348.6 1030.0,361.8" fill="none" stroke="#009e73" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="642.0,377.4 643.9,366.1 647.8,353.6 651.7,349.2 659.5,343.6 669.2,338.9 679.0,335.8 698.5,330.0 718.0,328.0 737.5,328.1 757.0,329.5 796.0,333.8 835.0,335.6 874.0,340.4 913.0,346.7 952.0,350.2 991.0,354.3 1030.0,360.5" fill="none" stroke="#e69f00" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="642.0,164.1 643.9,134.5 647.8,177.8 651.7,248.3 659.5,283.7 669.2,293.4 679.0,307.9 698.5,315.8 718.0,327.3 737.5,329.7 757.0,336.8 796.0,344.6 835.0,350.8 874.0,357.4 913.0,360.2 952.0,360.5 991.0,361.0 1030.0,361.9" fill="none" stroke="#cc79a7" stroke-width="2.2" stroke-opacity="1" stroke-linejoin="round"/>
+<polyline points="642.0,87.7 643.9,89.5 647.8,107.9 651.7,159.2 659.5,152.8 669.2,202.4 679.0,229.1 698.5,266.1 718.0,273.2 737.5,285.3 757.0,297.4 796.0,311.5 835.0,327.5 874.0,335.5 913.0,342.8 952.0,350.0 991.0,355.2 1030.0,361.3" fill="none" stroke="#d55e00" stroke-width="3.2" stroke-opacity="1" stroke-linejoin="round"/>
+<line x1="70.0" y1="470" x2="98.0" y2="470" stroke="#56b4e9" stroke-width="2.2"/><text x="106.0" y="474" font-family="Arial, Helvetica, sans-serif" font-size="13">ESM2+MCNN</text>
+<line x1="396.6666666666667" y1="470" x2="424.6666666666667" y2="470" stroke="#009e73" stroke-width="2.2"/><text x="432.6666666666667" y="474" font-family="Arial, Helvetica, sans-serif" font-size="13">ESM2+Pairformer+MCNN</text>
+<line x1="723.3333333333334" y1="470" x2="751.3333333333334" y2="470" stroke="#e69f00" stroke-width="2.2"/><text x="759.3333333333334" y="474" font-family="Arial, Helvetica, sans-serif" font-size="13">ESM2+Geometry+MCNN</text>
+<line x1="70.0" y1="492" x2="98.0" y2="492" stroke="#cc79a7" stroke-width="2.2"/><text x="106.0" y="496" font-family="Arial, Helvetica, sans-serif" font-size="13">ESM2+Probe+MCNN</text>
+<line x1="396.6666666666667" y1="492" x2="424.6666666666667" y2="492" stroke="#d55e00" stroke-width="3.2"/><text x="432.6666666666667" y="496" font-family="Arial, Helvetica, sans-serif" font-size="13">DeepCoF-MCNN</text>
+<line x1="723.3333333333334" y1="492" x2="751.3333333333334" y2="492" stroke="#555" stroke-width="2.2" stroke-dasharray="5 4"/><text x="759.3333333333334" y="496" font-family="Arial, Helvetica, sans-serif" font-size="13">Random level</text>
+</svg>

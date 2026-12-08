@@ -248,7 +248,7 @@ def build():
     # 2026-12-07 (review m9): the multi-scale block of Tables 5 to 7 and Figures 1 and 2 moves to the supplement (Tables S6 to S8, Figures S1 and S2); Tables 8 to 17 become 5 to 14 and Figure 3 becomes Figure 1
     def relabel(l):
         l = re.sub(r"\bTable (\d+)\b", lambda m: (f"Table S{int(m.group(1)) + 1}" if 5 <= int(m.group(1)) <= 7 else f"Table {int(m.group(1)) - 3}" if int(m.group(1)) >= 8 else m.group(0)), l)
-        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S2", "2": "Figure S3", "3": "Figure S5"}[m.group(1)], l)
+        return re.sub(r"\bFigure ([123])\b", lambda m: {"1": "Figure S4", "2": "Figure S5", "3": "Figure S8"}[m.group(1)], l)
     L = [relabel(l) if not l.startswith("@@") else l for l in L]
     # 2026-12-08: Figure 3 (Aurora kinase A in three dimensions, drawn in pocket_ranking/figures_code/f03_aurka_structure3d_one.py) closes Section 3.5; its text is in final numbering and is not renumbered
     j = next(i for i, l in enumerate(L) if l.startswith("### 3.") and "Effect of substitutions in the mutant forms" in l)
@@ -261,8 +261,8 @@ def build():
         m = CLAIM.search(L[k[0]])
         if m: changed.add(m.group(1))
     rd = lambda f: (NEW / f).read_text(encoding="utf-8").splitlines()
-    k = next(n for n, l in enumerate(L) if l.startswith("![Figure S5]"))
-    assert L[k + 1] == "" and L[k + 2].startswith("**Figure S5.") and L[k + 3] == ""
+    k = next(n for n, l in enumerate(L) if l.startswith("![Figure S8]"))
+    assert L[k + 1] == "" and L[k + 2].startswith("**Figure S8.") and L[k + 3] == ""
     moved = L[k:k + 4]; del L[k:k + 4]
     # 2026-12-08: the ATP pocket as the problem of the study is stated at the head of Section 1.4 (refs 4 to 8 are already cited above, so the order of first citation holds)
     i4 = ix(L, "### 1.4 Aims and study design"); assert L[i4 + 1] == ""
@@ -270,11 +270,11 @@ def build():
     i2 = ix(L, "## 2 Materials and Methods"); L[i2 + 1:i2 + 1] = [""] + rd("figure2_methods.txt")
     L[i2:i2] = rd("figure1_intro.txt") + [""]
     rep("shows the sensitivity of the hit rates to them (Supplementary Table S5)", "shows the sensitivity of the hit rates to them (Supplementary Table S5 and Figure S1)")
-    rep("by a median of 0.11 (Supplementary Table S2)", "by a median of 0.11 (Supplementary Tables S2A and S2B and Figure S6)")
-    rep("0.482 between the wild types of different seeds", "0.482 between the wild types of different seeds (Figure S7 shows the 16 forms)")
-    rep("whether the declared rule places the ligand in the second pocket.", "whether the declared rule places the ligand in the second pocket, and Figure S8 draws the same numbers.")
+    rep("by a median of 0.11 (Supplementary Table S2)", "by a median of 0.11 (Supplementary Tables S2A and S2B and Figure S9)")
+    rep("0.482 between the wild types of different seeds", "0.482 between the wild types of different seeds (Figure S10 shows the 16 forms)")
+    rep("whether the declared rule places the ligand in the second pocket.", "whether the declared rule places the ligand in the second pocket, and Figure S11 draws the same numbers.")
     L += [""] if L[-1] else []
-    L += ["## Supplementary Figures S1 to S8. Drawings and curves of the analyses of the main text", ""]
+    L += ["## Supplementary Figures S1 to S11. Drawings and curves of the analyses of the main text", ""]
     for l in rd("figures_supp.txt"):
         L += (moved if l == "@@FIGROC@@" else [l])
     L += [""]
@@ -325,6 +325,38 @@ def build():
     add_after("At the residue level no test is run: models", "The macro AUPR over clusters of a model is also given with a 95% interval from a bootstrap over the 35 sequence clusters (1,000 resamples, seed 2026; for each resample the three seeds are scored and averaged), and so is its difference from ESM2+MCNN, in Section 3.1.", "C915", "E083,E092")
     add_after("The rules for reference pockets and for matching were written", "This section describes in turn the reference pockets, which are built from the ligand copies of the structures, the candidate pockets of each method, which are built from its residue scores or, for P2Rank, taken from its own pockets, and the scoring of the ranking of the candidates against the reference pockets.", "C916", "E071")
     add_after("A candidate of at least 4 residues keeps its 10", "The candidates of a protein are ranked by this score, from the highest.", "C917", "E071,E091")
+    # 2026-12-08 (Loc, 'cần phải thêm cái phương thức evaluation này lại trong manuscript'): the measures of Section 2.6 and the hit rate of Section 2.9 are written as formulas.
+    # Equations 9 to 14 are new (2.6, after the paragraph) and 18 is new (2.9, after the paragraph); the equations of Section 2.8 (Jaccard index, precision and recall of the k highest scores) were 9 to 11 and become 15 to 17.
+    # Sections 2.6 and 2.9 stay one paragraph each: the new sentences give the symbols and name the equations, which stand after the paragraph. The Jaccard index of Section 2.9 is Equation 15, not repeated.
+    n_shift = [0, 0]
+    def shift_eq(l):
+        if l.startswith("@@"): return l
+        a = re.sub(r"Equations 10 and 11\b", "Equations 16 and 17", l)
+        a = re.sub(r"\bEquation 9\b", "Equation 15", a)
+        a = re.sub(r"&emsp;&emsp; \((9|10|11)\)</p>", lambda m: f"&emsp;&emsp; ({int(m.group(1)) + 6})</p>", a)
+        n_shift[a != l] += 1
+        return a
+    L = [shift_eq(l) for l in L]
+    assert n_shift[1] == 8, n_shift  # three lines that name Equation 9, two that name Equations 10 and 11, three displays
+    ev = lambda *s: [""] + [x for e in s for x in (e, "")][:-1]
+    EQ26 = ['<p align="center">Precision(<i>t</i>) = TP(<i>t</i>) / (TP(<i>t</i>) + FP(<i>t</i>)), &emsp; Recall(<i>t</i>) = TP(<i>t</i>) / (TP(<i>t</i>) + FN(<i>t</i>)) &emsp;&emsp; (9)</p>',
+            '<p align="center">AP = Σ<sub><i>n</i> = 1</sub><sup><i>m</i></sup> ( Recall<sub><i>n</i></sub> − Recall<sub><i>n</i>−1</sub> ) Precision<sub><i>n</i></sub> &emsp;&emsp; (10)</p>',
+            '<p align="center">AUPR<sub>proteins</sub> = (1 / <i>N</i><sub>p</sub>) Σ<sub><i>p</i> = 1</sub><sup><i>N</i><sub>p</sub></sup> AP<sub><i>p</i></sub> &emsp;&emsp; (11)</p>',
+            '<p align="center">AUPR<sub>clusters</sub> = (1 / <i>N</i><sub>c</sub>) Σ<sub><i>c</i> = 1</sub><sup><i>N</i><sub>c</sub></sup> ( (1 / |<i>c</i>|) Σ<sub><i>p</i> ∈ <i>c</i></sub> AP<sub><i>p</i></sub> ) &emsp;&emsp; (12)</p>',
+            '<p align="center">TPR(<i>t</i>) = TP(<i>t</i>) / (TP(<i>t</i>) + FN(<i>t</i>)), &emsp; FPR(<i>t</i>) = FP(<i>t</i>) / (FP(<i>t</i>) + TN(<i>t</i>)) &emsp;&emsp; (13)</p>',
+            '<p align="center">AUROC = (1 / (<i>N</i><sub>+</sub> <i>N</i><sub>−</sub>)) Σ<sub><i>i</i> ∈ pos</sub> Σ<sub><i>j</i> ∈ neg</sub> ( [ <i>s</i><sub><i>i</i></sub> &gt; <i>s</i><sub><i>j</i></sub> ] + ½ [ <i>s</i><sub><i>i</i></sub> = <i>s</i><sub><i>j</i></sub> ] ) &emsp;&emsp; (14)</p>']
+    EQ29 = ['<p align="center"><i>H</i><sub><i>k</i></sub> = (1 / <i>N</i><sub>kin</sub>) Σ<sub><i>u</i></sub> [ ∃ <i>r</i> ∈ <i>Z</i><sub><i>u</i></sub> : <i>ρ</i>( <i>a</i><sub><i>u</i></sub>(<i>r</i>) ) ≤ <i>k</i> ] &emsp;&emsp; (18)</p>']
+    i = ix(L, "The comparison of ESM2+MCNN with ESM2+MLP changes the network only"); L[i + 1:i + 1] = ev(*EQ26)
+    i = ix(L, "The structure is not among those of the study"); L[i + 1:i + 1] = ev(*EQ29)
+    add_after("Every model gives a score to each of the", "The measures are made from the counts at a threshold <i>t</i> on the scores, which takes every score value in turn and is never chosen: the residues with a score of at least <i>t</i> are the positive predictions, TP(<i>t</i>) and FP(<i>t</i>) are the numbers of positive and negative residues among them, FN(<i>t</i>) and TN(<i>t</i>) are the numbers of positive and negative residues below <i>t</i>, and the precision and the recall at <i>t</i> are given by Equation 9.", "C918", "E019")
+    add_after("The measures are made from the counts at a threshold", "Let <i>t</i><sub>1</sub> > … > <i>t</i><sub><i>m</i></sub> be the distinct scores in decreasing order, Precision<sub><i>n</i></sub> and Recall<sub><i>n</i></sub> the values of Equation 9 at <i>t</i><sub><i>n</i></sub> and Recall<sub>0</sub> = 0; the average precision (AP) is then the sum of Equation 10, in which each gain of the recall is weighted by the precision at the threshold that gives it.", "C919", "E019,E062")
+    add_after("Macro AUPR over proteins is the mean over the 44 proteins", "With AP<sub><i>p</i></sub> the average precision (Equation 10) of the scored residues of protein <i>p</i> alone, the macro AUPR over proteins is the mean of AP<sub><i>p</i></sub> over the <i>N</i><sub>p</sub> = 44 proteins (Equation 11), and the macro AUPR over clusters is the mean over the <i>N</i><sub>c</sub> = 35 clusters of the mean of AP<sub><i>p</i></sub> over the proteins of a cluster <i>c</i>, |<i>c</i>| being their number (Equation 12).", "C920", "E019,E023")
+    add_after("Micro AUPR is the average precision of all residues pooled", "The micro AUPR is Equation 10 applied once to all the scored residues of the 44 proteins pooled.", "C921", "E019")
+    add_after("The micro AUPR is Equation 10 applied once", "The true-positive rate and the false-positive rate at <i>t</i> are given by Equation 13, the true-positive rate being the recall, and the AUROC is the probability that a positive residue has a higher score than a negative residue, an equal score counting one half (Equation 14), in which <i>N</i><sub>+</sub> and <i>N</i><sub>−</sub> are the numbers of positive and negative residues of the set scored, <i>s</i><sub><i>i</i></sub> is the score of residue <i>i</i>, and [ ] is 1 when the statement in it is true and 0 otherwise.", "C922", "E019")
+    add_after("The true-positive rate and the false-positive rate at", "Equation 14 is the area under the curve of the true-positive rate against the false-positive rate, and it gives the same number as the rank sum of the positive residues with tied scores given their average rank.", "C923", "E019")
+    add_after("The candidates of a protein are ranked by this score", "The rank of a candidate is its position in this order, rank 1 being the highest score, with a tie of scores ordered by the larger number of residues and then by the smallest residue number that the candidate holds, and the ranks are counted after the removal of the ATP candidate described below.", "C924", "E071,E091")
+    add_after("A candidate matches a reference pocket when the Jaccard index", "The Jaccard index of a candidate and a reference pocket is Equation 15, with <i>A</i> and <i>B</i> their residue sets; the pairs of a candidate and a reference pocket with an index of at least 0.25 are taken in decreasing order of the index, equal indices in the order of the rank of the candidate, and a pair is kept when neither of its two members is in a kept pair, which is how each is matched at most once.", "C925", "E071")
+    add_after("The Top-k hit rate is the share of the 43 kinases", "With <i>Z</i><sub><i>u</i></sub> the reference pockets of T1 to T3 of kinase <i>u</i>, <i>a</i><sub><i>u</i></sub>(<i>r</i>) the candidate kept in a pair with the reference pocket <i>r</i> and <i>ρ</i>(<i>c</i>) the rank of a candidate, the Top-k hit rate is Equation 18, in which the condition is false for a reference pocket without a kept pair and <i>N</i><sub>kin</sub> is the number of kinases, 43.", "C926", "E071")
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -371,7 +403,7 @@ def evidence():
     P = MS.parent / "pocket_ranking"
     R = P / "results_s1"
     ent = [("E082", "Project single-label rules, data and splits: the log of the rerun, the labels, the sequence-cluster and domain-cluster splits", [P / "12_rules_single_label_2026-12-04.md", P / "s1_data" / "s1_labels_single_2026-12-04.tsv", P / "s1_data" / "s1_split_single_2026-12-04.tsv", P / "s1_data" / "s1_split_domain_2026-12-04.tsv", P / "s1_data" / "s1_server_manifest_2026-12-04.tsv"]),
-           ("E083", "Project residue-level test scores of the models trained on the single label, the controls, the published models, the setting grid and the curves (copies of server files, sha256 in s1_server_manifest_2026-12-04.tsv)", [R / "s1_test_scores_2026-12-04.md", R / "s1_shuf_2026-12-04.md", R / "s1_external_2026-12-04.md", R / "s1_family_2026-12-04.md", R / "s1_curves_single_label.json", R / "s1_curves_family.json"]),
+           ("E083", "Project residue-level test scores of the models trained on the single label, the controls, the published models, the setting grid and the curves (copies of server files, sha256 in s1_server_manifest_2026-12-04.tsv)", [R / "s1_test_scores_2026-12-04.md", R / "s1_shuf_2026-12-04.md", R / "s1_external_2026-12-04.md", R / "s1_family_2026-12-04.md", R / "s1_curves_single_label.json", R / "s1_curves_family.json", R / "s1_curves_models.json"]),
            ("E084", "Project pocket-level counts of the models trained on the single label with candidates built by mean-shift, and the tables made from them", [P / "results_meanshift" / "x3_s1_main_cells_counts_2026-12-06.tsv", P / "results_meanshift" / "x4_dom_counts_2026-12-07.tsv", P / "results_meanshift" / "x3_s1_report_2026-12-06.md", CK / "s1_make_tables.py"]),
            ("E085", "Project AURKA case on the single label: scores of the second pocket, the second null, the six-model comparison, the mutant forms", [R / "s1_case_report.txt", R / "s1_m5_null_report.txt", R / "s1_model_compare.txt"]),
            ("E087", "Project held-out check on six long kinases: rules written before the run, scores of the models of the single label, hit rates, controls, and the MMseqs2 hits that show no link to the 44 proteins", [P / "13_rules_long6_single_label_2026-12-04.md", P / "24_rules_meanshift_long6_aurka_2026-12-07.md", P / "results_meanshift" / "x5_long6_counts_2026-12-07.tsv", P / "results_long6_s1" / "long6_controls_2026-12-04.txt", MS.parent / "dataset_v2" / "mmseqs_hits_fullrule_117.tsv"]),
@@ -416,9 +448,11 @@ def selftest():
     assert not banned(text), banned(text)
     for t in ("T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T2", "T2D", "S17", "S21", "S22", "S23", "S24", "S24D", "T15"):
         assert f"<<{t}>>" not in text
+    main_part = text.split("## Supplementary material")[0]   # supplementary figures are numbered by first citation in the main text (2026-12-09)
+    order = list(dict.fromkeys(int(n) for n in re.findall(r"Figures? S(\d+)", main_part))); assert order == sorted(order) and order[-1] == 11, order
     nums = [int(x) for x in re.findall(r"\*\*Table (\d+)\.", text)]
     assert nums == sorted(nums) == list(range(1, 15)), nums
-    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S2." in text and "Figure S3." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text and all(f"**Figure {k}." in text for k in ("2", "S1", "S4", "S5", "S6", "S7", "S8")) and "figures/figure1_concept.png" in text and "figures/figure3_curves_44.png" in text
+    assert [int(x) for x in re.findall(r"\*\*Table S(\d+)\.", text)][-3:] == [6, 7, 8] and "Figure S2." in text and "Figure S3." in text and "**Figure 1." in text and "**Figure 3. Reference pockets of Aurora kinase A (AURKA)" in text and "figures/figure3_aurka_structure3d.png" in text and all(f"**Figure {k}." in text for k in ("2", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11")) and "figures/figure1_concept.png" in text and "figures/figure3_curves_44.png" in text
     ok, bad, nd = checked_set(lines, marks)
     assert not bad, ("lines marked ! without a needle:", bad)
     miss = [n for n in nd if n not in text]

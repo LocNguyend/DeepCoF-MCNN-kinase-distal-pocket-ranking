@@ -1,0 +1,24 @@
+<section id="heldout">
+<p class="eyebrow">Part 4 · Experiments</p>
+<h2>Held-out check on six long kinases</h2>
+<div class="cols">
+<div class="col-l">
+<table class="t">
+<tr><th>Method</th><th>Top-1</th><th>Top-3</th><th>Top-10</th></tr>
+<tr><td>P2Rank</td><td>0.000</td><td>0.000</td><td>0.167</td></tr>
+<tr><td>Probe-only, alone</td><td>0.167</td><td>0.167</td><td>0.167</td></tr>
+<tr><td>Probe-only, with ADP</td><td>0.000</td><td>0.167</td><td>0.167</td></tr>
+<tr><td>DeepCoF-MCNN</td><td>0.167</td><td>0.167</td><td>0.167</td></tr>
+<tr><td>ESM2+Probe+MCNN</td><td>0.167</td><td>0.222</td><td>0.222</td></tr>
+</table>
+<p class="note">EGFR, ALK, IGF1R, GAK, BMP2K and CDC42BPB: 9 reference pockets, windows of 560 residues. Share of the 6 kinases with a hit.</p>
+</div>
+<div class="col-r"><div class="card">
+<p class="label-amber">One kinase of six</p>
+<p class="stat-amber">0.167</p>
+<p class="body">is one kinase. No method matches a pocket in the farthest stratum, so the check does not order the methods.</p>
+</div></div>
+</div>
+<p class="source">Source: manuscript sections 2.11 and 3.7, Table 14</p>
+<aside>Time: 1 min. Six long kinases that were left out of the 44, and that have no hit with any of them at the sequence identity and coverage of the clusters, form a separate held-out check. Each was cut to a window of 560 residues because Boltz-2 does not run on our GPU at full length. There are nine reference pockets. DeepCoF-MCNN matches a pocket in one kinase of six at Top-1, Top-3 and Top-10, which is 0.167, as does the fragment-contact baseline alone at every k; ESM2+Probe+MCNN reaches 0.222. One kinase of six is 0.167, so this check does not order the methods, and no method matches a pocket in the farthest stratum.</aside>
+</section>

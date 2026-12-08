@@ -1,0 +1,12 @@
+<section id="block-settings">
+<p class="eyebrow">Part 4 · Experiments</p>
+<h2>Multi-scale block: 19 settings</h2>
+<div class="row3">
+<div class="pcard-teal"><p class="label">Default</p><p class="stat-teal">0.1455</p><p class="body">windows 4, 8, 16 at width 1,280: the highest macro AUPR of 19 settings. The other 18 range from 0.1002 to 0.1401.</p></div>
+<div class="pcard"><p class="label-slate">Width, not windows</p><p class="stat-slate">0.08 · 0.12</p><p class="body">validation AUPR of 0.0812 to 0.0917 at widths 64, 128 and 256, against 0.1153 to 0.1224 at width 1,280.</p></div>
+<div class="pcard"><p class="label-amber">Selection rule</p><p class="stat-amber">kept</p><p class="body">The rule picked windows 4, 8 (gain 0.0062 against SD 0.0043), but its test score was lower (0.1355), so the default stayed.</p></div>
+</div>
+<div class="strip"><p class="label-lt">Caveat</p><p class="body-dark">The default is the best of 19 settings run on the same folds, and the decision to keep it came after the test scores were seen.</p></div>
+<p class="source">Source: manuscript section 3.1 and Figure S4</p>
+<aside>Time: 1 min. We tested the block in 19 settings: seven sets of windows at width 1,280, and four of them also at widths 64, 128 and 256. The default, windows 4, 8 and 16, has the highest macro AUPR over clusters, 0.1455; the other 18 settings range from 0.1002 to 0.1401. The width of the block separates the settings and the windows matter much less: validation AUPR is 0.0812 to 0.0917 at widths 64 to 256 and 0.1153 to 0.1224 at width 1,280. A rule fixed before the comparison selected windows 4 and 8, but its test scores were lower than the default's, so we kept the default; this was decided after the test scores were seen, so the default should be read as the best of 19.</aside>
+</section>
