@@ -652,7 +652,7 @@ Table 13 gives, for each ligand and condition, the share of the contact residues
 
 **Table 13. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, in the reference pockets 3 to 7 and in the ATP pocket alone, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
 
-| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 (without the residues shared with pocket 2) | Share in the ATP pocket alone | ipTM | Placed |
+| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 | Share in the ATP pocket alone | ipTM | Placed |
 |---|---|---|---|---|---|---|---|
 | 5DN | positive | c0 | 1.00, 0.83, 0.83 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.973, 0.968, 0.970 | yes |
 | 5DN | positive | c1 | 0.82, 0.91, 1.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.971, 0.968, 0.972 | yes |

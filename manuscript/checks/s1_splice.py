@@ -298,7 +298,7 @@ def build():
     assert L[h + 1] == "" and L[h + 2].startswith("| Ligand | Role | Condition | Share in the second pocket | ipTM | Placed |"), L[h + 2]
     old = L[h + 2:h + 18]; assert len(old) == 16 and old[-1].startswith("| IBP | negative (decoy) | c1"), old[-1]
     fmt = lambda v: ", ".join(f"{x:.2f}" for x in v)
-    rows = ["| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 (without the residues shared with pocket 2) | Share in the ATP pocket alone | ipTM | Placed |", "|---|---|---|---|---|---|---|---|"]
+    rows = ["| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 | Share in the ATP pocket alone | ipTM | Placed |", "|---|---|---|---|---|---|---|---|"]
     for l in old[2:]:
         c = [x.strip() for x in l.strip().strip("|").split("|")]; s = sh[(c[0], c[2])]
         assert c[3] == fmt([x[0] for x in s]), (c, s)
