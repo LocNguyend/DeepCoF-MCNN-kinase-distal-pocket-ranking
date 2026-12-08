@@ -2258,7 +2258,7 @@
         "pmid": "",
         "url": ""
       },
-      "locator": "boltz_direction/pocket_ranking/tools/x10_cofold_any_pocket.py (sha256 048d1af278b0c2a7a0ba550389eb7f453e5641d61c98d58e01a8695399ee80f0); boltz_direction/pocket_ranking/results_s1/x10_cofold_contacts_2026-12-08.tsv (sha256 e0e8d1cbae425914cff8611205a7298be71d3c7086e830d5aaf0c2fd590eca0a); boltz_direction/pocket_ranking/results_s1/x10_cofold_shares_2026-12-08.tsv (sha256 bd25240ec495e66eb785791b2d295a62cad9b3a457111af7d2aaf3075667e0ca)",
+      "locator": "boltz_direction/pocket_ranking/tools/x10_cofold_any_pocket.py (sha256 c212e4afcebb01dedf9aaf7121663f6f13114910104195b4fd12d0e0abc1514c); boltz_direction/pocket_ranking/results_s1/x10_cofold_contacts_2026-12-08.tsv (sha256 e0e8d1cbae425914cff8611205a7298be71d3c7086e830d5aaf0c2fd590eca0a); boltz_direction/pocket_ranking/results_s1/x10_cofold_shares_2026-12-08.tsv (sha256 df1ef876175b0470eb7f660b831928413aa97e9d9360de1f93beb2933fadd84a)",
       "source_type": "other",
       "title": "Project co-folding of seven ligands with AURKA read against every reference pocket outside the ATP pocket (2026-12-08): the contact residues of the 42 samples, the code and the shares",
       "verification": {

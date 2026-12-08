@@ -3,7 +3,7 @@ Added after the first reading of the co-folding (experiments/results/aurka_cofol
 Input: results_s1/x10_cofold_contacts_2026-12-08.tsv = for each of the 42 samples (7 ligands x c0/c1 x 3 samples of Boltz-2 seed 2026) the residues of AURKA with a heavy atom within 4.0 A of a heavy atom of the ligand,
 read on the server from case_aurka/cofold/work/out/boltz_results_in/predictions/<lig>_<cond>/<lig>_<cond>_model_<k>.cif (protein = chain A, ligand = chain C; hydrogens ignored).
 Reference pockets of AURKA = O14965_p2 to p7 (kind ref_distal) of results/b1_pockets_2026-12-01_res3.tsv, the six reference pockets of the pocket analysis (Figure 3); ATP pocket = the 56 residues of tools/cofold_ligands.py.
-For every sample: share in pocket 2 (fracT), in the ATP pocket without pocket 2 (fracA, 53 residues), in each of pockets 2 to 7, in the union of pockets 2 to 7 (fracU).
+For every sample: share in pocket 2 (fracT), in the ATP pocket without pocket 2 (fracA, 53 residues), in each of pockets 2 to 7, in the union of pockets 2 to 7 (fracU), in pockets 3 to 7 without the residues they share with pocket 2 (p3to7).
   python -X utf8 tools/x10_cofold_any_pocket.py --selftest   (fracT and fracA must give the report of 2026-11-28 to 0.011; the Placed column of the report must follow from fracT)
   python -X utf8 tools/x10_cofold_any_pocket.py              (writes results_s1/x10_cofold_shares_2026-12-08.tsv)"""
 import pathlib, re, sys
@@ -28,7 +28,8 @@ def pockets():
 def shares(contacts, P):
     n = len(contacts); f = lambda s: len(contacts & s) / n
     U = set().union(*P.values())
-    return [f(P[2]), f(ATP - P[2]), f(U)] + [f(P[k]) for k in range(2, 8)]
+    V = set().union(*(P[k] for k in range(3, 8))) - P[2]   # pockets 3 to 7 without the residues they share with pocket 2
+    return [f(P[2]), f(ATP - P[2]), f(U)] + [f(P[k]) for k in range(2, 8)] + [f(V)]
 
 
 def rule(v): return sum(x >= 0.5 for x in v) >= 2
@@ -54,14 +55,14 @@ def report():
 def main(test):
     P, rows, rep = pockets(), load(), report()
     assert len(P[2]) == 14 and len(ATP - P[2]) == 53 and len(ATP) == 56
-    out = ["lig\tcond\tsample\tfracT\tfracA\tfracU\tp2\tp3\tp4\tp5\tp6\tp7"]
+    out = ["lig\tcond\tsample\tfracT\tfracA\tfracU\tp2\tp3\tp4\tp5\tp6\tp7\tp3to7"]
     for lg in LIGS:
         for c in ("c0", "c1"):
             S = [shares(rows[(lg, c, m)], P) for m in range(3)]
             ft, fa, pl = rep[(lg, c)]
             for m in range(3):
                 assert abs(S[m][0] - ft[m]) < 0.011 and abs(S[m][1] - fa[m]) < 0.011, (lg, c, m, S[m][:2], ft[m], fa[m])
-                out.append("\t".join([lg, c, str(m)] + [f"{x:.3f}" for x in S[m]]))
+                out.append("\t".join([lg, c, str(m)] + [f"{x:.4f}" for x in S[m]]))
             assert rule([s[0] for s in S]) == pl, (lg, c)
     if test:
         print("selftest ok: 42 samples give fracT and fracA of the report of 2026-11-28 to 0.011 and the Placed column of the 14 rows")

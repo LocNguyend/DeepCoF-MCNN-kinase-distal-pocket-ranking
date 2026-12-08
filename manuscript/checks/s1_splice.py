@@ -290,26 +290,26 @@ def build():
     b = pick([0, 5, 7, 8, 9, 10], ["Set", "Proteins with ≥ 2 of 3 fragments", "Median coverage of the core", "Fragment within 4 Å of ADP (samples)", "Pairs with lower core contact with ADP", "Median difference"])
     L[h] = "## Supplementary Tables S2A and S2B. The ADP of the condition with ADP"
     L[c:c + 7] = ["**Table S2A. Share of the ADP footprint that lies in the ATP core.**", "", "Note: " + foot[1:].rstrip(")") + ".", ""] + md(a) + ["", "**Table S2B. Coverage of the ATP core and contact of the fragments and ligands with the ADP.**", "", "Note: " + foot[1:].rstrip(")") + ".", ""] + md(b)
-    # 2026-12-08: Table 13 gets two columns, the share of the contact residues in the six reference pockets of AURKA outside the ATP pocket (pockets 2 to 7) and in the ATP pocket alone; the share in the second pocket and the Placed rule are unchanged (tools/x10_cofold_any_pocket.py, results_s1/x10_cofold_shares_2026-12-08.tsv)
+    # 2026-12-08: Table 13 gets two columns, the share of the contact residues in the reference pockets 3 to 7 of AURKA (without the residues shared with pocket 2) and in the ATP pocket alone; the share in the second pocket and the Placed rule are unchanged (tools/x10_cofold_any_pocket.py, results_s1/x10_cofold_shares_2026-12-08.tsv)
     sh = {}
     for l in (MS.parent / "pocket_ranking" / "results_s1" / "x10_cofold_shares_2026-12-08.tsv").read_text(encoding="utf-8").splitlines()[1:]:
-        c = l.split("	"); sh.setdefault((c[0], c[1]), []).append((float(c[3]), float(c[4]), float(c[5])))
+        c = l.split("	"); sh.setdefault((c[0], c[1]), []).append((float(c[3]), float(c[4]), float(c[-1])))
     h = next(n for n, l in enumerate(L) if l.startswith("**Table 13. Placement of seven ligands"))
     assert L[h + 1] == "" and L[h + 2].startswith("| Ligand | Role | Condition | Share in the second pocket | ipTM | Placed |"), L[h + 2]
     old = L[h + 2:h + 18]; assert len(old) == 16 and old[-1].startswith("| IBP | negative (decoy) | c1"), old[-1]
     fmt = lambda v: ", ".join(f"{x:.2f}" for x in v)
-    rows = ["| Ligand | Role | Condition | Share in the second pocket | Share in any reference pocket outside the ATP pocket | Share in the ATP pocket alone | ipTM | Placed |", "|---|---|---|---|---|---|---|---|"]
+    rows = ["| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 (without the residues shared with pocket 2) | Share in the ATP pocket alone | ipTM | Placed |", "|---|---|---|---|---|---|---|---|"]
     for l in old[2:]:
         c = [x.strip() for x in l.strip().strip("|").split("|")]; s = sh[(c[0], c[2])]
         assert c[3] == fmt([x[0] for x in s]), (c, s)
         rows.append("| " + " | ".join(c[:4] + [fmt([x[2] for x in s]), fmt([x[1] for x in s])] + c[4:]) + " |")
-    L[h] = L[h].replace("share of the contact residues in the second pocket, ipTM", "share of the contact residues in the second pocket, in any reference pocket outside the ATP pocket and in the ATP pocket alone, ipTM"); assert "in the ATP pocket alone, ipTM" in L[h]
+    L[h] = L[h].replace("share of the contact residues in the second pocket, ipTM", "share of the contact residues in the second pocket, in the reference pockets 3 to 7 and in the ATP pocket alone, ipTM"); assert "in the reference pockets 3 to 7 and in the ATP pocket alone, ipTM" in L[h]
     L[h + 2:h + 18] = rows
     i = ix(L, "In Table 13 each row is one ligand in one condition"); j = i
     while L[j]: j += 1
-    L[j:j] = ["The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the residues of the six reference pockets of AURKA of the pocket analysis (pockets 2 to 7 of Table S1 and Figure 3) and in the 53 residues of the ATP pocket that are not in the second pocket. {E093}",
-              "The share in the six reference pockets together was at most 0.17 above the share in the second pocket and gave the same Placed column in all 14 rows, and no sample had more than 0.17 of its contact residues in any one of pockets 3 to 7. {E093}",
-              "The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in the six reference pockets, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. {E093}"]
+    L[j:j] = ["The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the five other reference pockets of AURKA of the pocket analysis (pockets 3 to 7 of Table S1 and Figure 3, without the residues that they share with the second pocket) and in the 53 residues of the ATP pocket that are not in the second pocket. {E093}",
+              "No sample had more than 0.17 of its contact residues in pockets 3 to 7, so no ligand was placed in another reference pocket; with the share in pockets 2 to 7 together in place of the share in the second pocket, the Placed column was also the same in all 14 rows. {E093}",
+              "The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in pockets 3 to 7, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. {E093}"]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))

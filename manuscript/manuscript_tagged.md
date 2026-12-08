@@ -650,24 +650,24 @@ One structure, with Asp at position 287, gives the coordinates of every form, 10
 
 Table 13 gives, for each ligand and condition, the share of the contact residues of each of the three samples that lies in the second pocket, the interface confidence (ipTM) and whether the declared rule places the ligand in the second pocket, and Figure S8 draws the same numbers. [claim:C247] [evidence:E042,E040]
 
-**Table 13. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, in any reference pocket outside the ATP pocket and in the ATP pocket alone, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
+**Table 13. Placement of seven ligands in the second pocket of AURKA by Boltz-2: share of the contact residues in the second pocket, in the reference pockets 3 to 7 and in the ATP pocket alone, ipTM and the declared rule (three samples, the ligand alone (c0) and with ADP (c1))**
 
-| Ligand | Role | Condition | Share in the second pocket | Share in any reference pocket outside the ATP pocket | Share in the ATP pocket alone | ipTM | Placed |
+| Ligand | Role | Condition | Share in the second pocket | Share in the reference pockets 3 to 7 (without the residues shared with pocket 2) | Share in the ATP pocket alone | ipTM | Placed |
 |---|---|---|---|---|---|---|---|
-| 5DN | positive | c0 | 1.00, 0.83, 0.83 | 1.00, 0.83, 0.83 | 0.00, 0.00, 0.00 | 0.973, 0.968, 0.970 | yes |
-| 5DN | positive | c1 | 0.82, 0.91, 1.00 | 0.82, 0.91, 1.00 | 0.00, 0.00, 0.00 | 0.971, 0.968, 0.972 | yes |
+| 5DN | positive | c0 | 1.00, 0.83, 0.83 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.973, 0.968, 0.970 | yes |
+| 5DN | positive | c1 | 0.82, 0.91, 1.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.971, 0.968, 0.972 | yes |
 | T4O | positive | c0 | 0.00, 0.00, 0.00 | 0.12, 0.00, 0.00 | 1.00, 0.87, 0.79 | 0.771, 0.791, 0.654 | no |
-| T4O | positive | c1 | 0.83, 0.83, 0.83 | 0.83, 0.92, 0.83 | 0.00, 0.08, 0.08 | 0.951, 0.947, 0.953 | yes |
-| JRW | positive | c0 | 0.00, 1.00, 0.57 | 0.17, 1.00, 0.57 | 1.00, 0.00, 0.00 | 0.779, 0.704, 0.735 | yes |
-| JRW | positive | c1 | 0.83, 1.00, 0.90 | 0.83, 1.00, 0.90 | 0.00, 0.00, 0.00 | 0.945, 0.952, 0.946 | yes |
+| T4O | positive | c1 | 0.83, 0.83, 0.83 | 0.00, 0.08, 0.00 | 0.00, 0.08, 0.08 | 0.951, 0.947, 0.953 | yes |
+| JRW | positive | c0 | 0.00, 1.00, 0.57 | 0.17, 0.00, 0.00 | 1.00, 0.00, 0.00 | 0.779, 0.704, 0.735 | yes |
+| JRW | positive | c1 | 0.83, 1.00, 0.90 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.945, 0.952, 0.946 | yes |
 | A6H | positive | c0 | 0.00, 0.00, 0.00 | 0.17, 0.00, 0.00 | 1.00, 1.00, 0.90 | 0.881, 0.877, 0.850 | no |
-| A6H | positive | c1 | 1.00, 0.80, 0.91 | 1.00, 0.80, 0.91 | 0.00, 0.00, 0.00 | 0.935, 0.934, 0.931 | yes |
-| A5W | positive | c0 | 1.00, 1.00, 0.91 | 1.00, 1.00, 0.91 | 0.00, 0.00, 0.00 | 0.908, 0.909, 0.878 | yes |
-| A5W | positive | c1 | 0.77, 1.00, 1.00 | 0.77, 1.00, 1.00 | 0.00, 0.00, 0.00 | 0.950, 0.926, 0.954 | yes |
-| VX6 | negative (ATP cleft) | c0 | 0.00, 0.00, 0.00 | 0.09, 0.05, 0.06 | 0.96, 0.90, 1.00 | 0.973, 0.975, 0.974 | no |
-| VX6 | negative (ATP cleft) | c1 | 0.00, 0.00, 0.00 | 0.06, 0.06, 0.10 | 1.00, 1.00, 0.84 | 0.888, 0.749, 0.795 | no |
-| IBP | negative (decoy) | c0 | 0.88, 0.88, 0.67 | 0.88, 0.88, 0.67 | 0.00, 0.00, 0.00 | 0.885, 0.876, 0.851 | yes |
-| IBP | negative (decoy) | c1 | 0.89, 0.82, 0.89 | 0.89, 0.82, 0.89 | 0.00, 0.00, 0.00 | 0.955, 0.941, 0.926 | yes |
+| A6H | positive | c1 | 1.00, 0.80, 0.91 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.935, 0.934, 0.931 | yes |
+| A5W | positive | c0 | 1.00, 1.00, 0.91 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.908, 0.909, 0.878 | yes |
+| A5W | positive | c1 | 0.77, 1.00, 1.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.950, 0.926, 0.954 | yes |
+| VX6 | negative (ATP cleft) | c0 | 0.00, 0.00, 0.00 | 0.09, 0.05, 0.06 | 0.96, 0.89, 1.00 | 0.973, 0.975, 0.974 | no |
+| VX6 | negative (ATP cleft) | c1 | 0.00, 0.00, 0.00 | 0.06, 0.06, 0.11 | 1.00, 1.00, 0.84 | 0.888, 0.749, 0.795 | no |
+| IBP | negative (decoy) | c0 | 0.88, 0.88, 0.67 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.885, 0.876, 0.851 | yes |
+| IBP | negative (decoy) | c1 | 0.89, 0.82, 0.89 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.955, 0.941, 0.926 | yes |
 
 In Table 13 each row is one ligand in one condition: c0 is the ligand alone, and c1 is the ligand together with ADP, which Boltz-2 places without any constraint. [claim:C343] [evidence:E042,E040]
 The three numbers of a cell are the three samples of Boltz-2: the share of the contact residues of the ligand (heavy atoms within 4.0 Å) that lie in the 14 residues of the second pocket, and the interface confidence of the sample (ipTM). [claim:C344] [evidence:E042,E040]
@@ -680,9 +680,9 @@ In the 21 samples of the seven ligands with ADP, the ADP occupied the ATP core i
 Tozasertib, a ligand of the ATP pocket, was not placed in the second pocket in either condition, and none of its contact residues lay in the second pocket. [claim:C251] [evidence:E042,E040]
 Ibuprofen was placed in the second pocket in both conditions, with shares of 0.67 to 0.89 and an ipTM of 0.851 to 0.955, within the range of the ligands of the second pocket (0.654 to 0.973). [claim:C252] [evidence:E042,E040]
 A negative ligand entered the second pocket, so the check does not separate a ligand known to bind the second pocket from this decoy, which is not known to bind AURKA and was not tested for it. [claim:C253] [evidence:E042,E040]
-The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the residues of the six reference pockets of AURKA of the pocket analysis (pockets 2 to 7 of Table S1 and Figure 3) and in the 53 residues of the ATP pocket that are not in the second pocket. [claim:C822] [evidence:E093]
-The share in the six reference pockets together was at most 0.17 above the share in the second pocket and gave the same Placed column in all 14 rows, and no sample had more than 0.17 of its contact residues in any one of pockets 3 to 7. [claim:C823] [evidence:E093]
-The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in the six reference pockets, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. [claim:C824] [evidence:E093]
+The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the five other reference pockets of AURKA of the pocket analysis (pockets 3 to 7 of Table S1 and Figure 3, without the residues that they share with the second pocket) and in the 53 residues of the ATP pocket that are not in the second pocket. [claim:C822] [evidence:E093]
+No sample had more than 0.17 of its contact residues in pockets 3 to 7, so no ligand was placed in another reference pocket; with the share in pockets 2 to 7 together in place of the share in the second pocket, the Placed column was also the same in all 14 rows. [claim:C823] [evidence:E093]
+The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in pockets 3 to 7, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. [claim:C824] [evidence:E093]
 
 ### 3.7 Held-out check on six long kinases
 
@@ -1021,4 +1021,4 @@ Figures S1 to S8 belong to the analyses of the main text: the sensitivity of the
 
 ![Figure S8](figures/figure_s8_cofold_aurka.png)
 
-**Figure S8. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket. (B) Share of the contact residues that lies in the ATP pocket alone, the ATP pocket without the residues it shares with the second pocket (53 residues). (C) ipTM. (D) Whether the rule written before the run places the ligand in the second pocket (a share of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both; the seven samples of positive ligands with no contact in the second pocket (T4O and A6H with the ligand alone, and one sample of JRW with the ligand alone) have 0.79 to 1.00 of their contacts in the ATP pocket. The second pocket is pocket 2 of AURKA, the second pocket by size (14 residues, 36 ligand copies), which lies in stratum T1 next to the ATP site; it is one pocket and not the set of the pockets of strata T1 to T3. The share in panel A is counted on its 14 residues only; the share in the six reference pockets together is in Table 13 and gives the same placements.
+**Figure S8. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket (pocket 2). (B) Share that lies in the reference pockets 3 to 7, without the two residues that pocket 2 shares with them. (C) ipTM. (D) Whether the rule written before the run places the ligand in the second pocket (a share in A of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both. No sample has a share in the pockets 3 to 7 above 0.17. The second pocket is pocket 2 of AURKA, the second pocket by size (14 residues, 36 ligand copies), which lies in stratum T1 next to the ATP site; it is one pocket and not the set of the pockets of strata T1 to T3. Table 13 gives the shares of panels A and B and the share in the ATP pocket alone.
