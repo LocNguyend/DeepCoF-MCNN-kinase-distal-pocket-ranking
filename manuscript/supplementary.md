@@ -20,7 +20,9 @@ Supplementary Table S1 gives, for each method and seed on the sequence-cluster s
 
 ## Supplementary Tables S2A and S2B. The ADP of the condition with ADP
 
-**Table S2A. Whether the ADP of the condition with ADP sat in the ATP core, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
+**Table S2A. Share of the ADP footprint that lies in the ATP core.**
+
+Note: footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis.
 
 | Set | Runs or samples | Share ≥ 0.3 | Share ≥ 0.5 | Share ≥ 0.7 | Median share |
 |---|---:|---:|---:|---:|---:|
@@ -28,7 +30,9 @@ Supplementary Table S1 gives, for each method and seed on the sequence-cluster s
 | Probe runs, 43 kinases of the pocket analysis | 129 | 125 | 123 | 107 | 0.93 |
 | Co-folding of AURKA with seven ligands, condition c1 | 21 | 19 | 19 | 18 | 0.93 |
 
-**Table S2B. Coverage of the ATP core, and contact of the fragments and of the ligands with the ADP, in the probe runs and in the co-folding of AURKA (footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis)**
+**Table S2B. Coverage of the ATP core and contact of the fragments and ligands with the ADP.**
+
+Note: footprint of the ADP: residues that touch it in at least two of three samples for a probe run, residues within 4 Å for a co-folding sample; ATP core of the pocket analysis.
 
 | Set | Proteins with ≥ 2 of 3 fragments | Median coverage of the core | Fragment within 4 Å of ADP (samples) | Pairs with lower core contact with ADP | Median difference |
 |---|---:|---:|---:|---:|---:|
@@ -50,7 +54,9 @@ Table S3 gives the coverage of the reference pockets with mean-shift, Table S4 t
 | DeepCoF-MCNN | sequence clusters | 16.7 | 21.7 |
 | ESM2+Probe+MCNN | sequence clusters | 10.0 | 16.0 |
 
-**Table S4. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift: the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models**
+**Table S4. Hits on AURKA with the Boltz-2 structure and with the experimental structure 4J8N.**
+
+Note: one kinase; 4J8N is the T287D form; candidates are built by mean-shift; a hit is 0 or 1 for P2Rank and the probe-only baselines, and the number of the three training seeds that hit for the two models.
 
 | Method | Structure | Top-1 | Top-3 | Top-5 | Top-10 |
 |---|---|---|---|---|---|
@@ -156,4 +162,4 @@ Figures S1 to S8 belong to the analyses of the main text: the sensitivity of the
 
 ![Figure S8](figures/figure_s8_cofold_aurka.png)
 
-**Figure S8. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket. (B) ipTM. (C) Whether the rule written before the run places the ligand in the second pocket (a share of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both.
+**Figure S8. Co-folding of seven ligands with AURKA by Boltz-2.** Each row is one ligand: five ligands of the second pocket (positive), the ATP-cleft ligand VX6 and the decoy ibuprofen (IBP). The three cells of a ligand and a condition are the three samples of one Boltz-2 seed (2026): the ligand alone (c0) and the ligand with ADP (c1). (A) Share of the contact residues (heavy atoms within 4.0 Å) that lies in the second pocket. (B) ipTM. (C) Whether the rule written before the run places the ligand in the second pocket (a share of at least 0.5 in at least two of the three samples). The ATP-cleft ligand is not placed in the second pocket in either condition, and the decoy is placed in both. The second pocket is pocket 2 of AURKA, the second pocket by size (14 residues, 36 ligand copies), which lies in stratum T1 next to the ATP site; it is one pocket and not the set of the pockets of strata T1 to T3. The share is counted on its 14 residues only, so a ligand that sits in another pocket of AURKA, pocket 3 for example, was not measured as such and shows a low share.

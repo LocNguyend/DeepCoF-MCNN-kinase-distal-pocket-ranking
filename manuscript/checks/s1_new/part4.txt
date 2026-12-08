@@ -112,7 +112,9 @@ No test is run. {E078}
 
 @@S20@@
 
-**Table S23. Hits on AURKA, one kinase, with the structure predicted by Boltz-2 and with the experimental structure 4J8N (the T287D form), with candidates built by mean-shift: the hits at Top-1, Top-3, Top-5 and Top-10, as 0 or 1 for P2Rank and the probe-only baselines and as the number of the three seeds that hit for the two models**
+**Table S23. Hits on AURKA with the Boltz-2 structure and with the experimental structure 4J8N.**
+
+Note: one kinase; 4J8N is the T287D form; candidates are built by mean-shift; a hit is 0 or 1 for P2Rank and the probe-only baselines, and the number of the three training seeds that hit for the two models.
 
 @@S23@@
 

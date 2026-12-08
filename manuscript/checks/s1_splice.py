@@ -289,7 +289,27 @@ def build():
     a = pick([0, 1, 3, 2, 4, 6], ["Set", "Runs or samples", "Share ≥ 0.3", "Share ≥ 0.5", "Share ≥ 0.7", "Median share"])
     b = pick([0, 5, 7, 8, 9, 10], ["Set", "Proteins with ≥ 2 of 3 fragments", "Median coverage of the core", "Fragment within 4 Å of ADP (samples)", "Pairs with lower core contact with ADP", "Median difference"])
     L[h] = "## Supplementary Tables S2A and S2B. The ADP of the condition with ADP"
-    L[c:c + 7] = ["**Table S2A. Whether the ADP of the condition with ADP sat in the ATP core, in the probe runs and in the co-folding of AURKA " + foot + "**", ""] + md(a) + ["", "**Table S2B. Coverage of the ATP core, and contact of the fragments and of the ligands with the ADP, in the probe runs and in the co-folding of AURKA " + foot + "**", ""] + md(b)
+    L[c:c + 7] = ["**Table S2A. Share of the ADP footprint that lies in the ATP core.**", "", "Note: " + foot[1:].rstrip(")") + ".", ""] + md(a) + ["", "**Table S2B. Coverage of the ATP core and contact of the fragments and ligands with the ADP.**", "", "Note: " + foot[1:].rstrip(")") + ".", ""] + md(b)
+    # 2026-12-08: Table 13 gets two columns, the share of the contact residues in the six reference pockets of AURKA outside the ATP pocket (pockets 2 to 7) and in the ATP pocket alone; the share in the second pocket and the Placed rule are unchanged (tools/x10_cofold_any_pocket.py, results_s1/x10_cofold_shares_2026-12-08.tsv)
+    sh = {}
+    for l in (MS.parent / "pocket_ranking" / "results_s1" / "x10_cofold_shares_2026-12-08.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+        c = l.split("	"); sh.setdefault((c[0], c[1]), []).append((float(c[3]), float(c[4]), float(c[5])))
+    h = next(n for n, l in enumerate(L) if l.startswith("**Table 13. Placement of seven ligands"))
+    assert L[h + 1] == "" and L[h + 2].startswith("| Ligand | Role | Condition | Share in the second pocket | ipTM | Placed |"), L[h + 2]
+    old = L[h + 2:h + 18]; assert len(old) == 16 and old[-1].startswith("| IBP | negative (decoy) | c1"), old[-1]
+    fmt = lambda v: ", ".join(f"{x:.2f}" for x in v)
+    rows = ["| Ligand | Role | Condition | Share in the second pocket | Share in any reference pocket outside the ATP pocket | Share in the ATP pocket alone | ipTM | Placed |", "|---|---|---|---|---|---|---|---|"]
+    for l in old[2:]:
+        c = [x.strip() for x in l.strip().strip("|").split("|")]; s = sh[(c[0], c[2])]
+        assert c[3] == fmt([x[0] for x in s]), (c, s)
+        rows.append("| " + " | ".join(c[:4] + [fmt([x[2] for x in s]), fmt([x[1] for x in s])] + c[4:]) + " |")
+    L[h] = L[h].replace("share of the contact residues in the second pocket, ipTM", "share of the contact residues in the second pocket, in any reference pocket outside the ATP pocket and in the ATP pocket alone, ipTM"); assert "in the ATP pocket alone, ipTM" in L[h]
+    L[h + 2:h + 18] = rows
+    i = ix(L, "In Table 13 each row is one ligand in one condition"); j = i
+    while L[j]: j += 1
+    L[j:j] = ["The two columns that follow the share in the second pocket were added after the first reading, because the second pocket alone is too narrow a target: they give the share of the contact residues in the residues of the six reference pockets of AURKA of the pocket analysis (pockets 2 to 7 of Table S1 and Figure 3) and in the 53 residues of the ATP pocket that are not in the second pocket. {E093}",
+              "The share in the six reference pockets together was at most 0.17 above the share in the second pocket and gave the same Placed column in all 14 rows, and no sample had more than 0.17 of its contact residues in any one of pockets 3 to 7. {E093}",
+              "The seven samples with no contact residue in the second pocket (the three samples of T4O and of A6H alone, and one sample of JRW alone) had 0.79 to 1.00 of their contact residues in the ATP pocket alone and at most 0.17 in the six reference pockets, so the ligands that were not placed in the second pocket sat in the ATP pocket and not in another reference pocket. {E093}"]
     # tags and tables
     out, nid, marks = [], FIRST_ID, {}
     need = set(re.findall(r"@@(\w+)@@", "\n".join(L)))
@@ -345,6 +365,7 @@ def evidence():
            ("E090", "Project AURKA on the experimental structure 4J8N (T287D form): rules written before the run, hits of the pocket ranking and of the mutant forms with the group G computed from the structure", [P / "16_rules_experimental_structure_2026-12-06.md", P / "18_rules_aurka_mutants_experimental_structure_2026-12-06.md", P / "results_experimental_structure" / "x1_aurka_report_2026-12-06.md", P / "results_experimental_structure" / "x2_aurka_mutants_report_2026-12-06.md"]),
            ("E091", "Project mean-shift grouping of candidate pockets: rules written before the runs and the report of the single-label run on the sequence-cluster split", [P / "19_rules_meanshift_overlap_pockets_2026-12-06.md", P / "21_rules_two_grouping_measures_2026-12-06.md", P / "22_rules_meanshift_domain_2026-12-07.md", P / "results_meanshift" / "x3_s1_report_2026-12-06.md"]),
            ("E092", "Project additional analyses of the review of 2026-12-07: rules written before the runs, code and selected results of the bootstrap intervals, the candidates offered, the residue scores on the domain-cluster folds and the variant with the groups S and Q", [P / "26_rules_review_q1_extra_analyses_2026-12-07.md", P / "tools" / "x6_pocket_per_kinase.py", P / "tools" / "x7_residue_boot_domain.py", P / "tools" / "x8_pocket_boot_budget.py", P / "results_s1" / "x7_residue_selected_2026-12-07.tsv", P / "results_meanshift" / "x8_pocket_selected_2026-12-07.tsv"]),
+           ("E093", "Project co-folding of seven ligands with AURKA read against every reference pocket outside the ATP pocket (2026-12-08): the contact residues of the 42 samples, the code and the shares", [P / "tools" / "x10_cofold_any_pocket.py", P / "results_s1" / "x10_cofold_contacts_2026-12-08.tsv", P / "results_s1" / "x10_cofold_shares_2026-12-08.tsv"]),
            ("E086", "Project code of the single-label rerun: training, scoring, curves, tables, splice and claim checks", [P / "tools" / "s1_train_single_label.py", P / "tools" / "s1_curves_single_label.py", P / "tools" / "s1_curves_family.py", CK / "s1_make_figures_family.py", P / "tools" / "s1_case_single_label.py", P / "tools" / "s1_external_single_label.py", CK / "claim_checks_s1_2026-12-04.py"])]
     base = MS.parent.name
     return [{"authors": [], "confidentiality": "public", "evidence_id": e, "identifiers": {"doi": "", "isbn": "", "pmcid": "", "pmid": "", "url": ""},
@@ -415,7 +436,7 @@ def main():
         w.writeheader()
         w.writerows(keep)
     man = json.loads(read(BAK / "source_manifest.json"))
-    man["sources"] = [s for s in man["sources"] if s["evidence_id"] not in ("E082", "E083", "E084", "E085", "E086", "E087", "E088", "E089", "E090", "E091", "E092")] + evidence()
+    man["sources"] = [s for s in man["sources"] if s["evidence_id"] not in ("E082", "E083", "E084", "E085", "E086", "E087", "E088", "E089", "E090", "E091", "E092", "E093")] + evidence()
     (MS / "source_manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"claims: {len(rows)} before, {len(keep)} after, {len(rows) - len([r for r in rows if r['claim_id'] in sec])} removed, {len(sec) - len(have & set(sec))} new, {len(ok)} checked by claim_checks_s1, {len(changed)} old lines patched")
 
