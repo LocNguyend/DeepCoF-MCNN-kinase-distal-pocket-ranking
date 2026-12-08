@@ -14,3 +14,17 @@ manuscript/review_q3/
 __pycache__/
 *.pyc
 manuscript/figures$f.png
+# LaTeX journal trials: build outputs, figure copies, Overleaf zips and downloaded templates (md2tex makes them again)
+pocket_ranking/latex_paper_trial_*/_downloads/
+pocket_ranking/latex_paper_trial_*/overleaf_zips/
+pocket_ranking/latex_paper_trial_*/**/figures/
+pocket_ranking/latex_paper_trial_*/**/*.aux
+pocket_ranking/latex_paper_trial_*/**/*.bbl
+pocket_ranking/latex_paper_trial_*/**/*.blg
+pocket_ranking/latex_paper_trial_*/**/*.fdb_latexmk
+pocket_ranking/latex_paper_trial_*/**/*.fls
+pocket_ranking/latex_paper_trial_*/**/*.log
+pocket_ranking/latex_paper_trial_*/**/*.out
+pocket_ranking/latex_paper_trial_*/**/*.pdf
+pocket_ranking/latex_paper_trial_*/**/*.cls
+pocket_ranking/latex_paper_trial_*/**/*.bst
