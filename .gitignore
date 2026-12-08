@@ -28,3 +28,15 @@ pocket_ranking/latex_paper_trial_*/**/*.out
 pocket_ranking/latex_paper_trial_*/**/*.pdf
 pocket_ranking/latex_paper_trial_*/**/*.cls
 pocket_ranking/latex_paper_trial_*/**/*.bst
+# documents and the scripts that build them stay on disk, not in the repo (code, data and results only)
+manuscript/
+slide_application/
+pocket_ranking/presentation/
+pocket_ranking/latex_paper_trial_*/
+/[0-9][0-9]_*.md
+/pocket_ranking/[0-9][0-9]_*.md
+pocket_ranking/tools/c5_speaking_notes_docx.py
+pocket_ranking/tools/c9_aurka_slide_fix.py
+pocket_ranking/tools/c11_deck_update.py
+pocket_ranking/tools/c12_deck_pptx.*
+pocket_ranking/results/c3_aurka_slide_*.html
