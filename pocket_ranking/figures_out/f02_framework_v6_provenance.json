@@ -1,0 +1,82 @@
+{
+ "figure": "Framework and data (schematic), version 6: overview-level combining block and score head",
+ "script": "f02_framework_v6.py",
+ "renderer": "headless Microsoft Edge",
+ "inputs": {
+  "manuscript.md (read only; numbers checked)": {
+   "path": "manuscript\\manuscript.md",
+   "sha256": "692162f9268b6d85a0aad3acb4cfd5311afb92d3334b6493a0b3eba0fcb0852e"
+  },
+  "split_sequence": {
+   "path": "pocket_ranking\\s1_data\\s1_split_single_2026-12-04.tsv",
+   "sha256": "e2d559d2e87b5877d61ce0cb466da0e4fd9a26ee2590145f57aea7922714b837"
+  },
+  "split_domain": {
+   "path": "pocket_ranking\\s1_data\\s1_split_domain_2026-12-04.tsv",
+   "sha256": "ea8bfdec17408b740fb6decdf0301ab26d800ce38b643f6306038ae2663f270d"
+  }
+ },
+ "numbers_checked_in_manuscript": [
+  "835",
+  "403",
+  "44",
+  "35",
+  "18,683",
+  "4.0",
+  "0.30",
+  "0.50",
+  "1,280",
+  "384",
+  "0.3",
+  "60 highest",
+  "4 Å",
+  "4, 8 and 16",
+  "Kincore",
+  "(five numbers)",
+  "the four numbers"
+ ],
+ "phrases_checked_in_manuscript": [
+  "LayerNorm(",
+  "S enters through two gated terms",
+  "without a gate",
+  "(8)",
+  "depthwise",
+  "A protein for which Boltz-2 gives no features receives a flag that sets the Boltz-2 terms of the network to zero"
+ ],
+ "fold_sizes_test_validation_train": [
+  [
+   8,
+   7,
+   29
+  ],
+  [
+   4,
+   8,
+   32
+  ],
+  [
+   9,
+   7,
+   28
+  ],
+  [
+   13,
+   6,
+   25
+  ],
+  [
+   10,
+   7,
+   27
+  ]
+ ],
+ "style_reference": "layout of v5; combining block and score head at overview level (Loc, 2026-12-09)",
+ "notes": [
+  "schematic: matrices, residue states and pocket drawings are illustrations, not data",
+  "window boxes drawn 16:32:64 for lengths 4, 8, 16",
+  "combining block: each group is brought to 1,280 numbers per residue and the four are added (Equation 8); the maps themselves are in Section 2.5",
+  "score head drawn as a sigmoid icon; its layers are in Equation 2",
+  "no result numbers and no parameter count are drawn",
+  "no evaluation section"
+ ]
+}
