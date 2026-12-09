@@ -1,0 +1,5 @@
+F1 split co dinh 70/15/15 theo cum domain, seed 20261209, lan boc d = 10 (lan dau thoa A1-A5), 44 protein, 35 cum domain, duong 984
+test: 7 kinase (7 thuoc mau so endpoint), pocket tham chieu T1 13 T2 4 T3 2, duong 133: CHEK1, AURKA, FES, ACVR1, DDR1, STK4, CSNK1G1
+validation: 6 kinase (6 thuoc mau so endpoint), pocket tham chieu T1 5 T2 7 T3 1, duong 83: PDPK1, KIT, PRKACA, FGFR2, BTK, IRAK4
+train: 31 kinase (30 thuoc mau so endpoint), pocket tham chieu T1 40 T2 12 T3 30, duong 768: MAP2K7, JAK2-1, ULK1, STK16, ABL1, NTRK1, PIM1, SRC, BRAF, CSNK2A2, CDK2, MAPK3, MAPK1, AKT1, AKT2, MAPK8, MAPKAPK2, CLK1, MAPK10, PRKAA2, CSNK2A1, MAP2K1, PRKAA1, DYRK1A, BMPR2, PRKG1, MAPK14, ULK3, MLKL, MAP4K1, RPS6KA6-1
+A4: 0 cap domain >= 0,50 khac vai tro, 0 cum bi tach; A5: tong 44 protein, 984 duong

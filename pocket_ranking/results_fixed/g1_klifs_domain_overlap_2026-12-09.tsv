@@ -1,0 +1,34 @@
+uniprot	klifs	n_entries	first_release	ligands	domain	best_identity	cols	best_vs	best_role	ket_luan
+O14976	GAK	1	2018-08-29	IRE	Protein kinase	0.319	207	Q13976	train	doc lap
+O15111	IKKa	1	2016-11-02	PDX/5LS	Protein kinase	0.346	231	O75385	train	doc lap
+O75914	PAK3	1	2018-01-03	T8L	Protein kinase	0.452	250	Q13043	test	doc lap
+O96013	PAK4	1	2026-07-29	A1MBG	Protein kinase	0.408	250	Q92918	train	doc lap
+P00533	EGFR	11	2012-08-29	0WM/YY3/PE5	Protein kinase	0.413	254	P00519	train	doc lap
+P06239	LCK	1	2019-10-09	CXS	Protein kinase	0.677	254	P12931	train	LIEN KET
+P08069	IGF1R	1	2010-09-29	CCX	Protein kinase	0.453	265	P00519	train	doc lap
+P23458	JAK1	1	2012-05-30	0NH	Protein kinase 2	0.566	272	O60674	train	LIEN KET
+P29320	EphA3	1	2019-10-30	O4B	Protein kinase	0.464	252	P12931	train	doc lap
+P29597	TYK2	1	2014-05-28	2TT	Protein kinase 2	0.531	273	O60674	train	LIEN KET
+P36888	FLT3	2	2018-12-12	CXS	Protein kinase	0.556	162	P21802	validation	LIEN KET
+P42336	p110a	43	2014-09-03	4EL/ZWE/YO4	PI3K/PI4K catalytic	0.253	178	O75716	train	doc lap
+P42345	FRAP	19	2020-11-18	IHP	PI3K/PI4K catalytic	0.212	156	P15056	train	doc lap
+P42684	ABL2	2	2009-04-21	STI/VX6	Protein kinase	0.933	252	P00519	train	LIEN KET
+P48729	CK1a	1	2018-08-29	TCE	Protein kinase	0.571	273	Q9HCP0	test	LIEN KET
+P48730	CK1d	1	2014-07-30	HSJ	Protein kinase	0.596	272	Q9HCP0	test	LIEN KET
+P52333	JAK3	11	2013-01-16	PHU	Protein kinase 2	0.620	276	O60674	train	LIEN KET
+Q05397	FAK	3	2012-07-25	0PF/1BR/0O7	Protein kinase	0.446	249	P00519	train	doc lap
+Q05823	RNAseL	1	2014-03-12	PUP	Protein kinase	0.266	154	P00519	train	doc lap
+Q08881	ITK	7	2014-04-02	M0Y/P4G/QWS	Protein kinase	0.585	253	Q06187	validation	LIEN KET
+Q13418	ILK	1	2025-10-29	IRE	Protein kinase	0.311	209	O60674	train	doc lap
+Q13535	ATR	1	2025-05-21	A1EIE	PI3K/PI4K catalytic	0.412	17	O14733	train	doc lap
+Q16816	PHKg1	1	2024-04-03	FAR	Protein kinase	0.400	275	Q9UK32	train	doc lap
+Q5S007	LRRK2	16	2021-06-16	ATP/ANP/919	Protein kinase	0.357	199	O75385	train	doc lap
+Q8NEB9	PIK3C3	1	NA	ADP	PI3K/PI4K catalytic	0.260	173	P54646	train	doc lap
+Q96KB5	PBK	1	2016-09-07	HC4	Protein kinase	0.308	214	Q92918	train	doc lap
+Q96Q15	SMG1	8	2019-12-11	IHP	PI3K/PI4K catalytic	0.206	180	P24941	train	doc lap
+Q99683	MAP3K5	1	2013-07-03	IE4	Protein kinase	0.371	256	Q13043	test	doc lap
+Q9BTU6	PI4K2A	3	2014-09-10	ATP/ADP	PI3K/PI4K catalytic	0.389	18	O14733	train	doc lap
+Q9BXM7	PINK1	1	2026-10-14	ATP	Protein kinase	0.335	170	Q9UK32	train	doc lap
+Q9NSY1	BIKE	1	2014-09-10	YDJ	Protein kinase	0.338	154	Q92918	train	doc lap
+Q9UM73	ALK	2	2014-05-28	3U9/W47	Protein kinase	0.449	263	P07332	test	doc lap
+Q9Y5S2	MRCKb	1	2011-10-05	M77	Protein kinase	0.425	273	P31749	train	doc lap
