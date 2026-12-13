@@ -208,16 +208,16 @@ def check(D):
     return txt, summary
 
 
-def render(svg_path, png_path, pdf_path, H):
+def render(svg_path, png_path, pdf_path, H, wmm=180):
     """Edge returns before it has written the file, so each output is waited for; the PNG gets its 600 dpi stamped."""
     import time
     from PIL import Image
-    px_w = 180 / 25.4 * 96; px_h = H / U / 25.4 * 96
+    px_w = wmm / 25.4 * 96; px_h = H / U / 25.4 * 96
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         td = pathlib.Path(td)
         wrap = td / "w.html"   # the PDF is printed from a page that holds the SVG at 180 mm, so it stays vector
-        wrap.write_text('<!doctype html><meta charset="utf-8"><style>@page{size:180mm %.1fmm;margin:0}html,body{margin:0}img{display:block;width:180mm}</style><img src="%s">'
-                        % (H / U, svg_path.as_uri()), encoding="utf-8")
+        wrap.write_text('<!doctype html><meta charset="utf-8"><style>@page{size:%dmm %.1fmm;margin:0}html,body{margin:0}img{display:block;width:%dmm}</style><img src="%s">'
+                        % (wmm, H / U, wmm, svg_path.as_uri()), encoding="utf-8")
         base = [EDGE, "--headless", "--disable-gpu", "--hide-scrollbars"]
         for k, (args, dst) in enumerate([(["--force-device-scale-factor=%.4f" % (600 / 96), "--window-size=%d,%d" % (round(px_w), round(px_h) + 2), "--screenshot=" + str(png_path), svg_path.as_uri()], png_path),
                                          (["--no-pdf-header-footer", "--print-to-pdf=" + str(pdf_path), wrap.as_uri()], pdf_path)]):
