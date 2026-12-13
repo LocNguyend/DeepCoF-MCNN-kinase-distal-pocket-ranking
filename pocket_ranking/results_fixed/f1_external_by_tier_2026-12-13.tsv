@@ -1,0 +1,16 @@
+method	tier	top3_hits	top3_n	top10_hits	top10_n
+P2Rank	T1	0.0	4	1.0	4
+P2Rank	T2	0.0	2	0.0	2
+P2Rank	T3	0.0	3	0.0	3
+Probe-only c0	T1	1.0	4	1.0	4
+Probe-only c0	T2	0.0	2	0.0	2
+Probe-only c0	T3	0.0	3	0.0	3
+Probe-only c1	T1	1.0	4	1.0	4
+Probe-only c1	T2	0.0	2	0.0	2
+Probe-only c1	T3	0.0	3	0.0	3
+DeepCoF-MCNN	T1	1.2	4	1.8	4
+DeepCoF-MCNN	T2	0.2	2	0.4	2
+DeepCoF-MCNN	T3	0.0	3	0.0	3
+ESM2+Probe+MCNN	T1	1.0	4	1.0	4
+ESM2+Probe+MCNN	T2	0.2	2	0.2	2
+ESM2+Probe+MCNN	T3	0.0	3	0.0	3
