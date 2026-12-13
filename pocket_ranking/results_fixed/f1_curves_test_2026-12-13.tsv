@@ -1,0 +1,305 @@
+model	curve	x	y
+ESM2+MLP	roc	0	0.0000
+ESM2+MLP	roc	0.001	0.0000
+ESM2+MLP	roc	0.002	0.0015
+ESM2+MLP	roc	0.005	0.0075
+ESM2+MLP	roc	0.01	0.0211
+ESM2+MLP	roc	0.02	0.0451
+ESM2+MLP	roc	0.03	0.0797
+ESM2+MLP	roc	0.05	0.1278
+ESM2+MLP	roc	0.075	0.1985
+ESM2+MLP	roc	0.1	0.2737
+ESM2+MLP	roc	0.15	0.3865
+ESM2+MLP	roc	0.2	0.4827
+ESM2+MLP	roc	0.3	0.6331
+ESM2+MLP	roc	0.4	0.7549
+ESM2+MLP	roc	0.5	0.8556
+ESM2+MLP	roc	0.6	0.9158
+ESM2+MLP	roc	0.7	0.9789
+ESM2+MLP	roc	0.8	0.9955
+ESM2+MLP	roc	0.9	1.0000
+ESM2+MLP	roc	1	1.0000
+ESM2+MLP	pr	0.005	0.0879
+ESM2+MLP	pr	0.01	0.0964
+ESM2+MLP	pr	0.02	0.1183
+ESM2+MLP	pr	0.03	0.1281
+ESM2+MLP	pr	0.05	0.1268
+ESM2+MLP	pr	0.075	0.1196
+ESM2+MLP	pr	0.1	0.1169
+ESM2+MLP	pr	0.15	0.1231
+ESM2+MLP	pr	0.2	0.1147
+ESM2+MLP	pr	0.25	0.1213
+ESM2+MLP	pr	0.3	0.1178
+ESM2+MLP	pr	0.4	0.1118
+ESM2+MLP	pr	0.5	0.1095
+ESM2+MLP	pr	0.6	0.0998
+ESM2+MLP	pr	0.7	0.0909
+ESM2+MLP	pr	0.8	0.0820
+ESM2+MLP	pr	0.9	0.0724
+ESM2+MLP	pr	1.0	0.0608
+ESM2+MCNN	roc	0	0.0000
+ESM2+MCNN	roc	0.001	0.0000
+ESM2+MCNN	roc	0.002	0.0045
+ESM2+MCNN	roc	0.005	0.0165
+ESM2+MCNN	roc	0.01	0.0376
+ESM2+MCNN	roc	0.02	0.0707
+ESM2+MCNN	roc	0.03	0.0857
+ESM2+MCNN	roc	0.05	0.1744
+ESM2+MCNN	roc	0.075	0.2707
+ESM2+MCNN	roc	0.1	0.3383
+ESM2+MCNN	roc	0.15	0.4571
+ESM2+MCNN	roc	0.2	0.5534
+ESM2+MCNN	roc	0.3	0.6782
+ESM2+MCNN	roc	0.4	0.7774
+ESM2+MCNN	roc	0.5	0.8376
+ESM2+MCNN	roc	0.6	0.8947
+ESM2+MCNN	roc	0.7	0.9459
+ESM2+MCNN	roc	0.8	0.9805
+ESM2+MCNN	roc	0.9	0.9970
+ESM2+MCNN	roc	1	1.0000
+ESM2+MCNN	pr	0.005	0.1352
+ESM2+MCNN	pr	0.01	0.2015
+ESM2+MCNN	pr	0.02	0.1606
+ESM2+MCNN	pr	0.03	0.1714
+ESM2+MCNN	pr	0.05	0.1653
+ESM2+MCNN	pr	0.075	0.1718
+ESM2+MCNN	pr	0.1	0.1586
+ESM2+MCNN	pr	0.15	0.1380
+ESM2+MCNN	pr	0.2	0.1544
+ESM2+MCNN	pr	0.25	0.1583
+ESM2+MCNN	pr	0.3	0.1555
+ESM2+MCNN	pr	0.4	0.1465
+ESM2+MCNN	pr	0.5	0.1285
+ESM2+MCNN	pr	0.6	0.1154
+ESM2+MCNN	pr	0.7	0.0997
+ESM2+MCNN	pr	0.8	0.0860
+ESM2+MCNN	pr	0.9	0.0665
+ESM2+MCNN	pr	1.0	0.0535
+ESM2+Pairformer+MCNN	roc	0	0.0015
+ESM2+Pairformer+MCNN	roc	0.001	0.0150
+ESM2+Pairformer+MCNN	roc	0.002	0.0241
+ESM2+Pairformer+MCNN	roc	0.005	0.0602
+ESM2+Pairformer+MCNN	roc	0.01	0.0992
+ESM2+Pairformer+MCNN	roc	0.02	0.1654
+ESM2+Pairformer+MCNN	roc	0.03	0.1955
+ESM2+Pairformer+MCNN	roc	0.05	0.2827
+ESM2+Pairformer+MCNN	roc	0.075	0.3699
+ESM2+Pairformer+MCNN	roc	0.1	0.4331
+ESM2+Pairformer+MCNN	roc	0.15	0.5564
+ESM2+Pairformer+MCNN	roc	0.2	0.6647
+ESM2+Pairformer+MCNN	roc	0.3	0.7699
+ESM2+Pairformer+MCNN	roc	0.4	0.8451
+ESM2+Pairformer+MCNN	roc	0.5	0.9008
+ESM2+Pairformer+MCNN	roc	0.6	0.9383
+ESM2+Pairformer+MCNN	roc	0.7	0.9654
+ESM2+Pairformer+MCNN	roc	0.8	0.9880
+ESM2+Pairformer+MCNN	roc	0.9	0.9970
+ESM2+Pairformer+MCNN	roc	1	1.0000
+ESM2+Pairformer+MCNN	pr	0.005	0.4952
+ESM2+Pairformer+MCNN	pr	0.01	0.4183
+ESM2+Pairformer+MCNN	pr	0.02	0.3962
+ESM2+Pairformer+MCNN	pr	0.03	0.4232
+ESM2+Pairformer+MCNN	pr	0.05	0.4132
+ESM2+Pairformer+MCNN	pr	0.075	0.4115
+ESM2+Pairformer+MCNN	pr	0.1	0.3330
+ESM2+Pairformer+MCNN	pr	0.15	0.3057
+ESM2+Pairformer+MCNN	pr	0.2	0.2570
+ESM2+Pairformer+MCNN	pr	0.25	0.2288
+ESM2+Pairformer+MCNN	pr	0.3	0.2222
+ESM2+Pairformer+MCNN	pr	0.4	0.1833
+ESM2+Pairformer+MCNN	pr	0.5	0.1658
+ESM2+Pairformer+MCNN	pr	0.6	0.1549
+ESM2+Pairformer+MCNN	pr	0.7	0.1364
+ESM2+Pairformer+MCNN	pr	0.8	0.1080
+ESM2+Pairformer+MCNN	pr	0.9	0.0821
+ESM2+Pairformer+MCNN	pr	1.0	0.0520
+ESM2+Geometry+MCNN	roc	0	0.0000
+ESM2+Geometry+MCNN	roc	0.001	0.0000
+ESM2+Geometry+MCNN	roc	0.002	0.0000
+ESM2+Geometry+MCNN	roc	0.005	0.0015
+ESM2+Geometry+MCNN	roc	0.01	0.0060
+ESM2+Geometry+MCNN	roc	0.02	0.0226
+ESM2+Geometry+MCNN	roc	0.03	0.0526
+ESM2+Geometry+MCNN	roc	0.05	0.1128
+ESM2+Geometry+MCNN	roc	0.075	0.1955
+ESM2+Geometry+MCNN	roc	0.1	0.2571
+ESM2+Geometry+MCNN	roc	0.15	0.3970
+ESM2+Geometry+MCNN	roc	0.2	0.5083
+ESM2+Geometry+MCNN	roc	0.3	0.6632
+ESM2+Geometry+MCNN	roc	0.4	0.7880
+ESM2+Geometry+MCNN	roc	0.5	0.8902
+ESM2+Geometry+MCNN	roc	0.6	0.9564
+ESM2+Geometry+MCNN	roc	0.7	0.9865
+ESM2+Geometry+MCNN	roc	0.8	0.9940
+ESM2+Geometry+MCNN	roc	0.9	1.0000
+ESM2+Geometry+MCNN	roc	1	1.0000
+ESM2+Geometry+MCNN	pr	0.005	0.0441
+ESM2+Geometry+MCNN	pr	0.01	0.0541
+ESM2+Geometry+MCNN	pr	0.02	0.0701
+ESM2+Geometry+MCNN	pr	0.03	0.0784
+ESM2+Geometry+MCNN	pr	0.05	0.0803
+ESM2+Geometry+MCNN	pr	0.075	0.0916
+ESM2+Geometry+MCNN	pr	0.1	0.0964
+ESM2+Geometry+MCNN	pr	0.15	0.1089
+ESM2+Geometry+MCNN	pr	0.2	0.1142
+ESM2+Geometry+MCNN	pr	0.25	0.1200
+ESM2+Geometry+MCNN	pr	0.3	0.1212
+ESM2+Geometry+MCNN	pr	0.4	0.1166
+ESM2+Geometry+MCNN	pr	0.5	0.1158
+ESM2+Geometry+MCNN	pr	0.6	0.1089
+ESM2+Geometry+MCNN	pr	0.7	0.0972
+ESM2+Geometry+MCNN	pr	0.8	0.0875
+ESM2+Geometry+MCNN	pr	0.9	0.0801
+ESM2+Geometry+MCNN	pr	1.0	0.0599
+ESM2+Probe+MCNN	roc	0	0.0165
+ESM2+Probe+MCNN	roc	0.001	0.0391
+ESM2+Probe+MCNN	roc	0.002	0.0526
+ESM2+Probe+MCNN	roc	0.005	0.0827
+ESM2+Probe+MCNN	roc	0.01	0.1173
+ESM2+Probe+MCNN	roc	0.02	0.1624
+ESM2+Probe+MCNN	roc	0.03	0.1955
+ESM2+Probe+MCNN	roc	0.05	0.2632
+ESM2+Probe+MCNN	roc	0.075	0.3278
+ESM2+Probe+MCNN	roc	0.1	0.3835
+ESM2+Probe+MCNN	roc	0.15	0.5008
+ESM2+Probe+MCNN	roc	0.2	0.5850
+ESM2+Probe+MCNN	roc	0.3	0.7008
+ESM2+Probe+MCNN	roc	0.4	0.7774
+ESM2+Probe+MCNN	roc	0.5	0.8556
+ESM2+Probe+MCNN	roc	0.6	0.9083
+ESM2+Probe+MCNN	roc	0.7	0.9609
+ESM2+Probe+MCNN	roc	0.8	0.9910
+ESM2+Probe+MCNN	roc	0.9	0.9970
+ESM2+Probe+MCNN	roc	1	1.0000
+ESM2+Probe+MCNN	pr	0.005	0.7667
+ESM2+Probe+MCNN	pr	0.01	0.7667
+ESM2+Probe+MCNN	pr	0.02	0.7600
+ESM2+Probe+MCNN	pr	0.03	0.7556
+ESM2+Probe+MCNN	pr	0.05	0.6300
+ESM2+Probe+MCNN	pr	0.075	0.4780
+ESM2+Probe+MCNN	pr	0.1	0.4216
+ESM2+Probe+MCNN	pr	0.15	0.3181
+ESM2+Probe+MCNN	pr	0.2	0.2501
+ESM2+Probe+MCNN	pr	0.25	0.2166
+ESM2+Probe+MCNN	pr	0.3	0.1915
+ESM2+Probe+MCNN	pr	0.4	0.1555
+ESM2+Probe+MCNN	pr	0.5	0.1418
+ESM2+Probe+MCNN	pr	0.6	0.1206
+ESM2+Probe+MCNN	pr	0.7	0.1041
+ESM2+Probe+MCNN	pr	0.8	0.0859
+ESM2+Probe+MCNN	pr	0.9	0.0722
+ESM2+Probe+MCNN	pr	1.0	0.0553
+DeepCoF-MCNN	roc	0	0.0361
+DeepCoF-MCNN	roc	0.001	0.0496
+DeepCoF-MCNN	roc	0.002	0.0647
+DeepCoF-MCNN	roc	0.005	0.1188
+DeepCoF-MCNN	roc	0.01	0.1609
+DeepCoF-MCNN	roc	0.02	0.2211
+DeepCoF-MCNN	roc	0.03	0.2541
+DeepCoF-MCNN	roc	0.05	0.3263
+DeepCoF-MCNN	roc	0.075	0.4000
+DeepCoF-MCNN	roc	0.1	0.4617
+DeepCoF-MCNN	roc	0.15	0.5564
+DeepCoF-MCNN	roc	0.2	0.6346
+DeepCoF-MCNN	roc	0.3	0.7669
+DeepCoF-MCNN	roc	0.4	0.8496
+DeepCoF-MCNN	roc	0.5	0.9203
+DeepCoF-MCNN	roc	0.6	0.9624
+DeepCoF-MCNN	roc	0.7	0.9865
+DeepCoF-MCNN	roc	0.8	0.9985
+DeepCoF-MCNN	roc	0.9	1.0000
+DeepCoF-MCNN	roc	1	1.0000
+DeepCoF-MCNN	pr	0.005	1.0000
+DeepCoF-MCNN	pr	0.01	0.9333
+DeepCoF-MCNN	pr	0.02	0.9500
+DeepCoF-MCNN	pr	0.03	0.9200
+DeepCoF-MCNN	pr	0.05	0.7995
+DeepCoF-MCNN	pr	0.075	0.6037
+DeepCoF-MCNN	pr	0.1	0.5496
+DeepCoF-MCNN	pr	0.15	0.4924
+DeepCoF-MCNN	pr	0.2	0.3837
+DeepCoF-MCNN	pr	0.25	0.3014
+DeepCoF-MCNN	pr	0.3	0.2754
+DeepCoF-MCNN	pr	0.4	0.2041
+DeepCoF-MCNN	pr	0.5	0.1725
+DeepCoF-MCNN	pr	0.6	0.1446
+DeepCoF-MCNN	pr	0.7	0.1235
+DeepCoF-MCNN	pr	0.8	0.1086
+DeepCoF-MCNN	pr	0.9	0.0907
+DeepCoF-MCNN	pr	1.0	0.0623
+LBS-pLM (published)	roc	0	0.0000
+LBS-pLM (published)	roc	0.001	0.0075
+LBS-pLM (published)	roc	0.002	0.0075
+LBS-pLM (published)	roc	0.005	0.0075
+LBS-pLM (published)	roc	0.01	0.0150
+LBS-pLM (published)	roc	0.02	0.0150
+LBS-pLM (published)	roc	0.03	0.0150
+LBS-pLM (published)	roc	0.05	0.0301
+LBS-pLM (published)	roc	0.075	0.0526
+LBS-pLM (published)	roc	0.1	0.1128
+LBS-pLM (published)	roc	0.15	0.2632
+LBS-pLM (published)	roc	0.2	0.3383
+LBS-pLM (published)	roc	0.3	0.5639
+LBS-pLM (published)	roc	0.4	0.7143
+LBS-pLM (published)	roc	0.5	0.7884
+LBS-pLM (published)	roc	0.6	0.8421
+LBS-pLM (published)	roc	0.7	0.9023
+LBS-pLM (published)	roc	0.8	0.9474
+LBS-pLM (published)	roc	0.9	1.0000
+LBS-pLM (published)	roc	1	1.0000
+LBS-pLM (published)	pr	0.005	0.3333
+LBS-pLM (published)	pr	0.01	0.1000
+LBS-pLM (published)	pr	0.02	0.0312
+LBS-pLM (published)	pr	0.03	0.0339
+LBS-pLM (published)	pr	0.05	0.0391
+LBS-pLM (published)	pr	0.075	0.0441
+LBS-pLM (published)	pr	0.1	0.0504
+LBS-pLM (published)	pr	0.15	0.0585
+LBS-pLM (published)	pr	0.2	0.0692
+LBS-pLM (published)	pr	0.25	0.0804
+LBS-pLM (published)	pr	0.3	0.0816
+LBS-pLM (published)	pr	0.4	0.0827
+LBS-pLM (published)	pr	0.5	0.0846
+LBS-pLM (published)	pr	0.6	0.0823
+LBS-pLM (published)	pr	0.7	0.0843
+LBS-pLM (published)	pr	0.8	0.0705
+LBS-pLM (published)	pr	0.9	0.0608
+LBS-pLM (published)	pr	1.0	0.0526
+P2Rank (published, probability)	roc	0	0.0000
+P2Rank (published, probability)	roc	0.001	0.0000
+P2Rank (published, probability)	roc	0.002	0.0075
+P2Rank (published, probability)	roc	0.005	0.0075
+P2Rank (published, probability)	roc	0.01	0.0150
+P2Rank (published, probability)	roc	0.02	0.0150
+P2Rank (published, probability)	roc	0.03	0.0226
+P2Rank (published, probability)	roc	0.05	0.0827
+P2Rank (published, probability)	roc	0.075	0.1128
+P2Rank (published, probability)	roc	0.1	0.1353
+P2Rank (published, probability)	roc	0.15	0.1805
+P2Rank (published, probability)	roc	0.2	0.2707
+P2Rank (published, probability)	roc	0.3	0.4060
+P2Rank (published, probability)	roc	0.4	0.5489
+P2Rank (published, probability)	roc	0.5	0.6391
+P2Rank (published, probability)	roc	0.6	0.7519
+P2Rank (published, probability)	roc	0.7	0.8534
+P2Rank (published, probability)	roc	0.8	0.9444
+P2Rank (published, probability)	roc	0.9	0.9592
+P2Rank (published, probability)	roc	1	1.0000
+P2Rank (published, probability)	pr	0.005	0.2000
+P2Rank (published, probability)	pr	0.01	0.1250
+P2Rank (published, probability)	pr	0.02	0.0476
+P2Rank (published, probability)	pr	0.03	0.0455
+P2Rank (published, probability)	pr	0.05	0.0769
+P2Rank (published, probability)	pr	0.075	0.0847
+P2Rank (published, probability)	pr	0.1	0.0782
+P2Rank (published, probability)	pr	0.15	0.0535
+P2Rank (published, probability)	pr	0.2	0.0601
+P2Rank (published, probability)	pr	0.25	0.0646
+P2Rank (published, probability)	pr	0.3	0.0673
+P2Rank (published, probability)	pr	0.4	0.0634
+P2Rank (published, probability)	pr	0.5	0.0616
+P2Rank (published, probability)	pr	0.6	0.0630
+P2Rank (published, probability)	pr	0.7	0.0604
+P2Rank (published, probability)	pr	0.8	0.0566
+P2Rank (published, probability)	pr	0.9	0.0570
+P2Rank (published, probability)	pr	1.0	0.0470
