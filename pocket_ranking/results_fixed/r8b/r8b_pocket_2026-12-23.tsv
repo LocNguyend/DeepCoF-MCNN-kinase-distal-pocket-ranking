@@ -1,0 +1,13 @@
+arm	label	part	top1	top3	top5	top10	T1_kinases_hit	T1_kinases	T1_pockets_hit	T1_pockets	T2_kinases_hit	T2_kinases	T2_pockets_hit	T2_pockets	T3_kinases_hit	T3_kinases	T3_pockets_hit	T3_pockets
+mcnn	ESM2+MCNN	test	1.40	2.80	2.80	3.40	1.80	5	2.40	13	1.00	4	1.00	4	0.00	2	0.00	2
+mcnn	ESM2+MCNN	validation	0.00	0.40	0.80	1.20	0.40	3	0.40	5	0.00	5	0.00	7	0.00	1	0.00	1
+Q	ESM2+Q+MCNN	test	1.60	2.80	2.80	3.20	2.00	5	3.00	13	0.80	4	0.80	4	0.00	2	0.00	2
+Q	ESM2+Q+MCNN	validation	0.00	0.20	0.80	0.80	0.00	3	0.00	5	0.20	5	0.20	7	0.00	1	0.00	1
+SGQ	DeepCoF-MCNN	test	2.20	2.40	2.40	2.60	2.40	5	3.20	13	0.00	4	0.00	4	0.00	2	0.00	2
+SGQ	DeepCoF-MCNN	validation	0.00	0.40	1.60	1.80	0.40	3	0.40	5	0.00	5	0.00	7	0.00	1	0.00	1
+mcnn_h	ESM2+MCNN, T2/T3 positives only	test	2.00	2.00	2.20	2.20	1.00	5	1.60	13	1.00	4	1.00	4	0.00	2	0.00	2
+mcnn_h	ESM2+MCNN, T2/T3 positives only	validation	0.00	0.20	0.40	0.40	0.00	3	0.00	5	0.20	5	0.20	7	0.00	1	0.00	1
+Q_h	ESM2+Q+MCNN, T2/T3 positives only	test	1.60	2.20	2.20	2.20	1.20	5	1.80	13	1.00	4	1.00	4	0.00	2	0.00	2
+Q_h	ESM2+Q+MCNN, T2/T3 positives only	validation	0.60	0.80	0.80	0.80	0.00	3	0.00	5	0.80	5	0.80	7	0.00	1	0.00	1
+SGQ_h	DeepCoF-MCNN, T2/T3 positives only	test	1.20	1.40	1.40	1.40	0.80	5	0.80	13	0.60	4	0.60	4	0.00	2	0.00	2
+SGQ_h	DeepCoF-MCNN, T2/T3 positives only	validation	0.00	0.60	0.60	1.00	0.00	3	0.00	5	0.60	5	0.60	7	0.00	1	0.00	1

@@ -1,0 +1,13 @@
+arm	label	measure	mean_5_seeds	sd_5_seeds
+mcnn	ESM2+MCNN	micro	0.1219	0.0240
+mcnn	ESM2+MCNN	auroc	0.7534	0.0228
+Q	ESM2+Q+MCNN	micro	0.1958	0.0257
+Q	ESM2+Q+MCNN	auroc	0.7723	0.0207
+SGQ	DeepCoF-MCNN	micro	0.2552	0.0119
+SGQ	DeepCoF-MCNN	auroc	0.8181	0.0119
+mcnn_h	ESM2+MCNN, T2/T3 positives only	micro	0.0599	0.0129
+mcnn_h	ESM2+MCNN, T2/T3 positives only	auroc	0.4623	0.0347
+Q_h	ESM2+Q+MCNN, T2/T3 positives only	micro	0.0674	0.0065
+Q_h	ESM2+Q+MCNN, T2/T3 positives only	auroc	0.4958	0.0269
+SGQ_h	DeepCoF-MCNN, T2/T3 positives only	micro	0.0847	0.0227
+SGQ_h	DeepCoF-MCNN, T2/T3 positives only	auroc	0.5466	0.0501

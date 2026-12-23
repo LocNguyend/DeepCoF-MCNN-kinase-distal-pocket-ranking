@@ -1,0 +1,7 @@
+arm	label	micro_aupr_T2T3_mean	sd
+mcnn	ESM2+MCNN	0.0336	0.0155
+Q	ESM2+Q+MCNN	0.0285	0.0079
+SGQ	DeepCoF-MCNN	0.0276	0.0051
+mcnn_h	ESM2+MCNN, T2/T3 positives only	0.0385	0.0206
+Q_h	ESM2+Q+MCNN, T2/T3 positives only	0.0504	0.0124
+SGQ_h	DeepCoF-MCNN, T2/T3 positives only	0.0295	0.0104
