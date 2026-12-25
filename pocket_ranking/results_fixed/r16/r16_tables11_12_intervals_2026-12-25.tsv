@@ -1,0 +1,79 @@
+model	scores	measure	mean_5_seeds	sd_5_seeds	ci95_low	ci95_high
+ESM2+MLP	raw	micro_aupr	0.1008	0.0077	0.0422	0.2382
+ESM2+MLP	raw	macro_aupr	0.1479	0.0056	0.0620	0.2641
+ESM2+MLP	raw	auroc	0.7398	0.0098	0.6060	0.8218
+ESM2+MLP	per_kinase_z	micro_aupr	0.1003	0.0027	0.0461	0.2158
+ESM2+MLP	per_kinase_z	macro_aupr	0.1479	0.0056	0.0620	0.2641
+ESM2+MLP	per_kinase_z	auroc	0.6975	0.0171	0.6386	0.7728
+ESM2+MCNN	raw	micro_aupr	0.1219	0.0240	0.0504	0.2467
+ESM2+MCNN	raw	macro_aupr	0.1739	0.0215	0.0848	0.2767
+ESM2+MCNN	raw	auroc	0.7534	0.0228	0.6235	0.8401
+ESM2+MCNN	per_kinase_z	micro_aupr	0.1080	0.0074	0.0565	0.2107
+ESM2+MCNN	per_kinase_z	macro_aupr	0.1739	0.0215	0.0848	0.2767
+ESM2+MCNN	per_kinase_z	auroc	0.7047	0.0095	0.6340	0.8037
+ESM2+S+MCNN	raw	micro_aupr	0.1913	0.0131	0.0666	0.3092
+ESM2+S+MCNN	raw	macro_aupr	0.1774	0.0126	0.0918	0.2784
+ESM2+S+MCNN	raw	auroc	0.8088	0.0100	0.7366	0.8442
+ESM2+S+MCNN	per_kinase_z	micro_aupr	0.1119	0.0043	0.0557	0.2197
+ESM2+S+MCNN	per_kinase_z	macro_aupr	0.1774	0.0126	0.0918	0.2784
+ESM2+S+MCNN	per_kinase_z	auroc	0.6915	0.0427	0.6554	0.7550
+ESM2+G+MCNN	raw	micro_aupr	0.1008	0.0110	0.0428	0.2132
+ESM2+G+MCNN	raw	macro_aupr	0.1483	0.0081	0.0640	0.2633
+ESM2+G+MCNN	raw	auroc	0.7572	0.0126	0.6227	0.8326
+ESM2+G+MCNN	per_kinase_z	micro_aupr	0.0969	0.0051	0.0467	0.2043
+ESM2+G+MCNN	per_kinase_z	macro_aupr	0.1483	0.0081	0.0640	0.2633
+ESM2+G+MCNN	per_kinase_z	auroc	0.7154	0.0148	0.6596	0.7745
+ESM2+Q+MCNN	raw	micro_aupr	0.1958	0.0257	0.0509	0.4104
+ESM2+Q+MCNN	raw	macro_aupr	0.2046	0.0127	0.0848	0.3594
+ESM2+Q+MCNN	raw	auroc	0.7723	0.0207	0.6345	0.8477
+ESM2+Q+MCNN	per_kinase_z	micro_aupr	0.1310	0.0104	0.0581	0.2942
+ESM2+Q+MCNN	per_kinase_z	macro_aupr	0.2046	0.0127	0.0848	0.3594
+ESM2+Q+MCNN	per_kinase_z	auroc	0.7155	0.0183	0.6458	0.7900
+DeepCoF-MCNN	raw	micro_aupr	0.2552	0.0119	0.0531	0.4703
+DeepCoF-MCNN	raw	macro_aupr	0.1934	0.0103	0.0746	0.3568
+DeepCoF-MCNN	raw	auroc	0.8181	0.0119	0.7133	0.8675
+DeepCoF-MCNN	per_kinase_z	micro_aupr	0.1137	0.0088	0.0499	0.2621
+DeepCoF-MCNN	per_kinase_z	macro_aupr	0.1934	0.0103	0.0746	0.3568
+DeepCoF-MCNN	per_kinase_z	auroc	0.7360	0.0170	0.6687	0.7795
+DeepCoF-MCNN, S and G centred	raw	micro_aupr	0.2015	0.0228	0.0607	0.3916
+DeepCoF-MCNN, S and G centred	raw	macro_aupr	0.2167	0.0219	0.0865	0.3715
+DeepCoF-MCNN, S and G centred	raw	auroc	0.7595	0.0417	0.6907	0.7921
+DeepCoF-MCNN, S and G centred	per_kinase_z	micro_aupr	0.1211	0.0050	0.0450	0.2994
+DeepCoF-MCNN, S and G centred	per_kinase_z	macro_aupr	0.2167	0.0219	0.0865	0.3715
+DeepCoF-MCNN, S and G centred	per_kinase_z	auroc	0.7045	0.0503	0.6494	0.7540
+DeepCoF-MCNN, G with three channels	raw	micro_aupr	0.2396	0.0224	0.0664	0.4157
+DeepCoF-MCNN, G with three channels	raw	macro_aupr	0.1938	0.0204	0.0927	0.3300
+DeepCoF-MCNN, G with three channels	raw	auroc	0.8087	0.0215	0.7094	0.8551
+DeepCoF-MCNN, G with three channels	per_kinase_z	micro_aupr	0.1155	0.0097	0.0545	0.2487
+DeepCoF-MCNN, G with three channels	per_kinase_z	macro_aupr	0.1938	0.0204	0.0927	0.3300
+DeepCoF-MCNN, G with three channels	per_kinase_z	auroc	0.6878	0.0555	0.6400	0.7444
+DeepCoF-MCNN, S and G centred, G with three channels	raw	micro_aupr	0.1965	0.0145	0.0589	0.3897
+DeepCoF-MCNN, S and G centred, G with three channels	raw	macro_aupr	0.2172	0.0129	0.0851	0.3701
+DeepCoF-MCNN, S and G centred, G with three channels	raw	auroc	0.7609	0.0312	0.6928	0.7950
+DeepCoF-MCNN, S and G centred, G with three channels	per_kinase_z	micro_aupr	0.1224	0.0045	0.0434	0.3058
+DeepCoF-MCNN, S and G centred, G with three channels	per_kinase_z	macro_aupr	0.2172	0.0129	0.0851	0.3701
+DeepCoF-MCNN, S and G centred, G with three channels	per_kinase_z	auroc	0.7137	0.0343	0.6609	0.7614
+ESM2+S+MCNN, S centred	raw	micro_aupr	0.1559	0.0109	0.0631	0.2953
+ESM2+S+MCNN, S centred	raw	macro_aupr	0.1931	0.0090	0.0910	0.3101
+ESM2+S+MCNN, S centred	raw	auroc	0.7563	0.0179	0.6959	0.7913
+ESM2+S+MCNN, S centred	per_kinase_z	micro_aupr	0.1163	0.0067	0.0522	0.2560
+ESM2+S+MCNN, S centred	per_kinase_z	macro_aupr	0.1931	0.0090	0.0910	0.3101
+ESM2+S+MCNN, S centred	per_kinase_z	auroc	0.6992	0.0322	0.6512	0.7812
+ESM2+G+MCNN, G centred	raw	micro_aupr	0.1020	0.0198	0.0442	0.2177
+ESM2+G+MCNN, G centred	raw	macro_aupr	0.1554	0.0179	0.0688	0.2643
+ESM2+G+MCNN, G centred	raw	auroc	0.7324	0.0270	0.6201	0.8078
+ESM2+G+MCNN, G centred	per_kinase_z	micro_aupr	0.1004	0.0108	0.0486	0.2116
+ESM2+G+MCNN, G centred	per_kinase_z	macro_aupr	0.1554	0.0179	0.0688	0.2643
+ESM2+G+MCNN, G centred	per_kinase_z	auroc	0.7068	0.0201	0.6561	0.7702
+ESM2+G+MCNN, G with three channels	raw	micro_aupr	0.0973	0.0156	0.0411	0.2049
+ESM2+G+MCNN, G with three channels	raw	macro_aupr	0.1419	0.0076	0.0649	0.2340
+ESM2+G+MCNN, G with three channels	raw	auroc	0.7228	0.0316	0.6016	0.8023
+ESM2+G+MCNN, G with three channels	per_kinase_z	micro_aupr	0.0933	0.0079	0.0457	0.1867
+ESM2+G+MCNN, G with three channels	per_kinase_z	macro_aupr	0.1419	0.0076	0.0649	0.2340
+ESM2+G+MCNN, G with three channels	per_kinase_z	auroc	0.6760	0.0069	0.6198	0.7540
+ESM2+G+MCNN, G centred, with three channels	raw	micro_aupr	0.1042	0.0216	0.0427	0.2219
+ESM2+G+MCNN, G centred, with three channels	raw	macro_aupr	0.1500	0.0102	0.0672	0.2528
+ESM2+G+MCNN, G centred, with three channels	raw	auroc	0.7277	0.0281	0.6063	0.8092
+ESM2+G+MCNN, G centred, with three channels	per_kinase_z	micro_aupr	0.0991	0.0069	0.0484	0.2028
+ESM2+G+MCNN, G centred, with three channels	per_kinase_z	macro_aupr	0.1500	0.0102	0.0672	0.2528
+ESM2+G+MCNN, G centred, with three channels	per_kinase_z	auroc	0.6890	0.0144	0.6241	0.7695

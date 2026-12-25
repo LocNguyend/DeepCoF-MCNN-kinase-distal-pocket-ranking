@@ -1,0 +1,43 @@
+part	model	measure	mean_5_seeds	sd_5_seeds	ci95_low	ci95_high
+test	ESM2+MLP	micro_aupr	0.1008	0.0077	0.0422	0.2382
+test	ESM2+MLP	macro_aupr	0.1479	0.0056	0.0620	0.2641
+test	ESM2+MLP	auroc	0.7398	0.0098	0.6060	0.8218
+test	ESM2+MCNN	micro_aupr	0.1219	0.0240	0.0504	0.2467
+test	ESM2+MCNN	macro_aupr	0.1739	0.0215	0.0848	0.2767
+test	ESM2+MCNN	auroc	0.7534	0.0228	0.6235	0.8401
+test	ESM2+S+MCNN	micro_aupr	0.1913	0.0131	0.0666	0.3092
+test	ESM2+S+MCNN	macro_aupr	0.1774	0.0126	0.0918	0.2784
+test	ESM2+S+MCNN	auroc	0.8088	0.0100	0.7366	0.8442
+test	ESM2+G+MCNN	micro_aupr	0.1008	0.0110	0.0428	0.2132
+test	ESM2+G+MCNN	macro_aupr	0.1483	0.0081	0.0640	0.2633
+test	ESM2+G+MCNN	auroc	0.7572	0.0126	0.6227	0.8326
+test	ESM2+Q+MCNN	micro_aupr	0.1958	0.0257	0.0509	0.4104
+test	ESM2+Q+MCNN	macro_aupr	0.2046	0.0127	0.0848	0.3594
+test	ESM2+Q+MCNN	auroc	0.7723	0.0207	0.6345	0.8477
+test	DeepCoF-MCNN	micro_aupr	0.2552	0.0119	0.0531	0.4703
+test	DeepCoF-MCNN	macro_aupr	0.1934	0.0103	0.0746	0.3568
+test	DeepCoF-MCNN	auroc	0.8181	0.0119	0.7133	0.8675
+test	DeepCoF-MCNN, S shuffled	micro_aupr	0.1299	0.0254	0.0357	0.3487
+test	DeepCoF-MCNN, S shuffled	macro_aupr	0.1667	0.0076	0.0506	0.3305
+test	DeepCoF-MCNN, S shuffled	auroc	0.7439	0.0219	0.5975	0.8231
+test	DeepCoF-MCNN, G shuffled	micro_aupr	0.2602	0.0232	0.0609	0.4451
+test	DeepCoF-MCNN, G shuffled	macro_aupr	0.1901	0.0149	0.0792	0.3420
+test	DeepCoF-MCNN, G shuffled	auroc	0.8116	0.0166	0.7159	0.8559
+test	DeepCoF-MCNN, Q shuffled	micro_aupr	0.1838	0.0064	0.0602	0.3091
+test	DeepCoF-MCNN, Q shuffled	macro_aupr	0.1668	0.0120	0.0811	0.2697
+test	DeepCoF-MCNN, Q shuffled	auroc	0.8155	0.0085	0.7345	0.8554
+test	DeepCoF-MCNN, S, G and Q shuffled	micro_aupr	0.0776	0.0060	0.0325	0.1855
+test	DeepCoF-MCNN, S, G and Q shuffled	macro_aupr	0.1378	0.0146	0.0535	0.2531
+test	DeepCoF-MCNN, S, G and Q shuffled	auroc	0.6904	0.0296	0.5392	0.7802
+test	LBS-pLM	micro_aupr	0.0786	0.0047	0.0413	0.1799
+test	LBS-pLM	macro_aupr	0.1617	0.0133	0.0678	0.2684
+test	LBS-pLM	auroc	0.6884	0.0208	0.5309	0.8235
+external	DeepCoF-MCNN	micro_aupr	0.0954	0.0079	0.0425	0.2247
+external	DeepCoF-MCNN	macro_aupr	0.2187	0.0088	0.0688	0.3822
+external	DeepCoF-MCNN	auroc	0.6448	0.0211	0.4738	0.7873
+external	ESM2+Q+MCNN	micro_aupr	0.0885	0.0060	0.0420	0.1925
+external	ESM2+Q+MCNN	macro_aupr	0.1925	0.0179	0.0620	0.3474
+external	ESM2+Q+MCNN	auroc	0.5931	0.0152	0.4378	0.7511
+external	LBS-pLM	micro_aupr	0.0505	0.0046	0.0307	0.0708
+external	LBS-pLM	macro_aupr	0.0600	0.0034	0.0359	0.0841
+external	LBS-pLM	auroc	0.5925	0.0397	0.4886	0.6875
