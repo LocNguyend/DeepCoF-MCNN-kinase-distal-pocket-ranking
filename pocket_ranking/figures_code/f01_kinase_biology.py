@@ -66,7 +66,7 @@ def build():
     f = Fig()
     f.defs.append("")
     f.add('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
-    # ---- zone 1: phosphorylation
+    # zone 1: phosphorylation
     zone(f, 0, "1  Phosphorylation"); h1 = ZHUE[0]
     img(f, "substrate", 80, 70, 96); f.text(80, 224, "target protein", 20, False, "middle", INK, maxw=150)
     atp(f, 230, 112)
@@ -76,7 +76,7 @@ def build():
     img(f, "substrate_P", 120, 548, 110); f.text(120, 672, "phosphorylated target,", 20, False, "middle", INK, maxw=230); f.text(120, 698, "switched on", 20, False, "middle", INK, maxw=230)
     atp(f, 270, 596, label="ADP", nP=0); pcirc(f, 390, 596); f.text(330, 652, "ADP + P", 20, False, "middle", INK, maxw=150)
     f.end()
-    # ---- zone 2: a drug takes the kinase out of work
+    # zone 2: a drug takes the kinase out of work
     zone(f, 1, "2  A drug blocks it"); h2 = ZHUE[1]
     img(f, "kinase_drug_cleft", 100, 70, 128)
     f.text(190, 106, "Drug in the", 22, True, "start", INK, maxw=240); f.text(190, 134, "ATP pocket", 22, True, "start", INK, maxw=240)
@@ -89,7 +89,7 @@ def build():
     img(f, "substrate", 70, 566, 70); f.line(34, 570, 106, 640, RED, 6); f.line(34, 640, 106, 570, RED, 6)
     f.text(140, 598, "No phosphate", 22, True, "start", INK, maxw=290); f.text(140, 626, "is passed on", 22, True, "start", INK, maxw=290)
     f.end()
-    # ---- zone 3: which pocket
+    # zone 3: which pocket
     zone(f, 2, "3  Which pocket?"); h3 = ZHUE[2]
     kh = img(f, "kinase_open", 200, 80, 170)
     f.circ(257, 80 + kh * 0.40, 30, stroke=ATPB, sw=4, dash="8 6")

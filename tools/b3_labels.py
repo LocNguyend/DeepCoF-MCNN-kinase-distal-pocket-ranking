@@ -104,7 +104,7 @@ def contacts(col, chain, code, resnum):
     return out[0], out[1], len([i for i in use if prim(i)]), bool(same), tag
 
 
-# ---- chains and ligands from the Kincore All tables
+# chains and ligands from the Kincore All tables
 chains = {}
 for fn in ("Human_Allgroups_Allspatials_Alldihedrals_All.tab", "Nonhuman_Allgroups_Allspatials_Alldihedrals_All.tab"):
     for r in csv.DictReader(open(V2 / "kincore_tables" / fn, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -137,7 +137,7 @@ L = [f"B3 per-ligand contacts (4.0 A heavy-atom, alt-location rule {RULE}): {len
      f"ligands with 1 to 3 heavy atoms (ions or fragments): {sum(1 for o in out if 0 < o['lig_atoms'] <= 3)}",
      f"ligand rows where the all-alt-loc rule adds residues: {sum(1 for o in out if o['n_contact_all'] > o['n_contact'])} of {sum(1 for o in out if o['status'].startswith('ok'))}"]
 
-# ---- validation against the OLD labels (chain-level union per class)
+# validation against the OLD labels (chain-level union per class)
 OLDNAME = {"III": "Kinase_Type_III", "IV": "Kinase_Type_ALLO"}
 row = {"III": 3, "IV": 4}
 old = {}

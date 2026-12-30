@@ -37,7 +37,7 @@ def tsv(path):
     return list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
 
 
-# ------------------------------------------------------------------ phan thuan tuy (selftest duoc)
+# phan thuan tuy (selftest duoc)
 def same_entity(a, b):
     """X3.2: a, b = {label_seq_id: comp}; cung entity khi >= SAME_N vi tri chung va >= SAME_ID trung thanh phan."""
     ks = set(a) & set(b)
@@ -97,7 +97,7 @@ def with_coords(make, coords):
     return lambda sc, cd, nseed, link=8.0: make({q: v for q, v in sc.items() if q in cd}, cd, nseed, link)
 
 
-# ------------------------------------------------------------------ LOCAL: audit va chon chain
+# LOCAL: audit va chon chain
 def load_a1():
     spec = importlib.util.spec_from_file_location("a1", HERE / "a1_curate_label.py")
     a1 = importlib.util.module_from_spec(spec)
@@ -245,7 +245,7 @@ def aurka():
     print("chon chain", ch["chain"], "cua 4J8N;", len(co) - 1, "nguyen tu")
 
 
-# ------------------------------------------------------------------ SERVER: danh gia
+# SERVER: danh gia
 def server_mods():
     spec = importlib.util.spec_from_file_location("k12", HERE / "k12_label_scenarios.py")
     sys.argv = ["k12"] + ARGV[1:]
@@ -435,7 +435,7 @@ def evaluate():
     print("\n".join(M[:40]))
 
 
-# ------------------------------------------------------------------ selftest
+# selftest
 def selftest():
     a = {i: "ALA" for i in range(1, 31)}
     b = dict(a); b[3] = "GLY"

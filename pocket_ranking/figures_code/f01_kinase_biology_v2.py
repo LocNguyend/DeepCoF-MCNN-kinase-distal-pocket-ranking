@@ -57,7 +57,7 @@ def build():
     f = Fig()
     f.defs.append('<radialGradient id="glow"><stop offset="0.45" stop-color="#ff5a4f" stop-opacity="0.55"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></radialGradient>')
     f.add('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
-    # ---- 1: a signal in the cell
+    # 1: a signal in the cell
     step(f, 24, 46, 1, "A signal in the cell")
     f.circ(220, 270, 178, fill="#EDF5FD", stroke="#9CC0E0", sw=4)
     f.circ(220, 372, 56, fill="#D8E9F7", stroke="#7FA9CE", sw=3)
@@ -73,7 +73,7 @@ def build():
     # zoom from one kinase of the cell to scene 2
     f.circ(170, 238, 36, stroke=GREY, sw=2, dash="5 5")
     f.line(176, 202, 728, 84, "#BBBBBB", 1.5); f.line(196, 263, 728, 206, "#BBBBBB", 1.5)
-    # ---- 2: phosphorylation
+    # 2: phosphorylation
     step(f, 470, 46, 2, "A protein kinase switches its target on")
     img(f, "kinase_open", 790, 76, 120)
     f.text(866, 128, "protein kinase", 22, True, "start", BLUE, maxw=200)
@@ -86,7 +86,7 @@ def build():
     f.text(1010, 350, "ADP remains", 20, False, "middle", GREY, maxw=120)
     dots(f, "M1120 436 C 1030 486, 780 486, 690 440", GREY); head(f, 678, 434, "l", GREY)
     f.text(900, 502, "a phosphatase takes it off", 20, False, "middle", GREY, italic=True, maxw=330)
-    # ---- 3: many kinases, one kind of ATP pocket
+    # 3: many kinases, one kind of ATP pocket
     step(f, 24, 560, 3, "Over 500 human kinases")
     for i, t in enumerate(TINTS):
         x, y = 100 + (i % 3) * 120, 590 + (i // 3) * 105
@@ -94,7 +94,7 @@ def build():
         f.circ(x + 17, y + 36, 15, stroke=ATPB, sw=3.5, dash="5 4")
     f.circ(48, 826, 9, fill=ATPB); f.text(64, 833, "a similar ATP pocket", 22, True, "start", ATPB, maxw=300)
     f.text(64, 862, "in all of them", 20, False, "start", GREY, maxw=300)
-    # ---- 4: drugs
+    # 4: drugs
     step(f, 470, 560, 4, "A drug keeps the signal off")
     for x, icon, w, col, ring, t1, t2 in (
             (600, "kinase_drug_cleft", 138, ATPB, (30, 0.40, 30), "drug in the ATP pocket", "likely to hit many kinases"),

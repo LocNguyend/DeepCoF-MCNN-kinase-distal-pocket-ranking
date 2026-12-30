@@ -111,7 +111,7 @@ def split_sizes(path):
     return out, len({r["cluster_id"] for r in rows}), len(rows)
 
 
-# ------------------------------------------------------------------ panels
+# panels
 def panel_a(f):
     hue = HUE["data"][0]
     frame(f, "data", "A", "Labelled data", 30, 60, 620, 390)

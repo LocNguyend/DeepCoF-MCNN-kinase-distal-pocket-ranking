@@ -34,7 +34,7 @@ def cat(code, nat):
     return {"additive": "additive (PEG family etc.)", "natural": "natural (ADP, cGMP, ...)", "other": "drug-like, 10 to 50 atoms"}[CHEM.get(code, "other")]
 
 
-# ---------------- part A
+# part A
 chains = {}
 for fn in ("Human_Allgroups_Allspatials_Alldihedrals_All.tab", "Nonhuman_Allgroups_Allspatials_Alldihedrals_All.tab"):
     for r in csv.DictReader(open(V2 / "kincore_tables" / fn, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -77,7 +77,7 @@ for k, ty in (("III", "Type3"), ("IV", "Allosteric")):
 top = collections.Counter(o["code"] for o in ov if o["n_shared"] / o["n_contact"] >= .5)
 L.append("codes most often sharing at least half of their residues with the ATP site: " + ", ".join(f"{c} {n}" for c, n in top.most_common(12)))
 
-# ---------------- part B
+# part B
 FIRST = re.compile(r"^1\s+'Structure model'\s+\d+\s+\d+\s+(\d{4}-\d{2}-\d{2})", re.M)
 KV = re.compile(r"^_pdbx_audit_revision_history\.revision_date\s+(\d{4}-\d{2}-\d{2})", re.M)
 rows = [r for r in csv.DictReader(open(V2 / "b3_ligand_contacts.tsv", encoding="utf-8"), delimiter="\t") if r["status"].startswith("ok") and int(r["n_contact"]) >= 1]

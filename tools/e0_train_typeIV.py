@@ -257,7 +257,7 @@ def selftest():
     # dropout (DROPOUT) is active in train mode and silent in eval mode, and adds no parameter
     m.train(); assert not torch.allclose(m(a), m(a)), "dropout must act in train mode"
     m.eval(); assert torch.allclose(m(a), m(a)), "no dropout in eval mode"
-    # --- MCNN (16_model_design_mcnn.md, mixing B) ---
+    # MCNN (16_model_design_mcnn.md, mixing B)
     for g, n in (("", 124289), ("S", 236227), ("G", 133249), ("Q", 130689), ("SGQ", 251587)):  # G with d_G = 6
         assert n_params(MCNN(1280, g)) == n, (g, n_params(MCNN(1280, g)))
     def mk(n): return dict(x=torch.randn(1, n, 32), s=torch.randn(1, n, 384), zeta=torch.randn(1, n, 384), gamma=torch.randn(1, n, 6), q=torch.randn(1, n, 4))
@@ -292,7 +292,7 @@ def selftest():
     y = np.concatenate([[1 if (i + 1) in label[u] else 0 for i in range(length[u])] for u in sorted(scores)])
     r = aupr(y, np.concatenate([scores[u] for u in sorted(scores)])); print("MCNN planted micro AUPR", round(r, 3))
     assert r > 0.4, "MCNN must learn the planted signal"
-    # --- groups wired into the training loop: a signal held ONLY by q must be learned by +Q and not by ESM2+MCNN; a protein without q is still scored ---
+    # groups wired into the training loop: a signal held ONLY by q must be learned by +Q and not by ESM2+MCNN; a protein without q is still scored
     rng2 = np.random.RandomState(1)
     noise = {u: rng2.normal(size=(L, 32)).astype(np.float32) for u, L in length.items()}
     gq = {u: {"q": (rng2.rand(L, 4) * 0.2 + np.array([[2.0 * ((i + 1) in label[u]), 0, 0, 0] for i in range(L)])).astype(np.float32)} for u, L in length.items()}

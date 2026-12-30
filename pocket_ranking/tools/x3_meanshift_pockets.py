@@ -91,7 +91,7 @@ def ms(v):
     return f"{v[0]:.3f}" if len(v) == 1 else f"{statistics.mean(v):.3f} ± {statistics.stdev(v):.3f}"
 
 
-# ------------------------------------------------------------------ selftest
+# selftest
 def selftest():
     rng = np.random.RandomState(0)
     atoms = lambda c: np.array([c]) + rng.normal(size=(3, 3)) * 0.2
@@ -130,7 +130,7 @@ def selftest():
     print("selftest ok: hai dinh, residue giua (hai pocket khi tau 0,3, mot khi gan cung), gan cung chia roi, doi thu tu dau vao, MINPOCK, tran 10, trung binh 5, sigma lon")
 
 
-# ------------------------------------------------------------------ run (server)
+# run (server)
 def load(name):
     spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
     m = importlib.util.module_from_spec(spec); sys.path.insert(0, str(HERE))

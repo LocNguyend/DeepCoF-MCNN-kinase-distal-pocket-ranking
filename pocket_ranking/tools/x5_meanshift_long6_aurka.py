@@ -35,7 +35,7 @@ def tsv_rows(path):
     return [dict(zip(head, l.split(TAB))) for l in lines[1:] if l]
 
 
-# ------------------------------------------------------------------ sau kinase dai
+# sau kinase dai
 def long6():
     spec = importlib.util.spec_from_file_location("s1_long6_eval", HERE / "s1_long6_eval.py")
     L6 = importlib.util.module_from_spec(spec); sys.path.insert(0, str(HERE)); spec.loader.exec_module(L6)
@@ -92,7 +92,7 @@ def long6():
     print(NL.join(M))
 
 
-# ------------------------------------------------------------------ AURKA
+# AURKA
 def runs_s1(x1, k12, d7, d11, dp, mode, coords, keep):
     """Giong x1.runs_x cho predset S1 (experiments/pred_single), nhung giu ca baseline (predset pub da xoa)."""
     c1 = d7.load_c1()

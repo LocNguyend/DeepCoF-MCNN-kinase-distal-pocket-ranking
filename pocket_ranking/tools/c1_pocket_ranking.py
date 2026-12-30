@@ -44,7 +44,7 @@ MODELS = {"ESM2+Probe+MCNN": ["ESM2-MCNN+Q-p0.3", "ESM2-MCNN+Q-p0.3-s2027", "ESM
           "DeepCoF-MCNN": ["ESM2-MCNN+SGQ-p0.3", "ESM2-MCNN+SGQ-p0.3-s2027", "ESM2-MCNN+SGQ-p0.3-s2028"]}
 
 
-# ---------------------------------------------------------------- doc du lieu
+# doc du lieu
 def newest(pat):
     c = [p for p in IN.glob(pat) if "only" not in p.name and "limit" not in p.name]
     assert c, f"khong co file {pat} trong {IN}"
@@ -134,7 +134,7 @@ def read_p2rank(u):
     return sorted(out, key=lambda p: p["rank"])
 
 
-# ---------------------------------------------------------------- gom pocket
+# gom pocket
 def components(seeds, coords, link):
     """Q2.2-Q2.3: do thi tren hat giong, canh khi khoang cach nguyen tu nang <= link; -> cac thanh phan lien thong."""
     seeds = [s for s in seeds if s in coords]
@@ -176,7 +176,7 @@ def make_pockets(sc, coords, nseed, link=LINK):
     return out
 
 
-# ---------------------------------------------------------------- khop va cham diem
+# khop va cham diem
 def jac(a, b, unk):
     """P4/P6: Jaccard sau khi bo residue unknown khoi CA HAI tap."""
     a, b = a - unk, b - unk
@@ -234,7 +234,7 @@ def boot_ci(flags, clusters, n=BOOT, seed=BOOT_SEED):
     return vals[int(0.025 * n)], vals[min(n - 1, int(0.975 * n))]
 
 
-# ---------------------------------------------------------------- bang chinh
+# bang chinh
 def run_method(name, pockets_by_u, refs, atp, unk, clu, thr=JAC):
     """-> dict ket qua cho mot phuong phap: hit rate theo k, do phu, hang goc cua ATP pocket, va ban ghi pocket."""
     kin = {u for u in refs if any(r["stratum"] in ("T1", "T2", "T3") for r in refs[u])}
@@ -280,7 +280,7 @@ def fmt(res, k):
     return f"{r:.3f} [{lo:.3f}–{hi:.3f}]"
 
 
-# ---------------------------------------------------------------- tu kiem
+# tu kiem
 def selftest():
     coords = {1: np.array([[0.0, 0, 0]]), 2: np.array([[3.0, 0, 0]]), 3: np.array([[6.0, 0, 0]]),
               4: np.array([[9.0, 0, 0]]), 50: np.array([[100.0, 0, 0]]), 51: np.array([[103.0, 0, 0]]),
@@ -316,7 +316,7 @@ def selftest():
     print("selftest ok: components, make_pockets (tran 10, trung binh top 5), jac bo unknown, drop_atp (Q4 + P6), assign, bootstrap")
 
 
-# ---------------------------------------------------------------- main
+# main
 def main():
     refs, atp, unk, clu, length = read_reference()
     prot = sorted(refs)
@@ -341,7 +341,7 @@ def main():
             ok += int(len(res) <= 1 or len(components(res, coords[u], lk)) == 1)
         note.append(f"  {lk:4.1f} A: {ok}/{len(allref)} = {ok / len(allref):.1%}")
 
-    # ---- cac phuong phap
+    # cac phuong phap
     results, extra = [], []
     pk_p2 = {u: [dict(p) for p in read_p2rank(u)] for u in prot}
     for p in (q for u in prot for q in pk_p2[u]):
@@ -372,7 +372,7 @@ def main():
                                        pk, refs, atp, unk, clu))
         results.extend(per_seed)
 
-    # ---- do ben: so hat giong khac va nguong Jaccard khac, cho hai model va probe-only c1
+    # do ben: so hat giong khac va nguong Jaccard khac, cho hai model va probe-only c1
     for nseed in NSEED_EXTRA:
         for label, files in (("DeepCoF-MCNN", [MODELS["DeepCoF-MCNN"][0]]), ("ESM2+Probe+MCNN", [MODELS["ESM2+Probe+MCNN"][0]])):
             sc = read_pred(files[0])
@@ -383,7 +383,7 @@ def main():
         pk = {u: make_pockets(sc[u], coords[u], NSEED) for u in prot}
         extra.append(run_method(f"DeepCoF-MCNN [Jaccard {thr}]", pk, refs, atp, unk, clu, thr=thr))
 
-    # ---- ghi file
+    # ghi file
     rows = [r for res in results + extra for r in res["rows"]]
     with open(OUTD / f"c1_pockets_{date}.tsv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t"); w.writeheader(); w.writerows(rows)

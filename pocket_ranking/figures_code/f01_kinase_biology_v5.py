@@ -71,7 +71,7 @@ def build():
     f = Fig()
     f.defs.append('<radialGradient id="glow"><stop offset="0.45" stop-color="#ff5a4f" stop-opacity="0.55"/><stop offset="1" stop-color="#ff5a4f" stop-opacity="0"/></radialGradient>')
     f.add('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
-    # ---- 1: a signal in the cell
+    # 1: a signal in the cell
     step(f, 24, 46, 1, "A signal in the cell")
     f.circ(220, 270, 178, fill="#EDF5FD", stroke="#9CC0E0", sw=4)
     f.circ(220, 372, 56, fill="#D8E9F7", stroke="#7FA9CE", sw=3)
@@ -87,7 +87,7 @@ def build():
     # zoom from one kinase of the cell to scene 2
     f.circ(170, 238, 36, stroke=GREY, sw=2, dash="5 5")
     f.line(176, 202, 462, 122, "#BBBBBB", 1.5); f.line(196, 263, 462, 272, "#BBBBBB", 1.5)
-    # ---- 2: the kinase moves a phosphate from ATP to the target
+    # 2: the kinase moves a phosphate from ATP to the target
     step(f, 470, 46, 2, "A kinase adds a phosphate, a phosphatase removes it", 860)
     TOP, KW = 118, 130
     cy = TOP + 0.49 * KW * 598 / 498                                    # height of the cleft of the kinase icon
@@ -134,7 +134,7 @@ def build():
         f.text(x + 40, ry + 68, t, 20, True, "start", INK, maxw=250)
     f.text(B + 62, ry + 92, "this is dephosphorylation", 20, False, "start", GREY, italic=True, maxw=280)
     dots(f, "M%s %s C %s %s, %s 300, %s 262" % (A + 40, ry, A - 32, ry - 20, A - 36, A - 2), GREY); arrowhead(f, A + 8, 248, 1, -1.2, GREY)
-    # ---- 3: what the phosphate does to the target
+    # 3: what the phosphate does to the target
     step(f, 24, 620, 3, "The phosphate changes what the target does", 760)
     for x, t in ((40, "it can switch the target on"), (505, "or switch it off"), (970, "or start a chain")):
         f.text(x, 668, t, 22, True, "start", INK, maxw=420)
@@ -154,7 +154,7 @@ def build():
     f.circ(1350, 740, 26, fill="#D8E9F7", stroke="#7FA9CE", sw=3); f.path("M1334 740 q5 -11 11 0 t11 0 t11 0", stroke="#5F89B0", sw=2.5)
     f.text(970, 808, "each kinase phosphorylates the next", 20, False, "start", GREY, maxw=420)
     f.add('<g transform="translate(0,340)">')
-    # ---- 3: many kinases, one kind of ATP pocket
+    # 3: many kinases, one kind of ATP pocket
     step(f, 24, 560, 4, "Over 500 human kinases")
     for i, t in enumerate(TINTS):
         x, y = 100 + (i % 3) * 120, 590 + (i // 3) * 105
@@ -162,7 +162,7 @@ def build():
         f.circ(x + 11, y + 42, 15, stroke=ATPB, sw=3.5, dash="5 4")
     f.circ(48, 826, 9, fill=ATPB); f.text(64, 833, "a similar ATP pocket", 22, True, "start", ATPB, maxw=300)
     f.text(64, 862, "in all of them", 20, False, "start", GREY, maxw=300)
-    # ---- 4: drugs
+    # 4: drugs
     step(f, 470, 560, 5, "A drug stops the kinase")
     for x, icon, w, col, ring, t1, t2 in (
             (600, "kinase_drug_cleft", 138, ATPB, (21, 0.47, 30), "drug in the ATP pocket", "likely to hit many kinases"),

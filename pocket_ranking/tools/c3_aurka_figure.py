@@ -72,7 +72,7 @@ def check(pk, refs, atp, unk):
     print(f"selftest ok: {n} Jaccard khop voi c1_pockets, atp_core 19 residue, pocket 2 co 14 residue")
 
 
-# ------------------------------------------------------------------ hinh hoc
+# hinh hoc
 def centroid(res, ca):
     pts = [ca[r][:3] for r in res if r in ca]
     return tuple(sum(p[i] for p in pts) / len(pts) for i in range(3))
@@ -223,7 +223,7 @@ def seed_summary(c):
     return dc, ep, p2r
 
 
-# ------------------------------------------------------------------ ban day du
+# ban day du
 def build_full():
     c = Ctx(470)
     W = 1840
@@ -274,7 +274,7 @@ def build_full():
     return "\n".join([head] + o + ["</svg>"])
 
 
-# ------------------------------------------------------------------ ban cho slide
+# ban cho slide
 def build_slide():
     """SVG chi co hinh (khong <text>) + mot slide HTML co nhan dat de len anh."""
     c = Ctx(450)

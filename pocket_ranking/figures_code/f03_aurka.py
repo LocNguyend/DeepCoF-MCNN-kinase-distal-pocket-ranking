@@ -174,7 +174,7 @@ def figure(D):
     from matplotlib.patches import Patch
     fig = plt.figure(figsize=(180 / 25.4, 165 / 25.4), layout="constrained")
     gs = fig.add_gridspec(2, 2, width_ratios=[0.9, 1.1], height_ratios=[1.1, 1.0])
-    # ---- A
+    # A
     ax = fig.add_subplot(gs[0, 0]); ax.set_aspect("equal"); ax.axis("off")
     R = rotate_view(D); P = D["xyz"] @ R.T
     first = min(D["keep"])  # residues before the first scored residue (1 to 115) are low-confidence tail, not drawn
@@ -196,7 +196,7 @@ def figure(D):
                 arrowprops=dict(arrowstyle="-|>", color=C_P2, lw=0.7, shrinkA=0, shrinkB=3), zorder=5)
     ax.plot([x0 - pad + 1, x0 - pad + 11], [y0 - pad + 2] * 2, color="black", lw=1.0); ax.text(x0 - pad + 6, y0 - pad + 3.2, "10 Å", ha="center", va="bottom", fontsize=7)
     ax.text(0.0, 1.0, "A", transform=ax.transAxes, fontsize=9, fontweight="bold", va="top")
-    # ---- B
+    # B
     sub = gs[0, 1].subgridspec(2, 1, height_ratios=[10, 1.1], hspace=0.05)
     axb = fig.add_subplot(sub[0]); axt = fig.add_subplot(sub[1], sharex=axb)
     mean = np.nanmean(np.stack([D["scores"]["DeepCoF-MCNN s%d" % s] for s in SEEDS]), axis=0)
@@ -231,7 +231,7 @@ def figure(D):
     axt.spines["bottom"].set_visible(True); axt.set_xticks([1, 100, 200, 300, 403])
     axt.text(-0.015, 0.5, "Label", transform=axt.transAxes, ha="right", va="center", fontsize=7)
     axb.text(-0.17, 1.30, "B", transform=axb.transAxes, fontsize=9, fontweight="bold", va="top", ha="left")
-    # ---- C
+    # C
     axc = fig.add_subplot(gs[1, 0])
     offs = {"DeepCoF-MCNN": -0.17, "ESM2+Probe+MCNN": 0.17}; cols = {"DeepCoF-MCNN": C_DC, "ESM2+Probe+MCNN": C_PR}; jit = {2026: -0.06, 2027: 0.0, 2028: 0.06}
     for i, k in enumerate(KS):
@@ -249,7 +249,7 @@ def figure(D):
                         Line2D([], [], marker="D", ls="", mfc="none", mec="#555555", mew=0.6, label="chance among positive residues (DeepCoF-MCNN)")],
                loc="upper left", bbox_to_anchor=(-0.05, -0.2), ncol=1, handletextpad=0.4, borderaxespad=0, labelspacing=0.3)
     axc.text(-0.2, 1.02, "C", transform=axc.transAxes, fontsize=9, fontweight="bold", va="top", ha="left")
-    # ---- D
+    # D
     axd = fig.add_subplot(gs[1, 1])
     order = [("P2", "-", "P2Rank", C_P2R), ("c0", "-", "Probe-only, fragments alone", C_C0), ("c1", "-", "Probe-only, with ADP", C_C1)] + \
             [("DC", str(s), "DeepCoF-MCNN, seed %d" % s, C_DC) for s in SEEDS] + [("Q", str(s), "ESM2+Probe+MCNN, seed %d" % s, C_PR) for s in SEEDS]

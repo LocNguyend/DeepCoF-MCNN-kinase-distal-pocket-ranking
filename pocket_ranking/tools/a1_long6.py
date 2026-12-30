@@ -47,7 +47,7 @@ DS = ROOT / "dataset_v2"
 OUT = HERE.parent / "results_long6" / MODE
 C1 = OLD / "c1_merge_typeIV58.py"
 
-# ---- dung lai preamble cua c1 (ham + bang + rows + drug + seqs), cat truoc phan ghi file
+# dung lai preamble cua c1 (ham + bang + rows + drug + seqs), cat truoc phan ghi file
 _src = patch_preamble(C1.read_text(encoding="utf-8").split("\nP = {}")[0])
 G = {"__file__": str(C1), "__name__": "c1_preamble", "__builtins__": __builtins__}
 _argv, sys.argv = sys.argv, ["c1"]   # b3_labels.py doc sys.argv[1] lam RULE alt-loc; de trong = "occ", dung nhu nhan da cong bo

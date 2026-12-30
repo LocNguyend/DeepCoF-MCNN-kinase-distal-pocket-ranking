@@ -132,7 +132,7 @@ def build():
     s_full *= 0.86
     near = lambda lg, hl: {r: c for r, c in hl.items() if (np.linalg.norm(pr.ca[pr.ids == r] - pr.lig[lg][1].mean(0), axis=1) < 9.5).any()}
     ligA, ligP = pr.proj(pr.lig["SKE"][1]).mean(0), pr.proj(pr.lig["5DN"][1]).mean(0)
-    # ---------- zone 1: kinase and ATP pocket
+    # zone 1: kinase and ATP pocket
     x1 = zone(f, "data", "ATP pocket", 0)
     cx, cy = x1 + ZW / 2, ZY + 235
     draw(f, pr, cx, cy, s_full, ctr0, hl_atp, ["SKE"])
@@ -146,7 +146,7 @@ def build():
     draw(f, pr, zc[0], zc[1], 17.0, ligA, near("SKE", hl_atp), ["SKE"], clip="zA", tube=0.5, rad=0.9, arad=0.55)
     ring(f, zc[0], zc[1], zr, "#c0392b", 4)
     f.text(x1 + ZW / 2, ZY + 664, "ATP pocket is alike", 20, False, "middle", INK, maxw=300); f.text(x1 + ZW / 2, ZY + 690, "in all kinases", 20, False, "middle", INK, maxw=300)
-    # ---------- zone 2: ligand types by position
+    # zone 2: ligand types by position
     x2 = zone(f, "feat", "Ligand types", 1)
     ox, oy = x2 + 90, ZY + 250
     f.circ(ox, oy, 74, fill=mix(C_ATP, 0.7), stroke=C_ATP, sw=4)
@@ -161,7 +161,7 @@ def build():
     f.text(ox + 176, oy + 314, "Allosteric", 20, False, "middle", INK, maxw=140)
     f.text(ox + 84, oy + 130, "far", 20, False, "start", GREY, italic=True)
     f.text(x2 + ZW / 2, ZY + 664, "named by position,", 20, False, "middle", INK, maxw=300); f.text(x2 + ZW / 2, ZY + 690, "not by function", 20, False, "middle", INK, maxw=300)
-    # ---------- zone 3: the ranking problem
+    # zone 3: the ranking problem
     x3 = zone(f, "net", "Pocket ranking", 2)
     sm = 3.2; ctr_s = ctr0
     for row, (ty, cap) in enumerate(((60, "Reference pocket"), (390, "Candidates, ranked"))):
@@ -181,7 +181,7 @@ def build():
     arrow(f, [(x3 + ZW / 2, ZY + 326), (x3 + ZW / 2, ZY + 384)], HUE["net"][0], 3.5, 14)
     f.text(x3 + ZW / 2 + 22, ZY + 354, "Jaccard ≥ 0.25", 20, False, "start", INK, maxw=150); f.text(x3 + ZW / 2 + 22, ZY + 378, "is a hit", 20, False, "start", INK, maxw=150)
     f.text(x3 + ZW / 2, ZY + 686, "Top-3: a hit in ranks 1-3", 20, False, "middle", INK, maxw=300)
-    # ---------- zone 4: case study AURKA
+    # zone 4: case study AURKA
     x4 = zone(f, "pock", "Case study", 3)
     cx, cy = x4 + ZW / 2, ZY + 235
     hl = dict(hl_atp); hl.update(hl_p2)

@@ -59,7 +59,7 @@ def tsv(path):
     return list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
 
 
-# ------------------------------------------------------------------ LOCAL: dung reference theo kich ban
+# LOCAL: dung reference theo kich ban
 def load_b1():
     spec = importlib.util.spec_from_file_location("b1", HERE / "b1_reference_pockets.py")
     b1 = importlib.util.module_from_spec(spec)
@@ -181,7 +181,7 @@ def build():
     print("\n".join(M))
 
 
-# ------------------------------------------------------------------ SERVER: cham diem
+# SERVER: cham diem
 def load(name, argv):
     spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
     m = importlib.util.module_from_spec(spec)
@@ -341,7 +341,7 @@ def evaluate():
     print("\n".join(M[:60]))
 
 
-# ------------------------------------------------------------------ selftest
+# selftest
 def selftest():
     for v in ([3, 1, 2, 9, 10], [], [5], list(range(1, 50)) + [100]):
         assert unpack(pack(v)) == set(v), v

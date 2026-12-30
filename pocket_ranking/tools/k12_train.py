@@ -68,7 +68,7 @@ def build():
         print(s, EXPECT[s], "->", lab_name(s))
 
 
-# ------------------------------------------------------------------ server
+# server
 def load_s1():
     spec = importlib.util.spec_from_file_location("s1", os.path.join(HERE, "s1_train_single_label.py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

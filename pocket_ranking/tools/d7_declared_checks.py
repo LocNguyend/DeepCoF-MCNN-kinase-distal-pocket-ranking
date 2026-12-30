@@ -14,7 +14,7 @@ ARGV = sys.argv
 ROOT = pathlib.Path(ARGV[ARGV.index("--root") + 1] if "--root" in ARGV else "C:/jupyter/Luck/ATPbinding-botlz/boltz_e0")
 HERE = pathlib.Path(__file__).resolve().parent
 SPLITS = (("seq", ""), ("ref", "gpuref-"), ("dom", "clean-"))
-#        ten, so hat giong, nguong Jaccard, cach gop diem probe
+# ten, so hat giong, nguong Jaccard, cach gop diem probe
 VARIANTS = (("V0", 60, 0.25, "max"), ("V1", 40, 0.25, "max"), ("V2", 100, 0.25, "max"),
             ("V3", 60, 0.1, "max"), ("V4", 60, 0.5, "max"), ("V5", 60, 0.25, "mean"))
 HEAD = "variant method split seed cand h1 h3 h5 h10 t1a t2a t3a t1b t2b t3b cov1 cov3 cov5 cov10 atp atp1 ci3".split()

@@ -77,7 +77,7 @@ for k, (ltype, fn) in TABLES.items():
     L.append("    T-protein proxy proteins: " + ", ".join(sorted(post[u]["gene"] for u in new)))
     L.append("    T-known proxy proteins: " + ", ".join(sorted(post[u]["gene"] for u in known)))
 
-# ---- B4 preview: agreement with the OLD labels, human chains only (uniprot ends with _HUMAN)
+# B4 preview: agreement with the OLD labels, human chains only (uniprot ends with _HUMAN)
 old = [json.loads(l) for l in open(ROOT / "datasets/phase3_clusterB_alphac/phase3_dataset.jsonl", encoding="utf-8")]
 L.append("\nB4 preview: old labels (human chains) against the Kincore tables, chain by chain")
 for k in ("III", "IV"):
